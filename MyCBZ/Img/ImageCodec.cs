@@ -3,11 +3,9 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.Versioning;
-using SixLabors.ImageSharp.Formats.Png;
-using SixLabors.ImageSharp.Formats.Webp;
+using SkiaSharp;
 using Win_CBZ.Models;
 using DrawingImage = System.Drawing.Image;
-using SharpImage = SixLabors.ImageSharp.Image;
 
 namespace Win_CBZ.Img
 {
@@ -28,16 +26,22 @@ namespace Win_CBZ.Img
                 stream.Position = 0;
             }
 
-            if (!Webp.IsWebP(stream, true))
+            if (!IsWebP(stream))
             {
                 return DrawingImage.FromStream(stream, useEmbeddedColorManagement, validateImageData);
             }
 
-            using SharpImage webpImage = SharpImage.Load(stream);
-            using var pngStream = new MemoryStream();
-            webpImage.Save(pngStream, new PngEncoder());
-            pngStream.Position = 0;
+            using var readStream = new MemoryStream();
+            stream.CopyTo(readStream);
+            readStream.Position = 0;
 
+            using SKBitmap webpBitmap = SKBitmap.Decode(readStream)
+                ?? throw new InvalidDataException("Unable to decode WebP image.");
+            using SKImage webpImage = SKImage.FromBitmap(webpBitmap);
+            using SKData pngData = webpImage.Encode(SKEncodedImageFormat.Png, 100)
+                ?? throw new InvalidDataException("Unable to convert WebP image to PNG.");
+            using var pngStream = new MemoryStream(pngData.ToArray());
+           
             using DrawingImage decodedImage = DrawingImage.FromStream(pngStream, useEmbeddedColorManagement, validateImageData);
             return new Bitmap(decodedImage);
         }
@@ -54,10 +58,42 @@ namespace Win_CBZ.Img
             image.Save(pngStream, ImageFormat.Png);
             pngStream.Position = 0;
 
-            using SharpImage decodedImage = SharpImage.Load(pngStream);
+            using SKBitmap bitmap = SKBitmap.Decode(pngStream)
+                ?? throw new InvalidDataException("Unable to convert image to WebP.");
+            using SKImage skiaImage = SKImage.FromBitmap(bitmap);
+            using SKData webpData = skiaImage.Encode(SKEncodedImageFormat.Webp, 90)
+                ?? throw new InvalidDataException("Unable to encode WebP image.");
+            byte[] encodedBytes = webpData.ToArray();
             outputStream.Position = 0;
             outputStream.SetLength(0);
-            decodedImage.Save(outputStream, new WebpEncoder());
+            outputStream.Write(encodedBytes, 0, encodedBytes.Length);
+        }
+
+        private static bool IsWebP(Stream stream)
+        {
+            long originalPosition = stream.Position;
+            try
+            {
+                Span<byte> header = stackalloc byte[12];
+                int bytesRead = 0;
+                while (bytesRead < header.Length)
+                {
+                    int currentRead = stream.Read(header[bytesRead..]);
+                    if (currentRead == 0)
+                    {
+                        return false;
+                    }
+
+                    bytesRead += currentRead;
+                }
+
+                return header[0] == (byte)'R' && header[1] == (byte)'I' && header[2] == (byte)'F' && header[3] == (byte)'F' &&
+                    header[8] == (byte)'W' && header[9] == (byte)'E' && header[10] == (byte)'B' && header[11] == (byte)'P';
+            }
+            finally
+            {
+                stream.Position = originalPosition;
+            }
         }
     }
 }
