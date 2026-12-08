@@ -69,7 +69,7 @@ namespace Win_CBZ
 
                 if (displayPage.TemporaryFile.Exists())
                 {
-                    PageImagePreview.Image = Image.FromStream(displayPage.GetImageStream());
+                    PageImagePreview.Image = ImageCodec.LoadImage(displayPage.GetImageStream());
                     HandleWindowSize(displayPage);
                 }
                 else
@@ -292,7 +292,7 @@ namespace Win_CBZ
                 {
                     try
                     {
-                        PageImagePreview.Image = Image.FromStream(displayPage.GetImageStream());
+                        PageImagePreview.Image = ImageCodec.LoadImage(displayPage.GetImageStream());
                     }
                     catch (ApplicationException ae)
                     {

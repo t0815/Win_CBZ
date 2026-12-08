@@ -21,6 +21,7 @@ using Win_CBZ.Data;
 using Win_CBZ.Events;
 using Win_CBZ.Handler;
 using Win_CBZ.Helper;
+using Win_CBZ.Img;
 using Win_CBZ.Models;
 using Win_CBZ.Tasks;
 using static System.Windows.Forms.AxHost;
@@ -1954,11 +1955,11 @@ namespace Win_CBZ
                         try
                         {
                             ImageFileStream = File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                            Image ImageInfo = Image.FromStream(stream: ImageFileStream,
+                            Image ImageInfo = ImageCodec.LoadImage(stream: ImageFileStream,
                                                      useEmbeddedColorManagement: false,
                                                      validateImageData: false);
 
-                            Format = new PageImageFormat(ImageInfo);
+                            Format = new PageImageFormat(ImageInfo, FileExtension);
                             ImageMetaDataLoaded = true;
                             
                         } catch ( Exception e)
@@ -1975,8 +1976,8 @@ namespace Win_CBZ
 
                     if (Compressed && (TemporaryFile == null || !TemporaryFile.Exists()))
                     {
-                        ImageInfo = Image.FromStream(CompressedEntry.Open());
-                        Format = new PageImageFormat(ImageInfo);
+                        ImageInfo = ImageCodec.LoadImage(CompressedEntry.Open());
+                        Format = new PageImageFormat(ImageInfo, FileExtension);
 
                         ImageMetaDataLoaded = true;
 
@@ -1987,10 +1988,10 @@ namespace Win_CBZ
                 {
                     try
                     {
-                        ImageInfo = Image.FromStream(stream: ImageStream,
+                        ImageInfo = ImageCodec.LoadImage(stream: ImageStream,
                                                      useEmbeddedColorManagement: false,
                                                      validateImageData: false);
-                        Format = new PageImageFormat(ImageInfo);
+                        Format = new PageImageFormat(ImageInfo, FileExtension);
 
                         ImageMetaDataLoaded = true;
 
@@ -2342,26 +2343,18 @@ namespace Win_CBZ
                             {
                                 if (!metaDataOnly)
                                 {
-                                    Image = Image.FromStream(ImageStreamMemoryCopy);
-                                    Format.W = Image.Width;
-                                    Format.H = Image.Height;
-                                    Format.DPI = Image.VerticalResolution;
-                                    Format.Format = Image.RawFormat;
-                                    Format.Update();
+                                    Image = ImageCodec.LoadImage(ImageStreamMemoryCopy);
+                                    Format.Update(Image, FileExtension);
                                     ImageLoaded = true;
                                 } else
                                 {
                                     Image imgMeta = null;
                                     try
                                     {
-                                        imgMeta = Image.FromStream(stream: ImageStreamMemoryCopy,
+                                        imgMeta = ImageCodec.LoadImage(stream: ImageStreamMemoryCopy,
                                                                             useEmbeddedColorManagement: false,
                                                                             validateImageData: false);
-                                        Format.W = imgMeta.Width;
-                                        Format.H = imgMeta.Height;
-                                        Format.DPI = imgMeta.VerticalResolution;
-                                        Format.Format = imgMeta.RawFormat;
-                                        Format.Update();
+                                        Format.Update(imgMeta, FileExtension);
                                     } catch (Exception eim) 
                                     {
                                         throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eim);
@@ -2386,21 +2379,17 @@ namespace Win_CBZ
                             {
                                 if (!metaDataOnly)
                                 {
-                                    Image = Image.FromStream(ImageStream);
+                                    Image = ImageCodec.LoadImage(ImageStream);
                                     ImageLoaded = true;
                                 } else
                                 {
                                     Image imgMeta = null;
                                     try
                                     {
-                                        imgMeta = Image.FromStream(stream: ImageStream,
+                                        imgMeta = ImageCodec.LoadImage(stream: ImageStream,
                                                                    useEmbeddedColorManagement: false,
                                                                    validateImageData: false);
-                                        Format.W = imgMeta.Width;
-                                        Format.H = imgMeta.Height;
-                                        Format.DPI = imgMeta.VerticalResolution;
-                                        Format.Format = imgMeta.RawFormat;
-                                        Format.Update();
+                                        Format.Update(imgMeta, FileExtension);
                                     }
                                     catch (Exception eii)
                                     {
@@ -2431,7 +2420,7 @@ namespace Win_CBZ
                                     try
                                     {
                                         ImageStream = File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.ReadWrite);
-                                        Image = Image.FromStream(ImageStream);
+                                        Image = ImageCodec.LoadImage(ImageStream);
                                         ImageLoaded = true;
                                     }
                                     catch (Exception e)
@@ -2446,14 +2435,10 @@ namespace Win_CBZ
                                     try
                                     {
                                         MetaStream = File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.Read);
-                                        imgMeta = Image.FromStream(stream: MetaStream,
+                                        imgMeta = ImageCodec.LoadImage(stream: MetaStream,
                                                                             useEmbeddedColorManagement: false,
                                                                             validateImageData: false);
-                                        Format.W = imgMeta.Width;
-                                        Format.H = imgMeta.Height;
-                                        Format.DPI = imgMeta.VerticalResolution;
-                                        Format.Format = imgMeta.RawFormat;
-                                        Format.Update();
+                                        Format.Update(imgMeta, FileExtension);
                                     }
                                     catch (Exception eim)
                                     {
@@ -2482,7 +2467,7 @@ namespace Win_CBZ
                 {
                     try
                     {
-                        Format.Update(Image);
+                        Format.Update(Image, FileExtension);
                         Closed = false;
                         ImageMetaDataLoaded = true;
                     } catch (Exception ie)

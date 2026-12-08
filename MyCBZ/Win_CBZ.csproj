@@ -110,6 +110,7 @@
     <PackageReference Include="runtime.native.System.IO.Compression" Version="4.3.2" />
     <PackageReference Include="Scintilla5.NET" Version="7.1.1" />
     <PackageReference Include="SharpCompress" Version="0.50.8" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
     <PackageReference Include="System.ServiceModel.Duplex" Version="6.0.0" />
     <PackageReference Include="System.ServiceModel.Http" Version="10.1.0" />
     <PackageReference Include="System.ServiceModel.NetTcp" Version="10.1.0" />

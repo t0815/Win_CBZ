@@ -42,7 +42,7 @@ namespace Win_CBZ.Forms
         {
             if (EditPage != null)
             {
-                EditImageBox.Image = Image.FromStream(EditPage.GetImageStream());
+                EditImageBox.Image = ImageCodec.LoadImage(EditPage.GetImageStream());
             }
 
             EditImageForm_Resize(null, e);

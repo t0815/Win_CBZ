@@ -14,12 +14,20 @@ namespace Win_CBZ.Models
     internal class PageImageFormat
     {
 
+        public static readonly ImageFormat WebP = new ImageFormat(new Guid("8f6e8d7a-18d4-4a2d-9e0c-52c7df8b6a21"));
+
+        public static bool IsWebP(ImageFormat format)
+        {
+            return format != null && format.Guid == WebP.Guid;
+        }
+
         protected static Dictionary<string, ImageFormat> ExtensionToImageFormatMap = new Dictionary<string, ImageFormat>()
         {
             { "jpg", ImageFormat.Jpeg },
             { "png", ImageFormat.Png },
             { "bmp", ImageFormat.Bmp },
             { "tif", ImageFormat.Tiff },
+            { "webp", WebP },
         };
 
         protected static Dictionary<string, string> ExtensionToFormatNameMap = new Dictionary<string, string>()
@@ -28,6 +36,7 @@ namespace Win_CBZ.Models
             { "png", "PNG Image" },
             { "bmp", "Bitmap Image" },
             { "tif", "TIFF Image" },
+            { "webp", "WebP Image" },
         };
 
         protected static Dictionary<ImageFormat, string> ImageFormatToNameMap = new Dictionary<ImageFormat, string>()
@@ -36,6 +45,7 @@ namespace Win_CBZ.Models
             { ImageFormat.Png, "PNG Image" },
             { ImageFormat.Bmp, "Bitmap Image" },
             { ImageFormat.Tiff, "TIFF Image" },
+            { WebP, "WebP Image" },
         };
 
         protected static Dictionary<ImageFormat, string> ImageFormatToExtensionMap = new Dictionary<ImageFormat, string>()
@@ -44,6 +54,7 @@ namespace Win_CBZ.Models
             { ImageFormat.Png, "png" },
             { ImageFormat.Bmp, "bmp" },
             { ImageFormat.Tiff, "tif" },
+            { WebP, "webp" },
         };
 
         public string Name { get; set; }
@@ -123,7 +134,7 @@ namespace Win_CBZ.Models
             }
         }
 
-        public PageImageFormat(Image image)
+        public PageImageFormat(Image image, string extension = null)
         {
             string lookupResult = "";
             if (!image.Size.IsEmpty)
@@ -131,7 +142,7 @@ namespace Win_CBZ.Models
                 W = image.Width;
                 H = image.Height;
             }
-            Format = image.RawFormat;
+            Format = GuessFormat(extension) ?? image.RawFormat;
             PixelFormat = image.PixelFormat;
             ColorPalette = image.Palette;
             DPI = image.VerticalResolution;
@@ -166,7 +177,7 @@ namespace Win_CBZ.Models
             return "";
         }
 
-        public void Update(Image image)
+        public void Update(Image image, string extension = null)
         {
             if (!image.Size.IsEmpty)
             {
@@ -177,10 +188,11 @@ namespace Win_CBZ.Models
                 W = 0;
                 H = 0;
             }
-            Format = image.RawFormat;
+            Format = GuessFormat(extension) ?? image.RawFormat;
             PixelFormat = image.PixelFormat;
             ColorPalette = image.Palette;
             DPI = image.VerticalResolution;
+            Update();
         }
 
         public PageImageFormat FormatFromGUID(String guid)

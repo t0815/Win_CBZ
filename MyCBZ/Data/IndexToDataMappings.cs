@@ -15,7 +15,8 @@ namespace Win_CBZ.Data
             { 1, "bmp" },
             { 2, "jpg" },
             { 3, "png" },
-            { 4, "tif" }
+            { 4, "tif" },
+            { 5, "webp" }
         };
 
         static IndexToDataMappings instance;
