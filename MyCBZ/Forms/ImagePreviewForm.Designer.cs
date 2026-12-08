@@ -165,7 +165,7 @@
             // 
             // ExportImageDialog
             // 
-            ExportImageDialog.Filter = "Bitmap|*.bmp|Jpeg|*.jpg|Png|*png";
+            ExportImageDialog.Filter = "Bitmap|*.bmp|Jpeg|*.jpg|Png|*.png|TIFF|*.tif|WebP|*.webp";
             // 
             // SplitBoxPageView
             // 
