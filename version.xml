@@ -1,13 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <version>
-  <latest>0.24.214</latest>
+  <latest>0.25.215</latest>
   <notes>
-    <title>Version 0.24.214b now available!</title>
+    <title>Version 0.25.215 now available!</title>
     <changes>
-      <change>add custon colorselect- dialog</change>
-      <change>fix changing button- border color not working</change>
-      <change>add more palette colors</change>
+      <change>add support for webp format</change>
     </changes>
   </notes>
-  <url>https://github.com/t0815/Win_CBZ/releases/tag/0.24.214b</url>
+  <url>https://github.com/t0815/Win_CBZ/releases/tag/0.25.215</url>
 </version>
