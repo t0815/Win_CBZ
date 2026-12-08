@@ -486,7 +486,7 @@ namespace Win_CBZ.Models
                     try
                     {
                         imageFileStream = File.Open(ResultFileName[0].FullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                        imageInfo = Image.FromStream(stream: imageFileStream,
+                        imageInfo = ImageCodec.LoadImage(stream: imageFileStream,
                                                  useEmbeddedColorManagement: false,
                                                  validateImageData: false);
 
@@ -526,7 +526,7 @@ namespace Win_CBZ.Models
 
                     tempFileCounter++;
 
-                    imageInfo = Image.FromStream(stream: inputStream,
+                    imageInfo = ImageCodec.LoadImage(stream: inputStream,
                                                      useEmbeddedColorManagement: false,
                                                      validateImageData: false);
 

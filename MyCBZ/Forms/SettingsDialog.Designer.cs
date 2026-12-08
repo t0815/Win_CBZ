@@ -2242,7 +2242,7 @@
             ComboBoxConvertPages.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxConvertPages.FlatStyle = System.Windows.Forms.FlatStyle.System;
             ComboBoxConvertPages.FormattingEnabled = true;
-            ComboBoxConvertPages.Items.AddRange(new object[] { "Dont Convert, keep original Format", "Bitmap", "Jpeg", "PNG", "Tiff" });
+            ComboBoxConvertPages.Items.AddRange(new object[] { "Dont Convert, keep original Format", "Bitmap", "Jpeg", "PNG", "Tiff", "WebP" });
             ComboBoxConvertPages.Location = new System.Drawing.Point(52, 20);
             ComboBoxConvertPages.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxConvertPages.Name = "ComboBoxConvertPages";

@@ -18,9 +18,9 @@ namespace Win_CBZ.Img
 
         public static void ConvertImage(Stream source, Stream outputStream, PageImageFormat targetFormat)
         {
-            Image sourceImage = Image.FromStream(source);
+            Image sourceImage = ImageCodec.LoadImage(source);
 
-            sourceImage.Save(outputStream, targetFormat.Format);
+            ImageCodec.SaveImage(sourceImage, outputStream, targetFormat.Format);
             sourceImage.Dispose();
         }
 
@@ -36,7 +36,7 @@ namespace Win_CBZ.Img
         /// <returns>The resized image.</returns>
         public static void ResizeImage(ref Stream source, ref Stream OutputStream, PageImageFormat targetFormat, InterpolationMode interpolation)
         {
-            Image sourceImage = Image.FromStream(source);
+            Image sourceImage = ImageCodec.LoadImage(source);
             var destRect = new Rectangle(0, 0, targetFormat.W, targetFormat.H);
             var destImage = new Bitmap(targetFormat.W, targetFormat.H);
 
@@ -57,7 +57,7 @@ namespace Win_CBZ.Img
                 }
             }
 
-            destImage.Save(OutputStream, targetFormat.Format);
+            ImageCodec.SaveImage(destImage, OutputStream, targetFormat.Format);
             destImage.Dispose();
 
             sourceImage.Dispose();
@@ -111,7 +111,7 @@ namespace Win_CBZ.Img
         /// <returns>The resized image.</returns>
         public static void RotateImage(ref Stream source, ref Stream OutputStream, PageImageFormat targetFormat, int rotation)
         {
-            Image sourceImage = Image.FromStream(source);
+            Image sourceImage = ImageCodec.LoadImage(source);
 
             if (rotation == 90)
             {
@@ -130,7 +130,7 @@ namespace Win_CBZ.Img
                 
             }
 
-            sourceImage.Save(OutputStream, targetFormat.Format);
+            ImageCodec.SaveImage(sourceImage, OutputStream, targetFormat.Format);
             sourceImage.Dispose();
         }
 
@@ -138,7 +138,7 @@ namespace Win_CBZ.Img
         {
             var destRect = new Rectangle(0, 0, targetFormat.W, targetFormat.H);
             var destImage = new Bitmap(targetFormat.W, targetFormat.H);
-            Image sourceImage = Image.FromStream(source);
+            Image sourceImage = ImageCodec.LoadImage(source);
 
             destImage.SetResolution(sourceImage.HorizontalResolution, sourceImage.VerticalResolution);
 
@@ -157,7 +157,7 @@ namespace Win_CBZ.Img
                 }
             }
 
-            destImage.Save(OutputStream, targetFormat.Format);
+            ImageCodec.SaveImage(destImage, OutputStream, targetFormat.Format);
             destImage.Dispose();
 
             sourceImage.Dispose();
