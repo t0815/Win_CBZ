@@ -3731,10 +3731,27 @@ namespace Win_CBZ
 
             List<FileInfo> files = new List<FileInfo>();
 
-            DirectoryInfo dir = new DirectoryInfo(path);
+            DirectoryInfo dir = null;
+            List<DirectoryInfo> folders = new List<DirectoryInfo>();
 
-            List<DirectoryInfo> folders = new List<DirectoryInfo>(dir.EnumerateDirectories());
+            try
+            {
+                dir = new DirectoryInfo(path);
 
+                folders = new List<DirectoryInfo>(dir.EnumerateDirectories());
+            }
+            catch (Exception e)
+            {
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error enumerating cache directory [" + e.Message + "]");
+
+                ApplicationMessage.Show("Error clearing Applicaiton cache.\r\nFiles deleted: 0,\r\nFiles failed/skipped: ?\r\nDisk space reclaimed: 0 Bytes", "Application Cache cleared", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+            
+
+                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "", 0, 100, false));
+                AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+
+                return;
+            }
 
             try
             {
