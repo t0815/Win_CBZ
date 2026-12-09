@@ -1863,19 +1863,39 @@ namespace Win_CBZ
                                 problems.Add("Metadata->PageIndex->Image: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
                             }
 
-                            if (metaSize == null || long.Parse(metaSize) != page.Size)
+                            try
                             {
-                                problems.Add("Metadata->PageIndex->ImageSize: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                if (metaSize == null || long.Parse(metaSize) != page.Size)
+                                {
+                                    problems.Add("Metadata->PageIndex->ImageSize: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                }
+                            } catch (Exception)
+                            {
+                                problems.Add("Metadata->PageIndex->ImageSize: invalid value for page [" + page.Name + "]. Number expected.");
                             }
 
-                            if (metaWidth == null || int.Parse(metaWidth) != page.Format.W)
+                            try
                             {
-                                problems.Add("Metadata->PageIndex->ImageWidth: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                if (metaWidth == null || int.Parse(metaWidth) != page.Format.W)
+                                {
+                                    problems.Add("Metadata->PageIndex->ImageWidth: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                problems.Add("Metadata->PageIndex->ImageWidth: invalid value for page [" + page.Name + "]. Number expected.");
                             }
 
-                            if (metaHeight == null || int.Parse(metaHeight) != page.Format.H)
+                            try
                             {
-                                problems.Add("Metadata->PageIndex->ImageHeight: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                if (metaHeight == null || int.Parse(metaHeight) != page.Format.H)
+                                {
+                                    problems.Add("Metadata->PageIndex->ImageHeight: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                problems.Add("Metadata->PageIndex->ImageHeight: invalid value for page [" + page.Name + "]. Number expected.");
                             }
 
                             if (metaType == null) 
@@ -2931,7 +2951,14 @@ namespace Win_CBZ
             {
                 if (RenamerExcludes.IndexOf(page.Name) == -1 && !page.Deleted)
                 {
-                    PageScriptRename(page, tParams.IgnorePageNameDuplicates, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                    try
+                    {
+                        PageScriptRename(page, tParams.IgnorePageNameDuplicates, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                    }
+                    catch (Exception)
+                    {
+                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to rename page [" + page.Name + "]."));
+                    }
 
                     AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
                 }
@@ -3029,6 +3056,8 @@ namespace Win_CBZ
                             page.Renamed = false;
                         }
                         catch (PageDuplicateNameException) { }
+                        catch (PageException) { }
+                        catch (Exception) { }
 
                         AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
                     }
@@ -3128,7 +3157,9 @@ namespace Win_CBZ
                         try
                         {
                             RenamePage(page, newName, ignoreDuplicates);
-                        } catch (PageDuplicateNameException) {
+                        }
+                        catch (PageDuplicateNameException)
+                        {
                             return oldName;
                         }
                     }
@@ -3262,7 +3293,14 @@ namespace Win_CBZ
                     // todo: evaluate if renaming should exclude files for compat-mode
                     if (tParams.CompatibilityMode && !Page.NameEqualsIndex(page) && RenamerExcludes.IndexOf(page.Name) == -1)
                     {
-                        RenamePageScript(page, tParams.IgnorePageNameDuplicates, tParams.SkipIndexUpdate, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                        try
+                        {
+                            RenamePageScript(page, tParams.IgnorePageNameDuplicates, tParams.SkipIndexUpdate, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                        }
+                        catch (Exception)
+                        {
+                            AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to rename page [" + page.Name + "]."));
+                        }
 
                         AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
                         AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_FILE_RENAMED));

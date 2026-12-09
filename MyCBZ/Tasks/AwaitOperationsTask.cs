@@ -26,9 +26,16 @@ namespace Win_CBZ.Tasks
                 {
                     foreach (Thread th in awaitTasks)
                     {
-                        if (!th.IsAlive)
+                        try
                         {
-                            finishedThreads.Add(th.ManagedThreadId, true);
+                            if (!th.IsAlive)
+                            {
+                                finishedThreads.Add(th.ManagedThreadId, true);
+                            }
+                        }
+                        catch (Exception)
+                        {
+                            
                         }
 
                         handler?.Invoke(null, new GeneralTaskProgressEvent
