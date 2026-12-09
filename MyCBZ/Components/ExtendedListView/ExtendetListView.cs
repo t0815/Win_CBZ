@@ -113,42 +113,54 @@ namespace Win_CBZ
             {
                 try
                 {
-                    ListViewItem dropItem;
+                    ListViewItem dropItem = this.InsertionIndex != -1 ? this.Items[this.InsertionIndex] : null;
+                    List<ListViewItem> draggedItems = drgevent.Data.GetData(typeof(List<ListViewItem>)) as List<ListViewItem>;
 
-                    dropItem = this.InsertionIndex != -1 ? this.Items[this.InsertionIndex] : null;
-
-                    if (dropItem != null)
+                    if (draggedItems == null && drgevent.Data.GetDataPresent(typeof(ListViewItem)))
                     {
-                        ListViewItem dragItem;
-                        int dropIndex;
+                        draggedItems = new List<ListViewItem> { (ListViewItem)drgevent.Data.GetData(typeof(ListViewItem)) };
+                    }
 
-                        dragItem = (ListViewItem)drgevent.Data.GetData(typeof(ListViewItem));
-                        dropIndex = dropItem.Index;
+                    if (dropItem != null && draggedItems != null)
+                    {
+                        draggedItems = draggedItems
+                            .Where(item => item != null && item.ListView == this)
+                            .Distinct()
+                            .OrderBy(item => item.Index)
+                            .ToList();
 
-                        if (dragItem.Index < dropIndex)
+                        if (draggedItems.Count > 0 && !draggedItems.Contains(dropItem))
                         {
-                            dropIndex--;
-                        }
-                        if (this.InsertionMode == InsertionMode.After && dragItem.Index < this.Items.Count - 1)
-                        {
-                            dropIndex++;
-                        }
+                            int insertionBoundary = dropItem.Index + (this.InsertionMode == InsertionMode.After ? 1 : 0);
+                            int dropIndex = insertionBoundary - draggedItems.Count(item => item.Index < insertionBoundary);
+                            dropIndex = Math.Max(0, Math.Min(dropIndex, this.Items.Count - draggedItems.Count));
 
-                        if (dropIndex != dragItem.Index)
-                        {
-                            ListViewItemDragEventArgs args;
-                            Point clientPoint;
-
-                            clientPoint = this.PointToClient(new Point(drgevent.X, drgevent.Y));
-                            args = new ListViewItemDragEventArgs(dragItem, dropItem, dropIndex, this.InsertionMode, clientPoint.X, clientPoint.Y);
-
-                            this.OnItemDragDrop(args);
-
-                            if (!args.Cancel)
+                            if (draggedItems[0].Index != dropIndex || draggedItems.Where((item, index) => item.Index != dropIndex + index).Any())
                             {
-                                this.Items.Remove(dragItem);
-                                this.Items.Insert(dropIndex, dragItem);
-                                this.SelectedItem = dragItem;
+                                ListViewItemDragEventArgs args;
+                                Point clientPoint = this.PointToClient(new Point(drgevent.X, drgevent.Y));
+                                args = new ListViewItemDragEventArgs(draggedItems[0], dropItem, dropIndex, this.InsertionMode, clientPoint.X, clientPoint.Y);
+
+                                this.OnItemDragDrop(args);
+
+                                if (!args.Cancel)
+                                {
+                                    foreach (ListViewItem item in draggedItems)
+                                    {
+                                        this.Items.Remove(item);
+                                    }
+
+                                    for (int index = 0; index < draggedItems.Count; index++)
+                                    {
+                                        this.Items.Insert(dropIndex + index, draggedItems[index]);
+                                    }
+
+                                    this.SelectedItems.Clear();
+                                    foreach (ListViewItem item in draggedItems)
+                                    {
+                                        item.Selected = true;
+                                    }
+                                }
                             }
                         }
                     }
@@ -243,8 +255,16 @@ namespace Win_CBZ
 
                 if (!args.Cancel)
                 {
+                    ListViewItem draggedItem = (ListViewItem)e.Item;
+                    List<ListViewItem> draggedItems = this.SelectedItems.Cast<ListViewItem>().ToList();
+
+                    if (!draggedItems.Contains(draggedItem))
+                    {
+                        draggedItems = new List<ListViewItem> { draggedItem };
+                    }
+
                     this.IsRowDragInProgress = true;
-                    this.DoDragDrop(e.Item, DragDropEffects.Move);
+                    this.DoDragDrop(draggedItems, DragDropEffects.Move);
                 }
             }
 

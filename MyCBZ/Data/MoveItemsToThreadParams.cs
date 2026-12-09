@@ -12,7 +12,7 @@ namespace Win_CBZ.Data
 
         public int NewIndex { get; set; }
 
-        public System.Windows.Forms.ListView.SelectedListViewItemCollection Items { get; set; }
+        public List<System.Windows.Forms.ListViewItem> Items { get; set; }
 
         public MetaData.PageIndexVersion PageIndexVersion { get; set; }
     }

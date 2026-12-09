@@ -2494,7 +2494,6 @@ namespace Win_CBZ
             PagesList.View = System.Windows.Forms.View.Details;
             PagesList.AfterLabelEdit += PagesList_AfterLabelEdit;
             PagesList.DrawColumnHeader += ListView_DrawColumnHeader;
-            PagesList.ItemDrag += PagesList_ItemDrag;
             PagesList.ItemSelectionChanged += PagesList_ItemSelectionChanged;
             PagesList.SelectedIndexChanged += PagesList_SelectedIndexChanged;
             PagesList.DragDrop += PagesList_DragDrop;

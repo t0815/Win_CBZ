@@ -3199,17 +3199,15 @@ namespace Win_CBZ
             }
         }
 
-        private void MoveItemsTo(int newIndex, System.Windows.Forms.ListView.SelectedListViewItemCollection items)
+        private void MoveItemsTo(int newIndex, List<ListViewItem> items)
         {
-
             TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_THUMBNAIL_SLICE).Cancel();
-            //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_).Cancel();
 
             MoveItemsThread = new Thread(MoveItemsToProc);
             MoveItemsThread.Start(new MoveItemsToThreadParams()
             {
                 NewIndex = newIndex,
-                Items = items,
+                Items = items.ToList(),
                 PageIndexVersion = MetaDataVersionFlavorHandler.GetInstance().HandlePageIndexVersion(),
                 CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_MOVE_ITEMS).Token,
             });
@@ -3250,8 +3248,18 @@ namespace Win_CBZ
 
                 foreach (ListViewItem item in ItemsSliced)
                 {
-                    PagesList.Items.Insert(newIndex, item);
-                    newIndex++;
+                    try
+                    {
+                        PagesList.Items.Insert(newIndex, item);
+                        newIndex++;
+                    } catch (ArgumentOutOfRangeException aor)
+                    {
+                        PagesList.Items.Add(item);
+                        newIndex = PagesList.Items.Count - 1;
+                    } catch (Exception me)
+                    {
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to move page to index= " + newIndex + "!  [" + me.Message + "]");
+                    }
                 }
 
                 newIndex = tparams.NewIndex;
@@ -3259,12 +3267,26 @@ namespace Win_CBZ
                 {
                     p.Index = newIndex;
                     p.Number = newIndex + 1;
-                    Program.ProjectModel.Pages.Insert(newIndex, p);
 
-                    AppEventHandler.OnPageChanged(this, new PageChangedEvent(p, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
-                    AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
+                    try
+                    {
+                        Program.ProjectModel.Pages.Insert(newIndex, p);
 
-                    newIndex++;
+                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(p, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
+                        AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
+
+                        newIndex++;
+                    }
+                    catch (ArgumentOutOfRangeException aor)
+                    {
+                        Program.ProjectModel.Pages.Add(p);
+                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(p, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
+                        AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
+                    } catch (Exception me)
+                    {
+                        //MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to move page to index= " + newIndex + "!  [" + me.Message + "]");
+
+                    }
                 }
 
                 TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_MOVE_ITEMS);
@@ -3289,8 +3311,16 @@ namespace Win_CBZ
                 foreach (Page pageItem in PageViewItemsSliced)
                 {
                     //pageItem.Text = NewIndex.ToString();
-                    PageThumbsListBox.Items.Insert(newIndex, pageItem);
-
+                    try
+                    {
+                        PageThumbsListBox.Items.Insert(newIndex, pageItem);
+                    } catch (ArgumentOutOfRangeException aor)
+                    {
+                        PageThumbsListBox.Items.Add(pageItem);
+                    } catch
+                    {
+                        //
+                    }
 
                     newIndex++;
                 }
@@ -5962,14 +5992,14 @@ namespace Win_CBZ
         {
             ListViewItem first = PagesList.SelectedItems[0];
 
-            MoveItemsTo(first.Index - 1, PagesList.SelectedItems);
+            MoveItemsTo(first.Index - 1, PagesList.SelectedItems.Cast<ListViewItem>().ToList());
         }
 
         private void ToolButtonMovePageDown_Click(object sender, EventArgs e)
         {
             ListViewItem last = PagesList.SelectedItems[PagesList.SelectedItems.Count - 1];
 
-            MoveItemsTo(last.Index + 1, PagesList.SelectedItems);
+            MoveItemsTo(last.Index + 1, PagesList.SelectedItems.Cast<ListViewItem>().ToList());
         }
 
         private void PageView_DrawItem(object sender, DrawListViewItemEventArgs e)
@@ -7485,15 +7515,13 @@ namespace Win_CBZ
         /// <param name="e"></param>
         private void PagesList_DragDrop(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(ListViewItem)))
+            if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
             {
-                var movedItem = (ListViewItem)e.Data.GetData(typeof(ListViewItem));
+                var movedItems = e.Data.GetData(typeof(List<ListViewItem>)) as List<ListViewItem>;
 
-                //ListViewItem targetItem = PagesList.GetItemAt(e.X, e.Y);
-
-                if (movedItem != null)
+                if (movedItems != null && movedItems.Count > 0)
                 {
-                    MoveItemsTo(movedItem.Index, PagesList.SelectedItems);
+                    MoveItemsTo(movedItems[0].Index, movedItems);
                 }
             }
         }
@@ -7503,25 +7531,7 @@ namespace Win_CBZ
             if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
             {
                 e.Effect = DragDropEffects.Move;
-
             }
-
-        }
-
-        private void PagesList_ItemDrag(object sender, ItemDragEventArgs e)
-        {
-            var items = new List<ListViewItem>();
-            items.Add((ListViewItem)e.Item);
-            foreach (ListViewItem lvi in PagesList.SelectedItems)
-            {
-
-                items.Add(lvi);
-
-            }
-            DataObject data = new DataObject();
-            data.SetData(typeof(System.Windows.Forms.ListView.SelectedListViewItemCollection), PagesList.SelectedItems);
-            // pass the Items to move...
-            PagesList.DoDragDrop(data, DragDropEffects.Move);
         }
 
         private void PageThumbsListBox_DrawItem(object sender, DrawItemEventArgs e)
