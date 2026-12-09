@@ -169,4 +169,10 @@
       <LastGenOutput>Win_CBZSettings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
+  <Target Name="ExcludeSkiaSharpNativeSymbols" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Filename)' == 'libSkiaSharp' and '%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
 </Project>

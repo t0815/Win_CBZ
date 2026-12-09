@@ -249,7 +249,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Win_CBZ"
         "ProductCode" = "8:{2A2B8C05-C99F-4B96-9F1D-7AD6E948EBD7}"
-        "PackageCode" = "8:{7F5C894A-5EE6-47FA-AE61-3DD30F88C9A7}"
+        "PackageCode" = "8:{898ACE36-0AAA-44FB-BC44-FCD2E9619630}"
         "UpgradeCode" = "8:{66FAEF81-1CAE-4971-9E0F-796310EFEA5E}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
@@ -832,6 +832,7 @@
             "ShowKeyOutput" = "11:TRUE"
                 "ExcludeFilters"
                 {
+                "ExcludeFilter" = "8:*.pdb"
                 }
             }
         }
