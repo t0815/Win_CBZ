@@ -3291,7 +3291,10 @@ namespace Win_CBZ
                 if (!page.Deleted)
                 {
                     // todo: evaluate if renaming should exclude files for compat-mode
-                    if (tParams.CompatibilityMode && !Page.NameEqualsIndex(page) && RenamerExcludes.IndexOf(page.Name) == -1)
+                    if (
+                        ((tParams.CompatibilityMode && !Page.NameEqualsIndex(page)) ||
+                        (tParams.ApplyRenaming && RenamerExcludes.IndexOf(page.Name) == -1))
+                       )
                     {
                         try
                         {
