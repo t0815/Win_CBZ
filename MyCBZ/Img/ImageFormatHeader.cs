@@ -11,12 +11,13 @@ namespace Win_CBZ.Img
     {
         public int HeaderSize { get; set; }
 
-        public byte[] HeaderBytes { get; set; }
+        public List<Tuple<int, byte>> HeaderBytes { get; set; }
 
-        public ImageFormatHeader(int headerSize, byte[] headerBytes)
+        public ImageFormatHeader(int headerSize, Dictionary<int, byte> headerBytes)
         {
             HeaderSize = headerSize;
-            HeaderBytes = headerBytes;
+            HeaderBytes = headerBytes.Select(kvp => Tuple.Create(kvp.Key, kvp.Value)).ToList();
+            
         }
     }
 }

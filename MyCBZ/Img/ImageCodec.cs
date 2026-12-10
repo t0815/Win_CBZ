@@ -20,7 +20,16 @@ namespace Win_CBZ.Img
         {
             return new Dictionary<string, ImageFormatHeader>()
             {
-              { WebP_MIME_TYPE, new ImageFormatHeader(12, new byte[] { (byte)'R', (byte)'I', (byte)'F', (byte)'F', (byte)'W', (byte)'E', (byte)'B', (byte)'P' }) }
+              { WebP_MIME_TYPE, new ImageFormatHeader(12, new Dictionary<int, byte> { 
+                  {0, (byte)'R' },
+                  {1, (byte)'I' },
+                  {2, (byte)'F' },
+                  {3, (byte)'F' },
+                  {8, (byte)'W' },
+                  {9, (byte)'E' },
+                  {10, (byte)'B' },
+                  {11, (byte)'P' } 
+              }) }
             };
         }
 
@@ -130,9 +139,9 @@ namespace Win_CBZ.Img
                     bytesRead += currentRead;
                 }
 
-                for (int i = 0; i < headerFormat.HeaderSize; i++)
+                for (int i = 0; i < headerFormat.HeaderBytes.Count; i++)
                 {
-                    if (header[i] != headerFormat.HeaderBytes[i])
+                    if (header[headerFormat.HeaderBytes[i].Item1] != headerFormat.HeaderBytes[i].Item2)
                     {
                         return false;
                     }
