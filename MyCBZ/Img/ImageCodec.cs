@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -12,6 +13,19 @@ namespace Win_CBZ.Img
     [SupportedOSPlatform("windows")]
     internal static class ImageCodec
     {
+
+        public const string WebP_MIME_TYPE = "image/webp";
+
+        private static Dictionary<string, ImageFormatHeader> GetHeaders()
+        {
+            return new Dictionary<string, ImageFormatHeader>()
+            {
+              { WebP_MIME_TYPE, new ImageFormatHeader(12, new byte[] { (byte)'R', (byte)'I', (byte)'F', (byte)'F', (byte)'W', (byte)'E', (byte)'B', (byte)'P' }) }
+            };
+        }
+
+
+
         public static DrawingImage LoadImage(Stream stream, bool useEmbeddedColorManagement = false, bool validateImageData = true)
         {
             if (!stream.CanSeek)
@@ -26,55 +40,84 @@ namespace Win_CBZ.Img
                 stream.Position = 0;
             }
 
-            if (!IsWebP(stream))
+            // Handle new Image formats (like WebP) that are not natively supported by System.Drawing.Image
+
+            if (IsImageType(stream, WebP_MIME_TYPE))
             {
-                return DrawingImage.FromStream(stream, useEmbeddedColorManagement, validateImageData);
+                // SkiaSharp closes and frees the stream after decoding, so we need to copy it to a new MemoryStream first.
+                using var readStream = new MemoryStream();
+                stream.CopyTo(readStream);
+                readStream.Position = 0;
+
+                using SKBitmap webpBitmap = SKBitmap.Decode(readStream)
+                    ?? throw new InvalidDataException("Unable to decode WebP image.");
+                using SKImage webpImage = SKImage.FromBitmap(webpBitmap);
+                using SKData pngData = webpImage.Encode(SKEncodedImageFormat.Png, 100)
+                    ?? throw new InvalidDataException("Unable to convert WebP image to PNG.");
+                using var pngStream = new MemoryStream(pngData.ToArray());
+
+                using DrawingImage decodedImage = DrawingImage.FromStream(pngStream, useEmbeddedColorManagement, validateImageData);
+                
+                return new Bitmap(decodedImage);
             }
 
-            using var readStream = new MemoryStream();
-            stream.CopyTo(readStream);
-            readStream.Position = 0;
-
-            using SKBitmap webpBitmap = SKBitmap.Decode(readStream)
-                ?? throw new InvalidDataException("Unable to decode WebP image.");
-            using SKImage webpImage = SKImage.FromBitmap(webpBitmap);
-            using SKData pngData = webpImage.Encode(SKEncodedImageFormat.Png, 100)
-                ?? throw new InvalidDataException("Unable to convert WebP image to PNG.");
-            using var pngStream = new MemoryStream(pngData.ToArray());
-           
-            using DrawingImage decodedImage = DrawingImage.FromStream(pngStream, useEmbeddedColorManagement, validateImageData);
-            return new Bitmap(decodedImage);
+            return DrawingImage.FromStream(stream, useEmbeddedColorManagement, validateImageData);         
         }
 
         public static void SaveImage(DrawingImage image, Stream outputStream, ImageFormat format)
         {
-            if (!PageImageFormat.IsWebP(format))
+            if (PageImageFormat.IsWebP(format))
+            {
+                using var pngStream = new MemoryStream();
+                image.Save(pngStream, ImageFormat.Png);
+                pngStream.Position = 0;
+
+                using SKBitmap bitmap = SKBitmap.Decode(pngStream)
+                    ?? throw new InvalidDataException("Unable to convert image to WebP.");
+                using SKImage skiaImage = SKImage.FromBitmap(bitmap);
+                using SKData webpData = skiaImage.Encode(SKEncodedImageFormat.Webp, 90)
+                    ?? throw new InvalidDataException("Unable to encode WebP image.");
+                byte[] encodedBytes = webpData.ToArray();
+                outputStream.Position = 0;
+                outputStream.SetLength(0);
+                outputStream.Write(encodedBytes, 0, encodedBytes.Length);            
+                
+            } else
             {
                 image.Save(outputStream, format);
-                return;
-            }
-
-            using var pngStream = new MemoryStream();
-            image.Save(pngStream, ImageFormat.Png);
-            pngStream.Position = 0;
-
-            using SKBitmap bitmap = SKBitmap.Decode(pngStream)
-                ?? throw new InvalidDataException("Unable to convert image to WebP.");
-            using SKImage skiaImage = SKImage.FromBitmap(bitmap);
-            using SKData webpData = skiaImage.Encode(SKEncodedImageFormat.Webp, 90)
-                ?? throw new InvalidDataException("Unable to encode WebP image.");
-            byte[] encodedBytes = webpData.ToArray();
-            outputStream.Position = 0;
-            outputStream.SetLength(0);
-            outputStream.Write(encodedBytes, 0, encodedBytes.Length);
+            }           
         }
 
-        private static bool IsWebP(Stream stream)
+        private static bool IsImageType(Stream stream, string format)
         {
             long originalPosition = stream.Position;
+            Dictionary<string, ImageFormatHeader> headers = GetHeaders();
+
             try
             {
-                Span<byte> header = stackalloc byte[12];
+                ImageFormatHeader headerFormat = headers[format];
+
+                if (headerFormat == null)
+                {
+                    throw new ArgumentException($"Image Format '{format}' is not supported.");
+                }
+
+                if (headerFormat.HeaderSize > stream.Length)
+                {
+                    return false;
+                }
+
+                if (stream.Length < headerFormat.HeaderSize)
+                {
+                    return false;
+                }
+
+                if (stream.Length - stream.Position < headerFormat.HeaderSize)
+                {
+                    return false;
+                }
+
+                Span<byte> header = stackalloc byte[headerFormat.HeaderSize];
                 int bytesRead = 0;
                 while (bytesRead < header.Length)
                 {
@@ -87,8 +130,23 @@ namespace Win_CBZ.Img
                     bytesRead += currentRead;
                 }
 
-                return header[0] == (byte)'R' && header[1] == (byte)'I' && header[2] == (byte)'F' && header[3] == (byte)'F' &&
-                    header[8] == (byte)'W' && header[9] == (byte)'E' && header[10] == (byte)'B' && header[11] == (byte)'P';
+                for (int i = 0; i < headerFormat.HeaderSize; i++)
+                {
+                    if (header[i] != headerFormat.HeaderBytes[i])
+                    {
+                        return false;
+                    }
+                }
+
+                return bytesRead == headerFormat.HeaderSize;
+            }
+            catch (KeyNotFoundException)
+            {
+                throw new ArgumentException($"Format '{format}' is not supported.");
+            }
+            catch (Exception ex)
+            {
+                return false;
             }
             finally
             {
