@@ -2045,9 +2045,7 @@ namespace Win_CBZ
                     ToolStripButtonShowRawMetadata.Enabled = Program.ProjectModel.MetaData.Values.Count > 0;
                     ToolButtonExtractArchive.Enabled = !Program.ProjectModel.IsNew;
                     ExtractSelectedPages.Enabled = !Program.ProjectModel.IsNew;
-                    TextboxStoryPageRenamingPattern.Enabled = true;
-                    TextboxSpecialPageRenamingPattern.Enabled = true;
-                    CheckBoxDoRenamePages.Enabled = true;
+                    
                     ToolButtonSave.Enabled = Program.ProjectModel.IsChanged; // && Program.ProjectModel.FileName != null && Program.ProjectModel.FileName.Length > 0;
                     SaveToolStripMenuItem.Enabled = Program.ProjectModel.IsChanged; // && Program.ProjectModel.FileName != null;
                     PagesList.Enabled = true;
@@ -2433,7 +2431,7 @@ namespace Win_CBZ
                         TextboxStoryPageRenamingPattern.Enabled = false;
                         TextboxSpecialPageRenamingPattern.Enabled = false;
                         CheckBoxDoRenamePages.Enabled = false;
-                        CheckBoxDoRenamePages.Checked = false;
+                        //CheckBoxDoRenamePages.Checked = false;
                         GlobalAlertTableLayout.Visible = false;
                         ToolButtonEditImageProps.Enabled = false;
                         ToolButtonEditImage.Enabled = false;
@@ -2821,6 +2819,11 @@ namespace Win_CBZ
                         CheckBoxSplitOnlyIfDoubleSize.Enabled = enabled;
                         TextBoxResizePageIndexReference.Enabled = enabled;
 
+                        CheckBoxDoRenamePages.Enabled = enabled;
+                        CheckBoxPreview.Enabled = CheckBoxDoRenamePages.Checked && CheckBoxDoRenamePages.Enabled;
+                        TextboxStoryPageRenamingPattern.Enabled = CheckBoxDoRenamePages.Checked && CheckBoxDoRenamePages.Enabled;
+                        TextboxSpecialPageRenamingPattern.Enabled = CheckBoxDoRenamePages.Checked && CheckBoxDoRenamePages.Enabled;
+
                         break;
                     case "save":
                         ToolButtonSave.Enabled = enabled;
@@ -2912,9 +2915,9 @@ namespace Win_CBZ
                         break;
                     case "renaming":
                         CheckBoxDoRenamePages.Enabled = enabled;
-                        CheckBoxPreview.Enabled = enabled;
-                        TextboxStoryPageRenamingPattern.Enabled = enabled;
-                        TextboxSpecialPageRenamingPattern.Enabled = enabled;
+                        CheckBoxPreview.Enabled = CheckBoxDoRenamePages.Checked && CheckBoxDoRenamePages.Enabled;
+                        TextboxStoryPageRenamingPattern.Enabled = CheckBoxDoRenamePages.Checked && CheckBoxDoRenamePages.Enabled;
+                        TextboxSpecialPageRenamingPattern.Enabled = CheckBoxDoRenamePages.Checked && CheckBoxDoRenamePages.Enabled;
 
                         break;
                     default:
@@ -6092,7 +6095,6 @@ namespace Win_CBZ
                         ApplicationMessage.ShowWarning(c.Message, "ConcurrentOperationException", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
-
             }
             else
             {
