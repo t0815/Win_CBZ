@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <version>
-  <latest>0.25.216</latest>
+  <latest>0.25.217</latest>
   <notes>
-    <title>Version 0.25.216 now available!</title>
+    <title>Version 0.25.217 now available!</title>
     <changes>
-      <change>Fix: app crash when moving multiple pages and index is out of bounds</change>
-      <change>Fix: release-build containing 90 MB debug- symbols</change>
-      <change>Fix: several possible crash-sources</change>
+      <change>Fix: renaming pages not being applied during save</change>
+      <change>Fix: rename checkbox and enabled states not updating correctly</change>
+      <change>add: Split page detection based on color</change>
     </changes>
   </notes>
-  <url>https://github.com/t0815/Win_CBZ/releases/tag/0.25.216b</url>
+  <url>https://github.com/t0815/Win_CBZ/releases/tag/0.25.217b</url>
 </version>

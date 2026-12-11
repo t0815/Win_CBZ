@@ -54,7 +54,7 @@ Microsoft Visual Studio [Community] 2022 (64-Bit)
 
 ## Latest Release
 
-v0.25.215b released!
+v0.25.217b released!
 
 
 >[!IMPORTANT]

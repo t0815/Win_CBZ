@@ -5800,6 +5800,8 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.ButtonTextColor = settingsDialog.ButtonTextColor;
                 Win_CBZSettings.Default.ButtonPressedColor = settingsDialog.ButtonPressedColor;
 
+                Win_CBZSettings.Default.SplitMinPercentageMatch = settingsDialog.MinSplitPercentageMatch;
+
                 //Win_CBZSettings.Default.TextColor = settingsDialog.TextColor;
                 //Win_CBZSettings.Default.WindowBackgroundColor = settingsDialog.WindowBackgroundColor;
                 //Win_CBZSettings.Default.InputFieldColor = settingsDialog.InputFieldColor;

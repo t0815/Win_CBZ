@@ -94,6 +94,8 @@ namespace Win_CBZ.Forms
 
         public bool LogValidationErrors;
 
+        public int MinSplitPercentageMatch;
+
         public bool SkipArchiveSubfolders;
 
         public bool AutoUpdateCheck;
@@ -353,6 +355,8 @@ namespace Win_CBZ.Forms
             ButtonTextColor = Win_CBZSettings.Default.ButtonTextColor;
             ButtonPressedColor = Win_CBZSettings.Default.ButtonPressedColor;
 
+            MinSplitPercentageMatch = Win_CBZSettings.Default.SplitMinPercentageMatch;
+
             /*
             ListBackgroundColor = Win_CBZSettings.Default.ListBackgroundColor;
             TextColor = Win_CBZSettings.Default.TextColor;
@@ -485,7 +489,7 @@ namespace Win_CBZ.Forms
             CheckBoxSaveWindowLayout.Checked = RestoreWindowPosition;
             CheckBoxLogValidationErrors.Checked = LogValidationErrors;
 
-
+            TextBoxSplitMinPercentage.Text = MinSplitPercentageMatch.ToString();
 
             FilterNewPagesByExtCheckBox.Checked = FilterNewPagesByExt;
             CheckboxFilterFilenames.Checked = FilterNewPagesSpecificName;
@@ -984,6 +988,8 @@ namespace Win_CBZ.Forms
 
                     AutoUpdateCheck = CheckboxAutoUpdate.Checked;
                     AutoUpdateCheckIntervalType = ComboBoxAutoUpdateInterval.SelectedIndex;
+
+                    MinSplitPercentageMatch = int.Parse(TextBoxSplitMinPercentage.Text);
 
                     List<String> fieldConfigItems = new List<string>();
                     foreach (MetaDataFieldType fieldTypeCnf in CustomFieldTypesSettings)

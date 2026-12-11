@@ -162,6 +162,56 @@ namespace Win_CBZ.Img
 
             sourceImage.Dispose();
         }
-        
+
+        public static int DetectSplitAtColor(ref Stream source, PageImageFormat imageInfo, Color splitColor, int tolerance, int minMatchPercentage)
+        {
+            int gap = imageInfo.W * 5 / 100; // 5% of the image width
+
+            int startX = imageInfo.W / 2 - gap; // Adjust the range as needed
+            int endX = imageInfo.W / 2 + gap; // Adjust the range as needed
+
+            if (startX < 0) startX = 0;
+            if (endX > imageInfo.W) endX = imageInfo.W;
+
+            Dictionary<int, int> colorMatchCounts = new Dictionary<int, int>();
+
+            Image sourceImage = ImageCodec.LoadImage(source);
+            int splitAt = -1;
+            for (int x = startX; x < endX; x++) 
+            {
+                for (int y = 0; y < sourceImage.Height; y++)
+                {
+                    Color pixelColor = ((Bitmap)sourceImage).GetPixel(x, y);
+                    if (IsColorMatch(pixelColor, splitColor, tolerance))
+                    {
+                        if (!colorMatchCounts.ContainsKey(x))
+                        {
+                            colorMatchCounts[x] = 0;
+                        }
+                        colorMatchCounts[x]++;
+                    }
+                }
+            }
+            sourceImage.Dispose();
+
+            foreach (var kvp in colorMatchCounts)
+            {
+                if (kvp.Value >= sourceImage.Height * minMatchPercentage / 100)
+                {
+                    splitAt = kvp.Key;
+                    break;
+                }
+            }
+
+            return splitAt;
+        }
+
+        private static bool IsColorMatch(Color color1, Color color2, int tolerance)
+        {
+            return Math.Abs(color1.R - color2.R) <= tolerance &&
+                   Math.Abs(color1.G - color2.G) <= tolerance &&
+                   Math.Abs(color1.B - color2.B) <= tolerance;
+        }
+
     }
 }

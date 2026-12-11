@@ -194,6 +194,9 @@
             ErrorImages = new System.Windows.Forms.ImageList(components);
             ComboIcons = new System.Windows.Forms.ImageList(components);
             ThemeSelectColorDialog = new System.Windows.Forms.ColorDialog();
+            TextBoxSplitMinPercentage = new System.Windows.Forms.TextBox();
+            pictureBox18 = new System.Windows.Forms.PictureBox();
+            label25 = new System.Windows.Forms.Label();
             SettingsTablePanel.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -263,6 +266,7 @@
             tableLayoutPanel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)SettingsValidationErrorProvider).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox18).BeginInit();
             SuspendLayout();
             // 
             // SettingsTablePanel
@@ -373,9 +377,9 @@
             SettingsContentPanel.Controls.Add(AppSettingsTabControl);
             SettingsContentPanel.Controls.Add(AppearanceTabControl);
             SettingsContentPanel.Controls.Add(MetaDataConfigTabControl);
-            SettingsContentPanel.Controls.Add(CBZSettingsTabControl);
-            SettingsContentPanel.Controls.Add(UpdatesTabControl);
             SettingsContentPanel.Controls.Add(ImageProcessingTabControl);
+            SettingsContentPanel.Controls.Add(UpdatesTabControl);
+            SettingsContentPanel.Controls.Add(CBZSettingsTabControl);
             SettingsContentPanel.Location = new System.Drawing.Point(204, 86);
             SettingsContentPanel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             SettingsContentPanel.Name = "SettingsContentPanel";
@@ -392,7 +396,7 @@
             AppSettingsTabControl.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             AppSettingsTabControl.Name = "AppSettingsTabControl";
             AppSettingsTabControl.SelectedIndex = 0;
-            AppSettingsTabControl.Size = new System.Drawing.Size(416, 267);
+            AppSettingsTabControl.Size = new System.Drawing.Size(208, 176);
             AppSettingsTabControl.TabIndex = 3;
             // 
             // TabPageEssential
@@ -401,7 +405,7 @@
             TabPageEssential.Controls.Add(EssentialTableLayoutPanel);
             TabPageEssential.Location = new System.Drawing.Point(4, 29);
             TabPageEssential.Name = "TabPageEssential";
-            TabPageEssential.Size = new System.Drawing.Size(408, 234);
+            TabPageEssential.Size = new System.Drawing.Size(200, 143);
             TabPageEssential.TabIndex = 3;
             TabPageEssential.Text = "Essential";
             TabPageEssential.UseVisualStyleBackColor = true;
@@ -439,7 +443,7 @@
             EssentialTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 44F));
             EssentialTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 87F));
             EssentialTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            EssentialTableLayoutPanel.Size = new System.Drawing.Size(408, 234);
+            EssentialTableLayoutPanel.Size = new System.Drawing.Size(200, 143);
             EssentialTableLayoutPanel.TabIndex = 1;
             // 
             // tableLayoutPanel9
@@ -449,13 +453,13 @@
             tableLayoutPanel9.Controls.Add(FilenameList, 0, 1);
             tableLayoutPanel9.Controls.Add(panel2, 0, 0);
             tableLayoutPanel9.Dock = System.Windows.Forms.DockStyle.Fill;
-            tableLayoutPanel9.Location = new System.Drawing.Point(141, 340);
+            tableLayoutPanel9.Location = new System.Drawing.Point(150, 340);
             tableLayoutPanel9.Margin = new System.Windows.Forms.Padding(5, 20, 0, 3);
             tableLayoutPanel9.Name = "tableLayoutPanel9";
             tableLayoutPanel9.RowCount = 2;
             tableLayoutPanel9.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 30.0884953F));
             tableLayoutPanel9.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 69.91151F));
-            tableLayoutPanel9.Size = new System.Drawing.Size(183, 113);
+            tableLayoutPanel9.Size = new System.Drawing.Size(195, 113);
             tableLayoutPanel9.TabIndex = 38;
             // 
             // FilenameList
@@ -468,7 +472,7 @@
             FilenameList.Location = new System.Drawing.Point(0, 38);
             FilenameList.Margin = new System.Windows.Forms.Padding(0, 4, 2, 4);
             FilenameList.Name = "FilenameList";
-            FilenameList.Size = new System.Drawing.Size(181, 71);
+            FilenameList.Size = new System.Drawing.Size(193, 71);
             FilenameList.TabIndex = 28;
             // 
             // panel2
@@ -481,7 +485,7 @@
             panel2.Location = new System.Drawing.Point(0, 0);
             panel2.Margin = new System.Windows.Forms.Padding(0, 0, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new System.Drawing.Size(180, 32);
+            panel2.Size = new System.Drawing.Size(192, 32);
             panel2.TabIndex = 27;
             // 
             // FilenamesTextbox
@@ -492,7 +496,7 @@
             FilenamesTextbox.Location = new System.Drawing.Point(0, 0);
             FilenamesTextbox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             FilenamesTextbox.Name = "FilenamesTextbox";
-            FilenamesTextbox.Size = new System.Drawing.Size(153, 20);
+            FilenamesTextbox.Size = new System.Drawing.Size(165, 20);
             FilenamesTextbox.TabIndex = 22;
             FilenamesTextbox.KeyDown += FilenamesTextbox_KeyDown;
             // 
@@ -501,7 +505,7 @@
             button3.Dock = System.Windows.Forms.DockStyle.Right;
             button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             button3.Image = Properties.Resources.navigate_plus;
-            button3.Location = new System.Drawing.Point(153, 0);
+            button3.Location = new System.Drawing.Point(165, 0);
             button3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             button3.Name = "button3";
             button3.Size = new System.Drawing.Size(25, 30);
@@ -515,7 +519,7 @@
             pictureBox7.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox7.Image = Properties.Resources.information;
             pictureBox7.InitialImage = Properties.Resources.information;
-            pictureBox7.Location = new System.Drawing.Point(341, 59);
+            pictureBox7.Location = new System.Drawing.Point(362, 59);
             pictureBox7.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox7.Name = "pictureBox7";
             pictureBox7.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -532,10 +536,10 @@
             DirectoryPathTextBox.Controls.Add(TextBoxTempPath);
             DirectoryPathTextBox.Controls.Add(ButtonSelectFolder);
             DirectoryPathTextBox.Dock = System.Windows.Forms.DockStyle.Top;
-            DirectoryPathTextBox.Location = new System.Drawing.Point(141, 20);
+            DirectoryPathTextBox.Location = new System.Drawing.Point(150, 20);
             DirectoryPathTextBox.Margin = new System.Windows.Forms.Padding(5, 20, 3, 2);
             DirectoryPathTextBox.Name = "DirectoryPathTextBox";
-            DirectoryPathTextBox.Size = new System.Drawing.Size(180, 27);
+            DirectoryPathTextBox.Size = new System.Drawing.Size(192, 27);
             DirectoryPathTextBox.TabIndex = 26;
             // 
             // TextBoxTempPath
@@ -546,7 +550,7 @@
             TextBoxTempPath.Location = new System.Drawing.Point(0, 0);
             TextBoxTempPath.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             TextBoxTempPath.Name = "TextBoxTempPath";
-            TextBoxTempPath.Size = new System.Drawing.Size(153, 20);
+            TextBoxTempPath.Size = new System.Drawing.Size(165, 20);
             TextBoxTempPath.TabIndex = 22;
             // 
             // ButtonSelectFolder
@@ -554,7 +558,7 @@
             ButtonSelectFolder.Dock = System.Windows.Forms.DockStyle.Right;
             ButtonSelectFolder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             ButtonSelectFolder.Image = Properties.Resources.folder_small;
-            ButtonSelectFolder.Location = new System.Drawing.Point(153, 0);
+            ButtonSelectFolder.Location = new System.Drawing.Point(165, 0);
             ButtonSelectFolder.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             ButtonSelectFolder.Name = "ButtonSelectFolder";
             ButtonSelectFolder.Size = new System.Drawing.Size(25, 25);
@@ -579,7 +583,7 @@
             pictureBox6.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox6.Image = Properties.Resources.information;
             pictureBox6.InitialImage = Properties.Resources.information;
-            pictureBox6.Location = new System.Drawing.Point(341, 0);
+            pictureBox6.Location = new System.Drawing.Point(362, 0);
             pictureBox6.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox6.Name = "pictureBox6";
             pictureBox6.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -595,7 +599,7 @@
             label13.Location = new System.Drawing.Point(18, 79);
             label13.Margin = new System.Windows.Forms.Padding(18, 20, 3, 0);
             label13.Name = "label13";
-            label13.Size = new System.Drawing.Size(112, 40);
+            label13.Size = new System.Drawing.Size(120, 40);
             label13.TabIndex = 27;
             label13.Text = "Image-Extensions";
             // 
@@ -606,13 +610,13 @@
             tableLayoutPanel7.Controls.Add(ExtensionList, 0, 1);
             tableLayoutPanel7.Controls.Add(panel1, 0, 0);
             tableLayoutPanel7.Dock = System.Windows.Forms.DockStyle.Fill;
-            tableLayoutPanel7.Location = new System.Drawing.Point(141, 79);
+            tableLayoutPanel7.Location = new System.Drawing.Point(150, 79);
             tableLayoutPanel7.Margin = new System.Windows.Forms.Padding(5, 20, 0, 3);
             tableLayoutPanel7.Name = "tableLayoutPanel7";
             tableLayoutPanel7.RowCount = 2;
             tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 28F));
             tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 72F));
-            tableLayoutPanel7.Size = new System.Drawing.Size(183, 120);
+            tableLayoutPanel7.Size = new System.Drawing.Size(195, 120);
             tableLayoutPanel7.TabIndex = 28;
             // 
             // ExtensionList
@@ -625,7 +629,7 @@
             ExtensionList.Location = new System.Drawing.Point(0, 37);
             ExtensionList.Margin = new System.Windows.Forms.Padding(0, 4, 2, 4);
             ExtensionList.Name = "ExtensionList";
-            ExtensionList.Size = new System.Drawing.Size(181, 79);
+            ExtensionList.Size = new System.Drawing.Size(193, 79);
             ExtensionList.TabIndex = 28;
             // 
             // panel1
@@ -638,7 +642,7 @@
             panel1.Location = new System.Drawing.Point(0, 0);
             panel1.Margin = new System.Windows.Forms.Padding(0, 0, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new System.Drawing.Size(180, 31);
+            panel1.Size = new System.Drawing.Size(192, 31);
             panel1.TabIndex = 27;
             // 
             // ExtensionTextBox
@@ -649,7 +653,7 @@
             ExtensionTextBox.Location = new System.Drawing.Point(0, 0);
             ExtensionTextBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             ExtensionTextBox.Name = "ExtensionTextBox";
-            ExtensionTextBox.Size = new System.Drawing.Size(153, 20);
+            ExtensionTextBox.Size = new System.Drawing.Size(165, 20);
             ExtensionTextBox.TabIndex = 22;
             ExtensionTextBox.KeyDown += ExtensionTextBox_KeyDown;
             // 
@@ -658,7 +662,7 @@
             button2.Dock = System.Windows.Forms.DockStyle.Right;
             button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             button2.Image = Properties.Resources.navigate_plus;
-            button2.Location = new System.Drawing.Point(153, 0);
+            button2.Location = new System.Drawing.Point(165, 0);
             button2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             button2.Name = "button2";
             button2.Size = new System.Drawing.Size(25, 29);
@@ -680,10 +684,10 @@
             // FilterNewPagesByExtCheckBox
             // 
             FilterNewPagesByExtCheckBox.AutoSize = true;
-            FilterNewPagesByExtCheckBox.Location = new System.Drawing.Point(139, 222);
+            FilterNewPagesByExtCheckBox.Location = new System.Drawing.Point(148, 222);
             FilterNewPagesByExtCheckBox.Margin = new System.Windows.Forms.Padding(3, 20, 3, 3);
             FilterNewPagesByExtCheckBox.Name = "FilterNewPagesByExtCheckBox";
-            FilterNewPagesByExtCheckBox.Size = new System.Drawing.Size(182, 24);
+            FilterNewPagesByExtCheckBox.Size = new System.Drawing.Size(194, 24);
             FilterNewPagesByExtCheckBox.TabIndex = 30;
             FilterNewPagesByExtCheckBox.Text = "Only add files with allowed extensions";
             FilterNewPagesByExtCheckBox.UseVisualStyleBackColor = true;
@@ -701,10 +705,10 @@
             // CheckboxFilterFilenames
             // 
             CheckboxFilterFilenames.AutoSize = true;
-            CheckboxFilterFilenames.Location = new System.Drawing.Point(139, 281);
+            CheckboxFilterFilenames.Location = new System.Drawing.Point(148, 281);
             CheckboxFilterFilenames.Margin = new System.Windows.Forms.Padding(3, 20, 3, 3);
             CheckboxFilterFilenames.Name = "CheckboxFilterFilenames";
-            CheckboxFilterFilenames.Size = new System.Drawing.Size(182, 24);
+            CheckboxFilterFilenames.Size = new System.Drawing.Size(194, 24);
             CheckboxFilterFilenames.TabIndex = 37;
             CheckboxFilterFilenames.Text = "Filter specific files by name";
             CheckboxFilterFilenames.UseVisualStyleBackColor = true;
@@ -714,7 +718,7 @@
             pictureBox13.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox13.Image = Properties.Resources.information;
             pictureBox13.InitialImage = Properties.Resources.information;
-            pictureBox13.Location = new System.Drawing.Point(341, 320);
+            pictureBox13.Location = new System.Drawing.Point(362, 320);
             pictureBox13.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox13.Name = "pictureBox13";
             pictureBox13.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1184,10 +1188,10 @@
             // AppearanceTabControl
             // 
             AppearanceTabControl.Controls.Add(tabPage6);
-            AppearanceTabControl.Location = new System.Drawing.Point(304, 210);
+            AppearanceTabControl.Location = new System.Drawing.Point(394, 12);
             AppearanceTabControl.Name = "AppearanceTabControl";
             AppearanceTabControl.SelectedIndex = 0;
-            AppearanceTabControl.Size = new System.Drawing.Size(280, 244);
+            AppearanceTabControl.Size = new System.Drawing.Size(164, 136);
             AppearanceTabControl.TabIndex = 6;
             AppearanceTabControl.Visible = false;
             // 
@@ -1197,7 +1201,7 @@
             tabPage6.Location = new System.Drawing.Point(4, 29);
             tabPage6.Name = "tabPage6";
             tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            tabPage6.Size = new System.Drawing.Size(272, 211);
+            tabPage6.Size = new System.Drawing.Size(156, 103);
             tabPage6.TabIndex = 0;
             tabPage6.Text = "Colors";
             tabPage6.UseVisualStyleBackColor = true;
@@ -1219,7 +1223,7 @@
             tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 19F));
-            tableLayoutPanel13.Size = new System.Drawing.Size(266, 205);
+            tableLayoutPanel13.Size = new System.Drawing.Size(150, 97);
             tableLayoutPanel13.TabIndex = 1;
             // 
             // ThemeColorsListbox
@@ -2140,7 +2144,7 @@
             ImageProcessingTabControl.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             ImageProcessingTabControl.Name = "ImageProcessingTabControl";
             ImageProcessingTabControl.SelectedIndex = 0;
-            ImageProcessingTabControl.Size = new System.Drawing.Size(151, 166);
+            ImageProcessingTabControl.Size = new System.Drawing.Size(551, 276);
             ImageProcessingTabControl.TabIndex = 2;
             // 
             // ImageConversionTabPage
@@ -2149,7 +2153,7 @@
             ImageConversionTabPage.Location = new System.Drawing.Point(4, 29);
             ImageConversionTabPage.Margin = new System.Windows.Forms.Padding(0);
             ImageConversionTabPage.Name = "ImageConversionTabPage";
-            ImageConversionTabPage.Size = new System.Drawing.Size(143, 133);
+            ImageConversionTabPage.Size = new System.Drawing.Size(314, 133);
             ImageConversionTabPage.TabIndex = 0;
             ImageConversionTabPage.Text = "Image Conversion";
             ImageConversionTabPage.UseVisualStyleBackColor = true;
@@ -2170,17 +2174,17 @@
             tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
-            tableLayoutPanel6.Size = new System.Drawing.Size(143, 133);
+            tableLayoutPanel6.Size = new System.Drawing.Size(314, 133);
             tableLayoutPanel6.TabIndex = 24;
             // 
             // LabelConvertImages
             // 
             LabelConvertImages.Anchor = System.Windows.Forms.AnchorStyles.Left;
             LabelConvertImages.AutoSize = true;
-            LabelConvertImages.Location = new System.Drawing.Point(9, 0);
+            LabelConvertImages.Location = new System.Drawing.Point(9, 9);
             LabelConvertImages.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             LabelConvertImages.Name = "LabelConvertImages";
-            LabelConvertImages.Size = new System.Drawing.Size(27, 59);
+            LabelConvertImages.Size = new System.Drawing.Size(64, 40);
             LabelConvertImages.TabIndex = 22;
             LabelConvertImages.Text = "Convert Images";
             // 
@@ -2194,7 +2198,7 @@
             GroupBoxImageQuality.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             GroupBoxImageQuality.Name = "GroupBoxImageQuality";
             GroupBoxImageQuality.Padding = new System.Windows.Forms.Padding(4, 2, 4, 2);
-            GroupBoxImageQuality.Size = new System.Drawing.Size(35, 55);
+            GroupBoxImageQuality.Size = new System.Drawing.Size(99, 55);
             GroupBoxImageQuality.TabIndex = 21;
             GroupBoxImageQuality.TabStop = false;
             GroupBoxImageQuality.Text = "Image Quality";
@@ -2204,7 +2208,7 @@
             // 
             ImageQualitySliderMaxLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             ImageQualitySliderMaxLabel.AutoSize = true;
-            ImageQualitySliderMaxLabel.Location = new System.Drawing.Point(-97, 102);
+            ImageQualitySliderMaxLabel.Location = new System.Drawing.Point(-33, 102);
             ImageQualitySliderMaxLabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             ImageQualitySliderMaxLabel.Name = "ImageQualitySliderMaxLabel";
             ImageQualitySliderMaxLabel.Size = new System.Drawing.Size(41, 20);
@@ -2231,7 +2235,7 @@
             ImageQualityTrackBar.Maximum = 100;
             ImageQualityTrackBar.Minimum = 10;
             ImageQualityTrackBar.Name = "ImageQualityTrackBar";
-            ImageQualityTrackBar.Size = new System.Drawing.Size(2, 56);
+            ImageQualityTrackBar.Size = new System.Drawing.Size(66, 56);
             ImageQualityTrackBar.TabIndex = 3;
             ImageQualityTrackBar.Value = 85;
             // 
@@ -2243,10 +2247,10 @@
             ComboBoxConvertPages.FlatStyle = System.Windows.Forms.FlatStyle.System;
             ComboBoxConvertPages.FormattingEnabled = true;
             ComboBoxConvertPages.Items.AddRange(new object[] { "Dont Convert, keep original Format", "Bitmap", "Jpeg", "PNG", "Tiff", "WebP" });
-            ComboBoxConvertPages.Location = new System.Drawing.Point(52, 20);
+            ComboBoxConvertPages.Location = new System.Drawing.Point(116, 20);
             ComboBoxConvertPages.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxConvertPages.Name = "ComboBoxConvertPages";
-            ComboBoxConvertPages.Size = new System.Drawing.Size(46, 28);
+            ComboBoxConvertPages.Size = new System.Drawing.Size(153, 28);
             ComboBoxConvertPages.TabIndex = 23;
             ComboBoxConvertPages.DrawItem += ComboBox_DrawItem;
             // 
@@ -2257,7 +2261,7 @@
             ImageProcessingTabPage.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             ImageProcessingTabPage.Name = "ImageProcessingTabPage";
             ImageProcessingTabPage.Padding = new System.Windows.Forms.Padding(3, 5, 3, 5);
-            ImageProcessingTabPage.Size = new System.Drawing.Size(143, 133);
+            ImageProcessingTabPage.Size = new System.Drawing.Size(543, 243);
             ImageProcessingTabPage.TabIndex = 1;
             ImageProcessingTabPage.Text = "Image Processing";
             ImageProcessingTabPage.UseVisualStyleBackColor = true;
@@ -2265,14 +2269,17 @@
             // tableLayoutPanel3
             // 
             tableLayoutPanel3.ColumnCount = 3;
-            tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 42.10526F));
-            tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 57.8947372F));
+            tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 48.94515F));
+            tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 51.05485F));
             tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 62F));
+            tableLayoutPanel3.Controls.Add(label25, 0, 1);
+            tableLayoutPanel3.Controls.Add(pictureBox18, 2, 1);
             tableLayoutPanel3.Controls.Add(label10, 0, 0);
             tableLayoutPanel3.Controls.Add(pictureBox5, 2, 0);
-            tableLayoutPanel3.Controls.Add(label11, 0, 1);
             tableLayoutPanel3.Controls.Add(ComboBoxInterpolationModes, 1, 0);
-            tableLayoutPanel3.Controls.Add(checkBox1, 1, 1);
+            tableLayoutPanel3.Controls.Add(TextBoxSplitMinPercentage, 1, 1);
+            tableLayoutPanel3.Controls.Add(checkBox1, 1, 2);
+            tableLayoutPanel3.Controls.Add(label11, 0, 2);
             tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
             tableLayoutPanel3.Location = new System.Drawing.Point(3, 5);
             tableLayoutPanel3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -2282,7 +2289,7 @@
             tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 248F));
-            tableLayoutPanel3.Size = new System.Drawing.Size(137, 123);
+            tableLayoutPanel3.Size = new System.Drawing.Size(537, 233);
             tableLayoutPanel3.TabIndex = 1;
             // 
             // label10
@@ -2293,7 +2300,7 @@
             label10.Location = new System.Drawing.Point(18, 20);
             label10.Margin = new System.Windows.Forms.Padding(18, 20, 18, 20);
             label10.Name = "label10";
-            label10.Size = new System.Drawing.Size(1, 19);
+            label10.Size = new System.Drawing.Size(196, 19);
             label10.TabIndex = 0;
             label10.Text = "Interpolation";
             // 
@@ -2301,7 +2308,7 @@
             // 
             pictureBox5.Image = Properties.Resources.information;
             pictureBox5.InitialImage = Properties.Resources.information;
-            pictureBox5.Location = new System.Drawing.Point(74, 0);
+            pictureBox5.Location = new System.Drawing.Point(474, 0);
             pictureBox5.Margin = new System.Windows.Forms.Padding(0);
             pictureBox5.Name = "pictureBox5";
             pictureBox5.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -2315,10 +2322,10 @@
             // 
             label11.AutoEllipsis = true;
             label11.AutoSize = true;
-            label11.Location = new System.Drawing.Point(18, 79);
+            label11.Location = new System.Drawing.Point(18, 138);
             label11.Margin = new System.Windows.Forms.Padding(18, 20, 18, 20);
             label11.Name = "label11";
-            label11.Size = new System.Drawing.Size(1, 19);
+            label11.Size = new System.Drawing.Size(55, 19);
             label11.TabIndex = 9;
             label11.Text = "Option";
             label11.Visible = false;
@@ -2330,10 +2337,10 @@
             ComboBoxInterpolationModes.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxInterpolationModes.FormattingEnabled = true;
             ComboBoxInterpolationModes.Items.AddRange(new object[] { "Default", "Low", "High", "Bilinear", "Bicubic", "NearestNeighbor", "HighQualityBilinear", "HighQualityBicubic" });
-            ComboBoxInterpolationModes.Location = new System.Drawing.Point(40, 20);
+            ComboBoxInterpolationModes.Location = new System.Drawing.Point(241, 20);
             ComboBoxInterpolationModes.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxInterpolationModes.Name = "ComboBoxInterpolationModes";
-            ComboBoxInterpolationModes.Size = new System.Drawing.Size(16, 28);
+            ComboBoxInterpolationModes.Size = new System.Drawing.Size(215, 28);
             ComboBoxInterpolationModes.TabIndex = 1;
             ComboBoxInterpolationModes.Tag = "photo";
             ComboBoxInterpolationModes.DrawItem += ComboBox_DrawItem;
@@ -2341,10 +2348,10 @@
             // checkBox1
             // 
             checkBox1.AutoSize = true;
-            checkBox1.Location = new System.Drawing.Point(40, 79);
+            checkBox1.Location = new System.Drawing.Point(241, 138);
             checkBox1.Margin = new System.Windows.Forms.Padding(9, 20, 3, 2);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new System.Drawing.Size(31, 24);
+            checkBox1.Size = new System.Drawing.Size(67, 24);
             checkBox1.TabIndex = 8;
             checkBox1.Text = "Value";
             checkBox1.UseVisualStyleBackColor = true;
@@ -2414,6 +2421,41 @@
             ComboIcons.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("ComboIcons.ImageStream");
             ComboIcons.TransparentColor = System.Drawing.Color.Transparent;
             ComboIcons.Images.SetKeyName(0, "photo");
+            // 
+            // TextBoxSplitMinPercentage
+            // 
+            TextBoxSplitMinPercentage.Location = new System.Drawing.Point(241, 77);
+            TextBoxSplitMinPercentage.Margin = new System.Windows.Forms.Padding(9, 18, 20, 9);
+            TextBoxSplitMinPercentage.Name = "TextBoxSplitMinPercentage";
+            TextBoxSplitMinPercentage.Size = new System.Drawing.Size(125, 27);
+            TextBoxSplitMinPercentage.TabIndex = 10;
+            // 
+            // pictureBox18
+            // 
+            pictureBox18.Image = Properties.Resources.information;
+            pictureBox18.InitialImage = Properties.Resources.information;
+            pictureBox18.Location = new System.Drawing.Point(474, 59);
+            pictureBox18.Margin = new System.Windows.Forms.Padding(0);
+            pictureBox18.Name = "pictureBox18";
+            pictureBox18.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox18.Size = new System.Drawing.Size(38, 52);
+            pictureBox18.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox18.TabIndex = 11;
+            pictureBox18.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox18, "The percentage amount of pixels, that need to match\r\nthe split color, for a position to be considered a candidate.");
+            // 
+            // label25
+            // 
+            label25.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            label25.AutoEllipsis = true;
+            label25.AutoSize = true;
+            label25.Location = new System.Drawing.Point(18, 79);
+            label25.Margin = new System.Windows.Forms.Padding(18, 20, 18, 20);
+            label25.Name = "label25";
+            label25.Size = new System.Drawing.Size(196, 19);
+            label25.TabIndex = 12;
+            label25.Text = "Split min. match percentage";
+            label25.Visible = false;
             // 
             // SettingsDialog
             // 
@@ -2521,6 +2563,7 @@
             tableLayoutPanel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             ((System.ComponentModel.ISupportInitialize)SettingsValidationErrorProvider).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox18).EndInit();
             ResumeLayout(false);
         }
 
@@ -2688,5 +2731,8 @@
         private System.Windows.Forms.FlowLayoutPanel ExampleColorsFlowLayout;
         private System.Windows.Forms.ColorDialog ThemeSelectColorDialog;
         private System.Windows.Forms.PictureBox pictureBox17;
+        private System.Windows.Forms.Label label25;
+        private System.Windows.Forms.PictureBox pictureBox18;
+        private System.Windows.Forms.TextBox TextBoxSplitMinPercentage;
     }
 }

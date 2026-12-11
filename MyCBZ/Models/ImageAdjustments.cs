@@ -21,6 +21,12 @@ namespace Win_CBZ.Models
 
         public Color DetectSplitAtColor { get; set; }
 
+        public bool DetectSplitAtColorEnabled { get; set; }
+
+        public int SplitPageColorTolerance { get; set; }
+
+        public int MinMatchPercentage { get; set; }
+
         public Point ResizeTo { get; set; }
 
         public Point MaxDimensions { get; set; }

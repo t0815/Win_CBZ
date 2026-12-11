@@ -158,6 +158,10 @@ namespace Win_CBZ
             GroupBoxImageConversion = new System.Windows.Forms.GroupBox();
             ComboBoxConvertPages = new System.Windows.Forms.ComboBox();
             GroupBoxDoublePages = new System.Windows.Forms.GroupBox();
+            label10 = new System.Windows.Forms.Label();
+            checkBox1 = new System.Windows.Forms.CheckBox();
+            label9 = new System.Windows.Forms.Label();
+            TextBoxColorTolerance = new System.Windows.Forms.TextBox();
             CheckBoxSplitOnlyIfDoubleSize = new System.Windows.Forms.CheckBox();
             pictureBox2 = new System.Windows.Forms.PictureBox();
             panel2 = new System.Windows.Forms.Panel();
@@ -1619,6 +1623,10 @@ namespace Win_CBZ
             // 
             GroupBoxDoublePages.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             TablePanePageAdjustments.SetColumnSpan(GroupBoxDoublePages, 2);
+            GroupBoxDoublePages.Controls.Add(label10);
+            GroupBoxDoublePages.Controls.Add(checkBox1);
+            GroupBoxDoublePages.Controls.Add(label9);
+            GroupBoxDoublePages.Controls.Add(TextBoxColorTolerance);
             GroupBoxDoublePages.Controls.Add(CheckBoxSplitOnlyIfDoubleSize);
             GroupBoxDoublePages.Controls.Add(pictureBox2);
             GroupBoxDoublePages.Controls.Add(panel2);
@@ -1634,6 +1642,42 @@ namespace Win_CBZ
             GroupBoxDoublePages.TabIndex = 6;
             GroupBoxDoublePages.TabStop = false;
             GroupBoxDoublePages.Text = "Split Double Pages";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new System.Drawing.Point(61, 264);
+            label10.Name = "label10";
+            label10.Size = new System.Drawing.Size(102, 20);
+            label10.TabIndex = 16;
+            label10.Text = "Match at least";
+            // 
+            // checkBox1
+            // 
+            checkBox1.AutoSize = true;
+            checkBox1.Location = new System.Drawing.Point(61, 143);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new System.Drawing.Size(188, 24);
+            checkBox1.TabIndex = 14;
+            checkBox1.Text = "Try to detect from color";
+            checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new System.Drawing.Point(60, 224);
+            label9.Name = "label9";
+            label9.Size = new System.Drawing.Size(113, 20);
+            label9.TabIndex = 13;
+            label9.Text = "Color Tolerance";
+            // 
+            // TextBoxColorTolerance
+            // 
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxColorTolerance, null);
+            TextBoxColorTolerance.Location = new System.Drawing.Point(178, 221);
+            TextBoxColorTolerance.Name = "TextBoxColorTolerance";
+            TextBoxColorTolerance.Size = new System.Drawing.Size(65, 27);
+            TextBoxColorTolerance.TabIndex = 12;
             // 
             // CheckBoxSplitOnlyIfDoubleSize
             // 
@@ -1687,7 +1731,7 @@ namespace Win_CBZ
             // 
             LabelDetectSplitColor.AutoSize = true;
             LabelDetectSplitColor.Enabled = false;
-            LabelDetectSplitColor.Location = new System.Drawing.Point(123, 176);
+            LabelDetectSplitColor.Location = new System.Drawing.Point(118, 179);
             LabelDetectSplitColor.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             LabelDetectSplitColor.Name = "LabelDetectSplitColor";
             LabelDetectSplitColor.Size = new System.Drawing.Size(166, 20);
@@ -3580,6 +3624,10 @@ namespace Win_CBZ
         private System.Windows.Forms.SaveFileDialog SavePagesDialog;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator17;
         private System.Windows.Forms.ToolStripMenuItem SaveSelectedPageAsToolStripMenuItem;
+        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox TextBoxColorTolerance;
+        private System.Windows.Forms.Label label10;
     }
 }
 

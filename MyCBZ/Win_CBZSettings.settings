@@ -6,7 +6,7 @@
       <Value Profile="(Default)">%APPDATA%\WIN_CBZ\Temp\</Value>
     </Setting>
     <Setting Name="InstalledVersion" Type="System.String" Scope="Application">
-      <Value Profile="(Default)">0.24.216b</Value>
+      <Value Profile="(Default)">0.24.217b</Value>
     </Setting>
     <Setting Name="RenamerPlaceholders" Type="System.Collections.Specialized.StringCollection" Scope="Application">
       <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
@@ -233,6 +233,9 @@
     </Setting>
     <Setting Name="ButtonPressedColor" Type="System.String" Scope="User">
       <Value Profile="(Default)">#FFFFFF</Value>
+    </Setting>
+    <Setting Name="SplitMinPercentageMatch" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">85</Value>
     </Setting>
   </Settings>
 </SettingsFile>
