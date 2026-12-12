@@ -71,6 +71,7 @@ namespace Win_CBZ.Models
             ResultPage = new Page[2];
             PageId = pageId;
             TaskOrder = new ImageTaskOrder();
+            ImageAdjustments.SplitPageColorTolerance = 85;
         }
 
         public ImageTask(String pageId, ImageTask copyFrom = null)

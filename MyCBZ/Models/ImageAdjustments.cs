@@ -83,6 +83,9 @@ namespace Win_CBZ.Models
                 SplitDoublePagesFirstResizing = copyFrom.SplitDoublePagesFirstResizing;
                 IgnoreDoublePagesResizingToPage = copyFrom.IgnoreDoublePagesResizingToPage;
                 PageToResizeTo = copyFrom.PageToResizeTo;
+                DetectSplitAtColorEnabled = copyFrom.DetectSplitAtColorEnabled;
+                SplitPageColorTolerance = copyFrom.SplitPageColorTolerance;
+                MinMatchPercentage = copyFrom.MinMatchPercentage;
 
             }
         }

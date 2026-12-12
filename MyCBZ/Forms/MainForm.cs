@@ -2911,6 +2911,8 @@ namespace Win_CBZ
                         CheckboxIgnoreDoublePages.Enabled = enabled;
                         CheckBoxSplitOnlyIfDoubleSize.Enabled = enabled;
                         TextBoxResizePageIndexReference.Enabled = enabled;
+                        CheckBoxSplitDetectColor.Enabled = enabled;
+                        TextBoxColorTolerance.Enabled = enabled;
 
                         break;
                     case "renaming":
@@ -6433,6 +6435,8 @@ namespace Win_CBZ
             PictureBoxColorSelect.Tag = false;
             CheckBoxSplitOnlyIfDoubleSize.Tag = false;
             CheckBoxSplitDoublepagesFirst.Tag = false;
+            CheckBoxSplitDetectColor.Tag = false;
+            TextBoxColorTolerance.Tag = false;
 
         }
 
@@ -6517,6 +6521,8 @@ namespace Win_CBZ
                         CheckBoxSplitOnlyIfDoubleSize.Tag = dontUpdate;
                         CheckBoxSplitDoublepagesFirst.Tag = dontUpdate;
                         CheckboxIgnoreDoublePages.Tag = dontUpdate;
+                        CheckBoxSplitDetectColor.Tag = dontUpdate;
+                        TextBoxColorTolerance.Tag = dontUpdate;
 
 
                         CheckBoxSplitDoublePages.Checked = selected.ImageTask.ImageAdjustments.SplitPage;
@@ -6533,6 +6539,8 @@ namespace Win_CBZ
                         CheckBoxSplitOnlyIfDoubleSize.Checked = selected.ImageTask.ImageAdjustments.SplitOnlyDoublePages;
                         CheckBoxSplitDoublepagesFirst.Checked = selected.ImageTask.ImageAdjustments.SplitDoublePagesFirstResizing;
                         CheckboxIgnoreDoublePages.Checked = selected.ImageTask.ImageAdjustments.IgnoreDoublePagesResizingToPage;
+                        CheckBoxSplitDetectColor.Checked = selected.ImageTask.ImageAdjustments.DetectSplitAtColorEnabled;
+                        TextBoxColorTolerance.Text = selected.ImageTask.ImageAdjustments.SplitPageColorTolerance.ToString();
 
 
                         RadioButtonResizeNever.Tag = false;
@@ -6565,6 +6573,8 @@ namespace Win_CBZ
                         CheckBoxSplitOnlyIfDoubleSize.Tag = false;
                         CheckBoxSplitDoublepagesFirst.Tag = false;
                         CheckboxIgnoreDoublePages.Tag = false;
+                        CheckBoxSplitDetectColor.Tag = false;
+                        TextBoxColorTolerance.Tag = false;
 
                     }));
 
@@ -6697,6 +6707,8 @@ namespace Win_CBZ
                     CheckBoxSplitOnlyIfDoubleSize.Tag = dontUpdate;
                     CheckBoxSplitDoublepagesFirst.Tag = dontUpdate;
                     CheckboxIgnoreDoublePages.Tag = dontUpdate;
+                    CheckBoxSplitDetectColor.Tag = dontUpdate;
+                    TextBoxColorTolerance.Tag = dontUpdate;
 
 
                     CheckBoxSplitDoublePages.Checked = assignment.ImageTask.ImageAdjustments.SplitPage;
@@ -6714,6 +6726,8 @@ namespace Win_CBZ
                     CheckBoxSplitDoublepagesFirst.Checked = assignment.ImageTask.ImageAdjustments.SplitDoublePagesFirstResizing;
 
                     CheckboxIgnoreDoublePages.Checked = assignment.ImageTask.ImageAdjustments.IgnoreDoublePagesResizingToPage;
+                    CheckBoxSplitDetectColor.Checked = assignment.ImageTask.ImageAdjustments.DetectSplitAtColorEnabled;
+                    TextBoxColorTolerance.Text = assignment.ImageTask.ImageAdjustments.SplitPageColorTolerance.ToString();
 
                     RadioButtonResizeNever.Tag = false;
                     RadioButtonResizeIfLarger.Tag = false;
@@ -6745,6 +6759,8 @@ namespace Win_CBZ
                     CheckBoxSplitOnlyIfDoubleSize.Tag = false;
                     CheckBoxSplitDoublepagesFirst.Tag = false;
                     CheckboxIgnoreDoublePages.Tag = false;
+                    CheckBoxSplitDetectColor.Tag = false;
+                    TextBoxColorTolerance.Tag = false;
 
                 }
             });
@@ -6957,6 +6973,48 @@ namespace Win_CBZ
                 }
 
                 if (oldValue != selectedImageTasks.ImageTask.ImageAdjustments.SplitOnlyDoublePages)
+                {
+                    if (!dontUpdate)
+                    {
+                        foreach (Page page in selectedImageTasks.Pages)
+                        {
+                            AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CHANGED, true));
+                        }
+
+                        selectedImageTasks.AssignTaskToPages();
+                    }
+
+                    AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
+                }
+            }
+        }
+
+        private void CheckBoxSplitDetectColor_CheckedChanged(object sender, EventArgs e)
+        {
+            Nullable<bool> oldValue;
+            CheckBox cb = sender as CheckBox;
+
+            if (ImageTaskListView.SelectedItem == null)
+            {
+                return;
+            }
+
+            ImageTaskAssignment selectedImageTasks = ImageTaskListView.SelectedItem.Tag as ImageTaskAssignment;
+
+            if (selectedImageTasks != null)
+            {
+
+                bool dontUpdate = cb.Tag != null ? ((bool)cb.Tag) : true;
+
+                oldValue = selectedImageTasks.ImageTask.ImageAdjustments.DetectSplitAtColorEnabled;
+
+
+                if (!dontUpdate)
+                {
+                    selectedImageTasks.ImageTask.ImageAdjustments.DetectSplitAtColorEnabled = CheckBoxSplitDetectColor.Checked;
+                }
+
+                if (oldValue != selectedImageTasks.ImageTask.ImageAdjustments.DetectSplitAtColorEnabled)
                 {
                     if (!dontUpdate)
                     {
@@ -7391,6 +7449,57 @@ namespace Win_CBZ
                 }
 
                 if (oldValue != selectedImageTasks.ImageTask.ImageAdjustments.SplitPageAt)
+                {
+                    if (!dontUpdate)
+                    {
+                        foreach (Page page in selectedImageTasks.Pages)
+                        {
+                            AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CHANGED, true));
+                        }
+
+                        selectedImageTasks.AssignTaskToPages();
+                    }
+
+                    AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
+                }
+            }
+        }
+
+        private void TextBoxColorTolerance_TextChanged(object sender, EventArgs e)
+        {
+            TextBox tb = sender as TextBox;
+            Nullable<int> oldValue;
+            string value = "";
+
+            if (ImageTaskListView.SelectedItem == null)
+            {
+                return;
+            }
+
+            ImageTaskAssignment selectedImageTasks = ImageTaskListView.SelectedItem.Tag as ImageTaskAssignment;
+
+            if (selectedImageTasks != null)
+            {
+                bool dontUpdate = tb.Tag != null ? ((bool)tb.Tag) : true;
+
+                oldValue = selectedImageTasks.ImageTask.ImageAdjustments.SplitPageColorTolerance;
+
+
+                if (TextBoxSplitPageAt.Text.Length > 0)
+                {
+                    value = TextBoxSplitPageAt.Text;
+                }
+                else
+                {
+                    value = "0";
+                }
+
+                if (!dontUpdate)
+                {
+                    selectedImageTasks.ImageTask.ImageAdjustments.SplitPageColorTolerance = int.Parse(value);
+                }
+
+                if (oldValue != selectedImageTasks.ImageTask.ImageAdjustments.SplitPageColorTolerance)
                 {
                     if (!dontUpdate)
                     {
