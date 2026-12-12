@@ -540,32 +540,40 @@ namespace Win_CBZ.Models
                             bool applyPercentageSplit = true;
                             if (ImageAdjustments.DetectSplitAtColorEnabled)
                             {
-                                int splitAt = ImageOperations.DetectSplitAtColor(ref inputStream, targetFormat, ImageAdjustments.DetectSplitAtColor, ImageAdjustments.SplitPageColorTolerance, minMatchPercentage);
-                                if (splitAt > 0)
+                                try
                                 {
-                                    targetFormat.X = 0;
-                                    targetFormat.Y = 0;
-                                    targetFormat.W = splitAt;
-                                    targetFormat.H = imageInfo.Height;
-                                    ImageOperations.CutImage(ref inputStream, ref outputStream, targetFormat, ImageAdjustments.Interpolation);
-                                    outputStream.Close();
-                                    outputStream.Dispose();
-                                    File.Copy(inProgressFile.FullPath, ResultFileName[0].FullPath, true);
                                     inputStream.Position = 0;
-                                    inProgressFile = new LocalFile(SourcePage.TemporaryFile.FilePath + RandomId.GetInstance().Make() + "." + tempFileCounter.ToString() + ".tmp");
-                                    outputStream = File.Open(inProgressFile.FullPath, FileMode.OpenOrCreate, FileAccess.ReadWrite);
-                                    targetFormat.X = splitAt + 1;
-                                    targetFormat.Y = 0;
-                                    targetFormat.W = imageInfo.Width - targetFormat.X;
-                                    targetFormat.H = imageInfo.Height;
-                                    ImageOperations.CutImage(ref inputStream, ref outputStream, targetFormat, ImageAdjustments.Interpolation);
-                                    outputStream.Close();
-                                    outputStream.Dispose();
-                                    inputStream.Close();
-                                    inputStream.Dispose();
-                                    File.Copy(inProgressFile.FullPath, ResultFileName[1].FullPath, true);
+                                    int splitAt = ImageOperations.DetectSplitAtColor(ref inputStream, targetFormat, ImageAdjustments.DetectSplitAtColor, ImageAdjustments.SplitPageColorTolerance, minMatchPercentage);
+                                    if (splitAt > 0)
+                                    {
+                                        inputStream.Position = 0;
+                                        targetFormat.X = 0;
+                                        targetFormat.Y = 0;
+                                        targetFormat.W = splitAt;
+                                        targetFormat.H = imageInfo.Height;
+                                        ImageOperations.CutImage(ref inputStream, ref outputStream, targetFormat, ImageAdjustments.Interpolation);
+                                        outputStream.Close();
+                                        outputStream.Dispose();
+                                        File.Copy(inProgressFile.FullPath, ResultFileName[0].FullPath, true);
+                                        inputStream.Position = 0;
+                                        inProgressFile = new LocalFile(SourcePage.TemporaryFile.FilePath + RandomId.GetInstance().Make() + "." + tempFileCounter.ToString() + ".tmp");
+                                        outputStream = File.Open(inProgressFile.FullPath, FileMode.OpenOrCreate, FileAccess.ReadWrite);
+                                        targetFormat.X = splitAt + 1;
+                                        targetFormat.Y = 0;
+                                        targetFormat.W = imageInfo.Width - targetFormat.X;
+                                        targetFormat.H = imageInfo.Height;
+                                        ImageOperations.CutImage(ref inputStream, ref outputStream, targetFormat, ImageAdjustments.Interpolation);
+                                        outputStream.Close();
+                                        outputStream.Dispose();
+                                        inputStream.Close();
+                                        inputStream.Dispose();
+                                        File.Copy(inProgressFile.FullPath, ResultFileName[1].FullPath, true);
 
-                                    applyPercentageSplit = false;
+                                        applyPercentageSplit = false;
+                                    }
+                                } catch (Exception de)
+                                {
+                                    applyPercentageSplit = true;
                                 }
                             }
 
@@ -690,7 +698,7 @@ namespace Win_CBZ.Models
             if (ResultFileName[1] != null && ResultFileName[1].Exists())
             {
                 ResultPage[1] = new Page(new LocalFile(ResultFileName[1].FullPath), SourcePage.WorkingDir, FileAccess.ReadWrite);
-                ResultPage[1].UpdatePageAttributes(SourcePage);
+                //ResultPage[1].UpdatePageAttributes(SourcePage);
                 ResultPage[1].Id = Guid.NewGuid().ToString(); // Important! Need to create a new Id for the second page
                 ResultPage[1].Name = SourcePage.NameWithoutExtension() + "_split" + SourcePage.FileExtension;
                 

@@ -1695,7 +1695,7 @@ namespace Win_CBZ
             pictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox2.Image = Properties.Resources.information;
             pictureBox2.InitialImage = Properties.Resources.information;
-            pictureBox2.Location = new System.Drawing.Point(128, 175);
+            pictureBox2.Location = new System.Drawing.Point(162, 171);
             pictureBox2.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new System.Drawing.Size(24, 24);
@@ -1708,7 +1708,7 @@ namespace Win_CBZ
             // 
             panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             panel2.Controls.Add(PictureBoxColorSelect);
-            panel2.Location = new System.Drawing.Point(60, 171);
+            panel2.Location = new System.Drawing.Point(84, 171);
             panel2.Margin = new System.Windows.Forms.Padding(2);
             panel2.Name = "panel2";
             panel2.Size = new System.Drawing.Size(50, 29);
@@ -1718,11 +1718,10 @@ namespace Win_CBZ
             // 
             PictureBoxColorSelect.BackColor = System.Drawing.Color.Black;
             PictureBoxColorSelect.Cursor = System.Windows.Forms.Cursors.Hand;
-            PictureBoxColorSelect.Dock = System.Windows.Forms.DockStyle.Fill;
-            PictureBoxColorSelect.Location = new System.Drawing.Point(0, 0);
+            PictureBoxColorSelect.Location = new System.Drawing.Point(1, 2);
             PictureBoxColorSelect.Margin = new System.Windows.Forms.Padding(2);
             PictureBoxColorSelect.Name = "PictureBoxColorSelect";
-            PictureBoxColorSelect.Size = new System.Drawing.Size(48, 27);
+            PictureBoxColorSelect.Size = new System.Drawing.Size(45, 24);
             PictureBoxColorSelect.TabIndex = 5;
             PictureBoxColorSelect.TabStop = false;
             PictureBoxColorSelect.Click += PictureBoxColorSelect_Click;

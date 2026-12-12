@@ -175,9 +175,13 @@ namespace Win_CBZ.Img
 
             Dictionary<int, int> colorMatchCounts = new Dictionary<int, int>();
 
-            Image sourceImage = ImageCodec.LoadImage(source);
+            using MemoryStream workingCopy = new MemoryStream();
+            source.CopyTo(workingCopy);
+
+            using Image sourceImage = ImageCodec.LoadImage(workingCopy);
+
             int splitAt = -1;
-            for (int x = startX; x < endX; x++) 
+            for (int x = startX; x < endX; x++)
             {
                 for (int y = 0; y < sourceImage.Height; y++)
                 {
@@ -192,14 +196,17 @@ namespace Win_CBZ.Img
                     }
                 }
             }
-            sourceImage.Dispose();
 
-            foreach (var kvp in colorMatchCounts)
+            int maxCounts = 0;
+
+            Dictionary<int, int> preFiltered = colorMatchCounts.Where(x => x.Value >= sourceImage.Height * minMatchPercentage / 100).ToDictionary<int, int>();
+
+            foreach (var kvp in preFiltered)
             {
-                if (kvp.Value >= sourceImage.Height * minMatchPercentage / 100)
+                if (maxCounts < kvp.Value)
                 {
                     splitAt = kvp.Key;
-                    break;
+                    maxCounts = kvp.Value;
                 }
             }
 

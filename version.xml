@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <version>
-  <latest>0.25.217</latest>
+  <latest>1.0.217</latest>
   <notes>
-    <title>Version 0.25.217 now available!</title>
+    <title>Version 1.0.217 now available!</title>
     <changes>
-      <change>Fix: renaming pages not being applied during save</change>
-      <change>Fix: rename checkbox and enabled states not updating correctly</change>
-      <change>add: Split page detection based on color</change>
+      <change>Fix: Renaming pages not being applied during save</change>
+      <change>Fix: Rename- checkbox and enabled states not updating correctly</change>
+      <change>Add: Split page detection based on color</change>
     </changes>
   </notes>
-  <url>https://github.com/t0815/Win_CBZ/releases/tag/0.25.217b</url>
+  <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.217b</url>
 </version>
