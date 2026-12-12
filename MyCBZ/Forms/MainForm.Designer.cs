@@ -158,11 +158,14 @@ namespace Win_CBZ
             GroupBoxImageConversion = new System.Windows.Forms.GroupBox();
             ComboBoxConvertPages = new System.Windows.Forms.ComboBox();
             GroupBoxDoublePages = new System.Windows.Forms.GroupBox();
+            label10 = new System.Windows.Forms.Label();
+            CheckBoxSplitDetectColor = new System.Windows.Forms.CheckBox();
+            label9 = new System.Windows.Forms.Label();
+            TextBoxColorTolerance = new System.Windows.Forms.TextBox();
             CheckBoxSplitOnlyIfDoubleSize = new System.Windows.Forms.CheckBox();
             pictureBox2 = new System.Windows.Forms.PictureBox();
             panel2 = new System.Windows.Forms.Panel();
             PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
-            LabelDetectSplitColor = new System.Windows.Forms.Label();
             ComboBoxSplitAtType = new System.Windows.Forms.ComboBox();
             TextBoxSplitPageAt = new System.Windows.Forms.TextBox();
             CheckBoxSplitDoublePages = new System.Windows.Forms.CheckBox();
@@ -1619,10 +1622,13 @@ namespace Win_CBZ
             // 
             GroupBoxDoublePages.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             TablePanePageAdjustments.SetColumnSpan(GroupBoxDoublePages, 2);
+            GroupBoxDoublePages.Controls.Add(label10);
+            GroupBoxDoublePages.Controls.Add(CheckBoxSplitDetectColor);
+            GroupBoxDoublePages.Controls.Add(label9);
+            GroupBoxDoublePages.Controls.Add(TextBoxColorTolerance);
             GroupBoxDoublePages.Controls.Add(CheckBoxSplitOnlyIfDoubleSize);
             GroupBoxDoublePages.Controls.Add(pictureBox2);
             GroupBoxDoublePages.Controls.Add(panel2);
-            GroupBoxDoublePages.Controls.Add(LabelDetectSplitColor);
             GroupBoxDoublePages.Controls.Add(ComboBoxSplitAtType);
             GroupBoxDoublePages.Controls.Add(TextBoxSplitPageAt);
             GroupBoxDoublePages.Controls.Add(CheckBoxSplitDoublePages);
@@ -1634,6 +1640,44 @@ namespace Win_CBZ
             GroupBoxDoublePages.TabIndex = 6;
             GroupBoxDoublePages.TabStop = false;
             GroupBoxDoublePages.Text = "Split Double Pages";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new System.Drawing.Point(249, 224);
+            label10.Name = "label10";
+            label10.Size = new System.Drawing.Size(21, 20);
+            label10.TabIndex = 15;
+            label10.Text = "%";
+            // 
+            // CheckBoxSplitDetectColor
+            // 
+            CheckBoxSplitDetectColor.AutoSize = true;
+            CheckBoxSplitDetectColor.Location = new System.Drawing.Point(61, 143);
+            CheckBoxSplitDetectColor.Name = "CheckBoxSplitDetectColor";
+            CheckBoxSplitDetectColor.Size = new System.Drawing.Size(188, 24);
+            CheckBoxSplitDetectColor.TabIndex = 14;
+            CheckBoxSplitDetectColor.Text = "Try to detect from color";
+            CheckBoxSplitDetectColor.UseVisualStyleBackColor = true;
+            CheckBoxSplitDetectColor.CheckedChanged += CheckBoxSplitDetectColor_CheckedChanged;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new System.Drawing.Point(60, 224);
+            label9.Name = "label9";
+            label9.Size = new System.Drawing.Size(113, 20);
+            label9.TabIndex = 13;
+            label9.Text = "Color Tolerance";
+            // 
+            // TextBoxColorTolerance
+            // 
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxColorTolerance, null);
+            TextBoxColorTolerance.Location = new System.Drawing.Point(178, 221);
+            TextBoxColorTolerance.Name = "TextBoxColorTolerance";
+            TextBoxColorTolerance.Size = new System.Drawing.Size(65, 27);
+            TextBoxColorTolerance.TabIndex = 12;
+            TextBoxColorTolerance.TextChanged += TextBoxColorTolerance_TextChanged;
             // 
             // CheckBoxSplitOnlyIfDoubleSize
             // 
@@ -1651,20 +1695,20 @@ namespace Win_CBZ
             pictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox2.Image = Properties.Resources.information;
             pictureBox2.InitialImage = Properties.Resources.information;
-            pictureBox2.Location = new System.Drawing.Point(130, 26);
+            pictureBox2.Location = new System.Drawing.Point(162, 171);
             pictureBox2.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new System.Drawing.Size(24, 24);
             pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             pictureBox2.TabIndex = 10;
             pictureBox2.TabStop = false;
-            Tooltip.SetToolTip(pictureBox2, "Work in progress!");
+            Tooltip.SetToolTip(pictureBox2, "This method is only being used, if split by percentage is selected.");
             // 
             // panel2
             // 
             panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             panel2.Controls.Add(PictureBoxColorSelect);
-            panel2.Location = new System.Drawing.Point(60, 171);
+            panel2.Location = new System.Drawing.Point(84, 171);
             panel2.Margin = new System.Windows.Forms.Padding(2);
             panel2.Name = "panel2";
             panel2.Size = new System.Drawing.Size(50, 29);
@@ -1674,25 +1718,13 @@ namespace Win_CBZ
             // 
             PictureBoxColorSelect.BackColor = System.Drawing.Color.Black;
             PictureBoxColorSelect.Cursor = System.Windows.Forms.Cursors.Hand;
-            PictureBoxColorSelect.Dock = System.Windows.Forms.DockStyle.Fill;
-            PictureBoxColorSelect.Location = new System.Drawing.Point(0, 0);
+            PictureBoxColorSelect.Location = new System.Drawing.Point(1, 2);
             PictureBoxColorSelect.Margin = new System.Windows.Forms.Padding(2);
             PictureBoxColorSelect.Name = "PictureBoxColorSelect";
-            PictureBoxColorSelect.Size = new System.Drawing.Size(48, 27);
+            PictureBoxColorSelect.Size = new System.Drawing.Size(45, 24);
             PictureBoxColorSelect.TabIndex = 5;
             PictureBoxColorSelect.TabStop = false;
             PictureBoxColorSelect.Click += PictureBoxColorSelect_Click;
-            // 
-            // LabelDetectSplitColor
-            // 
-            LabelDetectSplitColor.AutoSize = true;
-            LabelDetectSplitColor.Enabled = false;
-            LabelDetectSplitColor.Location = new System.Drawing.Point(123, 176);
-            LabelDetectSplitColor.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            LabelDetectSplitColor.Name = "LabelDetectSplitColor";
-            LabelDetectSplitColor.Size = new System.Drawing.Size(166, 20);
-            LabelDetectSplitColor.TabIndex = 5;
-            LabelDetectSplitColor.Text = "Try to detect from color";
             // 
             // ComboBoxSplitAtType
             // 
@@ -3452,7 +3484,6 @@ namespace Win_CBZ
         private System.Windows.Forms.TextBox TextBoxResizeH;
         private System.Windows.Forms.TextBox TextBoxResizeW;
         private System.Windows.Forms.CheckBox CheckBoxSplitDoublePages;
-        private System.Windows.Forms.Label LabelDetectSplitColor;
         private System.Windows.Forms.ComboBox ComboBoxSplitAtType;
         private System.Windows.Forms.TextBox TextBoxSplitPageAt;
         private System.Windows.Forms.Panel panel2;
@@ -3580,6 +3611,10 @@ namespace Win_CBZ
         private System.Windows.Forms.SaveFileDialog SavePagesDialog;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator17;
         private System.Windows.Forms.ToolStripMenuItem SaveSelectedPageAsToolStripMenuItem;
+        private System.Windows.Forms.CheckBox CheckBoxSplitDetectColor;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox TextBoxColorTolerance;
+        private System.Windows.Forms.Label label10;
     }
 }
 

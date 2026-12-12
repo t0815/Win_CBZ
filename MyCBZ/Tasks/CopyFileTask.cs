@@ -32,6 +32,15 @@ namespace Win_CBZ.Tasks
             return new Task<TaskResult>((token) =>
             {
                 TaskResult result = new TaskResult();
+
+                if (AreSamePath(source?.FullPath, destination?.FullPath))
+                {
+                    result.Total = source?.FileSize ?? 0;
+                    result.Completed = result.Total;
+                    result.Status = 0;
+                    handler?.Invoke(null, new FileOperationEvent(FileOperationEvent.OPERATION_COPY, FileOperationEvent.STATUS_SUCCESS, 0, 100));
+                    return result;
+                }
                 long elapsed = 0;
                 long start = DateTime.Now.Ticks;
                 float bytesPerSecond = 0f;
@@ -42,47 +51,46 @@ namespace Win_CBZ.Tasks
 
                 using (FileStream targetStream = new FileStream(destination.FullPath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.ReadWrite))
                 {
-                    FileStream sourceStream = new FileStream(source.FullPath, FileMode.Open, FileAccess.Read);
-                    result.Total = sourceStream.Length;
-                    
-                    targetStream.SetLength(sourceStream.Length);
-                    
-                    byte[] bytes = new byte[bufferSize];
-
-                    while ((bytesRead = sourceStream.Read(bytes, 0, bufferSize)) > 0)
+                    using (FileStream sourceStream = new FileStream(source.FullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
                     {
-                        elapsed = DateTime.Now.Ticks;
-                        targetStream.Write(bytes, 0, bytesRead);
-                        byesWritten += bytesRead;
-                        if (elapsed - start > 0)
+                        result.Total = sourceStream.Length;
+
+                        targetStream.SetLength(sourceStream.Length);
+
+                        byte[] bytes = new byte[bufferSize];
+
+                        while ((bytesRead = sourceStream.Read(bytes, 0, bufferSize)) > 0)
                         {
-                            bytesPerSecond = (float)(byesWritten / (double)((double)(elapsed - start) / 10000000f));
+                            elapsed = DateTime.Now.Ticks;
+                            targetStream.Write(bytes, 0, bytesRead);
+                            byesWritten += bytesRead;
+                            if (elapsed - start > 0)
+                            {
+                                bytesPerSecond = (float)(byesWritten / (double)((double)(elapsed - start) / 10000000f));
+                            }
+
+                            result.Completed = byesWritten;
+
+                            if (((CancellationToken)token).IsCancellationRequested)
+                            {
+                                result.Status = -1;
+
+                                break;
+                            }
+
+                            // no progres tracking here atm, since this will fuckup the overall progressbar
+                            handler?.Invoke(null, new FileOperationEvent(
+                                FileOperationEvent.OPERATION_COPY,
+                                FileOperationEvent.STATUS_RUNNING,
+                                "Copying file...",
+                                byesWritten,
+                                sourceStream.Length,
+                                bytesPerSecond,
+                                inBackground));
+
+                            Thread.Sleep(1);
                         }
-
-                        result.Completed = byesWritten;
-
-                        if (((CancellationToken)token).IsCancellationRequested)
-                        {
-                            result.Status = -1;
-                            
-                            break;
-                        }
-
-                        // no progres tracking here atm, since this will fuckup the overall progressbar
-                        handler?.Invoke(null, new FileOperationEvent(
-                            FileOperationEvent.OPERATION_COPY,
-                            FileOperationEvent.STATUS_RUNNING,
-                            "Copying file...",
-                            byesWritten,
-                            sourceStream.Length,                           
-                            bytesPerSecond,
-                            inBackground));
-
-                        Thread.Sleep(1);
                     }
-
-                    sourceStream?.Close();
-                    sourceStream?.Dispose();
                 }
               
                 handler?.Invoke(null, new FileOperationEvent(FileOperationEvent.OPERATION_COPY, FileOperationEvent.STATUS_SUCCESS, 0, 100));
@@ -91,6 +99,26 @@ namespace Win_CBZ.Tasks
 
                 return result;
             }, cancellationToken);
+        }
+
+        private static bool AreSamePath(string sourcePath, string destinationPath)
+        {
+            if (string.IsNullOrWhiteSpace(sourcePath) || string.IsNullOrWhiteSpace(destinationPath))
+            {
+                return false;
+            }
+
+            try
+            {
+                return string.Equals(
+                    Path.GetFullPath(sourcePath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                    Path.GetFullPath(destinationPath).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar),
+                    StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception)
+            {
+                return string.Equals(sourcePath, destinationPath, StringComparison.OrdinalIgnoreCase);
+            }
         }
 
 

@@ -95,6 +95,7 @@ namespace Win_CBZ.Tasks
                                     results[1].Compressed = false;
                                     results[1].LoadImageInfo(true);
                                     results[1].FreeStreams();
+                                    results[1].FreeImage();
 
                                     result.AddFinishedPage(results[1]);
 
