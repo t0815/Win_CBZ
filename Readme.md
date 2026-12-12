@@ -31,13 +31,6 @@ standard described here: https://github.com/anansi-project/comicinfo
 - Configure MetaData -Editor with various fieldtypes and editors
 - Apply various imageadjustments to pages, i.e. Resizing, Rotation, Format Conversion
 
-## Features to 1.0
-
-
-- ~~add missing metadata handling from ComicInfo spec~~
-- Frontend functional complete (i.e. drag&drop page reordering)
-- Entry Value validation according to definitions in standard
-
 ## Planned > 1.0
 
 - CBR support (need to replace default system.io zip compression lib)
@@ -54,8 +47,10 @@ Microsoft Visual Studio [Community] 2022 (64-Bit)
 
 ## Latest Release
 
-v0.25.217b released!
+v1.0.217 released!
 
+>[!TIP]
+> After many years of development, the first stable release is finally here.
 
 >[!IMPORTANT]
 > This Software is still in development and may contain bugs and non-working features.

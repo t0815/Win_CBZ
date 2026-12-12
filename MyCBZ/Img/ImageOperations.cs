@@ -165,7 +165,7 @@ namespace Win_CBZ.Img
 
         public static int DetectSplitAtColor(ref Stream source, PageImageFormat imageInfo, Color splitColor, int tolerance, int minMatchPercentage)
         {
-            int gap = imageInfo.W * 5 / 100; // 5% of the image width
+            int gap = imageInfo.W * 2 / 100; // 5% of the image width
 
             int startX = imageInfo.W / 2 - gap; // Adjust the range as needed
             int endX = imageInfo.W / 2 + gap; // Adjust the range as needed
@@ -201,13 +201,26 @@ namespace Win_CBZ.Img
 
             Dictionary<int, int> preFiltered = colorMatchCounts.Where(x => x.Value >= sourceImage.Height * minMatchPercentage / 100).ToDictionary<int, int>();
 
+            int matchStartKey = 0;
+            int matchEndKey = 0;
             foreach (var kvp in preFiltered)
             {
                 if (maxCounts < kvp.Value)
                 {
                     splitAt = kvp.Key;
                     maxCounts = kvp.Value;
+                    matchStartKey = kvp.Key;
                 }
+
+                if (maxCounts > kvp.Value && maxCounts > 0)
+                {
+                    matchEndKey = kvp.Key;
+                }
+            }
+
+            if (matchStartKey > 0 && matchEndKey > matchStartKey)
+            {
+                splitAt = ((matchEndKey - matchStartKey) / 2) + matchStartKey;
             }
 
             return splitAt;
