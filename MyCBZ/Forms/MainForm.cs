@@ -4450,6 +4450,23 @@ namespace Win_CBZ
                             }
                         }
                         break;
+                    case EditorTypeConfig.EDITOR_TYPE_ROMAJI_EDITOR:
+                        {
+                            using (RomajiEditorForm romajiEditor = new RomajiEditorForm(fieldType.EditorConfig))
+                            {
+                                DialogResult r = romajiEditor.ShowDialog();
+                                if (r == DialogResult.OK)
+                                {
+                                    if (romajiEditor.config.Result != null)
+                                    {
+                                        senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex - 1].Value = romajiEditor.config.Result.ToString();
+                                        // todo: evaluate-> dont directly update autocompletes... only after saving?
+                                        //MetaDataFieldConfig.GetInstance().UpdateAutoCompleteOptions(fieldType.Name, romajiEditor.config.Result.ToString());
+                                    }
+                                }
+                            }
+                        }
+                        break;
                     default:
                         {
                             if (fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX)

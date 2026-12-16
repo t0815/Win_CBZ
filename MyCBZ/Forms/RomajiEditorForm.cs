@@ -21,7 +21,7 @@ namespace Win_CBZ.Forms
 
         public List<String> Lines = new List<String>();
 
-        public EditorTypeConfig Config;
+        public EditorTypeConfig config;
 
         private DataValidation Validation;
 
@@ -33,13 +33,13 @@ namespace Win_CBZ.Forms
 
             Validation = new DataValidation();
 
-            Config = editorTypeConfig;
+            config = editorTypeConfig;
 
-            if (Config != null)
+            if (config != null)
             {
-                if (Config.Separator != null)
+                if (config.Separator != null)
                 {
-                    if (Config.Value != null && Config.Value.Length > 0)
+                    if (config.Value != null && config.Value.Length > 0)
                     {
 
                     }
@@ -47,20 +47,20 @@ namespace Win_CBZ.Forms
                 }
                 else
                 {
-                    ToolStripTextBoxSearch.Text = Config.Value;
+                    ToolStripTextBoxSearch.Text = config.Value;
                 }
 
                 // 
-                if (Config.AutoCompleteItems != null)
+                if (config.AutoCompleteItems != null)
                 {
                     //AutoCompleteStringCollection autoCompleteStringCollection = new AutoCompleteStringCollection();
                     //autoCompleteStringCollection.AddRange(config.AutoCompleteItems);
 
                     var items = new List<AutocompleteItem>();
-                    foreach (var item in Config.AutoCompleteItems)
-                        items.Add(new AutocompleteItem(item) { ImageIndex = AutocompleteIcons.Images.IndexOfKey(Config.AutoCompleteImageKey) });
+                    foreach (var item in config.AutoCompleteItems)
+                        items.Add(new AutocompleteItem(item) { ImageIndex = AutocompleteIcons.Images.IndexOfKey(config.AutoCompleteImageKey) });
 
-                    if (Config.AutoCompleteImageKey == "" || Config.AutoCompleteImageKey == null)
+                    if (config.AutoCompleteImageKey == "" || config.AutoCompleteImageKey == null)
                         AutoCompleteItems.LeftPadding = 2;
                     else AutoCompleteItems.LeftPadding = 18;
 
@@ -92,9 +92,9 @@ namespace Win_CBZ.Forms
 
             if (DialogResult == DialogResult.OK)
             {
-                if (Config != null)
+                if (config != null)
                 {
-                    if (!Config.AllowDuplicateValues)
+                    if (!config.AllowDuplicateValues)
                     {
                         /*
                         duplicates.AddRange(Validation.ValidateDuplicateStrings(ResetText));
@@ -114,24 +114,24 @@ namespace Win_CBZ.Forms
                         */
                     }
 
-                    if (ResultText.Contains("|") || ResultText.Contains(","))
+                    if (ResultText.Contains('|') || ResultText.Contains(','))
                     {
                         ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\",\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
                     }
 
-                    if (Config.ResultType == EditorTypeConfig.RESULT_TYPE_STRING)
+                    if (config.ResultType == EditorTypeConfig.RESULT_TYPE_STRING)
                     {
                         result = ResultText;
                     }
 
-                    if (Config.ResultType == EditorTypeConfig.RESULT_TYPE_STRINGS)
+                    if (config.ResultType == EditorTypeConfig.RESULT_TYPE_STRINGS)
                     {
                         result = ResultText;
                     }
 
-                    Config.Result = result;
+                    config.Result = result;
 
                     DialogResult = DialogResult.OK;
                 }
@@ -179,6 +179,11 @@ namespace Win_CBZ.Forms
                 DialogResult = DialogResult.Cancel;
                 Close();
             }
+        }
+
+        private void ToolStripButtonSearch_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
