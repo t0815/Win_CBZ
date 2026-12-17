@@ -267,6 +267,7 @@ namespace Win_CBZ.Forms
             CBZSettingsTabControl.Dock = DockStyle.Fill;
             UpdatesTabControl.Dock = DockStyle.Fill;
             AppearanceTabControl.Dock = DockStyle.Fill;
+            EditorSettingsTabControl.Dock = DockStyle.Fill;
 
             MetaDataConfigTabControl.Visible = true;
             ImageProcessingTabControl.Visible = false;
@@ -274,8 +275,9 @@ namespace Win_CBZ.Forms
             CBZSettingsTabControl.Visible = false;
             UpdatesTabControl.Visible = false;
             AppearanceTabControl.Visible = false;
+            EditorSettingsTabControl.Visible = false;
 
-            
+
 
 
             // Load settings  ------------------------
@@ -1168,6 +1170,7 @@ namespace Win_CBZ.Forms
                 CBZSettingsTabControl.Visible = false;
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = false;
             }
 
             if (section == "metadata")
@@ -1178,6 +1181,18 @@ namespace Win_CBZ.Forms
                 CBZSettingsTabControl.Visible = false;
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = false;
+            }
+
+            if (section == "editors")
+            {
+                MetaDataConfigTabControl.Visible = false;
+                ImageProcessingTabControl.Visible = false;
+                AppSettingsTabControl.Visible = false;
+                CBZSettingsTabControl.Visible = false;
+                UpdatesTabControl.Visible = false;
+                AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = true;
             }
 
             if (section == "appearance")
@@ -1188,6 +1203,7 @@ namespace Win_CBZ.Forms
                 CBZSettingsTabControl.Visible = false;
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = true;
+                EditorSettingsTabControl.Visible = false;
 
                 ThemeColorsListbox.SelectedIndex = -1;
                 ThemeColorsListbox.SelectedIndex = LastSelectedThemeColorIndex;
@@ -1202,6 +1218,7 @@ namespace Win_CBZ.Forms
                 CBZSettingsTabControl.Visible = true;
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = false;
             }
 
             if (section == "image processing")
@@ -1212,6 +1229,7 @@ namespace Win_CBZ.Forms
                 CBZSettingsTabControl.Visible = false;
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = false;
             }
 
             if (section == "updates")
@@ -1222,6 +1240,7 @@ namespace Win_CBZ.Forms
                 CBZSettingsTabControl.Visible = false;
                 UpdatesTabControl.Visible = true;
                 AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = false;
             }
         }
 
