@@ -43,11 +43,11 @@
             ErrorDialogTablePanel.AutoSize = true;
             ErrorDialogTablePanel.BackColor = System.Drawing.Color.White;
             ErrorDialogTablePanel.ColumnCount = 5;
-            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
+            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 100F));
             ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
-            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
-            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 120F));
+            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
+            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
+            ErrorDialogTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
             ErrorDialogTablePanel.Controls.Add(DialogIconPictureBox, 0, 0);
             ErrorDialogTablePanel.Controls.Add(MessageContainer, 0, 1);
             ErrorDialogTablePanel.Controls.Add(ErrorMessageTitle, 1, 0);
@@ -55,21 +55,21 @@
             ErrorDialogTablePanel.Location = new System.Drawing.Point(0, 0);
             ErrorDialogTablePanel.Margin = new System.Windows.Forms.Padding(0);
             ErrorDialogTablePanel.Name = "ErrorDialogTablePanel";
-            ErrorDialogTablePanel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 4);
+            ErrorDialogTablePanel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 5);
             ErrorDialogTablePanel.RowCount = 3;
-            ErrorDialogTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 78F));
+            ErrorDialogTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 98F));
             ErrorDialogTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            ErrorDialogTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 56F));
-            ErrorDialogTablePanel.Size = new System.Drawing.Size(567, 425);
+            ErrorDialogTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 70F));
+            ErrorDialogTablePanel.Size = new System.Drawing.Size(709, 531);
             ErrorDialogTablePanel.TabIndex = 0;
             // 
             // DialogIconPictureBox
             // 
             DialogIconPictureBox.Anchor = System.Windows.Forms.AnchorStyles.None;
-            DialogIconPictureBox.Location = new System.Drawing.Point(8, 2);
-            DialogIconPictureBox.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            DialogIconPictureBox.Location = new System.Drawing.Point(10, 3);
+            DialogIconPictureBox.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             DialogIconPictureBox.Name = "DialogIconPictureBox";
-            DialogIconPictureBox.Size = new System.Drawing.Size(64, 74);
+            DialogIconPictureBox.Size = new System.Drawing.Size(80, 92);
             DialogIconPictureBox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             DialogIconPictureBox.TabIndex = 0;
             DialogIconPictureBox.TabStop = false;
@@ -81,11 +81,11 @@
             ErrorDialogTablePanel.SetColumnSpan(MessageContainer, 5);
             MessageContainer.Controls.Add(TextBoxMessage);
             MessageContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-            MessageContainer.Location = new System.Drawing.Point(3, 80);
-            MessageContainer.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            MessageContainer.Location = new System.Drawing.Point(4, 100);
+            MessageContainer.Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             MessageContainer.Name = "MessageContainer";
-            MessageContainer.Padding = new System.Windows.Forms.Padding(16, 20, 16, 20);
-            MessageContainer.Size = new System.Drawing.Size(561, 283);
+            MessageContainer.Padding = new System.Windows.Forms.Padding(20, 25, 20, 25);
+            MessageContainer.Size = new System.Drawing.Size(701, 354);
             MessageContainer.TabIndex = 3;
             // 
             // TextBoxMessage
@@ -94,12 +94,12 @@
             TextBoxMessage.BorderStyle = System.Windows.Forms.BorderStyle.None;
             TextBoxMessage.Dock = System.Windows.Forms.DockStyle.Fill;
             TextBoxMessage.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            TextBoxMessage.Location = new System.Drawing.Point(16, 20);
-            TextBoxMessage.Margin = new System.Windows.Forms.Padding(16, 20, 16, 20);
+            TextBoxMessage.Location = new System.Drawing.Point(20, 25);
+            TextBoxMessage.Margin = new System.Windows.Forms.Padding(20, 25, 20, 25);
             TextBoxMessage.Multiline = true;
             TextBoxMessage.Name = "TextBoxMessage";
             TextBoxMessage.ReadOnly = true;
-            TextBoxMessage.Size = new System.Drawing.Size(527, 241);
+            TextBoxMessage.Size = new System.Drawing.Size(659, 302);
             TextBoxMessage.TabIndex = 99;
             TextBoxMessage.Text = "[Error Message]";
             // 
@@ -109,25 +109,27 @@
             ErrorMessageTitle.AutoSize = true;
             ErrorDialogTablePanel.SetColumnSpan(ErrorMessageTitle, 4);
             ErrorMessageTitle.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            ErrorMessageTitle.Location = new System.Drawing.Point(83, 25);
+            ErrorMessageTitle.Location = new System.Drawing.Point(104, 33);
+            ErrorMessageTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             ErrorMessageTitle.Name = "ErrorMessageTitle";
-            ErrorMessageTitle.Size = new System.Drawing.Size(151, 28);
+            ErrorMessageTitle.Size = new System.Drawing.Size(181, 32);
             ErrorMessageTitle.TabIndex = 4;
             ErrorMessageTitle.Text = "[MessageTitle]";
             ErrorMessageTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // ApplicationDialog
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(567, 425);
+            ClientSize = new System.Drawing.Size(709, 531);
             Controls.Add(ErrorDialogTablePanel);
-            Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            Margin = new System.Windows.Forms.Padding(4, 2, 4, 2);
             Name = "ApplicationDialog";
             ShowIcon = false;
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             Text = "Application Error";
             TopMost = true;
+            Shown += ApplicationDialog_Shown;
             KeyPress += ApplicationDialog_KeyPress;
             KeyUp += ApplicationDialog_KeyUp;
             ErrorDialogTablePanel.ResumeLayout(false);

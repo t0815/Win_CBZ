@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using System.Xml;
 using Win_CBZ.Extensions;
 using Win_CBZ.Helper;
+using static System.Windows.Forms.Control;
 
 namespace Win_CBZ
 {
@@ -536,7 +537,7 @@ namespace Win_CBZ
             return this;
         }
 
-        public Theme ApplyTheme(TableLayoutControlCollection container)
+        public Theme ApplyTheme(ControlCollection container)
         {
             //Theme theme = Theme.GetInstance();
 

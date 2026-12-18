@@ -182,5 +182,10 @@ namespace Win_CBZ.Forms
         {
 
         }
+
+        private void ApplicationDialog_Shown(object sender, EventArgs e)
+        {
+            Theme.GetInstance().ApplyTheme(ErrorDialogTablePanel.Controls);
+        }
     }
 }
