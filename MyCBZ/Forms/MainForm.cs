@@ -312,36 +312,43 @@ namespace Win_CBZ
             ButtonConfigureKeyFilter.BackColor = Theme.GetInstance().ButtonColor;
             ButtonConfigureKeyFilter.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             ButtonConfigureKeyFilter.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            ButtonConfigureKeyFilter.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             BtnAddMetaData.ForeColor = Theme.GetInstance().ButtonTextColor; 
             BtnAddMetaData.BackColor = Theme.GetInstance().ButtonColor;
             BtnAddMetaData.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             BtnAddMetaData.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            BtnAddMetaData.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             BtnRemoveMetaData.ForeColor = Theme.GetInstance().ButtonTextColor;
             BtnRemoveMetaData.BackColor = Theme.GetInstance().ButtonColor;
             BtnRemoveMetaData.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             BtnRemoveMetaData.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            BtnRemoveMetaData.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             AddMetaDataRowBtn.ForeColor = Theme.GetInstance().ButtonTextColor;
             AddMetaDataRowBtn.BackColor = Theme.GetInstance().ButtonColor;
             AddMetaDataRowBtn.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             AddMetaDataRowBtn.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            AddMetaDataRowBtn.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             RemoveMetadataRowBtn.ForeColor = Theme.GetInstance().ButtonTextColor;
             RemoveMetadataRowBtn.BackColor = Theme.GetInstance().ButtonColor;
             RemoveMetadataRowBtn.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             RemoveMetadataRowBtn.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            RemoveMetadataRowBtn.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             GetImageProcessExcludesFromSelectedButton.ForeColor = Theme.GetInstance().ButtonTextColor;
             GetImageProcessExcludesFromSelectedButton.BackColor = Theme.GetInstance().ButtonColor;
             GetImageProcessExcludesFromSelectedButton.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             GetImageProcessExcludesFromSelectedButton.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            GetImageProcessExcludesFromSelectedButton.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             btnGetExcludesFromSelectedPages.ForeColor = Theme.GetInstance().ButtonTextColor;
             btnGetExcludesFromSelectedPages.BackColor = Theme.GetInstance().ButtonColor;
             btnGetExcludesFromSelectedPages.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             btnGetExcludesFromSelectedPages.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            btnGetExcludesFromSelectedPages.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             if (MetaDataGrid.Columns.Count > 0)
             {

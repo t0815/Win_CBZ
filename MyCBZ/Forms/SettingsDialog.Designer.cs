@@ -30,8 +30,8 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingsDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             SettingsTablePanel = new System.Windows.Forms.TableLayoutPanel();
             ButtonOk = new System.Windows.Forms.Button();
             HeaderPanel = new System.Windows.Forms.Panel();
@@ -40,6 +40,28 @@
             SettingsSectionList = new System.Windows.Forms.ListBox();
             ButtonCancel = new System.Windows.Forms.Button();
             SettingsContentPanel = new System.Windows.Forms.Panel();
+            AppearanceTabControl = new System.Windows.Forms.TabControl();
+            tabPage6 = new System.Windows.Forms.TabPage();
+            tableLayoutPanel13 = new System.Windows.Forms.TableLayoutPanel();
+            ThemeColorsListbox = new System.Windows.Forms.ListBox();
+            TableLayoutColorSettings = new System.Windows.Forms.TableLayoutPanel();
+            label22 = new System.Windows.Forms.Label();
+            label24 = new System.Windows.Forms.Label();
+            PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
+            panel3 = new System.Windows.Forms.Panel();
+            TextboxSelectedThemeColorValue = new System.Windows.Forms.TextBox();
+            button4 = new System.Windows.Forms.Button();
+            ExampleColorsFlowLayout = new System.Windows.Forms.FlowLayoutPanel();
+            LabelColorDescription = new System.Windows.Forms.Label();
+            pictureBox17 = new System.Windows.Forms.PictureBox();
+            ThemeConfigToolbar = new System.Windows.Forms.ToolStrip();
+            toolStripTextBox1 = new System.Windows.Forms.ToolStripTextBox();
+            toolStripDropDownButton1 = new System.Windows.Forms.ToolStripDropDownButton();
+            LightThemeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            DarkThemeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            toolStripButton1 = new System.Windows.Forms.ToolStripButton();
+            toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             EditorSettingsTabControl = new System.Windows.Forms.TabControl();
             tabPage7 = new System.Windows.Forms.TabPage();
             tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
@@ -51,6 +73,10 @@
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             radioButton1 = new System.Windows.Forms.RadioButton();
             radioButton2 = new System.Windows.Forms.RadioButton();
+            label29 = new System.Windows.Forms.Label();
+            textBox2 = new System.Windows.Forms.TextBox();
+            label30 = new System.Windows.Forms.Label();
+            comboBox2 = new System.Windows.Forms.ComboBox();
             AppSettingsTabControl = new System.Windows.Forms.TabControl();
             TabPageEssential = new System.Windows.Forms.TabPage();
             EssentialTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -108,28 +134,6 @@
             label21 = new System.Windows.Forms.Label();
             pictureBox15 = new System.Windows.Forms.PictureBox();
             CheckboxDetectDoublePages = new System.Windows.Forms.CheckBox();
-            AppearanceTabControl = new System.Windows.Forms.TabControl();
-            tabPage6 = new System.Windows.Forms.TabPage();
-            tableLayoutPanel13 = new System.Windows.Forms.TableLayoutPanel();
-            ThemeColorsListbox = new System.Windows.Forms.ListBox();
-            TableLayoutColorSettings = new System.Windows.Forms.TableLayoutPanel();
-            label22 = new System.Windows.Forms.Label();
-            label24 = new System.Windows.Forms.Label();
-            PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
-            panel3 = new System.Windows.Forms.Panel();
-            TextboxSelectedThemeColorValue = new System.Windows.Forms.TextBox();
-            button4 = new System.Windows.Forms.Button();
-            ExampleColorsFlowLayout = new System.Windows.Forms.FlowLayoutPanel();
-            LabelColorDescription = new System.Windows.Forms.Label();
-            pictureBox17 = new System.Windows.Forms.PictureBox();
-            ThemeConfigToolbar = new System.Windows.Forms.ToolStrip();
-            toolStripTextBox1 = new System.Windows.Forms.ToolStripTextBox();
-            toolStripDropDownButton1 = new System.Windows.Forms.ToolStripDropDownButton();
-            LightThemeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            DarkThemeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            toolStripButton1 = new System.Windows.Forms.ToolStripButton();
-            toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             MetaDataConfigTabControl = new System.Windows.Forms.TabControl();
             tabPage1 = new System.Windows.Forms.TabPage();
             SettingsGroup1Panel = new System.Windows.Forms.Panel();
@@ -208,12 +212,18 @@
             ErrorImages = new System.Windows.Forms.ImageList(components);
             ComboIcons = new System.Windows.Forms.ImageList(components);
             ThemeSelectColorDialog = new System.Windows.Forms.ColorDialog();
-            label29 = new System.Windows.Forms.Label();
-            textBox2 = new System.Windows.Forms.TextBox();
             SettingsTablePanel.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SettingsContentPanel.SuspendLayout();
+            AppearanceTabControl.SuspendLayout();
+            tabPage6.SuspendLayout();
+            tableLayoutPanel13.SuspendLayout();
+            TableLayoutColorSettings.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)PictureBoxColorSelect).BeginInit();
+            panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox17).BeginInit();
+            ThemeConfigToolbar.SuspendLayout();
             EditorSettingsTabControl.SuspendLayout();
             tabPage7.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
@@ -241,14 +251,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox15).BeginInit();
-            AppearanceTabControl.SuspendLayout();
-            tabPage6.SuspendLayout();
-            tableLayoutPanel13.SuspendLayout();
-            TableLayoutColorSettings.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)PictureBoxColorSelect).BeginInit();
-            panel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox17).BeginInit();
-            ThemeConfigToolbar.SuspendLayout();
             MetaDataConfigTabControl.SuspendLayout();
             tabPage1.SuspendLayout();
             SettingsGroup1Panel.SuspendLayout();
@@ -391,9 +393,9 @@
             // 
             SettingsContentPanel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             SettingsTablePanel.SetColumnSpan(SettingsContentPanel, 2);
+            SettingsContentPanel.Controls.Add(AppearanceTabControl);
             SettingsContentPanel.Controls.Add(EditorSettingsTabControl);
             SettingsContentPanel.Controls.Add(AppSettingsTabControl);
-            SettingsContentPanel.Controls.Add(AppearanceTabControl);
             SettingsContentPanel.Controls.Add(MetaDataConfigTabControl);
             SettingsContentPanel.Controls.Add(ImageProcessingTabControl);
             SettingsContentPanel.Controls.Add(UpdatesTabControl);
@@ -403,6 +405,262 @@
             SettingsContentPanel.Name = "SettingsContentPanel";
             SettingsContentPanel.Size = new System.Drawing.Size(592, 492);
             SettingsContentPanel.TabIndex = 2;
+            // 
+            // AppearanceTabControl
+            // 
+            AppearanceTabControl.Controls.Add(tabPage6);
+            AppearanceTabControl.Location = new System.Drawing.Point(29, 9);
+            AppearanceTabControl.Name = "AppearanceTabControl";
+            AppearanceTabControl.SelectedIndex = 0;
+            AppearanceTabControl.Size = new System.Drawing.Size(544, 317);
+            AppearanceTabControl.TabIndex = 6;
+            AppearanceTabControl.Visible = false;
+            // 
+            // tabPage6
+            // 
+            tabPage6.Controls.Add(tableLayoutPanel13);
+            tabPage6.Location = new System.Drawing.Point(4, 29);
+            tabPage6.Name = "tabPage6";
+            tabPage6.Padding = new System.Windows.Forms.Padding(3);
+            tabPage6.Size = new System.Drawing.Size(536, 284);
+            tabPage6.TabIndex = 0;
+            tabPage6.Text = "Colors";
+            tabPage6.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanel13
+            // 
+            tableLayoutPanel13.AutoScroll = true;
+            tableLayoutPanel13.ColumnCount = 2;
+            tableLayoutPanel13.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 183F));
+            tableLayoutPanel13.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 349F));
+            tableLayoutPanel13.Controls.Add(ThemeColorsListbox, 0, 1);
+            tableLayoutPanel13.Controls.Add(TableLayoutColorSettings, 1, 1);
+            tableLayoutPanel13.Controls.Add(ThemeConfigToolbar, 0, 0);
+            tableLayoutPanel13.Dock = System.Windows.Forms.DockStyle.Fill;
+            tableLayoutPanel13.Location = new System.Drawing.Point(3, 3);
+            tableLayoutPanel13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            tableLayoutPanel13.Name = "tableLayoutPanel13";
+            tableLayoutPanel13.RowCount = 3;
+            tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 19F));
+            tableLayoutPanel13.Size = new System.Drawing.Size(530, 278);
+            tableLayoutPanel13.TabIndex = 1;
+            // 
+            // ThemeColorsListbox
+            // 
+            ThemeColorsListbox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ThemeColorsListbox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ThemeColorsListbox.FormattingEnabled = true;
+            ThemeColorsListbox.IntegralHeight = false;
+            ThemeColorsListbox.ItemHeight = 22;
+            ThemeColorsListbox.Location = new System.Drawing.Point(3, 41);
+            ThemeColorsListbox.Name = "ThemeColorsListbox";
+            ThemeColorsListbox.Size = new System.Drawing.Size(177, 215);
+            ThemeColorsListbox.TabIndex = 0;
+            ThemeColorsListbox.DrawItem += ColotList_DrawItem;
+            ThemeColorsListbox.SelectedIndexChanged += ThemeColorsListbox_SelectedIndexChanged;
+            // 
+            // TableLayoutColorSettings
+            // 
+            TableLayoutColorSettings.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TableLayoutColorSettings.ColumnCount = 3;
+            TableLayoutColorSettings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
+            TableLayoutColorSettings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            TableLayoutColorSettings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 54F));
+            TableLayoutColorSettings.Controls.Add(label22, 0, 0);
+            TableLayoutColorSettings.Controls.Add(label24, 1, 0);
+            TableLayoutColorSettings.Controls.Add(PictureBoxColorSelect, 0, 1);
+            TableLayoutColorSettings.Controls.Add(panel3, 1, 1);
+            TableLayoutColorSettings.Controls.Add(ExampleColorsFlowLayout, 0, 4);
+            TableLayoutColorSettings.Controls.Add(LabelColorDescription, 0, 3);
+            TableLayoutColorSettings.Controls.Add(pictureBox17, 2, 1);
+            TableLayoutColorSettings.Location = new System.Drawing.Point(186, 41);
+            TableLayoutColorSettings.Name = "TableLayoutColorSettings";
+            TableLayoutColorSettings.RowCount = 5;
+            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 49F));
+            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 53F));
+            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
+            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 77F));
+            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 93F));
+            TableLayoutColorSettings.Size = new System.Drawing.Size(343, 215);
+            TableLayoutColorSettings.TabIndex = 1;
+            // 
+            // label22
+            // 
+            label22.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            label22.AutoSize = true;
+            label22.Location = new System.Drawing.Point(3, 29);
+            label22.Name = "label22";
+            label22.Size = new System.Drawing.Size(45, 20);
+            label22.TabIndex = 0;
+            label22.Text = "Color";
+            // 
+            // label24
+            // 
+            label24.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            label24.AutoSize = true;
+            label24.Location = new System.Drawing.Point(83, 29);
+            label24.Name = "label24";
+            label24.Size = new System.Drawing.Size(85, 20);
+            label24.TabIndex = 1;
+            label24.Text = "Color Value";
+            // 
+            // PictureBoxColorSelect
+            // 
+            PictureBoxColorSelect.BackColor = System.Drawing.Color.Black;
+            PictureBoxColorSelect.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            PictureBoxColorSelect.Cursor = System.Windows.Forms.Cursors.Hand;
+            PictureBoxColorSelect.Dock = System.Windows.Forms.DockStyle.Fill;
+            PictureBoxColorSelect.Location = new System.Drawing.Point(25, 59);
+            PictureBoxColorSelect.Margin = new System.Windows.Forms.Padding(25, 10, 20, 10);
+            PictureBoxColorSelect.Name = "PictureBoxColorSelect";
+            PictureBoxColorSelect.Size = new System.Drawing.Size(35, 33);
+            PictureBoxColorSelect.TabIndex = 6;
+            PictureBoxColorSelect.TabStop = false;
+            PictureBoxColorSelect.Click += PictureBoxColorSelect_Click;
+            // 
+            // panel3
+            // 
+            panel3.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            panel3.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel3.Controls.Add(TextboxSelectedThemeColorValue);
+            panel3.Controls.Add(button4);
+            panel3.Location = new System.Drawing.Point(88, 59);
+            panel3.Margin = new System.Windows.Forms.Padding(8, 10, 3, 8);
+            panel3.Name = "panel3";
+            panel3.Size = new System.Drawing.Size(198, 31);
+            panel3.TabIndex = 28;
+            // 
+            // TextboxSelectedThemeColorValue
+            // 
+            TextboxSelectedThemeColorValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            TextboxSelectedThemeColorValue.Dock = System.Windows.Forms.DockStyle.Fill;
+            TextboxSelectedThemeColorValue.Font = new System.Drawing.Font("Consolas", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            SettingsValidationErrorProvider.SetIconPadding(TextboxSelectedThemeColorValue, -20);
+            TextboxSelectedThemeColorValue.Location = new System.Drawing.Point(0, 0);
+            TextboxSelectedThemeColorValue.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            TextboxSelectedThemeColorValue.Name = "TextboxSelectedThemeColorValue";
+            TextboxSelectedThemeColorValue.Size = new System.Drawing.Size(162, 22);
+            TextboxSelectedThemeColorValue.TabIndex = 22;
+            TextboxSelectedThemeColorValue.TextChanged += TextboxSelectedThemeColorValue_TextChanged;
+            // 
+            // button4
+            // 
+            button4.Dock = System.Windows.Forms.DockStyle.Right;
+            button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            button4.Image = Properties.Resources.arrow_circle2;
+            button4.Location = new System.Drawing.Point(162, 0);
+            button4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            button4.Name = "button4";
+            button4.Size = new System.Drawing.Size(34, 29);
+            button4.TabIndex = 22;
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += Button4_Click;
+            // 
+            // ExampleColorsFlowLayout
+            // 
+            ExampleColorsFlowLayout.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TableLayoutColorSettings.SetColumnSpan(ExampleColorsFlowLayout, 2);
+            ExampleColorsFlowLayout.Location = new System.Drawing.Point(20, 201);
+            ExampleColorsFlowLayout.Margin = new System.Windows.Forms.Padding(20, 8, 3, 8);
+            ExampleColorsFlowLayout.Name = "ExampleColorsFlowLayout";
+            ExampleColorsFlowLayout.Size = new System.Drawing.Size(266, 77);
+            ExampleColorsFlowLayout.TabIndex = 30;
+            // 
+            // LabelColorDescription
+            // 
+            LabelColorDescription.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            LabelColorDescription.AutoSize = true;
+            TableLayoutColorSettings.SetColumnSpan(LabelColorDescription, 2);
+            LabelColorDescription.Location = new System.Drawing.Point(8, 124);
+            LabelColorDescription.Margin = new System.Windows.Forms.Padding(8);
+            LabelColorDescription.Name = "LabelColorDescription";
+            LabelColorDescription.Size = new System.Drawing.Size(273, 61);
+            LabelColorDescription.TabIndex = 29;
+            LabelColorDescription.Text = "No Description available";
+            // 
+            // pictureBox17
+            // 
+            pictureBox17.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox17.Image = Properties.Resources.information;
+            pictureBox17.InitialImage = Properties.Resources.information;
+            pictureBox17.Location = new System.Drawing.Point(297, 49);
+            pictureBox17.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox17.Name = "pictureBox17";
+            pictureBox17.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox17.Size = new System.Drawing.Size(38, 52);
+            pictureBox17.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            pictureBox17.TabIndex = 31;
+            pictureBox17.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox17, "Change the appearance of certain elements.");
+            // 
+            // ThemeConfigToolbar
+            // 
+            ThemeConfigToolbar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            tableLayoutPanel13.SetColumnSpan(ThemeConfigToolbar, 2);
+            ThemeConfigToolbar.Dock = System.Windows.Forms.DockStyle.None;
+            ThemeConfigToolbar.Enabled = false;
+            ThemeConfigToolbar.ImageScalingSize = new System.Drawing.Size(20, 20);
+            ThemeConfigToolbar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripTextBox1, toolStripDropDownButton1, toolStripSeparator1, toolStripButton1, toolStripButton2 });
+            ThemeConfigToolbar.Location = new System.Drawing.Point(0, 11);
+            ThemeConfigToolbar.Name = "ThemeConfigToolbar";
+            ThemeConfigToolbar.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
+            ThemeConfigToolbar.Size = new System.Drawing.Size(550, 27);
+            ThemeConfigToolbar.TabIndex = 2;
+            ThemeConfigToolbar.Text = "toolStrip1";
+            ThemeConfigToolbar.Visible = false;
+            // 
+            // toolStripTextBox1
+            // 
+            toolStripTextBox1.Name = "toolStripTextBox1";
+            toolStripTextBox1.Size = new System.Drawing.Size(100, 27);
+            // 
+            // toolStripDropDownButton1
+            // 
+            toolStripDropDownButton1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { LightThemeToolStripMenuItem, DarkThemeToolStripMenuItem });
+            toolStripDropDownButton1.Image = (System.Drawing.Image)resources.GetObject("toolStripDropDownButton1.Image");
+            toolStripDropDownButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
+            toolStripDropDownButton1.Name = "toolStripDropDownButton1";
+            toolStripDropDownButton1.Size = new System.Drawing.Size(88, 24);
+            toolStripDropDownButton1.Text = "Theme";
+            // 
+            // LightThemeToolStripMenuItem
+            // 
+            LightThemeToolStripMenuItem.Name = "LightThemeToolStripMenuItem";
+            LightThemeToolStripMenuItem.Size = new System.Drawing.Size(174, 26);
+            LightThemeToolStripMenuItem.Text = "Light Theme";
+            // 
+            // DarkThemeToolStripMenuItem
+            // 
+            DarkThemeToolStripMenuItem.Enabled = false;
+            DarkThemeToolStripMenuItem.Name = "DarkThemeToolStripMenuItem";
+            DarkThemeToolStripMenuItem.Size = new System.Drawing.Size(174, 26);
+            DarkThemeToolStripMenuItem.Text = "Dark Theme";
+            // 
+            // toolStripSeparator1
+            // 
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new System.Drawing.Size(6, 27);
+            // 
+            // toolStripButton1
+            // 
+            toolStripButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            toolStripButton1.Image = (System.Drawing.Image)resources.GetObject("toolStripButton1.Image");
+            toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
+            toolStripButton1.Name = "toolStripButton1";
+            toolStripButton1.Size = new System.Drawing.Size(29, 24);
+            toolStripButton1.Text = "toolStripButton1";
+            // 
+            // toolStripButton2
+            // 
+            toolStripButton2.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            toolStripButton2.Image = (System.Drawing.Image)resources.GetObject("toolStripButton2.Image");
+            toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
+            toolStripButton2.Name = "toolStripButton2";
+            toolStripButton2.Size = new System.Drawing.Size(29, 24);
+            toolStripButton2.Text = "toolStripButton2";
             // 
             // EditorSettingsTabControl
             // 
@@ -433,7 +691,7 @@
             tableLayoutPanel5.ColumnCount = 3;
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 37.19212F));
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 62.80788F));
-            tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 28F));
+            tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 44F));
             tableLayoutPanel5.Controls.Add(label26, 0, 0);
             tableLayoutPanel5.Controls.Add(comboBox1, 1, 0);
             tableLayoutPanel5.Controls.Add(textBox1, 1, 1);
@@ -442,6 +700,8 @@
             tableLayoutPanel5.Controls.Add(flowLayoutPanel1, 1, 2);
             tableLayoutPanel5.Controls.Add(label29, 0, 3);
             tableLayoutPanel5.Controls.Add(textBox2, 1, 3);
+            tableLayoutPanel5.Controls.Add(label30, 0, 4);
+            tableLayoutPanel5.Controls.Add(comboBox2, 1, 4);
             tableLayoutPanel5.Location = new System.Drawing.Point(2, 2);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 7;
@@ -469,21 +729,24 @@
             // comboBox1
             // 
             comboBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox1.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            comboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
             comboBox1.Items.AddRange(new object[] { "romajidesu.com" });
-            comboBox1.Location = new System.Drawing.Point(139, 20);
+            comboBox1.Location = new System.Drawing.Point(133, 20);
             comboBox1.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new System.Drawing.Size(193, 28);
+            comboBox1.Size = new System.Drawing.Size(183, 28);
             comboBox1.TabIndex = 23;
+            comboBox1.DrawItem += ComboBox_DrawItem;
             // 
             // textBox1
             // 
             textBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            textBox1.Location = new System.Drawing.Point(139, 79);
+            textBox1.Location = new System.Drawing.Point(133, 79);
             textBox1.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             textBox1.Name = "textBox1";
-            textBox1.Size = new System.Drawing.Size(193, 27);
+            textBox1.Size = new System.Drawing.Size(183, 27);
             textBox1.TabIndex = 24;
             textBox1.Text = "https://www.romajidesu.com/translator/";
             // 
@@ -513,9 +776,9 @@
             // 
             flowLayoutPanel1.Controls.Add(radioButton1);
             flowLayoutPanel1.Controls.Add(radioButton2);
-            flowLayoutPanel1.Location = new System.Drawing.Point(133, 121);
+            flowLayoutPanel1.Location = new System.Drawing.Point(127, 121);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new System.Drawing.Size(214, 53);
+            flowLayoutPanel1.Size = new System.Drawing.Size(204, 53);
             flowLayoutPanel1.TabIndex = 27;
             // 
             // radioButton1
@@ -541,6 +804,52 @@
             radioButton2.TabStop = true;
             radioButton2.Text = "POST";
             radioButton2.UseVisualStyleBackColor = true;
+            // 
+            // label29
+            // 
+            label29.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            label29.AutoSize = true;
+            label29.Location = new System.Drawing.Point(9, 186);
+            label29.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            label29.Name = "label29";
+            label29.Size = new System.Drawing.Size(76, 40);
+            label29.TabIndex = 28;
+            label29.Text = "Query Parameter";
+            // 
+            // textBox2
+            // 
+            textBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            textBox2.Location = new System.Drawing.Point(133, 197);
+            textBox2.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            textBox2.Name = "textBox2";
+            textBox2.Size = new System.Drawing.Size(183, 27);
+            textBox2.TabIndex = 29;
+            textBox2.Text = "text";
+            // 
+            // label30
+            // 
+            label30.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            label30.AutoSize = true;
+            label30.Location = new System.Drawing.Point(9, 255);
+            label30.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            label30.Name = "label30";
+            label30.Size = new System.Drawing.Size(98, 20);
+            label30.TabIndex = 30;
+            label30.Text = "Content-Type";
+            // 
+            // comboBox2
+            // 
+            comboBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            comboBox2.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            comboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "application/text", "application/json", "application/html" });
+            comboBox2.Location = new System.Drawing.Point(133, 256);
+            comboBox2.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new System.Drawing.Size(183, 28);
+            comboBox2.TabIndex = 31;
+            comboBox2.DrawItem += ComboBox_DrawItem;
             // 
             // AppSettingsTabControl
             // 
@@ -927,24 +1236,24 @@
             CustomFieldsDataGrid.AllowUserToAddRows = false;
             CustomFieldsDataGrid.AllowUserToDeleteRows = false;
             CustomFieldsDataGrid.AllowUserToResizeRows = false;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gold;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            CustomFieldsDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            CustomFieldsDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             CustomFieldsDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             CustomFieldTypesTablePanel.SetColumnSpan(CustomFieldsDataGrid, 4);
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.Gold;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            CustomFieldsDataGrid.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            CustomFieldsDataGrid.DefaultCellStyle = dataGridViewCellStyle2;
             CustomFieldsDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             CustomFieldsDataGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             CustomFieldsDataGrid.Location = new System.Drawing.Point(3, 79);
@@ -1340,262 +1649,6 @@
             CheckboxDetectDoublePages.TabIndex = 21;
             CheckboxDetectDoublePages.Text = "Detect automatically";
             CheckboxDetectDoublePages.UseVisualStyleBackColor = true;
-            // 
-            // AppearanceTabControl
-            // 
-            AppearanceTabControl.Controls.Add(tabPage6);
-            AppearanceTabControl.Location = new System.Drawing.Point(386, 8);
-            AppearanceTabControl.Name = "AppearanceTabControl";
-            AppearanceTabControl.SelectedIndex = 0;
-            AppearanceTabControl.Size = new System.Drawing.Size(180, 170);
-            AppearanceTabControl.TabIndex = 6;
-            AppearanceTabControl.Visible = false;
-            // 
-            // tabPage6
-            // 
-            tabPage6.Controls.Add(tableLayoutPanel13);
-            tabPage6.Location = new System.Drawing.Point(4, 29);
-            tabPage6.Name = "tabPage6";
-            tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            tabPage6.Size = new System.Drawing.Size(172, 137);
-            tabPage6.TabIndex = 0;
-            tabPage6.Text = "Colors";
-            tabPage6.UseVisualStyleBackColor = true;
-            // 
-            // tableLayoutPanel13
-            // 
-            tableLayoutPanel13.AutoScroll = true;
-            tableLayoutPanel13.ColumnCount = 2;
-            tableLayoutPanel13.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 183F));
-            tableLayoutPanel13.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 349F));
-            tableLayoutPanel13.Controls.Add(ThemeColorsListbox, 0, 1);
-            tableLayoutPanel13.Controls.Add(TableLayoutColorSettings, 1, 1);
-            tableLayoutPanel13.Controls.Add(ThemeConfigToolbar, 0, 0);
-            tableLayoutPanel13.Dock = System.Windows.Forms.DockStyle.Fill;
-            tableLayoutPanel13.Location = new System.Drawing.Point(3, 3);
-            tableLayoutPanel13.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            tableLayoutPanel13.Name = "tableLayoutPanel13";
-            tableLayoutPanel13.RowCount = 3;
-            tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 19F));
-            tableLayoutPanel13.Size = new System.Drawing.Size(166, 131);
-            tableLayoutPanel13.TabIndex = 1;
-            // 
-            // ThemeColorsListbox
-            // 
-            ThemeColorsListbox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            ThemeColorsListbox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            ThemeColorsListbox.FormattingEnabled = true;
-            ThemeColorsListbox.IntegralHeight = false;
-            ThemeColorsListbox.ItemHeight = 22;
-            ThemeColorsListbox.Location = new System.Drawing.Point(3, 41);
-            ThemeColorsListbox.Name = "ThemeColorsListbox";
-            ThemeColorsListbox.Size = new System.Drawing.Size(177, 68);
-            ThemeColorsListbox.TabIndex = 0;
-            ThemeColorsListbox.DrawItem += ColotList_DrawItem;
-            ThemeColorsListbox.SelectedIndexChanged += ThemeColorsListbox_SelectedIndexChanged;
-            // 
-            // TableLayoutColorSettings
-            // 
-            TableLayoutColorSettings.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TableLayoutColorSettings.ColumnCount = 3;
-            TableLayoutColorSettings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 80F));
-            TableLayoutColorSettings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            TableLayoutColorSettings.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 54F));
-            TableLayoutColorSettings.Controls.Add(label22, 0, 0);
-            TableLayoutColorSettings.Controls.Add(label24, 1, 0);
-            TableLayoutColorSettings.Controls.Add(PictureBoxColorSelect, 0, 1);
-            TableLayoutColorSettings.Controls.Add(panel3, 1, 1);
-            TableLayoutColorSettings.Controls.Add(ExampleColorsFlowLayout, 0, 4);
-            TableLayoutColorSettings.Controls.Add(LabelColorDescription, 0, 3);
-            TableLayoutColorSettings.Controls.Add(pictureBox17, 2, 1);
-            TableLayoutColorSettings.Location = new System.Drawing.Point(186, 41);
-            TableLayoutColorSettings.Name = "TableLayoutColorSettings";
-            TableLayoutColorSettings.RowCount = 5;
-            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 49F));
-            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 53F));
-            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
-            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 77F));
-            TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 93F));
-            TableLayoutColorSettings.Size = new System.Drawing.Size(343, 68);
-            TableLayoutColorSettings.TabIndex = 1;
-            // 
-            // label22
-            // 
-            label22.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            label22.AutoSize = true;
-            label22.Location = new System.Drawing.Point(3, 29);
-            label22.Name = "label22";
-            label22.Size = new System.Drawing.Size(45, 20);
-            label22.TabIndex = 0;
-            label22.Text = "Color";
-            // 
-            // label24
-            // 
-            label24.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            label24.AutoSize = true;
-            label24.Location = new System.Drawing.Point(83, 29);
-            label24.Name = "label24";
-            label24.Size = new System.Drawing.Size(85, 20);
-            label24.TabIndex = 1;
-            label24.Text = "Color Value";
-            // 
-            // PictureBoxColorSelect
-            // 
-            PictureBoxColorSelect.BackColor = System.Drawing.Color.Black;
-            PictureBoxColorSelect.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            PictureBoxColorSelect.Cursor = System.Windows.Forms.Cursors.Hand;
-            PictureBoxColorSelect.Dock = System.Windows.Forms.DockStyle.Fill;
-            PictureBoxColorSelect.Location = new System.Drawing.Point(25, 59);
-            PictureBoxColorSelect.Margin = new System.Windows.Forms.Padding(25, 10, 20, 10);
-            PictureBoxColorSelect.Name = "PictureBoxColorSelect";
-            PictureBoxColorSelect.Size = new System.Drawing.Size(35, 33);
-            PictureBoxColorSelect.TabIndex = 6;
-            PictureBoxColorSelect.TabStop = false;
-            PictureBoxColorSelect.Click += PictureBoxColorSelect_Click;
-            // 
-            // panel3
-            // 
-            panel3.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            panel3.BackColor = System.Drawing.SystemColors.ControlLightLight;
-            panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            panel3.Controls.Add(TextboxSelectedThemeColorValue);
-            panel3.Controls.Add(button4);
-            panel3.Location = new System.Drawing.Point(88, 59);
-            panel3.Margin = new System.Windows.Forms.Padding(8, 10, 3, 8);
-            panel3.Name = "panel3";
-            panel3.Size = new System.Drawing.Size(198, 31);
-            panel3.TabIndex = 28;
-            // 
-            // TextboxSelectedThemeColorValue
-            // 
-            TextboxSelectedThemeColorValue.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            TextboxSelectedThemeColorValue.Dock = System.Windows.Forms.DockStyle.Fill;
-            TextboxSelectedThemeColorValue.Font = new System.Drawing.Font("Consolas", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            SettingsValidationErrorProvider.SetIconPadding(TextboxSelectedThemeColorValue, -20);
-            TextboxSelectedThemeColorValue.Location = new System.Drawing.Point(0, 0);
-            TextboxSelectedThemeColorValue.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            TextboxSelectedThemeColorValue.Name = "TextboxSelectedThemeColorValue";
-            TextboxSelectedThemeColorValue.Size = new System.Drawing.Size(162, 22);
-            TextboxSelectedThemeColorValue.TabIndex = 22;
-            TextboxSelectedThemeColorValue.TextChanged += TextboxSelectedThemeColorValue_TextChanged;
-            // 
-            // button4
-            // 
-            button4.Dock = System.Windows.Forms.DockStyle.Right;
-            button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            button4.Image = Properties.Resources.arrow_circle2;
-            button4.Location = new System.Drawing.Point(162, 0);
-            button4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            button4.Name = "button4";
-            button4.Size = new System.Drawing.Size(34, 29);
-            button4.TabIndex = 22;
-            button4.UseVisualStyleBackColor = true;
-            button4.Click += Button4_Click;
-            // 
-            // ExampleColorsFlowLayout
-            // 
-            ExampleColorsFlowLayout.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TableLayoutColorSettings.SetColumnSpan(ExampleColorsFlowLayout, 2);
-            ExampleColorsFlowLayout.Location = new System.Drawing.Point(20, 201);
-            ExampleColorsFlowLayout.Margin = new System.Windows.Forms.Padding(20, 8, 3, 8);
-            ExampleColorsFlowLayout.Name = "ExampleColorsFlowLayout";
-            ExampleColorsFlowLayout.Size = new System.Drawing.Size(266, 77);
-            ExampleColorsFlowLayout.TabIndex = 30;
-            // 
-            // LabelColorDescription
-            // 
-            LabelColorDescription.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            LabelColorDescription.AutoSize = true;
-            TableLayoutColorSettings.SetColumnSpan(LabelColorDescription, 2);
-            LabelColorDescription.Location = new System.Drawing.Point(8, 124);
-            LabelColorDescription.Margin = new System.Windows.Forms.Padding(8);
-            LabelColorDescription.Name = "LabelColorDescription";
-            LabelColorDescription.Size = new System.Drawing.Size(273, 61);
-            LabelColorDescription.TabIndex = 29;
-            LabelColorDescription.Text = "No Description available";
-            // 
-            // pictureBox17
-            // 
-            pictureBox17.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
-            pictureBox17.Image = Properties.Resources.information;
-            pictureBox17.InitialImage = Properties.Resources.information;
-            pictureBox17.Location = new System.Drawing.Point(297, 49);
-            pictureBox17.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
-            pictureBox17.Name = "pictureBox17";
-            pictureBox17.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
-            pictureBox17.Size = new System.Drawing.Size(38, 52);
-            pictureBox17.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            pictureBox17.TabIndex = 31;
-            pictureBox17.TabStop = false;
-            SettingsTooltip.SetToolTip(pictureBox17, "Change the appearance of certain elements.");
-            // 
-            // ThemeConfigToolbar
-            // 
-            ThemeConfigToolbar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            tableLayoutPanel13.SetColumnSpan(ThemeConfigToolbar, 2);
-            ThemeConfigToolbar.Dock = System.Windows.Forms.DockStyle.None;
-            ThemeConfigToolbar.Enabled = false;
-            ThemeConfigToolbar.ImageScalingSize = new System.Drawing.Size(20, 20);
-            ThemeConfigToolbar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripTextBox1, toolStripDropDownButton1, toolStripSeparator1, toolStripButton1, toolStripButton2 });
-            ThemeConfigToolbar.Location = new System.Drawing.Point(0, 11);
-            ThemeConfigToolbar.Name = "ThemeConfigToolbar";
-            ThemeConfigToolbar.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            ThemeConfigToolbar.Size = new System.Drawing.Size(550, 27);
-            ThemeConfigToolbar.TabIndex = 2;
-            ThemeConfigToolbar.Text = "toolStrip1";
-            ThemeConfigToolbar.Visible = false;
-            // 
-            // toolStripTextBox1
-            // 
-            toolStripTextBox1.Name = "toolStripTextBox1";
-            toolStripTextBox1.Size = new System.Drawing.Size(100, 27);
-            // 
-            // toolStripDropDownButton1
-            // 
-            toolStripDropDownButton1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { LightThemeToolStripMenuItem, DarkThemeToolStripMenuItem });
-            toolStripDropDownButton1.Image = (System.Drawing.Image)resources.GetObject("toolStripDropDownButton1.Image");
-            toolStripDropDownButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
-            toolStripDropDownButton1.Name = "toolStripDropDownButton1";
-            toolStripDropDownButton1.Size = new System.Drawing.Size(88, 24);
-            toolStripDropDownButton1.Text = "Theme";
-            // 
-            // LightThemeToolStripMenuItem
-            // 
-            LightThemeToolStripMenuItem.Name = "LightThemeToolStripMenuItem";
-            LightThemeToolStripMenuItem.Size = new System.Drawing.Size(174, 26);
-            LightThemeToolStripMenuItem.Text = "Light Theme";
-            // 
-            // DarkThemeToolStripMenuItem
-            // 
-            DarkThemeToolStripMenuItem.Enabled = false;
-            DarkThemeToolStripMenuItem.Name = "DarkThemeToolStripMenuItem";
-            DarkThemeToolStripMenuItem.Size = new System.Drawing.Size(174, 26);
-            DarkThemeToolStripMenuItem.Text = "Dark Theme";
-            // 
-            // toolStripSeparator1
-            // 
-            toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new System.Drawing.Size(6, 27);
-            // 
-            // toolStripButton1
-            // 
-            toolStripButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            toolStripButton1.Image = (System.Drawing.Image)resources.GetObject("toolStripButton1.Image");
-            toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
-            toolStripButton1.Name = "toolStripButton1";
-            toolStripButton1.Size = new System.Drawing.Size(29, 24);
-            toolStripButton1.Text = "toolStripButton1";
-            // 
-            // toolStripButton2
-            // 
-            toolStripButton2.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            toolStripButton2.Image = (System.Drawing.Image)resources.GetObject("toolStripButton2.Image");
-            toolStripButton2.ImageTransparentColor = System.Drawing.Color.Magenta;
-            toolStripButton2.Name = "toolStripButton2";
-            toolStripButton2.Size = new System.Drawing.Size(29, 24);
-            toolStripButton2.Text = "toolStripButton2";
             // 
             // MetaDataConfigTabControl
             // 
@@ -2614,26 +2667,6 @@
             ComboIcons.TransparentColor = System.Drawing.Color.Transparent;
             ComboIcons.Images.SetKeyName(0, "photo");
             // 
-            // label29
-            // 
-            label29.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            label29.AutoSize = true;
-            label29.Location = new System.Drawing.Point(9, 186);
-            label29.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
-            label29.Name = "label29";
-            label29.Size = new System.Drawing.Size(76, 40);
-            label29.TabIndex = 28;
-            label29.Text = "Query Parameter";
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new System.Drawing.Point(139, 197);
-            textBox2.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new System.Drawing.Size(125, 27);
-            textBox2.TabIndex = 29;
-            textBox2.Text = "text";
-            // 
             // SettingsDialog
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -2654,6 +2687,18 @@
             HeaderPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             SettingsContentPanel.ResumeLayout(false);
+            AppearanceTabControl.ResumeLayout(false);
+            tabPage6.ResumeLayout(false);
+            tableLayoutPanel13.ResumeLayout(false);
+            tableLayoutPanel13.PerformLayout();
+            TableLayoutColorSettings.ResumeLayout(false);
+            TableLayoutColorSettings.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)PictureBoxColorSelect).EndInit();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox17).EndInit();
+            ThemeConfigToolbar.ResumeLayout(false);
+            ThemeConfigToolbar.PerformLayout();
             EditorSettingsTabControl.ResumeLayout(false);
             tabPage7.ResumeLayout(false);
             tableLayoutPanel5.ResumeLayout(false);
@@ -2690,18 +2735,6 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox15).EndInit();
-            AppearanceTabControl.ResumeLayout(false);
-            tabPage6.ResumeLayout(false);
-            tableLayoutPanel13.ResumeLayout(false);
-            tableLayoutPanel13.PerformLayout();
-            TableLayoutColorSettings.ResumeLayout(false);
-            TableLayoutColorSettings.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)PictureBoxColorSelect).EndInit();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox17).EndInit();
-            ThemeConfigToolbar.ResumeLayout(false);
-            ThemeConfigToolbar.PerformLayout();
             MetaDataConfigTabControl.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             SettingsGroup1Panel.ResumeLayout(false);
@@ -2930,5 +2963,7 @@
         private System.Windows.Forms.RadioButton radioButton2;
         private System.Windows.Forms.Label label29;
         private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Label label30;
+        private System.Windows.Forms.ComboBox comboBox2;
     }
 }

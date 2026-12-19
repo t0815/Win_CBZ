@@ -547,7 +547,7 @@ namespace Win_CBZ
                 b.ForeColor = ButtonTextColor;
                 b.FlatAppearance.MouseOverBackColor = ButtonHoverColor;
                 b.FlatAppearance.BorderColor = ButtonBorderColor;
-                //b.FlatAppearance.MouseDownBackColor = ButtonHoverColor;
+                b.FlatAppearance.MouseDownBackColor = ButtonPressedColor;
 
                 //b.FlatAppearance.MouseOverBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.8f);
                 //b.FlatAppearance.MouseDownBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.6f);
@@ -610,7 +610,7 @@ namespace Win_CBZ
                 b.ForeColor = ButtonTextColor;
                 b.FlatAppearance.MouseOverBackColor = ButtonHoverColor;
                 b.FlatAppearance.BorderColor = ButtonBorderColor;
-                //b.FlatAppearance.MouseDownBackColor = ButtonHoverColor;
+                b.FlatAppearance.MouseDownBackColor = ButtonPressedColor;
                 //b.FlatAppearance.MouseOverBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.8f);
                 //b.FlatAppearance.MouseDownBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.6f);
             });

@@ -198,9 +198,8 @@ namespace Win_CBZ.Forms
                 Description = "Hover color buttons.",
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.ButtonHighlight),
                 Category = "Main",
-                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_DARK_GRAY_BUTTON_FACE, Colors.COLOR_GOLD }
-            },
-            /*
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_WHITE, Colors.COLOR_GOLD }
+            },        
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_PRESSED,
@@ -209,9 +208,8 @@ namespace Win_CBZ.Forms
                 Description = "Background color used for pressed state of buttons.",
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
                 Category = "Main",
-                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_DARK_GRAY_WINDOW_BG }
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_SKY_BLUE, Colors.COLOR_GOLD, Colors.COLOR_TANGERINE }
             },
-            */
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_BORDER,
