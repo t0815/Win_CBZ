@@ -302,7 +302,7 @@ namespace Win_CBZ.Components.GradientSlider
 
         protected virtual void OnMaximumChanged(EventArgs e)
         {
-            MinimumChanged?.Invoke(this, e);
+            MaximumChanged?.Invoke(this, e);
         }
 
         protected virtual void OnStartColorChanged(EventArgs e)

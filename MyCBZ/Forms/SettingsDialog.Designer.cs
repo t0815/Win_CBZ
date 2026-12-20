@@ -409,10 +409,10 @@
             // AppearanceTabControl
             // 
             AppearanceTabControl.Controls.Add(tabPage6);
-            AppearanceTabControl.Location = new System.Drawing.Point(29, 9);
+            AppearanceTabControl.Location = new System.Drawing.Point(389, 9);
             AppearanceTabControl.Name = "AppearanceTabControl";
             AppearanceTabControl.SelectedIndex = 0;
-            AppearanceTabControl.Size = new System.Drawing.Size(544, 317);
+            AppearanceTabControl.Size = new System.Drawing.Size(170, 169);
             AppearanceTabControl.TabIndex = 6;
             AppearanceTabControl.Visible = false;
             // 
@@ -422,7 +422,7 @@
             tabPage6.Location = new System.Drawing.Point(4, 29);
             tabPage6.Name = "tabPage6";
             tabPage6.Padding = new System.Windows.Forms.Padding(3);
-            tabPage6.Size = new System.Drawing.Size(536, 284);
+            tabPage6.Size = new System.Drawing.Size(162, 136);
             tabPage6.TabIndex = 0;
             tabPage6.Text = "Colors";
             tabPage6.UseVisualStyleBackColor = true;
@@ -444,7 +444,7 @@
             tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
             tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             tableLayoutPanel13.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 19F));
-            tableLayoutPanel13.Size = new System.Drawing.Size(530, 278);
+            tableLayoutPanel13.Size = new System.Drawing.Size(156, 130);
             tableLayoutPanel13.TabIndex = 1;
             // 
             // ThemeColorsListbox

@@ -158,7 +158,17 @@ namespace Win_CBZ.Forms
                     Colors.COLOR_BANANA_YELLOW
                 }
             },
-            /*,
+            /*
+            new ThemeColorMapping()
+            {
+                ColorName = Theme.COLOR_NAME_WINDOW_BACKGROUND,
+                Label = "Window Background Color",
+                ColorValue = HTMLColor.ToHexColor(SystemColors.Control),
+                Description = "Background color for the main window.",
+                DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
+                Category = "Main",
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_WHITE }
+            },
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_TEXT,
@@ -220,7 +230,6 @@ namespace Win_CBZ.Forms
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlDarkDark), HTMLColor.ToHexColor(SystemColors.ControlDark), Colors.COLOR_DARK_GRAY_BUTTON_FACE_ACTIVE, Colors.COLOR_PLUM }
             },
-            
             /*
             new ThemeColorMapping()
             {
@@ -252,7 +261,7 @@ namespace Win_CBZ.Forms
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Window), Colors.COLOR_DARK_GRAY_ACTIVE_TAB }
             },
-            */
+           */
         };
 
         public SettingsDialog()
@@ -358,12 +367,15 @@ namespace Win_CBZ.Forms
             MinSplitPercentageMatch = Win_CBZSettings.Default.SplitMinPercentageMatch;
 
             /*
-            ListBackgroundColor = Win_CBZSettings.Default.ListBackgroundColor;
-            TextColor = Win_CBZSettings.Default.TextColor;
+             
             WindowBackgroundColor = Win_CBZSettings.Default.WindowBackgroundColor;
             InputFieldColor = Win_CBZSettings.Default.InputFieldColor;
-            TabBackgroundColor = Win_CBZSettings.Default.TabBackgroundColor;
-            */
+             */
+
+
+            //ListBackgroundColor = Win_CBZSettings.Default.ListBackgroundColor;           
+            //TabBackgroundColor = Win_CBZSettings.Default.TabBackgroundColor;
+            //TextColor = Win_CBZSettings.Default.TextColor;
 
             //CustomFieldTypesCollection = Win_CBZSettings.Default.CustomMetadataFields.OfType<String>().ToArray();
 
@@ -405,28 +417,28 @@ namespace Win_CBZ.Forms
                     case Theme.COLOR_NAME_BUTTON_PRESSED:
                         mapping.ColorValue = Win_CBZSettings.Default.ButtonPressedColor;
                         break;
+                    /*    
+                    case Theme.COLOR_NAME_LIST_BACKGROUND:
+                        mapping.ColorValue = Win_CBZSettings.Default.ListBackgroundColor;
+                        break;
 
-                        /*
-                        case Theme.COLOR_NAME_LIST_BACKGROUND:
-                            mapping.ColorValue = Win_CBZSettings.Default.ListBackgroundColor;
-                            break;
+                    case Theme.COLOR_NAME_TAB_BACKGROUND:
+                        mapping.ColorValue = Win_CBZSettings.Default.TabBackgroundColor;
+                        break;
 
-                        case Theme.COLOR_NAME_TEXT:
-                            mapping.ColorValue = Win_CBZSettings.Default.TextColor;
-                            break;
+                    case Theme.COLOR_NAME_TEXT:
+                        mapping.ColorValue = Win_CBZSettings.Default.TextColor;
+                        break;
+                      
+                    case Theme.COLOR_NAME_WINDOW_BACKGROUND:
+                        mapping.ColorValue = Win_CBZSettings.Default.WindowBackgroundColor;
+                        break;
 
-                        case Theme.COLOR_NAME_WINDOW_BACKGROUND:
-                            mapping.ColorValue = Win_CBZSettings.Default.WindowBackgroundColor;
-                            break;
+                    case Theme.COLOR_NAME_INPUT_FIELD:
+                        mapping.ColorValue = Win_CBZSettings.Default.InputFieldColor;
+                        break;
+                    */
 
-                        case Theme.COLOR_NAME_INPUT_FIELD:
-                            mapping.ColorValue = Win_CBZSettings.Default.InputFieldColor;
-                            break;
-
-                        case Theme.COLOR_NAME_TAB_BACKGROUND:
-                            mapping.ColorValue = Win_CBZSettings.Default.TabBackgroundColor;
-                            break;
-                        */
                 }
 
             }
@@ -1046,6 +1058,8 @@ namespace Win_CBZ.Forms
                             case Theme.COLOR_NAME_TAB_BACKGROUND:
                                 TabBackgroundColor = mapping.ColorValue;
                                 break;
+
+                             
                         }
 
                     }
@@ -2348,7 +2362,7 @@ namespace Win_CBZ.Forms
             }
             else
             {
-                e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(255, 255, 255)), e.Bounds);
+                e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().InputFieldColor), e.Bounds);
             }
 
             String icon = ((ComboBox)sender).Tag as String;

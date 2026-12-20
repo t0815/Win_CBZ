@@ -299,10 +299,15 @@ namespace Win_CBZ
             //ForeColor = Theme.GetInstance().TextColor;
 
             PagesList.SelectionColor = Theme.GetInstance().AccentColor;
+            //PagesList.BackColor = Theme.GetInstance().ListBackgroundColor;
             ImageTaskListView.SelectionColor = Theme.GetInstance().AccentColor;
+            //ImageTaskListView.BackColor = Theme.GetInstance().ListBackgroundColor;
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
             //MetaDataGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
-            
+
+            //PageThumbsListBox.SelectionColor = Theme.GetInstance().AccentColor;
+            //PageThumbsListBox.BackColor = Theme.GetInstance().ListBackgroundColor;
+
             ButtonFilter.ForeColor = Theme.GetInstance().ButtonTextColor;
             ButtonFilter.BackColor = ApplyUserKeyFilter ? Theme.GetInstance().AccentColor : Theme.GetInstance().ButtonColor;
             ButtonFilter.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
@@ -349,6 +354,8 @@ namespace Win_CBZ
             btnGetExcludesFromSelectedPages.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             btnGetExcludesFromSelectedPages.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
             btnGetExcludesFromSelectedPages.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
+
+            //Theme.GetInstance().ApplyThemeTab(TabControlPageSettings);
 
             if (MetaDataGrid.Columns.Count > 0)
             {
@@ -859,8 +866,8 @@ namespace Win_CBZ
                         }
 
                         item.Tag = e.Page;
-                        item.BackColor = Color.White;
-                        item.ForeColor = Color.Black;
+                        item.BackColor = Theme.GetInstance().ListBackgroundColor;
+                        item.ForeColor = Theme.GetInstance().TextColor;
 
                         if (e.Page != null)
                         {
@@ -5832,6 +5839,7 @@ namespace Win_CBZ
                 //Win_CBZSettings.Default.WindowBackgroundColor = settingsDialog.WindowBackgroundColor;
                 //Win_CBZSettings.Default.InputFieldColor = settingsDialog.InputFieldColor;
                 //Win_CBZSettings.Default.TabBackgroundColor = settingsDialog.TabBackgroundColor;
+                //Win_CBZSettings.Default.ListBackgroundColor = settingsDialog.ListBackgroundColor;
 
 
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, settingsDialog.AccentColor);
@@ -5840,7 +5848,6 @@ namespace Win_CBZ
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_BORDER, settingsDialog.ButtonBorderColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_TEXT, settingsDialog.ButtonTextColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_PRESSED, settingsDialog.ButtonPressedColor);
-
                 //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_LIST_BACKGROUND, settingsDialog.ListBackgroundColor);
                 //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TEXT, settingsDialog.TextColor);
                 //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_WINDOW_BACKGROUND, settingsDialog.WindowBackgroundColor);
@@ -8431,7 +8438,7 @@ namespace Win_CBZ
             }
             else
             {
-                e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(255, 255, 255)), e.Bounds);
+                e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().InputFieldColor), e.Bounds);
             }
 
             String icon = ((ComboBox)sender).Tag as String;
@@ -8440,11 +8447,11 @@ namespace Win_CBZ
             {
                 Image img = ComboIcons.Images[icon];
                 e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Theme.GetInstance().InputFieldTextColor), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
             }
             else
             {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Theme.GetInstance().InputFieldTextColor), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
             }
         }
 

@@ -511,6 +511,11 @@ namespace Win_CBZ
             //form.ForeColor = TextColor;
             //form.Invalidate();
 
+            form.Controls.OfType<Control>().Each(c =>
+            {
+                ApplyTheme(c.Controls);
+            });
+
             return this;
         }
 
@@ -528,10 +533,10 @@ namespace Win_CBZ
             //tabControl.ForeColor = TextColor;
             foreach (TabPage tab in tabControl.TabPages)
             {
-                //tab.BackColor = Color.Transparent;
+                //tab.BackColor = TabContainerColor;
                 //tab.ForeColor = TextColor;
 
-                ApplyThemeContainer(tab.Container);
+                ApplyTheme(tab.Controls);
             }
 
             return this;
@@ -540,6 +545,20 @@ namespace Win_CBZ
         public Theme ApplyTheme(ControlCollection container)
         {
             //Theme theme = Theme.GetInstance();
+
+            container.OfType<Panel>().Each<Panel>(p =>
+            {
+                //p.BackColor = BackgroundColorApp;
+                //p.ForeColor = TextColor;
+                ApplyTheme(p.Controls);
+            });
+
+            container.OfType<TableLayoutPanel>().Each<TableLayoutPanel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                //tl.ForeColor = TextColor;
+                ApplyTheme(tl.Controls);
+            });
 
             container.OfType<Button>().Each(b =>
             {
@@ -594,6 +613,24 @@ namespace Win_CBZ
                 //lv.BackColor = ListBackgroundColor;
                 //lv.ForeColor = TextColor;
                 lv.SelectionColor = AccentColor;
+            });
+
+            container.OfType<TableLayoutPanel>().Each<TableLayoutPanel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
+            });
+
+            container.OfType<Panel>().Each<Panel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
+            });
+
+            container.OfType<SplitContainer>().Each<SplitContainer>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
             });
 
 
@@ -658,6 +695,24 @@ namespace Win_CBZ
                 //lv.BackColor = ListBackgroundColor;
                 //lv.ForeColor = TextColor;
                 lv.SelectionColor = AccentColor;
+            });
+
+            container?.Components.OfType<TableLayoutPanel>().Each<TableLayoutPanel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
+            });
+
+            container?.Components.OfType<Panel>().Each<Panel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
+            });
+
+            container?.Components.OfType<SplitContainer>().Each<SplitContainer>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
             });
 
             return this;

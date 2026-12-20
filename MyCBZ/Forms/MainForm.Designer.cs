@@ -2441,6 +2441,7 @@ namespace Win_CBZ
             // ComboBoxCompressionLevel
             // 
             ComboBoxCompressionLevel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ComboBoxCompressionLevel.BackColor = System.Drawing.SystemColors.Window;
             ArchiveBuildSettingsTableLayout.SetColumnSpan(ComboBoxCompressionLevel, 2);
             ComboBoxCompressionLevel.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             ComboBoxCompressionLevel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
