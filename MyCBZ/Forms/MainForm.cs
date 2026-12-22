@@ -4143,7 +4143,7 @@ namespace Win_CBZ
                                                 SelectionForeColor = Color.White,
                                                 SelectionBackColor = Color.White,
                                                 ForeColor = Color.Black,
-                                                BackColor = Color.White,
+                                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                             },
                                             ToolTipText = entry.Type.EditorConfig.ToString(),
                                         };
@@ -4409,9 +4409,10 @@ namespace Win_CBZ
                     senderGrid.BeginEdit(true);
                 }
                 else if (senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex] is DataGridViewTextBoxCell)
-                { // && fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE) {
-                  //DataGridViewTextBoxCell textCell = senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex] as DataGridViewTextBoxCell;
-                  //value = textCell.Value?.ToString();
+                { 
+                    // && fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE) {
+                    //DataGridViewTextBoxCell textCell = senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex] as DataGridViewTextBoxCell;
+                    //value = textCell.Value?.ToString();
                 }
 
             }

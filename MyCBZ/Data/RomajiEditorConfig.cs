@@ -1,0 +1,34 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Win_CBZ.Data
+{
+    internal class RomajiEditorConfig
+    {
+        public const string MethodGet = "GET";
+
+        public const string MethodPost = "POST";
+
+        public string Label { get; set; }
+
+        public string Url { get; set; }
+
+        public string Method { get; set; } = MethodGet;
+
+        public string Parameter { get; set; }
+
+        public string Description { get; set; }
+
+        public string ContentType { get; set; }
+
+        public string HtmlElementSelector { get; set; }
+
+        public override string ToString()
+        {
+            return Label;
+        }
+    }
+}

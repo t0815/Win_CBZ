@@ -152,10 +152,10 @@ namespace Win_CBZ.Forms
                 Description = "Main accent color used for buttons, highlights and selection.",
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.HotTrack),
                 Category = "Main",
-                ExampleValues = new List<string>() {HTMLColor.ToHexColor(SystemColors.HotTrack), Colors.COLOR_GOLD, 
-                    Colors.COLOR_CRYOLA, Colors.COLOR_TANGERINE, 
-                    Colors.COLOR_NEON_GREEN, Colors.COLOR_MANGO, 
-                    Colors.COLOR_GRAPE_LIGHT_PINK, Colors.COLOR_LAVENDAR_PINKISH, 
+                ExampleValues = new List<string>() {HTMLColor.ToHexColor(SystemColors.HotTrack), Colors.COLOR_GOLD,
+                    Colors.COLOR_CRYOLA, Colors.COLOR_TANGERINE,
+                    Colors.COLOR_NEON_GREEN, Colors.COLOR_MANGO,
+                    Colors.COLOR_GRAPE_LIGHT_PINK, Colors.COLOR_LAVENDAR_PINKISH,
                     Colors.COLOR_SKY_BLUE, Colors.COLOR_BABY_BLUE, Colors.COLOR_BABY_PINK,
                     Colors.COLOR_BANANA_YELLOW
                 }
@@ -221,7 +221,7 @@ namespace Win_CBZ.Forms
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.ButtonHighlight),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_WHITE, Colors.COLOR_GOLD }
-            },        
+            },
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_PRESSED,
@@ -274,6 +274,28 @@ namespace Win_CBZ.Forms
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Window), Colors.COLOR_DARK_GRAY_ACTIVE_TAB }
             },
            */
+        };
+
+        private List<RomajiEditorConfig> RomajiServicesConfigs = new List<RomajiEditorConfig>()
+        {
+            new RomajiEditorConfig()
+            {
+                Label = "romajidesu.com",
+                Url = "https://www.romajidesu.com/api/romaji",
+                Method = RomajiEditorConfig.MethodGet,
+                Parameter = "text={0}",
+                Description = "Default romaji conversion service.",
+                ContentType = "application/html"
+            },
+            new RomajiEditorConfig()
+            {
+                Label = "<Custom>",
+                Url = "",
+                Method = RomajiEditorConfig.MethodPost,
+                Parameter = "text={0}",
+                Description = "Custom romaji conversion service.",
+                ContentType = "application/json"
+            }
         };
 
         public SettingsDialog()
@@ -434,27 +456,27 @@ namespace Win_CBZ.Forms
                     case Theme.COLOR_NAME_BUTTON_PRESSED:
                         mapping.ColorValue = Win_CBZSettings.Default.ButtonPressedColor;
                         break;
-                    /*    
-                    case Theme.COLOR_NAME_LIST_BACKGROUND:
-                        mapping.ColorValue = Win_CBZSettings.Default.ListBackgroundColor;
-                        break;
+                        /*    
+                        case Theme.COLOR_NAME_LIST_BACKGROUND:
+                            mapping.ColorValue = Win_CBZSettings.Default.ListBackgroundColor;
+                            break;
 
-                    case Theme.COLOR_NAME_TAB_BACKGROUND:
-                        mapping.ColorValue = Win_CBZSettings.Default.TabBackgroundColor;
-                        break;
+                        case Theme.COLOR_NAME_TAB_BACKGROUND:
+                            mapping.ColorValue = Win_CBZSettings.Default.TabBackgroundColor;
+                            break;
 
-                    case Theme.COLOR_NAME_TEXT:
-                        mapping.ColorValue = Win_CBZSettings.Default.TextColor;
-                        break;
-                      
-                    case Theme.COLOR_NAME_WINDOW_BACKGROUND:
-                        mapping.ColorValue = Win_CBZSettings.Default.WindowBackgroundColor;
-                        break;
+                        case Theme.COLOR_NAME_TEXT:
+                            mapping.ColorValue = Win_CBZSettings.Default.TextColor;
+                            break;
 
-                    case Theme.COLOR_NAME_INPUT_FIELD:
-                        mapping.ColorValue = Win_CBZSettings.Default.InputFieldColor;
-                        break;
-                    */
+                        case Theme.COLOR_NAME_WINDOW_BACKGROUND:
+                            mapping.ColorValue = Win_CBZSettings.Default.WindowBackgroundColor;
+                            break;
+
+                        case Theme.COLOR_NAME_INPUT_FIELD:
+                            mapping.ColorValue = Win_CBZSettings.Default.InputFieldColor;
+                            break;
+                        */
 
                 }
 
@@ -480,6 +502,11 @@ namespace Win_CBZ.Forms
             foreach (ThemeColorMapping mapping in ThemeColorMappings)
             {
                 ThemeColorsListbox.Items.Add(mapping);
+            }
+
+            foreach (RomajiEditorConfig config in RomajiServicesConfigs)
+            {
+                ComboBoxRomajiServices.Items.Add(config);
             }
 
             // ----------------------------------------
@@ -2393,7 +2420,7 @@ namespace Win_CBZ.Forms
             }
 
             String icon = ((ComboBox)sender).Tag as String;
-            
+
             if (ComboIcons.Images.ContainsKey(icon))
             {
                 Image img = ComboIcons.Images[icon];
@@ -2561,7 +2588,7 @@ namespace Win_CBZ.Forms
                     newExample.FlatStyle = FlatStyle.Flat;
                     newExample.FlatAppearance.BorderColor = Color.Black;
                     newExample.FlatAppearance.BorderSize = 1;
-                    
+
                     newExample.BackColor = HTMLColor.ToColor(example);
                     newExample.Width = 20;
                     newExample.Height = 20;
@@ -2576,6 +2603,44 @@ namespace Win_CBZ.Forms
 
                 }
             }
+        }
+
+        private void ComboBoxRomajiServices_SelectedValueChanged(object sender, EventArgs e)
+        {
+            string key = (ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig)?.Label;
+
+            RomajiEditorConfig config = RomajiServicesConfigs.FirstOrDefault(c => c.Label == key, new RomajiEditorConfig()
+            {
+                Label = "<Custom>",
+                Method = RomajiEditorConfig.MethodGet,
+                ContentType = "application/json"
+            });
+
+            TextBoxRomajiServiceUrl.Text = config.Url;
+
+            switch (config.Method)
+            {
+                case RomajiEditorConfig.MethodGet:
+                    RadioRomajiMethodGet.Checked = true;
+                    break;
+                case RomajiEditorConfig.MethodPost:
+                    RadioRomajiMethodPost.Checked = true;
+                    break;
+                default:
+                    RadioRomajiMethodGet.Checked = true;
+                    break;
+            }
+
+            int selectedIndex = ComboBoxRomajiServiceContentType.Items.IndexOf(config.ContentType);
+            if (selectedIndex >= 0)
+            {
+                ComboBoxRomajiServiceContentType.SelectedIndex = selectedIndex;
+            }
+
+            TextBoxRomajiServiceParameter.Text = config.Parameter;
+            TextBoxRomajiServiceHtmlSelector.Text = config.HtmlElementSelector;
+            //TextBoxRomajiServiceDescription.Text = config.Description;
+            
         }
     }
 }

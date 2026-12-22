@@ -66,17 +66,19 @@
             tabPage7 = new System.Windows.Forms.TabPage();
             tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             label26 = new System.Windows.Forms.Label();
-            comboBox1 = new System.Windows.Forms.ComboBox();
-            textBox1 = new System.Windows.Forms.TextBox();
+            ComboBoxRomajiServices = new System.Windows.Forms.ComboBox();
+            TextBoxRomajiServiceUrl = new System.Windows.Forms.TextBox();
             label27 = new System.Windows.Forms.Label();
             label28 = new System.Windows.Forms.Label();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            radioButton1 = new System.Windows.Forms.RadioButton();
-            radioButton2 = new System.Windows.Forms.RadioButton();
+            RadioRomajiMethodGet = new System.Windows.Forms.RadioButton();
+            RadioRomajiMethodPost = new System.Windows.Forms.RadioButton();
             label29 = new System.Windows.Forms.Label();
-            textBox2 = new System.Windows.Forms.TextBox();
+            TextBoxRomajiServiceParameter = new System.Windows.Forms.TextBox();
             label30 = new System.Windows.Forms.Label();
-            comboBox2 = new System.Windows.Forms.ComboBox();
+            ComboBoxRomajiServiceContentType = new System.Windows.Forms.ComboBox();
+            label31 = new System.Windows.Forms.Label();
+            TextBoxRomajiServiceHtmlSelector = new System.Windows.Forms.TextBox();
             AppSettingsTabControl = new System.Windows.Forms.TabControl();
             TabPageEssential = new System.Windows.Forms.TabPage();
             EssentialTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -456,7 +458,7 @@
             ThemeColorsListbox.ItemHeight = 22;
             ThemeColorsListbox.Location = new System.Drawing.Point(3, 41);
             ThemeColorsListbox.Name = "ThemeColorsListbox";
-            ThemeColorsListbox.Size = new System.Drawing.Size(177, 215);
+            ThemeColorsListbox.Size = new System.Drawing.Size(177, 67);
             ThemeColorsListbox.TabIndex = 0;
             ThemeColorsListbox.DrawItem += ColotList_DrawItem;
             ThemeColorsListbox.SelectedIndexChanged += ThemeColorsListbox_SelectedIndexChanged;
@@ -483,7 +485,7 @@
             TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
             TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 77F));
             TableLayoutColorSettings.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 93F));
-            TableLayoutColorSettings.Size = new System.Drawing.Size(343, 215);
+            TableLayoutColorSettings.Size = new System.Drawing.Size(343, 67);
             TableLayoutColorSettings.TabIndex = 1;
             // 
             // label22
@@ -693,15 +695,17 @@
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 62.80788F));
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 44F));
             tableLayoutPanel5.Controls.Add(label26, 0, 0);
-            tableLayoutPanel5.Controls.Add(comboBox1, 1, 0);
-            tableLayoutPanel5.Controls.Add(textBox1, 1, 1);
+            tableLayoutPanel5.Controls.Add(ComboBoxRomajiServices, 1, 0);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiServiceUrl, 1, 1);
             tableLayoutPanel5.Controls.Add(label27, 0, 1);
             tableLayoutPanel5.Controls.Add(label28, 0, 2);
             tableLayoutPanel5.Controls.Add(flowLayoutPanel1, 1, 2);
             tableLayoutPanel5.Controls.Add(label29, 0, 3);
-            tableLayoutPanel5.Controls.Add(textBox2, 1, 3);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiServiceParameter, 1, 3);
             tableLayoutPanel5.Controls.Add(label30, 0, 4);
-            tableLayoutPanel5.Controls.Add(comboBox2, 1, 4);
+            tableLayoutPanel5.Controls.Add(ComboBoxRomajiServiceContentType, 1, 4);
+            tableLayoutPanel5.Controls.Add(label31, 0, 5);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiServiceHtmlSelector, 1, 5);
             tableLayoutPanel5.Location = new System.Drawing.Point(2, 2);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 7;
@@ -726,29 +730,29 @@
             label26.TabIndex = 22;
             label26.Text = "Service";
             // 
-            // comboBox1
+            // ComboBoxRomajiServices
             // 
-            comboBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            comboBox1.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            comboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "romajidesu.com" });
-            comboBox1.Location = new System.Drawing.Point(133, 20);
-            comboBox1.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new System.Drawing.Size(183, 28);
-            comboBox1.TabIndex = 23;
-            comboBox1.DrawItem += ComboBox_DrawItem;
+            ComboBoxRomajiServices.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ComboBoxRomajiServices.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxRomajiServices.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            ComboBoxRomajiServices.FormattingEnabled = true;
+            ComboBoxRomajiServices.Location = new System.Drawing.Point(133, 20);
+            ComboBoxRomajiServices.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            ComboBoxRomajiServices.Name = "ComboBoxRomajiServices";
+            ComboBoxRomajiServices.Size = new System.Drawing.Size(183, 28);
+            ComboBoxRomajiServices.TabIndex = 23;
+            ComboBoxRomajiServices.DrawItem += ComboBox_DrawItem;
+            ComboBoxRomajiServices.SelectedValueChanged += ComboBoxRomajiServices_SelectedValueChanged;
             // 
-            // textBox1
+            // TextBoxRomajiServiceUrl
             // 
-            textBox1.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            textBox1.Location = new System.Drawing.Point(133, 79);
-            textBox1.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new System.Drawing.Size(183, 27);
-            textBox1.TabIndex = 24;
-            textBox1.Text = "https://www.romajidesu.com/translator/";
+            TextBoxRomajiServiceUrl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(133, 79);
+            TextBoxRomajiServiceUrl.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiServiceUrl.Name = "TextBoxRomajiServiceUrl";
+            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(183, 27);
+            TextBoxRomajiServiceUrl.TabIndex = 24;
+            TextBoxRomajiServiceUrl.Text = "https://www.romajidesu.com/translator/";
             // 
             // label27
             // 
@@ -774,36 +778,38 @@
             // 
             // flowLayoutPanel1
             // 
-            flowLayoutPanel1.Controls.Add(radioButton1);
-            flowLayoutPanel1.Controls.Add(radioButton2);
+            flowLayoutPanel1.Controls.Add(RadioRomajiMethodGet);
+            flowLayoutPanel1.Controls.Add(RadioRomajiMethodPost);
             flowLayoutPanel1.Location = new System.Drawing.Point(127, 121);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new System.Drawing.Size(204, 53);
             flowLayoutPanel1.TabIndex = 27;
             // 
-            // radioButton1
+            // RadioRomajiMethodGet
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new System.Drawing.Point(9, 20);
-            radioButton1.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new System.Drawing.Size(56, 24);
-            radioButton1.TabIndex = 0;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "GET";
-            radioButton1.UseVisualStyleBackColor = true;
+            RadioRomajiMethodGet.AutoSize = true;
+            RadioRomajiMethodGet.Location = new System.Drawing.Point(9, 20);
+            RadioRomajiMethodGet.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            RadioRomajiMethodGet.Name = "RadioRomajiMethodGet";
+            RadioRomajiMethodGet.Size = new System.Drawing.Size(56, 24);
+            RadioRomajiMethodGet.TabIndex = 0;
+            RadioRomajiMethodGet.TabStop = true;
+            RadioRomajiMethodGet.Tag = "GET";
+            RadioRomajiMethodGet.Text = "GET";
+            RadioRomajiMethodGet.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // RadioRomajiMethodPost
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new System.Drawing.Point(92, 20);
-            radioButton2.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new System.Drawing.Size(65, 24);
-            radioButton2.TabIndex = 1;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "POST";
-            radioButton2.UseVisualStyleBackColor = true;
+            RadioRomajiMethodPost.AutoSize = true;
+            RadioRomajiMethodPost.Location = new System.Drawing.Point(92, 20);
+            RadioRomajiMethodPost.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            RadioRomajiMethodPost.Name = "RadioRomajiMethodPost";
+            RadioRomajiMethodPost.Size = new System.Drawing.Size(65, 24);
+            RadioRomajiMethodPost.TabIndex = 1;
+            RadioRomajiMethodPost.TabStop = true;
+            RadioRomajiMethodPost.Tag = "POST";
+            RadioRomajiMethodPost.Text = "POST";
+            RadioRomajiMethodPost.UseVisualStyleBackColor = true;
             // 
             // label29
             // 
@@ -816,15 +822,15 @@
             label29.TabIndex = 28;
             label29.Text = "Query Parameter";
             // 
-            // textBox2
+            // TextBoxRomajiServiceParameter
             // 
-            textBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            textBox2.Location = new System.Drawing.Point(133, 197);
-            textBox2.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new System.Drawing.Size(183, 27);
-            textBox2.TabIndex = 29;
-            textBox2.Text = "text";
+            TextBoxRomajiServiceParameter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(133, 197);
+            TextBoxRomajiServiceParameter.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiServiceParameter.Name = "TextBoxRomajiServiceParameter";
+            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(183, 27);
+            TextBoxRomajiServiceParameter.TabIndex = 29;
+            TextBoxRomajiServiceParameter.Text = "text";
             // 
             // label30
             // 
@@ -837,19 +843,40 @@
             label30.TabIndex = 30;
             label30.Text = "Content-Type";
             // 
-            // comboBox2
+            // ComboBoxRomajiServiceContentType
             // 
-            comboBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            comboBox2.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            comboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Items.AddRange(new object[] { "application/text", "application/json", "application/html" });
-            comboBox2.Location = new System.Drawing.Point(133, 256);
-            comboBox2.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new System.Drawing.Size(183, 28);
-            comboBox2.TabIndex = 31;
-            comboBox2.DrawItem += ComboBox_DrawItem;
+            ComboBoxRomajiServiceContentType.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ComboBoxRomajiServiceContentType.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxRomajiServiceContentType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            ComboBoxRomajiServiceContentType.FormattingEnabled = true;
+            ComboBoxRomajiServiceContentType.Items.AddRange(new object[] { "application/text", "application/json", "application/html" });
+            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(133, 256);
+            ComboBoxRomajiServiceContentType.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            ComboBoxRomajiServiceContentType.Name = "ComboBoxRomajiServiceContentType";
+            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(183, 28);
+            ComboBoxRomajiServiceContentType.TabIndex = 31;
+            ComboBoxRomajiServiceContentType.DrawItem += ComboBox_DrawItem;
+            // 
+            // label31
+            // 
+            label31.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            label31.AutoSize = true;
+            label31.Location = new System.Drawing.Point(9, 304);
+            label31.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            label31.Name = "label31";
+            label31.Size = new System.Drawing.Size(67, 40);
+            label31.TabIndex = 32;
+            label31.Text = "Element Selector";
+            // 
+            // TextBoxRomajiServiceHtmlSelector
+            // 
+            TextBoxRomajiServiceHtmlSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(133, 315);
+            TextBoxRomajiServiceHtmlSelector.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiServiceHtmlSelector.Name = "TextBoxRomajiServiceHtmlSelector";
+            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(183, 27);
+            TextBoxRomajiServiceHtmlSelector.TabIndex = 33;
+            TextBoxRomajiServiceHtmlSelector.Text = "romaji";
             // 
             // AppSettingsTabControl
             // 
@@ -2954,16 +2981,18 @@
         private System.Windows.Forms.TabPage tabPage7;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
         private System.Windows.Forms.Label label26;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.ComboBox ComboBoxRomajiServices;
+        private System.Windows.Forms.TextBox TextBoxRomajiServiceUrl;
         private System.Windows.Forms.Label label27;
         private System.Windows.Forms.Label label28;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
-        private System.Windows.Forms.RadioButton radioButton1;
-        private System.Windows.Forms.RadioButton radioButton2;
+        private System.Windows.Forms.RadioButton RadioRomajiMethodGet;
+        private System.Windows.Forms.RadioButton RadioRomajiMethodPost;
         private System.Windows.Forms.Label label29;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox TextBoxRomajiServiceParameter;
         private System.Windows.Forms.Label label30;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.ComboBox ComboBoxRomajiServiceContentType;
+        private System.Windows.Forms.Label label31;
+        private System.Windows.Forms.TextBox TextBoxRomajiServiceHtmlSelector;
     }
 }
