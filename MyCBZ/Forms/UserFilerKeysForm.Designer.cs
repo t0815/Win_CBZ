@@ -271,6 +271,7 @@ namespace Win_CBZ.Forms
             DatagridUserKeyFilter.SelectionMode = DataGridViewSelectionMode.CellSelect;
             DatagridUserKeyFilter.Size = new Size(449, 153);
             DatagridUserKeyFilter.TabIndex = 29;
+            DatagridUserKeyFilter.CellValueChanged += DatagridUserKeyFilter_CellValueChanged;
             // 
             // pictureBox2
             // 

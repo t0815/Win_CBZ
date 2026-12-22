@@ -150,9 +150,9 @@ namespace Win_CBZ.Forms
                 Label = "Accent Color",
                 ColorValue = Colors.COLOR_GOLD,
                 Description = "Main accent color used for buttons, highlights and selection.",
-                DefaultValue = "#0078D7",
+                DefaultValue = HTMLColor.ToHexColor(SystemColors.HotTrack),
                 Category = "Main",
-                ExampleValues = new List<string>() { "#0078D7", Colors.COLOR_GOLD, 
+                ExampleValues = new List<string>() {HTMLColor.ToHexColor(SystemColors.HotTrack), Colors.COLOR_GOLD, 
                     Colors.COLOR_CRYOLA, Colors.COLOR_TANGERINE, 
                     Colors.COLOR_NEON_GREEN, Colors.COLOR_MANGO, 
                     Colors.COLOR_GRAPE_LIGHT_PINK, Colors.COLOR_LAVENDAR_PINKISH, 
@@ -164,9 +164,9 @@ namespace Win_CBZ.Forms
             {
                 ColorName = Theme.COLOR_NAME_SELECTION_TEXT,
                 Label = "Selection Text Color",
-                ColorValue = HTMLColor.ToHexColor(SystemColors.ControlText),
+                ColorValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Description = "Text color for selected items",
-                DefaultValue = HTMLColor.ToHexColor(SystemColors.ControlText),
+                DefaultValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlText), Colors.COLOR_WHITE }
             },

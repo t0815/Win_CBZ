@@ -130,8 +130,25 @@ namespace Win_CBZ.Forms
                         {
                             DatagridUserKeyFilter.Rows.Add(key);
                         }));
+                    }
 
-                        Thread.Sleep(2);
+                    for (int i=0; i< DatagridUserKeyFilter.Rows.Count; i++)
+                    {
+                        Color selectionColor = Theme.GetInstance().AccentColor;
+
+                        if (DatagridUserKeyFilter.Rows[i].Cells[0] is DataGridViewButtonCell)
+                        {
+                            selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                        }
+
+                        DatagridUserKeyFilter.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
+                        {
+                            Font = new Font("Verdana", 9f, FontStyle.Regular),
+                            SelectionBackColor = selectionColor,
+                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                            ForeColor = Color.Black,
+                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                        };
                     }
                 }
             });
@@ -178,11 +195,13 @@ namespace Win_CBZ.Forms
             }
 
             Pen pen = new Pen(Color.Black, 1);
+            Color textColor = Theme.GetInstance().TextColor;
             Font font = new Font("Verdana", 9f, FontStyle.Regular);
 
             if (e.State.HasFlag(DrawItemState.Selected))
             {
                 e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().AccentColor), e.Bounds);
+                textColor = Theme.GetInstance().SelectionTextColor;
             }
             else
             {
@@ -194,12 +213,38 @@ namespace Win_CBZ.Forms
             {
                 Image img = ComboIcons.Images["hash"];
                 e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
             }
             else
             {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
             }
+        }
+
+        private void DatagridUserKeyFilter_CellValueChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            DataGridViewTextBoxCell c = new DataGridViewTextBoxCell();
+
+            object value = DatagridUserKeyFilter.Rows[e.RowIndex].Cells[e.ColumnIndex].Value;
+
+            if (value == null)
+            {
+                value = "";
+            }
+
+            String Val = value.ToString();
+
+            c.Value = Val;
+
+            c.Style = new DataGridViewCellStyle()
+            {
+                Font = new Font("Verdana", 9f, FontStyle.Regular),
+                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                SelectionBackColor = Theme.GetInstance().AccentColor,
+                BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+            };
+
+            DatagridUserKeyFilter.Rows[e.RowIndex].Cells[e.ColumnIndex] = c;
         }
     }
 }

@@ -253,7 +253,7 @@
       <Value Profile="(Default)">#FFFFFF</Value>
     </Setting>
     <Setting Name="SelectionTextColor" Type="System.String" Scope="User">
-      <Value Profile="(Default)">#FFFFFF</Value>
+      <Value Profile="(Default)">#000000</Value>
     </Setting>
   </Settings>
 </SettingsFile>
