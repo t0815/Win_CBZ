@@ -126,6 +126,8 @@ namespace Win_CBZ.Forms
 
         public string TabBackgroundColor = HTMLColor.ToHexColor(SystemColors.Window);
 
+        public string SelectionTextColor = HTMLColor.ToHexColor(SystemColors.ControlText);
+
         // --------------------
 
         DataValidation validation;
@@ -148,15 +150,25 @@ namespace Win_CBZ.Forms
                 Label = "Accent Color",
                 ColorValue = Colors.COLOR_GOLD,
                 Description = "Main accent color used for buttons, highlights and selection.",
-                DefaultValue = Colors.COLOR_GOLD,
+                DefaultValue = "#0078D7",
                 Category = "Main",
-                ExampleValues = new List<string>() { Colors.COLOR_GOLD, 
+                ExampleValues = new List<string>() { "#0078D7", Colors.COLOR_GOLD, 
                     Colors.COLOR_CRYOLA, Colors.COLOR_TANGERINE, 
                     Colors.COLOR_NEON_GREEN, Colors.COLOR_MANGO, 
                     Colors.COLOR_GRAPE_LIGHT_PINK, Colors.COLOR_LAVENDAR_PINKISH, 
                     Colors.COLOR_SKY_BLUE, Colors.COLOR_BABY_BLUE, Colors.COLOR_BABY_PINK,
                     Colors.COLOR_BANANA_YELLOW
                 }
+            },
+            new ThemeColorMapping()
+            {
+                ColorName = Theme.COLOR_NAME_SELECTION_TEXT,
+                Label = "Selection Text Color",
+                ColorValue = HTMLColor.ToHexColor(SystemColors.ControlText),
+                Description = "Text color for selected items",
+                DefaultValue = HTMLColor.ToHexColor(SystemColors.ControlText),
+                Category = "Main",
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlText), Colors.COLOR_WHITE }
             },
             /*
             new ThemeColorMapping()
@@ -214,11 +226,11 @@ namespace Win_CBZ.Forms
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_PRESSED,
                 Label = "Button Pressed Color",
-                ColorValue = HTMLColor.ToHexColor(SystemColors.Control),
+                ColorValue = "#E3E3E3",
                 Description = "Background color used for pressed state of buttons.",
-                DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
+                DefaultValue = "#E3E3E3",
                 Category = "Main",
-                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_SKY_BLUE, Colors.COLOR_GOLD, Colors.COLOR_TANGERINE }
+                ExampleValues = new List<string>() { "#E3E3E3", HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_SKY_BLUE, Colors.COLOR_GOLD, Colors.COLOR_TANGERINE }
             },
             new ThemeColorMapping()
             {
@@ -358,6 +370,7 @@ namespace Win_CBZ.Forms
             LogValidationErrors = Win_CBZSettings.Default.LogValidationErrors;
 
             AccentColor = Win_CBZSettings.Default.AccentColor;
+            SelectionTextColor = Win_CBZSettings.Default.SelectionTextColor;
             ButtonHighlightColor = Win_CBZSettings.Default.ButtonHighlightColor;
             ButtonBorderColor = Win_CBZSettings.Default.ButtonBorderColor;
             ButtonColor = Win_CBZSettings.Default.ButtonColor;
@@ -376,6 +389,7 @@ namespace Win_CBZ.Forms
             //ListBackgroundColor = Win_CBZSettings.Default.ListBackgroundColor;           
             //TabBackgroundColor = Win_CBZSettings.Default.TabBackgroundColor;
             //TextColor = Win_CBZSettings.Default.TextColor;
+            //SelectionTextColor = Win_CBZSettings.Default.SelectionTextColor;
 
             //CustomFieldTypesCollection = Win_CBZSettings.Default.CustomMetadataFields.OfType<String>().ToArray();
 
@@ -397,7 +411,10 @@ namespace Win_CBZ.Forms
                         mapping.ColorValue = Win_CBZSettings.Default.AccentColor;
                         break;
 
-                    
+                    case Theme.COLOR_NAME_SELECTION_TEXT:
+                        mapping.ColorValue = Win_CBZSettings.Default.SelectionTextColor;
+                        break;
+
                     case Theme.COLOR_NAME_BUTTON:
                         mapping.ColorValue = Win_CBZSettings.Default.ButtonColor;
                         break;
@@ -1025,11 +1042,12 @@ namespace Win_CBZ.Forms
                                 break;
 
                             case Theme.COLOR_NAME_BUTTON_HIGHLIGHT:
-                                    ButtonHighlightColor = mapping.ColorValue;
-                                    break;
+                                ButtonHighlightColor = mapping.ColorValue;
+                                break;
+
                             case Theme.COLOR_NAME_BUTTON_BORDER:
-                                    ButtonBorderColor = mapping.ColorValue;
-                                    break;
+                                ButtonBorderColor = mapping.ColorValue;
+                                break;
 
                             case Theme.COLOR_NAME_BUTTON_TEXT:
                                 ButtonTextColor = mapping.ColorValue;
@@ -1059,7 +1077,10 @@ namespace Win_CBZ.Forms
                                 TabBackgroundColor = mapping.ColorValue;
                                 break;
 
-                             
+                            case Theme.COLOR_NAME_SELECTION_TEXT:
+                                SelectionTextColor = mapping.ColorValue;
+                                break;
+
                         }
 
                     }
@@ -1562,7 +1583,7 @@ namespace Win_CBZ.Forms
                     cc.DisplayStyleForCurrentCellOnly = false;
                     cc.Style = new DataGridViewCellStyle()
                     {
-                        SelectionForeColor = Color.Black,
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                         SelectionBackColor = Theme.GetInstance().AccentColor,
                         BackColor = Color.White,
                     };
@@ -1578,7 +1599,7 @@ namespace Win_CBZ.Forms
                     cc.DisplayStyleForCurrentCellOnly = false;
                     cc.Style = new DataGridViewCellStyle()
                     {
-                        SelectionForeColor = Color.Black,
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                         SelectionBackColor = Theme.GetInstance().AccentColor,
                         BackColor = Color.White,
                     };
@@ -1602,7 +1623,7 @@ namespace Win_CBZ.Forms
                         ci.DisplayStyleForCurrentCellOnly = false;
                         ci.Style = new DataGridViewCellStyle()
                         {
-                            SelectionForeColor = Color.Black,
+                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                             SelectionBackColor = Theme.GetInstance().AccentColor,
                             BackColor = Color.White,
                         };
@@ -1748,7 +1769,7 @@ namespace Win_CBZ.Forms
             cc.DisplayStyleForCurrentCellOnly = false;
             cc.Style = new DataGridViewCellStyle()
             {
-                SelectionForeColor = Color.Black,
+                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
                 BackColor = Color.White,
             };
@@ -1763,7 +1784,7 @@ namespace Win_CBZ.Forms
             cc.DisplayStyleForCurrentCellOnly = false;
             cc.Style = new DataGridViewCellStyle()
             {
-                SelectionForeColor = Color.Black,
+                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
                 BackColor = Color.White,
             };
@@ -1785,7 +1806,7 @@ namespace Win_CBZ.Forms
                 ci.DisplayStyleForCurrentCellOnly = false;
                 ci.Style = new DataGridViewCellStyle()
                 {
-                    SelectionForeColor = Color.Black,
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                     SelectionBackColor = Theme.GetInstance().AccentColor,
                     BackColor = Color.White,
                 };
@@ -1803,7 +1824,7 @@ namespace Win_CBZ.Forms
             cb.Value = newEntry.MultiValued;
             cb.Style = new DataGridViewCellStyle()
             {
-                SelectionForeColor = Color.Black,
+                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
                 BackColor = Color.White,
             };
@@ -1818,7 +1839,7 @@ namespace Win_CBZ.Forms
             tb.Value = newEntry.MultiValueSeparator;
             tb.Style = new DataGridViewCellStyle()
             {
-                SelectionForeColor = Color.Black,
+                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
                 BackColor = Color.White,
             };
@@ -1830,7 +1851,7 @@ namespace Win_CBZ.Forms
             cb.Value = newEntry.AutoUpdate;
             cb.Style = new DataGridViewCellStyle()
             {
-                SelectionForeColor = Color.Black,
+                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
                 BackColor = Color.White,
             };
@@ -1846,8 +1867,8 @@ namespace Win_CBZ.Forms
                     Tag = new EditorTypeConfig(EditorTypeConfig.EDITOR_TYPE_MULTI_LINE_TEXT_EDITOR, EditorTypeConfig.RESULT_TYPE_STRING, ",", " ", false),
                     Style = new DataGridViewCellStyle()
                     {
-                        SelectionForeColor = Color.White,
-                        SelectionBackColor = Color.White,
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                        SelectionBackColor = Theme.GetInstance().AccentColor,
                     }
                 };
 
@@ -2052,10 +2073,12 @@ namespace Win_CBZ.Forms
             if (e.State.HasFlag(DrawItemState.Selected))
             {
                 backgroundColor = HTMLColor.ToColor(AccentColor);
+                tb = new SolidBrush(Theme.GetInstance().SelectionTextColor);
             }
             else
             {
                 backgroundColor = Theme.GetInstance().ListBackgroundColor;
+
             }
 
             string name = SettingsSectionList.Items[e.Index] as string;
@@ -2092,6 +2115,8 @@ namespace Win_CBZ.Forms
             if (e.State.HasFlag(DrawItemState.Selected))
             {
                 backgroundColor = Theme.GetInstance().AccentColor;
+                textColor = Theme.GetInstance().SelectionTextColor;
+                tb = new SolidBrush(Theme.GetInstance().SelectionTextColor);
             }
             else
             {
@@ -2355,10 +2380,12 @@ namespace Win_CBZ.Forms
 
             Pen pen = new Pen(Theme.GetInstance().TextColor, 1);
             Font font = new Font("Verdana", 9f, FontStyle.Regular);
+            SolidBrush tb = new SolidBrush(Theme.GetInstance().TextColor);
 
             if (e.State.HasFlag(DrawItemState.Selected))
             {
                 e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().AccentColor), e.Bounds);
+                tb = new SolidBrush(Theme.GetInstance().SelectionTextColor);
             }
             else
             {
@@ -2366,16 +2393,16 @@ namespace Win_CBZ.Forms
             }
 
             String icon = ((ComboBox)sender).Tag as String;
-
+            
             if (ComboIcons.Images.ContainsKey(icon))
             {
                 Image img = ComboIcons.Images[icon];
                 e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Theme.GetInstance().TextColor), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, tb, new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
             }
             else
             {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Theme.GetInstance().TextColor), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, tb, new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
             }
         }
 

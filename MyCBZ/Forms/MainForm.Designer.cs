@@ -2519,6 +2519,7 @@ namespace Win_CBZ
             PagesList.OwnerDraw = true;
             PagesList.SelectionColor = System.Drawing.Color.Gold;
             PagesList.SelectionInactiveColor = System.Drawing.SystemColors.Control;
+            PagesList.SelectionTextColor = System.Drawing.Color.White;
             PagesList.ShowItemToolTips = true;
             PagesList.Size = new System.Drawing.Size(921, 146);
             PagesList.SmallImageList = PageSmallIcons;

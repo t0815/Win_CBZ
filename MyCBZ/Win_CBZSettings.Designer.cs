@@ -940,5 +940,17 @@ namespace Win_CBZ {
                 this["InputFieldColor"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFFFFF")]
+        public string SelectionTextColor {
+            get {
+                return ((string)(this["SelectionTextColor"]));
+            }
+            set {
+                this["SelectionTextColor"] = value;
+            }
+        }
     }
 }
