@@ -30,8 +30,8 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingsDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             SettingsTablePanel = new System.Windows.Forms.TableLayoutPanel();
             ButtonOk = new System.Windows.Forms.Button();
             HeaderPanel = new System.Windows.Forms.Panel();
@@ -680,7 +680,7 @@
             EditorSettingsTabControl.Margin = new System.Windows.Forms.Padding(2);
             EditorSettingsTabControl.Name = "EditorSettingsTabControl";
             EditorSettingsTabControl.SelectedIndex = 0;
-            EditorSettingsTabControl.Size = new System.Drawing.Size(246, 187);
+            EditorSettingsTabControl.Size = new System.Drawing.Size(511, 246);
             EditorSettingsTabControl.TabIndex = 7;
             // 
             // tabPage7
@@ -690,7 +690,7 @@
             tabPage7.Margin = new System.Windows.Forms.Padding(2);
             tabPage7.Name = "tabPage7";
             tabPage7.Padding = new System.Windows.Forms.Padding(2);
-            tabPage7.Size = new System.Drawing.Size(238, 149);
+            tabPage7.Size = new System.Drawing.Size(503, 208);
             tabPage7.TabIndex = 0;
             tabPage7.Text = "Romaji Editor";
             tabPage7.UseVisualStyleBackColor = true;
@@ -717,7 +717,7 @@
             tableLayoutPanel5.Controls.Add(label31, 0, 6);
             tableLayoutPanel5.Controls.Add(labelHtml, 0, 5);
             tableLayoutPanel5.Controls.Add(CheckBoxHtmlContent, 1, 5);
-            tableLayoutPanel5.Location = new System.Drawing.Point(2, 2);
+            tableLayoutPanel5.Location = new System.Drawing.Point(6, 2);
             tableLayoutPanel5.Margin = new System.Windows.Forms.Padding(4);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 8;
@@ -729,7 +729,7 @@
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 74F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 74F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 74F));
-            tableLayoutPanel5.Size = new System.Drawing.Size(231, 140);
+            tableLayoutPanel5.Size = new System.Drawing.Size(492, 199);
             tableLayoutPanel5.TabIndex = 25;
             // 
             // label26
@@ -749,10 +749,10 @@
             ComboBoxRomajiServices.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             ComboBoxRomajiServices.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiServices.FormattingEnabled = true;
-            ComboBoxRomajiServices.Location = new System.Drawing.Point(193, 25);
+            ComboBoxRomajiServices.Location = new System.Drawing.Point(201, 25);
             ComboBoxRomajiServices.Margin = new System.Windows.Forms.Padding(11, 25, 22, 25);
             ComboBoxRomajiServices.Name = "ComboBoxRomajiServices";
-            ComboBoxRomajiServices.Size = new System.Drawing.Size(202, 32);
+            ComboBoxRomajiServices.Size = new System.Drawing.Size(212, 32);
             ComboBoxRomajiServices.TabIndex = 23;
             ComboBoxRomajiServices.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiServices.SelectedIndexChanged += ComboBoxRomajiServices_SelectedIndexChanged;
@@ -761,10 +761,10 @@
             // TextBoxRomajiServiceUrl
             // 
             TextBoxRomajiServiceUrl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(193, 99);
+            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(201, 99);
             TextBoxRomajiServiceUrl.Margin = new System.Windows.Forms.Padding(11, 25, 22, 25);
             TextBoxRomajiServiceUrl.Name = "TextBoxRomajiServiceUrl";
-            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(202, 31);
+            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(212, 31);
             TextBoxRomajiServiceUrl.TabIndex = 24;
             TextBoxRomajiServiceUrl.Text = "https://www.romajidesu.com/translator/";
             TextBoxRomajiServiceUrl.TextChanged += TextBoxRomajiServiceUrl_TextChanged;
@@ -793,12 +793,13 @@
             // 
             // flowLayoutPanel1
             // 
+            flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.Controls.Add(RadioRomajiMethodGet);
             flowLayoutPanel1.Controls.Add(RadioRomajiMethodPost);
-            flowLayoutPanel1.Location = new System.Drawing.Point(186, 152);
+            flowLayoutPanel1.Location = new System.Drawing.Point(194, 152);
             flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new System.Drawing.Size(227, 66);
+            flowLayoutPanel1.Size = new System.Drawing.Size(213, 66);
             flowLayoutPanel1.TabIndex = 27;
             // 
             // RadioRomajiMethodGet
@@ -813,6 +814,7 @@
             RadioRomajiMethodGet.Tag = "GET";
             RadioRomajiMethodGet.Text = "GET";
             RadioRomajiMethodGet.UseVisualStyleBackColor = true;
+            RadioRomajiMethodGet.CheckedChanged += RadioRomajiMethodGet_CheckedChanged;
             // 
             // RadioRomajiMethodPost
             // 
@@ -826,6 +828,7 @@
             RadioRomajiMethodPost.Tag = "POST";
             RadioRomajiMethodPost.Text = "POST";
             RadioRomajiMethodPost.UseVisualStyleBackColor = true;
+            RadioRomajiMethodPost.CheckedChanged += RadioRomajiMethodPost_CheckedChanged;
             // 
             // label29
             // 
@@ -841,10 +844,10 @@
             // TextBoxRomajiServiceParameter
             // 
             TextBoxRomajiServiceParameter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(193, 247);
+            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(201, 247);
             TextBoxRomajiServiceParameter.Margin = new System.Windows.Forms.Padding(11, 25, 22, 25);
             TextBoxRomajiServiceParameter.Name = "TextBoxRomajiServiceParameter";
-            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(202, 31);
+            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(212, 31);
             TextBoxRomajiServiceParameter.TabIndex = 29;
             TextBoxRomajiServiceParameter.Text = "text";
             TextBoxRomajiServiceParameter.TextChanged += TextBoxRomajiServiceParameter_TextChanged;
@@ -867,10 +870,10 @@
             ComboBoxRomajiServiceContentType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiServiceContentType.FormattingEnabled = true;
             ComboBoxRomajiServiceContentType.Items.AddRange(new object[] { "application/text", "application/json" });
-            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(193, 321);
+            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(201, 321);
             ComboBoxRomajiServiceContentType.Margin = new System.Windows.Forms.Padding(11, 25, 22, 25);
             ComboBoxRomajiServiceContentType.Name = "ComboBoxRomajiServiceContentType";
-            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(202, 32);
+            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(212, 32);
             ComboBoxRomajiServiceContentType.TabIndex = 31;
             ComboBoxRomajiServiceContentType.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiServiceContentType.SelectedIndexChanged += ComboBoxRomajiServiceContentType_SelectedIndexChanged;
@@ -878,10 +881,10 @@
             // TextBoxRomajiServiceHtmlSelector
             // 
             TextBoxRomajiServiceHtmlSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(193, 469);
+            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(201, 469);
             TextBoxRomajiServiceHtmlSelector.Margin = new System.Windows.Forms.Padding(11, 25, 22, 25);
             TextBoxRomajiServiceHtmlSelector.Name = "TextBoxRomajiServiceHtmlSelector";
-            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(202, 31);
+            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(212, 31);
             TextBoxRomajiServiceHtmlSelector.TabIndex = 33;
             TextBoxRomajiServiceHtmlSelector.Text = "romaji";
             TextBoxRomajiServiceHtmlSelector.TextChanged += TextBoxRomajiServiceHtmlSelector_TextChanged;
@@ -911,7 +914,7 @@
             // CheckBoxHtmlContent
             // 
             CheckBoxHtmlContent.AutoSize = true;
-            CheckBoxHtmlContent.Location = new System.Drawing.Point(193, 390);
+            CheckBoxHtmlContent.Location = new System.Drawing.Point(201, 390);
             CheckBoxHtmlContent.Margin = new System.Windows.Forms.Padding(11, 20, 5, 3);
             CheckBoxHtmlContent.Name = "CheckBoxHtmlContent";
             CheckBoxHtmlContent.Size = new System.Drawing.Size(139, 29);
@@ -1306,24 +1309,24 @@
             CustomFieldsDataGrid.AllowUserToAddRows = false;
             CustomFieldsDataGrid.AllowUserToDeleteRows = false;
             CustomFieldsDataGrid.AllowUserToResizeRows = false;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gold;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            CustomFieldsDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            CustomFieldsDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             CustomFieldsDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             CustomFieldTypesTablePanel.SetColumnSpan(CustomFieldsDataGrid, 4);
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.Gold;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            CustomFieldsDataGrid.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            CustomFieldsDataGrid.DefaultCellStyle = dataGridViewCellStyle2;
             CustomFieldsDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             CustomFieldsDataGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             CustomFieldsDataGrid.Location = new System.Drawing.Point(4, 98);

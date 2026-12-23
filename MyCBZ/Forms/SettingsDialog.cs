@@ -293,11 +293,12 @@ namespace Win_CBZ.Forms
             new RomajiEditorConfig()
             {
                 Label = "romajidesu.com",
-                Url = "https://www.romajidesu.com/api/romaji",
+                Url = "https://www.romajidesu.com/romaji_kana",
                 Method = RomajiEditorConfig.MethodGet,
                 Parameter = "text={0}",
                 Description = "Default romaji conversion service.",
                 ContentType = "application/text",
+                HtmlElementSelector = "#main-content .page-read dl div",
                 IsHTML = true
             },
             new RomajiEditorConfig()
@@ -305,9 +306,10 @@ namespace Win_CBZ.Forms
                 Label = "<Custom>",
                 Url = "",
                 Method = RomajiEditorConfig.MethodPost,
-                Parameter = "text={0}",
+                Parameter = "q={0}",
                 Description = "Custom romaji conversion service.",
                 ContentType = "application/json",
+                HtmlElementSelector = "romaji",
                 IsHTML = false
             }
         };
@@ -2679,6 +2681,7 @@ namespace Win_CBZ.Forms
                 ComboBoxRomajiServiceContentType.Enabled = false;
                 TextBoxRomajiServiceParameter.ReadOnly = true;
                 TextBoxRomajiServiceHtmlSelector.ReadOnly = true;
+                CheckBoxHtmlContent.Enabled = false;
             }
             else
             {
@@ -2688,6 +2691,7 @@ namespace Win_CBZ.Forms
                 ComboBoxRomajiServiceContentType.Enabled = true;
                 TextBoxRomajiServiceParameter.ReadOnly = false;
                 TextBoxRomajiServiceHtmlSelector.ReadOnly = false;
+                CheckBoxHtmlContent.Enabled = true;
             }
 
             TextBoxRomajiServiceUrl.Text = config.Url;
@@ -2764,6 +2768,26 @@ namespace Win_CBZ.Forms
             if (config != null && config.Label == "<Custom>")
             {
                 config.ContentType = ComboBoxRomajiServiceContentType.SelectedItem as string;
+            }
+        }
+
+        private void RadioRomajiMethodGet_CheckedChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.Method = RomajiEditorConfig.MethodGet;
+            }
+        }
+
+        private void RadioRomajiMethodPost_CheckedChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.Method = RomajiEditorConfig.MethodPost;
             }
         }
     }
