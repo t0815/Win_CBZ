@@ -171,8 +171,7 @@
   </ItemGroup>
   <Target Name="ExcludeSkiaSharpNativeSymbols" AfterTargets="ComputeFilesToPublish">
     <ItemGroup>
-      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
-                             Condition="'%(Filename)' == 'libSkiaSharp' and '%(Extension)' == '.pdb'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'libSkiaSharp' and '%(Extension)' == '.pdb'" />
     </ItemGroup>
   </Target>
 </Project>
