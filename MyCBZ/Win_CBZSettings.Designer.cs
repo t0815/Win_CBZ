@@ -952,5 +952,65 @@ namespace Win_CBZ {
                 this["SelectionTextColor"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("<Custom>")]
+        public string RomajiEditorConfigLabel {
+            get {
+                return ((string)(this["RomajiEditorConfigLabel"]));
+            }
+            set {
+                this["RomajiEditorConfigLabel"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RomajiEditorConfigUrl {
+            get {
+                return ((string)(this["RomajiEditorConfigUrl"]));
+            }
+            set {
+                this["RomajiEditorConfigUrl"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("GET")]
+        public string RomajiEditorConfigMethod {
+            get {
+                return ((string)(this["RomajiEditorConfigMethod"]));
+            }
+            set {
+                this["RomajiEditorConfigMethod"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RomajiEditorConfigParam {
+            get {
+                return ((string)(this["RomajiEditorConfigParam"]));
+            }
+            set {
+                this["RomajiEditorConfigParam"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RomajiEditorConfigContentType {
+            get {
+                return ((string)(this["RomajiEditorConfigContentType"]));
+            }
+            set {
+                this["RomajiEditorConfigContentType"] = value;
+            }
+        }
     }
 }

@@ -255,5 +255,20 @@
     <Setting Name="SelectionTextColor" Type="System.String" Scope="User">
       <Value Profile="(Default)">#000000</Value>
     </Setting>
+    <Setting Name="RomajiEditorConfigLabel" Type="System.String" Scope="User">
+      <Value Profile="(Default)">&lt;Custom&gt;</Value>
+    </Setting>
+    <Setting Name="RomajiEditorConfigUrl" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="RomajiEditorConfigMethod" Type="System.String" Scope="User">
+      <Value Profile="(Default)">GET</Value>
+    </Setting>
+    <Setting Name="RomajiEditorConfigParam" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
+    <Setting Name="RomajiEditorConfigContentType" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
   </Settings>
 </SettingsFile>
