@@ -2671,6 +2671,25 @@ namespace Win_CBZ.Forms
                 ContentType = "application/json"
             });
 
+            if (config.Label != "<Custom>")
+            {
+                TextBoxRomajiServiceUrl.ReadOnly = true;
+                RadioRomajiMethodGet.Enabled = false;
+                RadioRomajiMethodPost.Enabled = false;
+                ComboBoxRomajiServiceContentType.Enabled = false;
+                TextBoxRomajiServiceParameter.ReadOnly = true;
+                TextBoxRomajiServiceHtmlSelector.ReadOnly = true;
+            }
+            else
+            {
+                TextBoxRomajiServiceUrl.ReadOnly = false;
+                RadioRomajiMethodGet.Enabled = true;
+                RadioRomajiMethodPost.Enabled = true;
+                ComboBoxRomajiServiceContentType.Enabled = true;
+                TextBoxRomajiServiceParameter.ReadOnly = false;
+                TextBoxRomajiServiceHtmlSelector.ReadOnly = false;
+            }
+
             TextBoxRomajiServiceUrl.Text = config.Url;
 
             switch (config.Method)
@@ -2694,6 +2713,58 @@ namespace Win_CBZ.Forms
 
             TextBoxRomajiServiceParameter.Text = config.Parameter;
             TextBoxRomajiServiceHtmlSelector.Text = config.HtmlElementSelector;
+
+            CheckBoxHtmlContent.Checked = config.IsHTML;
+        }
+
+        private void TextBoxRomajiServiceUrl_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.Url = TextBoxRomajiServiceUrl.Text;
+            }
+        }
+
+        private void TextBoxRomajiServiceParameter_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.Parameter = TextBoxRomajiServiceParameter.Text;
+            }
+        }
+
+        private void TextBoxRomajiServiceHtmlSelector_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.HtmlElementSelector = TextBoxRomajiServiceHtmlSelector.Text;
+            }
+        }
+
+        private void CheckBoxHtmlContent_CheckStateChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.IsHTML = CheckBoxHtmlContent.Checked;
+            }
+        }
+
+        private void ComboBoxRomajiServiceContentType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.ContentType = ComboBoxRomajiServiceContentType.SelectedItem as string;
+            }
         }
     }
 }
