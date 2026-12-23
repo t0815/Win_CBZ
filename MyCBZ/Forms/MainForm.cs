@@ -5846,12 +5846,10 @@ namespace Win_CBZ
 
                 Win_CBZSettings.Default.SplitMinPercentageMatch = settingsDialog.MinSplitPercentageMatch;
 
-                Win_CBZSettings.Default.RomajiEditorConfigLabel = settingsDialog.RomajiEditorConfigLabel;
-                Win_CBZSettings.Default.RomajiEditorConfigUrl = settingsDialog.RomajiEditorConfigUrl;
-                Win_CBZSettings.Default.RomajiEditorConfigMethod = settingsDialog.RomajiEditorConfigMethod;
-                Win_CBZSettings.Default.RomajiEditorConfigContentType = settingsDialog.RomajiEditorConfigContentType;
-                Win_CBZSettings.Default.RomajiEditorConfigIsHTML = settingsDialog.RomajiEditorConfigIsHTML;
-                Win_CBZSettings.Default.RomajiEditorConfigHtmlElementSelector = settingsDialog.RomajiEditorConfigHtmlElementSelector;
+                Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
+                Win_CBZSettings.Default.RomajiEditorConfig.Clear();
+                Win_CBZSettings.Default.RomajiEditorConfig.AddRange(
+                    ConfigObjectHelper.GetInstance().ConfigToXml(settingsDialog.RomajiEditorConfig));
 
                 //Win_CBZSettings.Default.TextColor = settingsDialog.TextColor;
                 //Win_CBZSettings.Default.WindowBackgroundColor = settingsDialog.WindowBackgroundColor;

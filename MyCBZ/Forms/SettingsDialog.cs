@@ -128,17 +128,7 @@ namespace Win_CBZ.Forms
 
         public string SelectionTextColor = HTMLColor.ToHexColor(SystemColors.ControlText);
 
-        public string RomajiEditorConfigLabel = "";
-
-        public string RomajiEditorConfigUrl = "https://www.romajidesu.com/api/romaji";
-
-        public string RomajiEditorConfigMethod = RomajiEditorConfig.MethodGet;
-
-        public string RomajiEditorConfigContentType = "application/text";
-
-        public bool RomajiEditorConfigIsHTML = true;
-
-        public string RomajiEditorConfigHtmlElementSelector = "body";
+        public RomajiEditorConfig RomajiEditorConfig;
 
         // --------------------
 
@@ -415,29 +405,28 @@ namespace Win_CBZ.Forms
             ButtonTextColor = Win_CBZSettings.Default.ButtonTextColor;
             ButtonPressedColor = Win_CBZSettings.Default.ButtonPressedColor;
 
-            RomajiEditorConfigLabel = Win_CBZSettings.Default.RomajiEditorConfigLabel;
-            RomajiEditorConfigUrl = Win_CBZSettings.Default.RomajiEditorConfigUrl;
-            RomajiEditorConfigMethod = Win_CBZSettings.Default.RomajiEditorConfigMethod;
-            RomajiEditorConfigContentType = Win_CBZSettings.Default.RomajiEditorConfigContentType;
-            RomajiEditorConfigIsHTML = Win_CBZSettings.Default.RomajiEditorConfigIsHTML;
-            RomajiEditorConfigHtmlElementSelector = Win_CBZSettings.Default.RomajiEditorConfigHtmlElementSelector;
+            string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
+                ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
+                : Array.Empty<string>();
 
+            RomajiEditorConfig = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
 
             MinSplitPercentageMatch = Win_CBZSettings.Default.SplitMinPercentageMatch;
 
-            RomajiEditorConfig config = RomajiServicesConfigs.FirstOrDefault(c => c.Label == "<Custom>", new RomajiEditorConfig()
+            if (RomajiEditorConfig != null && RomajiEditorConfig.Label == "<Custom>")
             {
-                Label = "<Custom>",
-                Method = RomajiEditorConfig.MethodGet,
-                ContentType = "application/json",
-                IsHTML = false
-            });
-
-            config.Url = RomajiEditorConfigUrl;
-            config.Method = RomajiEditorConfigMethod;
-            config.ContentType = RomajiEditorConfigContentType;
-            config.IsHTML = RomajiEditorConfigIsHTML;
-            config.HtmlElementSelector = RomajiEditorConfigHtmlElementSelector;
+                RomajiEditorConfig customConfig = RomajiServicesConfigs.FirstOrDefault(c => c.Label == "<Custom>");
+                if (customConfig != null)
+                {
+                    customConfig.Url = RomajiEditorConfig.Url;
+                    customConfig.Method = RomajiEditorConfig.Method;
+                    customConfig.Parameter = RomajiEditorConfig.Parameter;
+                    customConfig.Description = RomajiEditorConfig.Description;
+                    customConfig.ContentType = RomajiEditorConfig.ContentType;
+                    customConfig.IsHTML = RomajiEditorConfig.IsHTML;
+                    customConfig.HtmlElementSelector = RomajiEditorConfig.HtmlElementSelector;
+                }
+            }
 
             /*
              
@@ -547,7 +536,7 @@ namespace Win_CBZ.Forms
                 ComboBoxRomajiServices.Items.Add(cfg);
             }
 
-            ComboBoxRomajiServices.SelectedIndex = ComboBoxRomajiServices.Items.IndexOf(RomajiServicesConfigs.FirstOrDefault(c => c.Label == RomajiEditorConfigLabel, RomajiServicesConfigs[0]));
+            ComboBoxRomajiServices.SelectedIndex = ComboBoxRomajiServices.Items.IndexOf(RomajiServicesConfigs.FirstOrDefault(c => c.Label == RomajiEditorConfig?.Label, RomajiServicesConfigs[0]));
 
             // ----------------------------------------
 
@@ -1095,15 +1084,8 @@ namespace Win_CBZ.Forms
                     }
                     CustomFieldTypesCollection = fieldConfigItems.ToArray();
 
-                    RomajiEditorConfig selectedConfig = ComboBoxRomajiServices.SelectedItem != null ? ((RomajiEditorConfig)ComboBoxRomajiServices.SelectedItem) : null;
-                    RomajiEditorConfig customConfig = ComboBoxRomajiServices.Items.OfType<RomajiEditorConfig>().Where(c => c.Label == "<Custom>").FirstOrDefault();
-
-                    RomajiEditorConfigUrl = customConfig != null ? customConfig.Url : "";
-                    RomajiEditorConfigMethod = customConfig != null ? customConfig.Method : "";
-                    RomajiEditorConfigContentType = customConfig != null ? customConfig.ContentType : "";
-                    RomajiEditorConfigIsHTML = customConfig != null && customConfig.IsHTML;
-                    RomajiEditorConfigHtmlElementSelector = customConfig != null ? customConfig.HtmlElementSelector : "";
-                    RomajiEditorConfigLabel = selectedConfig != null ? selectedConfig.Label : "";
+                    RomajiEditorConfig selectedConfig = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+                    RomajiEditorConfig = selectedConfig ?? ConfigObjectHelper.GetInstance().GetDefaultRomajiEditorConfig<RomajiEditorConfig>();
 
                     //
                     foreach (ThemeColorMapping mapping in ThemeColorMappings)
