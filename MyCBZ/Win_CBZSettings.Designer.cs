@@ -1012,5 +1012,29 @@ namespace Win_CBZ {
                 this["RomajiEditorConfigContentType"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool RomajiEditorConfigIsHTML {
+            get {
+                return ((bool)(this["RomajiEditorConfigIsHTML"]));
+            }
+            set {
+                this["RomajiEditorConfigIsHTML"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RomajiEditorConfigHtmlElementSelector {
+            get {
+                return ((string)(this["RomajiEditorConfigHtmlElementSelector"]));
+            }
+            set {
+                this["RomajiEditorConfigHtmlElementSelector"] = value;
+            }
+        }
     }
 }

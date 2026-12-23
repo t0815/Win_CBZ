@@ -26,6 +26,8 @@ namespace Win_CBZ.Data
 
         public string HtmlElementSelector { get; set; }
 
+        public bool IsHTML { get; set; }
+
         public override string ToString()
         {
             return Label;
