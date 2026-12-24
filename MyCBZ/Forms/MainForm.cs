@@ -221,6 +221,16 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.Save();
             }
 
+            string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
+                ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
+                : Array.Empty<string>();
+
+            RomajiEditorConfig rc = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
+
+            Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
+            Win_CBZSettings.Default.RomajiEditorConfig.Clear();
+            Win_CBZSettings.Default.RomajiEditorConfig.AddRange(ConfigObjectHelper.GetInstance().ConfigToXml<RomajiEditorConfig>(rc));
+
             int currentMigrationVersion = Win_CBZSettings.Default.SettingsVersion;
             try
             {

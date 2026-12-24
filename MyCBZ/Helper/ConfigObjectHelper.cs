@@ -60,13 +60,13 @@ namespace Win_CBZ.Helper
         {
             return new T()
             {
-                Label = "Default",
-                Url = "https://www.google.com/search",
+                Label = "romajidesu.com",
+                Url = "https://www.romajidesu.com/romaji_kana",
                 Method = RomajiEditorConfig.MethodGet,
-                Parameter = "q={0}",
-                Description = "Default Google Search",
-                ContentType = "text/html",
-                HtmlElementSelector = "#search .g .rc .r a",
+                Parameter = "text={0}",
+                Description = "Default romaji conversion service.",
+                ContentType = "application/text",
+                HtmlElementSelector = "#main-content .page-read dl div",
                 IsHTML = true
             };
         }
