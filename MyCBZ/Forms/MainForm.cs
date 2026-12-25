@@ -221,6 +221,16 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.Save();
             }
 
+            string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
+                ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
+                : Array.Empty<string>();
+
+            RomajiEditorConfig rc = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
+
+            Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
+            Win_CBZSettings.Default.RomajiEditorConfig.Clear();
+            Win_CBZSettings.Default.RomajiEditorConfig.AddRange(ConfigObjectHelper.GetInstance().ConfigToXml<RomajiEditorConfig>(rc));
+
             int currentMigrationVersion = Win_CBZSettings.Default.SettingsVersion;
             try
             {
@@ -3706,7 +3716,7 @@ namespace Win_CBZ
             DataGridViewCellStyle dataGridViewCellStyle = new DataGridViewCellStyle
             {
                 ForeColor = e.CellStyle.ForeColor,
-                BackColor = Color.White, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
+                BackColor = e.CellStyle.BackColor, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
                 SelectionForeColor = Color.Black,
                 SelectionBackColor = e.CellStyle.SelectionBackColor
             };
@@ -3726,6 +3736,7 @@ namespace Win_CBZ
                         {
                             Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
                             comboBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            comboBox.BackColor = dataGridViewCellStyle.BackColor;
                             comboBox.FlatStyle = FlatStyle.Popup;
                             comboBox.Height = 20;
                             comboBox.DrawMode = DrawMode.OwnerDrawFixed;
@@ -3740,6 +3751,7 @@ namespace Win_CBZ
                         if (textBox != null)
                         {
                             textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
 
                         }
                     }
@@ -3749,7 +3761,7 @@ namespace Win_CBZ
                         if (textBox != null)
                         {
                             textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
-
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
                             textBox.KeyDown += DataGridTextBoxKeyDown;
 
                             var items = new List<AutocompleteItem>();
@@ -3770,6 +3782,7 @@ namespace Win_CBZ
                         if (textBox != null)
                         {
                             textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
                             AutoCompleteItems.Items = new string[0];
                             AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                         }
@@ -3781,6 +3794,7 @@ namespace Win_CBZ
                     if (textBox != null)
                     {
                         textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                        textBox.BackColor = dataGridViewCellStyle.BackColor;
                         AutoCompleteItems.Items = new string[0];
                         AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                     }
@@ -5846,12 +5860,10 @@ namespace Win_CBZ
 
                 Win_CBZSettings.Default.SplitMinPercentageMatch = settingsDialog.MinSplitPercentageMatch;
 
-                Win_CBZSettings.Default.RomajiEditorConfigLabel = settingsDialog.RomajiEditorConfigLabel;
-                Win_CBZSettings.Default.RomajiEditorConfigUrl = settingsDialog.RomajiEditorConfigUrl;
-                Win_CBZSettings.Default.RomajiEditorConfigMethod = settingsDialog.RomajiEditorConfigMethod;
-                Win_CBZSettings.Default.RomajiEditorConfigContentType = settingsDialog.RomajiEditorConfigContentType;
-                Win_CBZSettings.Default.RomajiEditorConfigIsHTML = settingsDialog.RomajiEditorConfigIsHTML;
-                Win_CBZSettings.Default.RomajiEditorConfigHtmlElementSelector = settingsDialog.RomajiEditorConfigHtmlElementSelector;
+                Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
+                Win_CBZSettings.Default.RomajiEditorConfig.Clear();
+                Win_CBZSettings.Default.RomajiEditorConfig.AddRange(
+                    ConfigObjectHelper.GetInstance().ConfigToXml(settingsDialog.RomajiEditorConfig));
 
                 //Win_CBZSettings.Default.TextColor = settingsDialog.TextColor;
                 //Win_CBZSettings.Default.WindowBackgroundColor = settingsDialog.WindowBackgroundColor;

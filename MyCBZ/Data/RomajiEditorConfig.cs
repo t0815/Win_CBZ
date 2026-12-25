@@ -3,10 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace Win_CBZ.Data
 {
-    internal class RomajiEditorConfig
+    [Serializable]
+    [XmlRoot("RomajiEditorConfig")]
+    public class RomajiEditorConfig
     {
         public const string MethodGet = "GET";
 

@@ -955,96 +955,12 @@ namespace Win_CBZ {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("<Custom>")]
-        public string RomajiEditorConfigLabel {
+        public global::System.Collections.Specialized.StringCollection RomajiEditorConfig {
             get {
-                return ((string)(this["RomajiEditorConfigLabel"]));
+                return ((global::System.Collections.Specialized.StringCollection)(this["RomajiEditorConfig"]));
             }
             set {
-                this["RomajiEditorConfigLabel"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string RomajiEditorConfigUrl {
-            get {
-                return ((string)(this["RomajiEditorConfigUrl"]));
-            }
-            set {
-                this["RomajiEditorConfigUrl"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("GET")]
-        public string RomajiEditorConfigMethod {
-            get {
-                return ((string)(this["RomajiEditorConfigMethod"]));
-            }
-            set {
-                this["RomajiEditorConfigMethod"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string RomajiEditorConfigParam {
-            get {
-                return ((string)(this["RomajiEditorConfigParam"]));
-            }
-            set {
-                this["RomajiEditorConfigParam"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string RomajiEditorConfigContentType {
-            get {
-                return ((string)(this["RomajiEditorConfigContentType"]));
-            }
-            set {
-                this["RomajiEditorConfigContentType"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
-        public bool RomajiEditorConfigIsHTML {
-            get {
-                return ((bool)(this["RomajiEditorConfigIsHTML"]));
-            }
-            set {
-                this["RomajiEditorConfigIsHTML"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string RomajiEditorConfigHtmlElementSelector {
-            get {
-                return ((string)(this["RomajiEditorConfigHtmlElementSelector"]));
-            }
-            set {
-                this["RomajiEditorConfigHtmlElementSelector"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        public global::System.Collections.Specialized.StringCollection RomajeEditorConfig {
-            get {
-                return ((global::System.Collections.Specialized.StringCollection)(this["RomajeEditorConfig"]));
-            }
-            set {
-                this["RomajeEditorConfig"] = value;
+                this["RomajiEditorConfig"] = value;
             }
         }
     }
