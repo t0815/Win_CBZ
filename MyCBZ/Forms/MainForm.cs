@@ -3716,7 +3716,7 @@ namespace Win_CBZ
             DataGridViewCellStyle dataGridViewCellStyle = new DataGridViewCellStyle
             {
                 ForeColor = e.CellStyle.ForeColor,
-                BackColor = Color.White, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
+                BackColor = e.CellStyle.BackColor, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
                 SelectionForeColor = Color.Black,
                 SelectionBackColor = e.CellStyle.SelectionBackColor
             };
@@ -3736,6 +3736,7 @@ namespace Win_CBZ
                         {
                             Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
                             comboBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            comboBox.BackColor = dataGridViewCellStyle.BackColor;
                             comboBox.FlatStyle = FlatStyle.Popup;
                             comboBox.Height = 20;
                             comboBox.DrawMode = DrawMode.OwnerDrawFixed;
@@ -3750,6 +3751,7 @@ namespace Win_CBZ
                         if (textBox != null)
                         {
                             textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
 
                         }
                     }
@@ -3759,7 +3761,7 @@ namespace Win_CBZ
                         if (textBox != null)
                         {
                             textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
-
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
                             textBox.KeyDown += DataGridTextBoxKeyDown;
 
                             var items = new List<AutocompleteItem>();
@@ -3780,6 +3782,7 @@ namespace Win_CBZ
                         if (textBox != null)
                         {
                             textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
                             AutoCompleteItems.Items = new string[0];
                             AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                         }
@@ -3791,6 +3794,7 @@ namespace Win_CBZ
                     if (textBox != null)
                     {
                         textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                        textBox.BackColor = dataGridViewCellStyle.BackColor;
                         AutoCompleteItems.Items = new string[0];
                         AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                     }
