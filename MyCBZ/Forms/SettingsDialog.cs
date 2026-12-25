@@ -289,7 +289,7 @@ namespace Win_CBZ.Forms
                 Parameter = "text={0}",
                 Description = "Default romaji conversion service.",
                 ContentType = "text/html",
-                HtmlElementSelector = "#main-content .page-read dl div",
+                HtmlElementSelector = "#main-content .page-read dl div:nth-of-type(3)",
             },
             new RomajiEditorConfig()
             {
@@ -422,7 +422,6 @@ namespace Win_CBZ.Forms
                     customConfig.Parameter = RomajiEditorConfig.Parameter;
                     customConfig.Description = RomajiEditorConfig.Description;
                     customConfig.ContentType = RomajiEditorConfig.ContentType;
-                    customConfig.IsHTML = RomajiEditorConfig.IsHTML;
                     customConfig.HtmlElementSelector = RomajiEditorConfig.HtmlElementSelector;
                 }
             }
@@ -2703,7 +2702,7 @@ namespace Win_CBZ.Forms
             TextBoxRomajiServiceParameter.Text = config.Parameter;
             TextBoxRomajiServiceHtmlSelector.Text = config.HtmlElementSelector;
 
-            CheckBoxHtmlContent.Checked = config.IsHTML;
+            //CheckBoxHtmlContent.Checked = config.IsHTML;
         }
 
         private void TextBoxRomajiServiceUrl_TextChanged(object sender, EventArgs e)
@@ -2742,7 +2741,7 @@ namespace Win_CBZ.Forms
 
             if (config != null && config.Label == "<Custom>")
             {
-                config.IsHTML = CheckBoxHtmlContent.Checked;
+                //config.IsHTML = CheckBoxHtmlContent.Checked;
             }
         }
 

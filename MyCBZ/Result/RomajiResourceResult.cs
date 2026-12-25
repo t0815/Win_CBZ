@@ -10,6 +10,8 @@ namespace Win_CBZ.Result
     {
         public int StatusCode { get; set; }
 
+        public string StatusMessage { get; set; }
+
         public List<string[]> Results { get; set; }
     }
 }

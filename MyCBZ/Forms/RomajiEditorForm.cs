@@ -11,11 +11,13 @@ using System.Reflection;
 using System.Runtime.Versioning;
 using System.Security.Policy;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
 using Win_CBZ.Data;
 using Win_CBZ.Events;
+using Win_CBZ.Helper;
 using Win_CBZ.Models;
 using Win_CBZ.Result;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
@@ -92,9 +94,11 @@ namespace Win_CBZ.Forms
                 if (romajiConfig == null)
                 {
                     
-                        throw new Exception("Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.");
-                    
+                    throw new Exception("Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.");
+                   
                 }
+
+                DataGridResults.Columns.Add("Romaji", "Romaji");
             }
 
         }
@@ -225,13 +229,23 @@ namespace Win_CBZ.Forms
                 {
                     var client = new HttpClient();
 
+                    var encoder = UrlEncoder.Default;
+
                     client.Timeout = TimeSpan.FromSeconds(15); // 15 seconds timeout
                     client.DefaultRequestHeaders.Add("User-Agent", "WIN_CBZ");
                     client.DefaultRequestHeaders.Add("Referer", "Win_CBZ");
                     client.DefaultRequestHeaders.Add("Accept", romajiConfig.ContentType);
                     client.DefaultRequestHeaders.Add("Cache-Control", "no-cache");
 
-                    String url = romajiConfig.Url.Replace("{query}", ToolStripTextBoxSearch.Text);
+                    String url = romajiConfig.Url; //.Replace("{query}", ToolStripTextBoxSearch.Text);
+                    String search = ToolStripTextBoxSearch.Text;
+
+                    if (romajiConfig.Method == RomajiEditorConfig.MethodGet)
+                    {
+                        search = encoder.Encode(search);
+                    }
+
+                    url = url + "?" + romajiConfig.Parameter.Replace("{0}", search);
 
                     var request = new HttpRequestMessage(HttpMethod.Get, url);
 
@@ -251,7 +265,7 @@ namespace Win_CBZ.Forms
                                         {
                                             var htmlDoc = new HtmlAgilityPack.HtmlDocument();
                                             htmlDoc.LoadHtml(responseText);
-                                            var selectedNode = htmlDoc.DocumentNode.SelectSingleNode(romajiConfig.HtmlElementSelector);
+                                            var selectedNode = htmlDoc.DocumentNode.SelectSingleNode(HtmlSelectorHelper.GetInstance().CssSelectorToXPath(romajiConfig.HtmlElementSelector));
                                             if (selectedNode != null)
                                             {
                                                 ResultText = selectedNode.InnerText.Trim();
@@ -287,6 +301,7 @@ namespace Win_CBZ.Forms
                                     else
                                     {
                                         result.Results = null;
+                                        result.StatusMessage = "Error occurred while fetching romaji results.";
 
                                     }
 
@@ -298,6 +313,8 @@ namespace Win_CBZ.Forms
                     }
                     catch (Exception ex)
                     {
+                        result.StatusCode = 500;
+                        result.StatusMessage = $"Error occurred while fetching romaji results: {ex.Message}";
                         //result.LatestVersion = null;
                         //result.Status = false;
 
@@ -357,8 +374,16 @@ namespace Win_CBZ.Forms
                             BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                         };
                     }
+                } else
+                {
+                    Invoke(new Action(() =>
+                    {
+                        ApplicationMessage.ShowError($"Error occurred while fetching romaji results: {t.Result.StatusMessage}", "Romaji Fetch Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                    }));
                 }
             });
+
+            fetch.Start();
         }
     }
 }

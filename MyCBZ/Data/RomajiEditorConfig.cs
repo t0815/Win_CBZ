@@ -31,6 +31,10 @@ namespace Win_CBZ.Data
 
         public bool IsHTML { get; set; }
 
+        public bool AuthorizationRequired { get; set; }
+
+        public string AuthorizationHeader { get; set; }
+
         public override string ToString()
         {
             return Label;

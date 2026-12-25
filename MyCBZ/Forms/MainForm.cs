@@ -227,6 +227,8 @@ namespace Win_CBZ
 
             RomajiEditorConfig rc = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
 
+            rc = ConfigObjectHelper.GetInstance().GetDefaultRomajiEditorConfig<RomajiEditorConfig>();
+
             Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
             Win_CBZSettings.Default.RomajiEditorConfig.Clear();
             Win_CBZSettings.Default.RomajiEditorConfig.AddRange(ConfigObjectHelper.GetInstance().ConfigToXml<RomajiEditorConfig>(rc));

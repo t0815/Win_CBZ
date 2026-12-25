@@ -39,8 +39,7 @@ namespace Win_CBZ.Helper
                     Parameter = "text={0}",
                     Description = "Default romaji conversion service.",
                     ContentType = "text/html",
-                    HtmlElementSelector = "#main-content .page-read dl div",
-                    IsHTML = true
+                    HtmlElementSelector = "#main-content .page-read dl div:nth-of-type(3)",
                 },
                 new RomajiEditorConfig()
                 {
@@ -51,7 +50,6 @@ namespace Win_CBZ.Helper
                     Description = "Custom romaji conversion service.",
                     ContentType = "application/json",
                     HtmlElementSelector = "romaji",
-                    IsHTML = false
                 }
             };
         }
@@ -66,8 +64,7 @@ namespace Win_CBZ.Helper
                 Parameter = "text={0}",
                 Description = "Default romaji conversion service.",
                 ContentType = "text/html",
-                HtmlElementSelector = "#main-content .page-read dl div",
-                IsHTML = true
+                HtmlElementSelector = "#main-content .page-read dl div:nth-of-type(3)",
             };
         }
 
