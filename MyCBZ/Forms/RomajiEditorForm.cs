@@ -6,12 +6,18 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Http;
+using System.Reflection;
 using System.Runtime.Versioning;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 using Win_CBZ.Data;
+using Win_CBZ.Events;
 using Win_CBZ.Models;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
 
 namespace Win_CBZ.Forms
 {
@@ -46,7 +52,12 @@ namespace Win_CBZ.Forms
                 {
                     if (config.Value != null && config.Value.Length > 0)
                     {
+                        Lines.AddRange(config.Value.Split(config.Separator));
 
+                        if (Lines.Count > 0)
+                        {
+                            ToolStripTextBoxSearch.Text = Lines.First();
+                        }
                     }
 
                 }
@@ -126,6 +137,15 @@ namespace Win_CBZ.Forms
                         */
                     }
 
+                    if (ResultText == null)
+                    {
+                        ApplicationMessage.ShowError("Invalid Value! NULL is not allowed. Select at least 1 value.", "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+
+                        e.Cancel = true;
+
+                        return;
+                    }
+
                     if (ResultText.Contains('|') || ResultText.Contains(','))
                     {
                         ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\",\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
@@ -195,9 +215,96 @@ namespace Win_CBZ.Forms
 
         private void ToolStripButtonSearch_Click(object sender, EventArgs e)
         {
-            Task<List<String>> fetch = new Task<List<String>>(() =>
+            Task<List<String[]>> fetch = new Task<List<String[]>>(() =>
             {
-                List<String> results = new List<String>();
+                List<String[]> results = new List<String[]>();
+
+                if (ToolStripTextBoxSearch.Text.Length > 0)
+                {
+                    var client = new HttpClient();
+
+                    client.Timeout = TimeSpan.FromSeconds(15); // 15 seconds timeout
+                    client.DefaultRequestHeaders.Add("User-Agent", "WIN_CBZ");
+                    client.DefaultRequestHeaders.Add("Referer", "Win_CBZ");
+                    client.DefaultRequestHeaders.Add("Accept", romajiConfig.ContentType);
+                    client.DefaultRequestHeaders.Add("Cache-Control", "no-cache");
+
+                    String url = romajiConfig.Url.Replace("{query}", ToolStripTextBoxSearch.Text);
+
+                    var request = new HttpRequestMessage(HttpMethod.Get, url);
+
+                    try
+                    {
+                        using (var response = client.Send(request))
+                        {
+                            using (var stream = response.Content)
+                            {
+                                using (var reader = new System.IO.StreamReader(stream.ReadAsStream()))
+                                {
+                                    string responseText = reader.ReadToEnd();
+
+                                    if (response.IsSuccessStatusCode)
+                                    {
+                                        System.Xml.Linq.XDocument doc = System.Xml.Linq.XDocument.Parse(responseText);
+                                        
+                                        var latestVersion = doc.Descendants("latest").FirstOrDefault()?.Value;
+                                        var downloadUrl = doc.Descendants("url").FirstOrDefault()?.Value;
+                                        var title = doc.Descendants("notes").Descendants("title").FirstOrDefault()?.Value;
+
+                                        doc.Descendants("notes").Descendants("changes").Descendants("change").Each(change =>
+                                        {
+                                            result.Changes.Add(change.Value.Trim());
+                                        });
+
+                                        if (latestVersion != null && downloadUrl != null)
+                                        {
+                                            Version currentVersion = Assembly.GetExecutingAssembly().GetName().Version;
+                                            Version newVersion = new Version(latestVersion);
+
+                                            result.IsNewerVersion = newVersion > currentVersion;
+
+                                        }
+
+                                        result.LatestVersion = latestVersion.ToString();
+                                        result.DownloadUrl = downloadUrl.ToString();
+                                        result.Status = true;
+
+                                        result.Title = title.ToString();
+
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        result.LatestVersion = null;
+
+                                    }
+
+                                    result.Status = response.IsSuccessStatusCode;
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        //result.LatestVersion = null;
+                        //result.Status = false;
+
+                        handler?.Invoke(null, new GeneralTaskProgressEvent
+                        {
+                            Type = GeneralTaskProgressEvent.TASK_UPDATE_CHECK,
+                            Status = GeneralTaskProgressEvent.TASK_STATUS_RUNNING,
+                            Message = $"Error checking for update: {ex.Message} ({url})",
+                            Current = completed,
+                            Total = urls.Count,
+                            InBackground = inBackground,
+                            PopGlobalState = false
+                        });
+                    }
+
+                    
+
+                    System.Threading.Thread.Sleep(5);
+                }
 
                 return results;
             });

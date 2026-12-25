@@ -45,6 +45,7 @@
             InfoLabel = new System.Windows.Forms.Label();
             AutoCompleteItems = new AutocompleteMenuNS.AutocompleteMenu();
             AutocompleteIcons = new System.Windows.Forms.ImageList(components);
+            ToolbarImages = new System.Windows.Forms.ImageList(components);
             ItemEditorTableLayout.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)HeaderPicture).BeginInit();
@@ -107,7 +108,7 @@
             // HeaderPicture
             // 
             HeaderPicture.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            HeaderPicture.Image = Properties.Resources.edit_large;
+            HeaderPicture.Image = Properties.Resources.arrow_mix;
             HeaderPicture.Location = new System.Drawing.Point(24, 0);
             HeaderPicture.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             HeaderPicture.Name = "HeaderPicture";
@@ -171,11 +172,11 @@
             // ToolStripButtonSearch
             // 
             ToolStripButtonSearch.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            ToolStripButtonSearch.Image = (System.Drawing.Image)resources.GetObject("ToolStripButtonSearch.Image");
+            ToolStripButtonSearch.Image = Properties.Resources.magnifying_glass;
             ToolStripButtonSearch.ImageTransparentColor = System.Drawing.Color.Magenta;
             ToolStripButtonSearch.Name = "ToolStripButtonSearch";
             ToolStripButtonSearch.Size = new System.Drawing.Size(29, 24);
-            ToolStripButtonSearch.Text = "toolStripButton1";
+            ToolStripButtonSearch.Text = "Search Translation...";
             ToolStripButtonSearch.Click += ToolStripButtonSearch_Click;
             // 
             // DataGridResults
@@ -196,7 +197,7 @@
             flowLayoutPanel1.Controls.Add(pictureBox1);
             flowLayoutPanel1.Controls.Add(InfoLabel);
             flowLayoutPanel1.Location = new System.Drawing.Point(2, 416);
-            flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(2);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
             flowLayoutPanel1.Size = new System.Drawing.Size(358, 52);
             flowLayoutPanel1.TabIndex = 9;
@@ -204,7 +205,7 @@
             // pictureBox1
             // 
             pictureBox1.Location = new System.Drawing.Point(2, 2);
-            pictureBox1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            pictureBox1.Margin = new System.Windows.Forms.Padding(2);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new System.Drawing.Size(40, 30);
             pictureBox1.TabIndex = 7;
@@ -247,6 +248,13 @@
             AutocompleteIcons.Images.SetKeyName(10, "earth");
             AutocompleteIcons.Images.SetKeyName(11, "clock");
             AutocompleteIcons.Images.SetKeyName(12, "hash");
+            // 
+            // ToolbarImages
+            // 
+            ToolbarImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth32Bit;
+            ToolbarImages.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("ToolbarImages.ImageStream");
+            ToolbarImages.TransparentColor = System.Drawing.Color.Transparent;
+            ToolbarImages.Images.SetKeyName(0, "magnifying_glass.png");
             // 
             // RomajiEditorForm
             // 
@@ -297,5 +305,6 @@
         private System.Windows.Forms.DataGridView DataGridResults;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.ImageList ToolbarImages;
     }
 }
