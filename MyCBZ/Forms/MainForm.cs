@@ -4489,7 +4489,13 @@ namespace Win_CBZ
                         break;
                     case EditorTypeConfig.EDITOR_TYPE_ROMAJI_EDITOR:
                         {
-                            using (RomajiEditorForm romajiEditor = new RomajiEditorForm(fieldType.EditorConfig))
+                            string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
+                                ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
+                                : Array.Empty<string>();
+
+                            RomajiEditorConfig romajiConfig = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
+
+                            using (RomajiEditorForm romajiEditor = new RomajiEditorForm(fieldType.EditorConfig, romajiConfig))
                             {
                                 DialogResult r = romajiEditor.ShowDialog();
                                 if (r == DialogResult.OK)

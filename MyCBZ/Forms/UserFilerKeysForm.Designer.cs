@@ -265,6 +265,7 @@ namespace Win_CBZ.Forms
             dataGridViewCellStyle1.SelectionForeColor = Color.Black;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
             DatagridUserKeyFilter.DefaultCellStyle = dataGridViewCellStyle1;
+            DatagridUserKeyFilter.EditMode = DataGridViewEditMode.EditOnKeystroke;
             DatagridUserKeyFilter.Location = new Point(15, 131);
             DatagridUserKeyFilter.Name = "DatagridUserKeyFilter";
             DatagridUserKeyFilter.RowHeadersWidth = 51;
