@@ -1,4 +1,5 @@
 ﻿
+using AutocompleteMenuNS;
 using LoadingIndicator.WinForms;
 using SharpCompress.Common;
 using System;
@@ -772,6 +773,7 @@ namespace Win_CBZ.Forms
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = Color.White,
                                 };
+                                ci.Tag = MetaDataFieldType.MakeComboBoxField("", "");
 
                                 CustomFieldsDataGrid.Rows[i].Cells[4].ReadOnly = false;
                                 CustomFieldsDataGrid.Rows[i].Cells[4] = ci;
@@ -824,6 +826,7 @@ namespace Win_CBZ.Forms
                                 SelectionForeColor = Color.Black,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
+                                Font = CustomFieldsDataGrid.DefaultCellStyle.Font
                             };
 
                             CustomFieldsDataGrid.Rows[i].Cells[6] = tb;
@@ -837,6 +840,7 @@ namespace Win_CBZ.Forms
                                 SelectionForeColor = Color.Black,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
+                                Font = CustomFieldsDataGrid.DefaultCellStyle.Font
                             };
 
                             CustomFieldsDataGrid.Rows[i].Cells[7] = cb;
@@ -852,6 +856,7 @@ namespace Win_CBZ.Forms
                                     {
                                         SelectionForeColor = Color.White,
                                         SelectionBackColor = Color.White,
+                                        Font = CustomFieldsDataGrid.DefaultCellStyle.Font   
                                     }
                                 };
 
@@ -2438,7 +2443,7 @@ namespace Win_CBZ.Forms
             }
 
             Pen pen = new Pen(Theme.GetInstance().TextColor, 1);
-            Font font = new Font("Verdana", 9f, FontStyle.Regular);
+            Font font = ((ComboBox)sender).Font; //new Font("Verdana", 9f, FontStyle.Regular);
             SolidBrush tb = new SolidBrush(Theme.GetInstance().TextColor);
 
             if (e.State.HasFlag(DrawItemState.Selected))
@@ -2770,6 +2775,148 @@ namespace Win_CBZ.Forms
             if (config != null && config.Label == "<Custom>")
             {
                 config.Method = RomajiEditorConfig.MethodPost;
+            }
+        }
+
+        private void CustomFieldsDataGrid_ComboBoxDrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0)
+            {
+                return;
+            }
+
+            if (sender as ComboBox == null)
+            {
+                return;
+            }
+
+            MetaDataFieldType fieldType = ((ComboBox)sender).Tag as MetaDataFieldType;
+
+            Pen pen = new Pen(Color.Black, 1);
+            Font font = ((ComboBox)sender).Font; //new Font("Verdana", 9f, FontStyle.Regular);
+            SolidBrush textBrush = new SolidBrush(Theme.GetInstance().TextColor);
+
+            if (e.State.HasFlag(DrawItemState.Selected))
+            {
+                e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().AccentColor), e.Bounds);
+                textBrush = new SolidBrush(Theme.GetInstance().SelectionTextColor);
+            }
+            else
+            {
+                e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(255, 255, 255)), e.Bounds);
+            }
+
+            if (fieldType != null)
+            {
+                if (fieldType.AutoCompleteImageKey != null && fieldType.AutoCompleteImageKey.Length > 0)
+                {
+                    Image img = AutocompleteIcons.Images[fieldType.AutoCompleteImageKey];
+                    e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
+                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                }
+                else
+                {
+                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 1));
+                }
+            }
+            else
+            {
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 1));
+            }
+
+        }
+
+        private void CustomFieldsDataGrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            DataGridViewCellStyle dataGridViewCellStyle = new DataGridViewCellStyle
+            {
+                ForeColor = e.CellStyle.ForeColor,
+                BackColor = e.CellStyle.BackColor, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
+                SelectionForeColor = Color.Black,
+                SelectionBackColor = e.CellStyle.SelectionBackColor
+            };
+
+            e.CellStyle = dataGridViewCellStyle;
+
+            Font dgFont = CustomFieldsDataGrid.DefaultCellStyle.Font;
+
+            if (CustomFieldsDataGrid.SelectedCells.Count == 1)
+            {
+
+                MetaDataFieldType fieldType = CustomFieldsDataGrid.SelectedCells[0].Tag as MetaDataFieldType;
+                if (fieldType != null)
+                {
+
+                    if (fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX)
+                    {
+                        ComboBox comboBox = e.Control as ComboBox;
+                        if (comboBox != null)
+                        {
+                            
+                            comboBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            comboBox.BackColor = dataGridViewCellStyle.BackColor;
+                            comboBox.FlatStyle = FlatStyle.Popup;
+                            comboBox.Height = 20;
+                            comboBox.DrawMode = DrawMode.OwnerDrawFixed;
+                            comboBox.ItemHeight = 18;
+                            comboBox.DrawItem += CustomFieldsDataGrid_ComboBoxDrawItem;
+                            comboBox.Tag = fieldType;
+                        }
+                    }
+                    else if (fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_TEXT_BOX)
+                    {
+                        TextBox textBox = e.Control as TextBox;
+                        if (textBox != null)
+                        {
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
+
+                        }
+                    }
+                    else if (fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE)
+                    {
+                        TextBox textBox = e.Control as TextBox;
+                        if (textBox != null)
+                        {
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
+                            //textBox.KeyDown += DataGridTextBoxKeyDown;
+
+                            var items = new List<AutocompleteItem>();
+                            foreach (var item in fieldType.EditorConfig.AutoCompleteItems)
+                                items.Add(new AutocompleteItem(item) { ImageIndex = AutocompleteIcons.Images.IndexOfKey(fieldType.AutoCompleteImageKey) });
+                            /*
+                           if (fieldType.AutoCompleteImageKey == "" || fieldType.AutoCompleteImageKey == null)
+                                AutoCompleteItems.LeftPadding = 2;
+                            else AutoCompleteItems.LeftPadding = 18;
+                            */
+                            //AutoCompleteItems.SetAutocompleteItems(items);
+                            //AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
+                        }
+                    }
+                    else
+                    {
+                        TextBox textBox = e.Control as TextBox;
+                        if (textBox != null)
+                        {
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
+                            //AutoCompleteItems.Items = new string[0];
+                            //AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
+                        }
+                    }
+                }
+                else
+                {
+                    TextBox textBox = e.Control as TextBox;
+                    if (textBox != null)
+                    {
+                        textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                        textBox.BackColor = dataGridViewCellStyle.BackColor;
+                        //AutoCompleteItems.Items = new string[0];
+                        //AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
+                    }
+                }
             }
         }
     }

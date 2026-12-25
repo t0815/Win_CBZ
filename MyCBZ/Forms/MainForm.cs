@@ -3678,7 +3678,7 @@ namespace Win_CBZ
             MetaDataFieldType fieldType = ((ComboBox)sender).Tag as MetaDataFieldType;
 
             Pen pen = new Pen(Color.Black, 1);
-            Font font = new Font("Verdana", 9f, FontStyle.Regular);
+            Font font = ((ComboBox)sender).Font; //new Font("Verdana", 9f, FontStyle.Regular);
             SolidBrush textBrush = new SolidBrush(Theme.GetInstance().TextColor);
 
             if (e.State.HasFlag(DrawItemState.Selected))
@@ -3718,8 +3718,11 @@ namespace Win_CBZ
                 ForeColor = e.CellStyle.ForeColor,
                 BackColor = e.CellStyle.BackColor, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
                 SelectionForeColor = Color.Black,
-                SelectionBackColor = e.CellStyle.SelectionBackColor
+                SelectionBackColor = e.CellStyle.SelectionBackColor,
+                Font = e.CellStyle.Font
             };
+
+            Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
 
             e.CellStyle = dataGridViewCellStyle;
             if (MetaDataGrid.SelectedCells.Count == 1)
@@ -3734,8 +3737,8 @@ namespace Win_CBZ
                         ComboBox comboBox = e.Control as ComboBox;
                         if (comboBox != null)
                         {
-                            Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
-                            comboBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            
+                            comboBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                             comboBox.BackColor = dataGridViewCellStyle.BackColor;
                             comboBox.FlatStyle = FlatStyle.Popup;
                             comboBox.Height = 20;
@@ -3750,7 +3753,7 @@ namespace Win_CBZ
                         TextBox textBox = e.Control as TextBox;
                         if (textBox != null)
                         {
-                            textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                             textBox.BackColor = dataGridViewCellStyle.BackColor;
 
                         }
@@ -3760,7 +3763,7 @@ namespace Win_CBZ
                         TextBox textBox = e.Control as TextBox;
                         if (textBox != null)
                         {
-                            textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.Font = dgFont; //   new Font("Verdana", 9f, FontStyle.Regular);
                             textBox.BackColor = dataGridViewCellStyle.BackColor;
                             textBox.KeyDown += DataGridTextBoxKeyDown;
 
@@ -3781,7 +3784,7 @@ namespace Win_CBZ
                         TextBox textBox = e.Control as TextBox;
                         if (textBox != null)
                         {
-                            textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                             textBox.BackColor = dataGridViewCellStyle.BackColor;
                             AutoCompleteItems.Items = new string[0];
                             AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
@@ -3793,7 +3796,7 @@ namespace Win_CBZ
                     TextBox textBox = e.Control as TextBox;
                     if (textBox != null)
                     {
-                        textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                        textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                         textBox.BackColor = dataGridViewCellStyle.BackColor;
                         AutoCompleteItems.Items = new string[0];
                         AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
@@ -8469,7 +8472,7 @@ namespace Win_CBZ
             }
 
             Pen pen = new Pen(Theme.GetInstance().InputFieldTextColor, 1);
-            Font font = new Font("Verdana", 9f, FontStyle.Regular);
+            Font font = ((ComboBox)sender).Font; //new Font("Verdana", 9f, FontStyle.Regular);
             Color textColor = Theme.GetInstance().InputFieldTextColor;
 
             if (e.State.HasFlag(DrawItemState.Selected))
