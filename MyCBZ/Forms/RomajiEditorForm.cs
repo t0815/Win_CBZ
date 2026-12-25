@@ -17,6 +17,7 @@ using System.Xml.Linq;
 using Win_CBZ.Data;
 using Win_CBZ.Events;
 using Win_CBZ.Models;
+using Win_CBZ.Result;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrayNotify;
 
 namespace Win_CBZ.Forms
@@ -215,8 +216,9 @@ namespace Win_CBZ.Forms
 
         private void ToolStripButtonSearch_Click(object sender, EventArgs e)
         {
-            Task<List<String[]>> fetch = new Task<List<String[]>>(() =>
+            Task<RomajiResourceResult> fetch = new Task<RomajiResourceResult>(() =>
             {
+                RomajiResourceResult result = new RomajiResourceResult();
                 List<String[]> results = new List<String[]>();
 
                 if (ToolStripTextBoxSearch.Text.Length > 0)
@@ -245,41 +247,51 @@ namespace Win_CBZ.Forms
 
                                     if (response.IsSuccessStatusCode)
                                     {
-                                        System.Xml.Linq.XDocument doc = System.Xml.Linq.XDocument.Parse(responseText);
-                                        
-                                        var latestVersion = doc.Descendants("latest").FirstOrDefault()?.Value;
-                                        var downloadUrl = doc.Descendants("url").FirstOrDefault()?.Value;
-                                        var title = doc.Descendants("notes").Descendants("title").FirstOrDefault()?.Value;
-
-                                        doc.Descendants("notes").Descendants("changes").Descendants("change").Each(change =>
+                                        if (romajiConfig.ContentType == "text/html")
                                         {
-                                            result.Changes.Add(change.Value.Trim());
-                                        });
-
-                                        if (latestVersion != null && downloadUrl != null)
+                                            var htmlDoc = new HtmlAgilityPack.HtmlDocument();
+                                            htmlDoc.LoadHtml(responseText);
+                                            var selectedNode = htmlDoc.DocumentNode.SelectSingleNode(romajiConfig.HtmlElementSelector);
+                                            if (selectedNode != null)
+                                            {
+                                                ResultText = selectedNode.InnerText.Trim();
+                                                results.Add(new string[] { ResultText });
+                                            }
+                                        }
+                                        else if (romajiConfig.ContentType == "application/json")
                                         {
-                                            Version currentVersion = Assembly.GetExecutingAssembly().GetName().Version;
-                                            Version newVersion = new Version(latestVersion);
-
-                                            result.IsNewerVersion = newVersion > currentVersion;
-
+                                            var jsonDoc = System.Text.Json.JsonDocument.Parse(responseText);
+                                            if (jsonDoc.RootElement.TryGetProperty(romajiConfig.HtmlElementSelector, out var romajiElement))
+                                            {
+                                                ResultText = romajiElement.GetString()?.Trim();
+                                                results.Add(new string[] { ResultText });
+                                            }
+                                        }
+                                        else if (romajiConfig.ContentType == "application/xml" || romajiConfig.ContentType == "text/xml")
+                                        {
+                                            var xmlDoc = System.Xml.Linq.XDocument.Parse(responseText);
+                                            var selectedElement = xmlDoc.Descendants(romajiConfig.HtmlElementSelector).FirstOrDefault();
+                                            if (selectedElement != null)
+                                            {
+                                                ResultText = selectedElement.Value.Trim();
+                                                results.Add(new string[] { ResultText });
+                                            }
+                                        }
+                                        else
+                                        {
+                                            ResultText = responseText.Trim();
+                                            results.Add(new string[] { ResultText });
                                         }
 
-                                        result.LatestVersion = latestVersion.ToString();
-                                        result.DownloadUrl = downloadUrl.ToString();
-                                        result.Status = true;
-
-                                        result.Title = title.ToString();
-
-                                        break;
                                     }
                                     else
                                     {
-                                        result.LatestVersion = null;
+                                        result.Results = null;
 
                                     }
 
-                                    result.Status = response.IsSuccessStatusCode;
+                                    result.StatusCode = ((int)response.StatusCode);
+                                    result.Results = results;
                                 }
                             }
                         }
@@ -289,6 +301,7 @@ namespace Win_CBZ.Forms
                         //result.LatestVersion = null;
                         //result.Status = false;
 
+                        /*
                         handler?.Invoke(null, new GeneralTaskProgressEvent
                         {
                             Type = GeneralTaskProgressEvent.TASK_UPDATE_CHECK,
@@ -299,23 +312,24 @@ namespace Win_CBZ.Forms
                             InBackground = inBackground,
                             PopGlobalState = false
                         });
+                        */
                     }
 
-                    
+                    result.Results = results;
 
                     System.Threading.Thread.Sleep(5);
                 }
 
-                return results;
+                return result;
             });
 
             fetch.ContinueWith((t) =>
             {
                 
 
-                if (t.Result != null)
+                if (t.Result.StatusCode == 200)
                 {
-                    foreach (var key in t.Result)
+                    foreach (var key in t.Result.Results)
                     {
 
 

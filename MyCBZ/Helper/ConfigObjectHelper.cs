@@ -38,7 +38,7 @@ namespace Win_CBZ.Helper
                     Method = RomajiEditorConfig.MethodGet,
                     Parameter = "text={0}",
                     Description = "Default romaji conversion service.",
-                    ContentType = "application/text",
+                    ContentType = "text/html",
                     HtmlElementSelector = "#main-content .page-read dl div",
                     IsHTML = true
                 },
@@ -65,7 +65,7 @@ namespace Win_CBZ.Helper
                 Method = RomajiEditorConfig.MethodGet,
                 Parameter = "text={0}",
                 Description = "Default romaji conversion service.",
-                ContentType = "application/text",
+                ContentType = "text/html",
                 HtmlElementSelector = "#main-content .page-read dl div",
                 IsHTML = true
             };
