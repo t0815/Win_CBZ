@@ -29,9 +29,15 @@ namespace Win_CBZ.Data
 
         public string HtmlElementSelector { get; set; }
 
-        public bool IsHTML { get; set; }
+        public string AccessToken { get; set; }
+
+        public string Username { get; set; }
+
+        public string Password { get; set; }
 
         public bool AuthorizationRequired { get; set; }
+
+        public List<string> TrimContent { get; set; } = new List<string>();
 
         public string AuthorizationHeader { get; set; }
 

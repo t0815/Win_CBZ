@@ -12,6 +12,6 @@ namespace Win_CBZ.Result
 
         public string StatusMessage { get; set; }
 
-        public List<string[]> Results { get; set; }
+        public List<string> Results { get; set; }
     }
 }

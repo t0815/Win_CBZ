@@ -39,7 +39,7 @@ namespace Win_CBZ.Helper
                     Parameter = "text={0}",
                     Description = "Default romaji conversion service.",
                     ContentType = "text/html",
-                    HtmlElementSelector = "#main-content .page-read dl div:nth-of-type(3)",
+                    HtmlElementSelector = "#main-content .page-read dl div:nth-child(3) dd span",
                 },
                 new RomajiEditorConfig()
                 {
@@ -64,7 +64,7 @@ namespace Win_CBZ.Helper
                 Parameter = "text={0}",
                 Description = "Default romaji conversion service.",
                 ContentType = "text/html",
-                HtmlElementSelector = "#main-content .page-read dl div:nth-of-type(3)",
+                HtmlElementSelector = "#main-content .page-read dl div:nth-child(3) dd span",
             };
         }
 

@@ -93,9 +93,9 @@ namespace Win_CBZ.Forms
 
                 if (romajiConfig == null)
                 {
-                    
+
                     throw new Exception("Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.");
-                   
+
                 }
 
                 DataGridResults.Columns.Add("Romaji", "Romaji");
@@ -223,7 +223,7 @@ namespace Win_CBZ.Forms
             Task<RomajiResourceResult> fetch = new Task<RomajiResourceResult>(() =>
             {
                 RomajiResourceResult result = new RomajiResourceResult();
-                List<String[]> results = new List<String[]>();
+                List<String> results = new List<String>();
 
                 if (ToolStripTextBoxSearch.Text.Length > 0)
                 {
@@ -248,6 +248,7 @@ namespace Win_CBZ.Forms
                     url = url + "?" + romajiConfig.Parameter.Replace("{0}", search);
 
                     var request = new HttpRequestMessage(HttpMethod.Get, url);
+                    var resultString = "";
 
                     try
                     {
@@ -268,8 +269,8 @@ namespace Win_CBZ.Forms
                                             var selectedNode = htmlDoc.DocumentNode.SelectSingleNode(HtmlSelectorHelper.GetInstance().CssSelectorToXPath(romajiConfig.HtmlElementSelector));
                                             if (selectedNode != null)
                                             {
-                                                ResultText = selectedNode.InnerText.Trim();
-                                                results.Add(new string[] { ResultText });
+                                                resultString = selectedNode.InnerText.Trim();
+                                                results.Add(resultString);
                                             }
                                         }
                                         else if (romajiConfig.ContentType == "application/json")
@@ -277,8 +278,8 @@ namespace Win_CBZ.Forms
                                             var jsonDoc = System.Text.Json.JsonDocument.Parse(responseText);
                                             if (jsonDoc.RootElement.TryGetProperty(romajiConfig.HtmlElementSelector, out var romajiElement))
                                             {
-                                                ResultText = romajiElement.GetString()?.Trim();
-                                                results.Add(new string[] { ResultText });
+                                                resultString = romajiElement.GetString()?.Trim();
+                                                results.Add(resultString);
                                             }
                                         }
                                         else if (romajiConfig.ContentType == "application/xml" || romajiConfig.ContentType == "text/xml")
@@ -287,14 +288,14 @@ namespace Win_CBZ.Forms
                                             var selectedElement = xmlDoc.Descendants(romajiConfig.HtmlElementSelector).FirstOrDefault();
                                             if (selectedElement != null)
                                             {
-                                                ResultText = selectedElement.Value.Trim();
-                                                results.Add(new string[] { ResultText });
+                                                resultString = selectedElement.Value.Trim();
+                                                results.Add(resultString);
                                             }
                                         }
                                         else
                                         {
-                                            ResultText = responseText.Trim();
-                                            results.Add(new string[] { ResultText });
+                                            resultString = responseText.Trim();
+                                            results.Add(resultString);
                                         }
 
                                     }
@@ -342,10 +343,12 @@ namespace Win_CBZ.Forms
 
             fetch.ContinueWith((t) =>
             {
-                
+
 
                 if (t.Result.StatusCode == 200)
                 {
+                    ResultText = t.Result.Results.First<string>();
+
                     foreach (var key in t.Result.Results)
                     {
 
@@ -374,7 +377,8 @@ namespace Win_CBZ.Forms
                             BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                         };
                     }
-                } else
+                }
+                else
                 {
                     Invoke(new Action(() =>
                     {
@@ -384,6 +388,15 @@ namespace Win_CBZ.Forms
             });
 
             fetch.Start();
+        }
+
+        private void DataGridResults_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex == 0 && e.RowIndex >= 0)
+            {
+                ResultText = DataGridResults.Rows[e.RowIndex].Cells[0].Value.ToString();
+                //DialogResult = DialogResult.OK;
+            }
         }
     }
 }
