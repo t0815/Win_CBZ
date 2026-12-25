@@ -23,11 +23,13 @@ namespace Win_CBZ.Forms
 
         public EditorTypeConfig config;
 
+        private RomajiEditorConfig romajiConfig;
+
         private DataValidation Validation;
 
         private string ResultText;
 
-        public RomajiEditorForm(EditorTypeConfig editorTypeConfig)
+        public RomajiEditorForm(EditorTypeConfig editorTypeConfig, RomajiEditorConfig romajiEditorConfig)
         {
             InitializeComponent();
 
@@ -36,6 +38,7 @@ namespace Win_CBZ.Forms
             Validation = new DataValidation();
 
             config = editorTypeConfig;
+            romajiConfig = romajiEditorConfig;
 
             if (config != null)
             {
@@ -58,20 +61,27 @@ namespace Win_CBZ.Forms
                     //AutoCompleteStringCollection autoCompleteStringCollection = new AutoCompleteStringCollection();
                     //autoCompleteStringCollection.AddRange(config.AutoCompleteItems);
 
-                    var items = new List<AutocompleteItem>();
-                    foreach (var item in config.AutoCompleteItems)
-                        items.Add(new AutocompleteItem(item) { ImageIndex = AutocompleteIcons.Images.IndexOfKey(config.AutoCompleteImageKey) });
+                    //var items = new List<AutocompleteItem>();
+                    //foreach (var item in config.AutoCompleteItems)
+                    //    items.Add(new AutocompleteItem(item) { ImageIndex = AutocompleteIcons.Images.IndexOfKey(config.AutoCompleteImageKey) });
 
-                    if (config.AutoCompleteImageKey == "" || config.AutoCompleteImageKey == null)
-                        AutoCompleteItems.LeftPadding = 2;
-                    else AutoCompleteItems.LeftPadding = 18;
+                    //if (config.AutoCompleteImageKey == "" || config.AutoCompleteImageKey == null)
+                    //    AutoCompleteItems.LeftPadding = 2;
+                    //else AutoCompleteItems.LeftPadding = 18;
 
-                    AutoCompleteItems.SetAutocompleteItems(items);
+                    //AutoCompleteItems.SetAutocompleteItems(items);
 
                     //ItemsText.AutoCompleteCustomSource = autoCompleteStringCollection;
                     //ItemsText.AutoCompleteSource = AutoCompleteSource.CustomSource;
                     //ItemsText.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
 
+                }
+
+                if (romajiConfig == null)
+                {
+                    
+                        throw new Exception("Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.");
+                    
                 }
             }
 
@@ -185,7 +195,49 @@ namespace Win_CBZ.Forms
 
         private void ToolStripButtonSearch_Click(object sender, EventArgs e)
         {
+            Task<List<String>> fetch = new Task<List<String>>(() =>
+            {
+                List<String> results = new List<String>();
 
+                return results;
+            });
+
+            fetch.ContinueWith((t) =>
+            {
+                
+
+                if (t.Result != null)
+                {
+                    foreach (var key in t.Result)
+                    {
+
+
+                        Invoke(new Action(() =>
+                        {
+                            DataGridResults.Rows.Add(key);
+                        }));
+                    }
+
+                    for (int i = 0; i < DataGridResults.Rows.Count; i++)
+                    {
+                        Color selectionColor = Theme.GetInstance().AccentColor;
+
+                        if (DataGridResults.Rows[i].Cells[0] is DataGridViewButtonCell)
+                        {
+                            selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                        }
+
+                        DataGridResults.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
+                        {
+                            Font = new Font("Verdana", 9f, FontStyle.Regular),
+                            SelectionBackColor = selectionColor,
+                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                            ForeColor = Color.Black,
+                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                        };
+                    }
+                }
+            });
         }
     }
 }
