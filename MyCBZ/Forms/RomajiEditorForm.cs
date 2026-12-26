@@ -121,7 +121,15 @@ namespace Win_CBZ.Forms
 
                 }
 
-                DataGridResults.Columns.Add("Romaji", "Romaji");
+                DataGridResults.Columns.Add(new DataGridViewColumn()
+                {
+                    DataPropertyName = "Romaji",
+                    HeaderText = "Romaji",
+                    CellTemplate = new DataGridViewTextBoxCell(),
+                    Width = 250,
+                    Frozen = true,
+                    SortMode = DataGridViewColumnSortMode.Automatic,
+                }); 
             }
 
         }
@@ -298,7 +306,7 @@ namespace Win_CBZ.Forms
                     client.DefaultRequestHeaders.Add("Accept", romajiConfig.ContentType);
                     client.DefaultRequestHeaders.Add("Cache-Control", "no-cache");
 
-                    String url = romajiConfig.Url; //.Replace("{query}", ToolStripTextBoxSearch.Text);
+                    String url = romajiConfig.Url;
                     String search = ToolStripTextBoxSearch.Text;
 
                     if (romajiConfig.Method == RomajiEditorConfig.MethodGet)
@@ -324,7 +332,23 @@ namespace Win_CBZ.Forms
 
                     if (romajiConfig.AuthorizationRequired)
                     {
-                        client.DefaultRequestHeaders.Add("Authorization", romajiConfig.AuthorizationHeader);
+                        String auth = "";
+
+                        if (romajiConfig.AuthorizationHeaderKey == RomajiEditorConfig.AuthorizationHeaderBearer)
+                        {
+                            auth = $"{RomajiEditorConfig.AuthorizationHeaderBearer} {romajiConfig.AccessToken}";
+                        }
+                        else if (romajiConfig.AuthorizationHeaderKey == RomajiEditorConfig.AuthorizationHeaderBasic)
+                        {
+                            var byteArray = Encoding.ASCII.GetBytes($"{romajiConfig.Username}:{romajiConfig.Password}");
+                            auth = $"{RomajiEditorConfig.AuthorizationHeaderBasic} {Convert.ToBase64String(byteArray)}";
+                        }
+                        else if (romajiConfig.AuthorizationHeaderKey == RomajiEditorConfig.AuthorizationHeaderCustom)
+                        {
+                            auth = $"{romajiConfig.AccessToken}";
+                        }
+
+                        client.DefaultRequestHeaders.Add(romajiConfig.AuthorizationHeaderKey, auth);
                     }
 
                     var request = new HttpRequestMessage(method, url);

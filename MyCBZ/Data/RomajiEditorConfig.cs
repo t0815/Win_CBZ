@@ -15,6 +15,12 @@ namespace Win_CBZ.Data
 
         public const string MethodPost = "POST";
 
+        public const string AuthorizationHeaderBearer = "Bearer";
+
+        public const string AuthorizationHeaderBasic = "Basic";
+
+        public const string AuthorizationHeaderCustom = "Custom";
+
         public string Label { get; set; }
 
         public string Url { get; set; }
@@ -39,7 +45,7 @@ namespace Win_CBZ.Data
 
         public List<string> TrimContent { get; set; } = new List<string>();
 
-        public string AuthorizationHeader { get; set; }
+        public string AuthorizationHeaderKey { get; set; } = "Authorization";
 
         public override string ToString()
         {
