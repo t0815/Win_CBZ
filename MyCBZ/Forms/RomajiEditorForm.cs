@@ -1,4 +1,5 @@
-﻿using AutocompleteMenuNS;
+﻿using AnimOfDots;
+using AutocompleteMenuNS;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,11 +37,33 @@ namespace Win_CBZ.Forms
 
         private DataValidation Validation;
 
+        private AnimOfDots.Overlay AnimationDots;
+
         private string ResultText;
 
         public RomajiEditorForm(EditorTypeConfig editorTypeConfig, RomajiEditorConfig romajiEditorConfig)
         {
             InitializeComponent();
+
+            this.DoubleBuffered = true;
+
+            AnimationDots = new AnimOfDots.Overlay();
+            AnimationDots.Visible = false;
+            
+            //DataGridResults.Controls.Add(AnimationDots);
+            //this.Controls.Add(AnimationDots);
+            AnimationDots.Width = 100;
+            AnimationDots.Height = 100;
+            AnimationDots.BackColor = DataGridResults.BackColor;
+            
+
+            AnimationDots.Location = new Point((this.Width - AnimationDots.Width) / 2, (this.Height - AnimationDots.Height) / 2);
+            AnimationDots.Padding = new Padding(0, 0, 25, 0);
+            AnimationDots.Margin = new Padding(0, 0, 25, 0);
+            //AnimationDots.BringToFront();
+
+            AnimationDots.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+  
 
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
 
@@ -101,6 +124,34 @@ namespace Win_CBZ.Forms
                 DataGridResults.Columns.Add("Romaji", "Romaji");
             }
 
+        }
+
+        protected void SetLoadingState(bool isLoading)
+        {
+            if (isLoading)
+            {
+                DataGridResults.Visible = false;
+
+                ItemEditorTableLayout.Controls.Remove(DataGridResults);
+
+                ItemEditorTableLayout.Controls.Add(AnimationDots, 0, 2);
+                //ItemEditorTableLayout.SetColumnSpan(AnimationDots, 3);
+
+                AnimationDots.Visible = true;
+                AnimationDots.Start();
+            }
+            else
+            {
+                AnimationDots.Stop();
+                AnimationDots.Visible = false;
+
+                ItemEditorTableLayout.Controls.Remove(AnimationDots);
+
+                ItemEditorTableLayout.Controls.Add(DataGridResults, 0, 2);
+                ItemEditorTableLayout.SetColumnSpan(DataGridResults, 3);
+
+                DataGridResults.Visible = true;
+            }
         }
 
         private void OkButton_Click(object sender, EventArgs e)
@@ -220,6 +271,10 @@ namespace Win_CBZ.Forms
 
         private void ToolStripButtonSearch_Click(object sender, EventArgs e)
         {
+            DataGridResults.Rows.Clear();
+
+            SetLoadingState(true);
+
             Task<RomajiResourceResult> fetch = new Task<RomajiResourceResult>(() =>
             {
                 RomajiResourceResult result = new RomajiResourceResult();
@@ -373,7 +428,10 @@ namespace Win_CBZ.Forms
 
             fetch.ContinueWith((t) =>
             {
-
+                Invoke(new Action(() =>
+                {
+                    SetLoadingState(false);
+                }));
 
                 if (t.Result.StatusCode == 200)
                 {

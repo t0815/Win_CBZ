@@ -1,6 +1,5 @@
 ﻿
 using AutocompleteMenuNS;
-using LoadingIndicator.WinForms;
 using SharpCompress.Common;
 using System;
 using System.Collections;

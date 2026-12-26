@@ -286,7 +286,6 @@ namespace Win_CBZ
             PageCountStatusLabel = new System.Windows.Forms.Label();
             pictureBox3 = new System.Windows.Forms.PictureBox();
             BackgroundTaskStatusPanel = new System.Windows.Forms.FlowLayoutPanel();
-            boxIndicatorControl1 = new LoadingIndicator.WinForms.BoxIndicatorControl();
             BackgroundTaskStatusLabel = new System.Windows.Forms.Label();
             PrimaryTableLayout = new System.Windows.Forms.TableLayoutPanel();
             ComboIcons = new System.Windows.Forms.ImageList(components);
@@ -3170,7 +3169,6 @@ namespace Win_CBZ
             // 
             // BackgroundTaskStatusPanel
             // 
-            BackgroundTaskStatusPanel.Controls.Add(boxIndicatorControl1);
             BackgroundTaskStatusPanel.Controls.Add(BackgroundTaskStatusLabel);
             BackgroundTaskStatusPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             BackgroundTaskStatusPanel.Location = new System.Drawing.Point(1042, 2);
@@ -3181,26 +3179,12 @@ namespace Win_CBZ
             BackgroundTaskStatusPanel.Visible = false;
             BackgroundTaskStatusPanel.WrapContents = false;
             // 
-            // boxIndicatorControl1
-            // 
-            boxIndicatorControl1.AnimationInterval = System.TimeSpan.Parse("00:00:00.2000000");
-            boxIndicatorControl1.BoxColor = System.Drawing.Color.FromArgb(162, 199, 214);
-            boxIndicatorControl1.BoxSize = 14;
-            boxIndicatorControl1.HighlightedBoxColor = System.Drawing.Color.FromArgb(67, 143, 174);
-            boxIndicatorControl1.Location = new System.Drawing.Point(2, 2);
-            boxIndicatorControl1.Margin = new System.Windows.Forms.Padding(2);
-            boxIndicatorControl1.Name = "boxIndicatorControl1";
-            boxIndicatorControl1.NumberOfBoxes = 3;
-            boxIndicatorControl1.RoundCornerRadius = 2;
-            boxIndicatorControl1.Size = new System.Drawing.Size(83, 16);
-            boxIndicatorControl1.TabIndex = 1;
-            // 
             // BackgroundTaskStatusLabel
             // 
             BackgroundTaskStatusLabel.AutoEllipsis = true;
             BackgroundTaskStatusLabel.AutoSize = true;
             BackgroundTaskStatusLabel.Dock = System.Windows.Forms.DockStyle.Fill;
-            BackgroundTaskStatusLabel.Location = new System.Drawing.Point(90, 0);
+            BackgroundTaskStatusLabel.Location = new System.Drawing.Point(3, 0);
             BackgroundTaskStatusLabel.Name = "BackgroundTaskStatusLabel";
             BackgroundTaskStatusLabel.Size = new System.Drawing.Size(0, 20);
             BackgroundTaskStatusLabel.TabIndex = 2;
@@ -3541,7 +3525,6 @@ namespace Win_CBZ
         private System.Windows.Forms.PictureBox pictureBox4;
         private System.Windows.Forms.TableLayoutPanel PrimaryTableLayout;
         private System.Windows.Forms.FlowLayoutPanel BackgroundTaskStatusPanel;
-        private LoadingIndicator.WinForms.BoxIndicatorControl boxIndicatorControl1;
         private System.Windows.Forms.Label BackgroundTaskStatusLabel;
         private System.Windows.Forms.TextBox TextboxResizePercentage;
         private System.Windows.Forms.RadioButton RadioButtonResizePercent;

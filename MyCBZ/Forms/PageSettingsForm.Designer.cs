@@ -46,7 +46,6 @@
             TabControlPageProperties = new System.Windows.Forms.TabControl();
             tabPage1 = new System.Windows.Forms.TabPage();
             panel1 = new System.Windows.Forms.Panel();
-            LoadingIndicator = new LoadingIndicator.WinForms.BoxIndicatorControl();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             label3 = new System.Windows.Forms.Label();
             label5 = new System.Windows.Forms.Label();
@@ -300,7 +299,6 @@
             // 
             panel1.AutoScroll = true;
             panel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            panel1.Controls.Add(LoadingIndicator);
             panel1.Controls.Add(tableLayoutPanel1);
             panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             panel1.Location = new System.Drawing.Point(3, 2);
@@ -309,22 +307,6 @@
             panel1.Padding = new System.Windows.Forms.Padding(4);
             panel1.Size = new System.Drawing.Size(474, 469);
             panel1.TabIndex = 0;
-            // 
-            // LoadingIndicator
-            // 
-            LoadingIndicator.AnimationInterval = System.TimeSpan.Parse("00:00:00.2000000");
-            LoadingIndicator.BoxColor = System.Drawing.Color.FromArgb(162, 199, 214);
-            LoadingIndicator.BoxSize = 12;
-            LoadingIndicator.HighlightedBoxColor = System.Drawing.Color.FromArgb(67, 143, 174);
-            LoadingIndicator.Location = new System.Drawing.Point(132, 71);
-            LoadingIndicator.Margin = new System.Windows.Forms.Padding(2);
-            LoadingIndicator.Name = "LoadingIndicator";
-            LoadingIndicator.NumberOfBoxes = 3;
-            LoadingIndicator.RoundCornerRadius = 3;
-            LoadingIndicator.Size = new System.Drawing.Size(66, 32);
-            LoadingIndicator.TabIndex = 9;
-            LoadingIndicator.Text = "boxIndicatorControl1";
-            LoadingIndicator.Visible = false;
             // 
             // tableLayoutPanel1
             // 
@@ -927,7 +909,6 @@
         private System.Windows.Forms.ToolTip Tooltip;
         private System.Windows.Forms.Button ButtonReloadImage;
         private System.Windows.Forms.ProgressBar ProgressBarReload;
-        private LoadingIndicator.WinForms.BoxIndicatorControl LoadingIndicator;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.ErrorProvider ErrorProvider;
     }

@@ -82,6 +82,8 @@ namespace Win_CBZ
 
         private List<GlobalAction> CurrentGlobalActions;
 
+        private AnimOfDots.DotFlashing AnimationDots;
+
         private bool ApplyUserKeyFilter = false;
 
         private bool UseOffset = false;
@@ -96,6 +98,20 @@ namespace Win_CBZ
 
             PagesList.Invalidated += ListView_Invalidated;
             ImageTaskListView.Invalidated += ListView_Invalidated;
+
+            //BackgroundTaskStatusPanel.Visible = true;
+
+            BackgroundTaskStatusLabel.Text = "Working...";
+
+            AnimationDots = new AnimOfDots.DotFlashing();
+            
+            BackgroundTaskStatusPanel.Controls.Add(AnimationDots);
+            BackgroundTaskStatusPanel.Controls.SetChildIndex(AnimationDots, 0);
+            AnimationDots.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Bottom;
+            AnimationDots.Width = 32;
+            AnimationDots.Height = 20;
+
+            AnimationDots.Start();
 
             try
             {
