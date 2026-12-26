@@ -2863,7 +2863,7 @@ namespace Win_CBZ
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             MetaDataGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             MetaDataGrid.RowHeadersWidth = 51;
-            MetaDataGrid.RowTemplate.Height = 26;
+            MetaDataGrid.RowTemplate.Height = 27;
             MetaDataGrid.RowTemplate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             MetaDataGrid.Size = new System.Drawing.Size(918, 176);
             MetaDataGrid.TabIndex = 12;

@@ -3714,17 +3714,17 @@ namespace Win_CBZ
                 if (fieldType.AutoCompleteImageKey != null && fieldType.AutoCompleteImageKey.Length > 0)
                 {
                     Image img = AutocompleteIcons.Images[fieldType.AutoCompleteImageKey];
-                    e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                    e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y + 1));
+                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X + 18, e.Bounds.Y + 2));
                 }
                 else
                 {
-                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 1));
+                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 2));
                 }
             }
             else
             {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 2));
             }
 
         }
@@ -8508,12 +8508,12 @@ namespace Win_CBZ
             if (ComboIcons.Images.ContainsKey(icon))
             {
                 Image img = ComboIcons.Images[icon];
-                e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X + 18, e.Bounds.Y));
             }
             else
             {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X, e.Bounds.Y));
             }
         }
 
