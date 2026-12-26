@@ -271,6 +271,12 @@ namespace Win_CBZ.Forms
 
         private void ToolStripButtonSearch_Click(object sender, EventArgs e)
         {
+            if (ToolStripTextBoxSearch.Text.Length == 0)
+            {
+                ApplicationMessage.ShowError("Please enter a search term.", "Invalid Search Term", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                return;
+            }
+
             DataGridResults.Rows.Clear();
 
             SetLoadingState(true);
@@ -387,7 +393,7 @@ namespace Win_CBZ.Forms
                                     else
                                     {
                                         result.Results = null;
-                                        result.StatusMessage = "Error occurred while fetching romaji results.";
+                                        result.StatusMessage = $"Error occurred while fetching romaji results: {response.ReasonPhrase}";
 
                                     }
 
@@ -400,9 +406,7 @@ namespace Win_CBZ.Forms
                     catch (Exception ex)
                     {
                         result.StatusCode = 500;
-                        result.StatusMessage = $"Error occurred while fetching romaji results: {ex.Message}";
-                        //result.LatestVersion = null;
-                        //result.Status = false;
+                        result.StatusMessage = $"Error occurred while fetching romaji results: {ex.Message}";                      
 
                         /*
                         handler?.Invoke(null, new GeneralTaskProgressEvent
@@ -440,7 +444,6 @@ namespace Win_CBZ.Forms
                     foreach (var key in t.Result.Results)
                     {
 
-
                         Invoke(new Action(() =>
                         {
                             DataGridResults.Rows.Add(key);
@@ -470,7 +473,7 @@ namespace Win_CBZ.Forms
                 {
                     Invoke(new Action(() =>
                     {
-                        ApplicationMessage.ShowError($"Error occurred while fetching romaji results: {t.Result.StatusMessage}", "Romaji Fetch Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(t.Result.StatusMessage, "Romaji Fetch Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                     }));
                 }
             });
