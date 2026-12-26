@@ -159,7 +159,7 @@ namespace Win_CBZ.Forms
                     Colors.COLOR_NEON_GREEN, Colors.COLOR_MANGO,
                     Colors.COLOR_GRAPE_LIGHT_PINK, Colors.COLOR_LAVENDAR_PINKISH,
                     Colors.COLOR_SKY_BLUE, Colors.COLOR_BABY_BLUE, Colors.COLOR_BABY_PINK,
-                    Colors.COLOR_BANANA_YELLOW
+                    Colors.COLOR_BANANA_YELLOW, Colors.COLOR_PLUM, "#D33FA4",
                 }
             },
             new ThemeColorMapping()
@@ -424,6 +424,11 @@ namespace Win_CBZ.Forms
                     customConfig.Description = RomajiEditorConfig.Description;
                     customConfig.ContentType = RomajiEditorConfig.ContentType;
                     customConfig.HtmlElementSelector = RomajiEditorConfig.HtmlElementSelector;
+                    customConfig.AuthorizationRequired = RomajiEditorConfig.AuthorizationRequired;
+                    customConfig.AuthorizationHeaderKey = RomajiEditorConfig.AuthorizationHeaderKey;
+                    customConfig.AccessToken = RomajiEditorConfig.AccessToken;
+                    customConfig.Username = RomajiEditorConfig.Username;
+                    customConfig.Password = RomajiEditorConfig.Password;
                 }
             }
 
@@ -727,7 +732,7 @@ namespace Win_CBZ.Forms
                             cc.DisplayStyleForCurrentCellOnly = false;
                             cc.Style = new DataGridViewCellStyle()
                             {
-                                SelectionForeColor = Color.Black,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
                             };
@@ -743,7 +748,7 @@ namespace Win_CBZ.Forms
                             cc.DisplayStyleForCurrentCellOnly = false;
                             cc.Style = new DataGridViewCellStyle()
                             {
-                                SelectionForeColor = Color.Black,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
                             };
@@ -767,7 +772,7 @@ namespace Win_CBZ.Forms
                                 ci.DisplayStyleForCurrentCellOnly = false;
                                 ci.Style = new DataGridViewCellStyle()
                                 {
-                                    SelectionForeColor = Color.Black,
+                                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = Color.White,
                                 };
@@ -793,7 +798,7 @@ namespace Win_CBZ.Forms
 
                             cb.Style = new DataGridViewCellStyle()
                             {
-                                SelectionForeColor = Color.Black,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
                             };
@@ -821,7 +826,7 @@ namespace Win_CBZ.Forms
 
                             tb.Style = new DataGridViewCellStyle()
                             {
-                                SelectionForeColor = Color.Black,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
                                 Font = CustomFieldsDataGrid.DefaultCellStyle.Font
@@ -835,7 +840,7 @@ namespace Win_CBZ.Forms
                             cb.Value = type.AutoUpdate;
                             cb.Style = new DataGridViewCellStyle()
                             {
-                                SelectionForeColor = Color.Black,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
                                 BackColor = Color.White,
                                 Font = CustomFieldsDataGrid.DefaultCellStyle.Font
@@ -852,8 +857,8 @@ namespace Win_CBZ.Forms
                                     Tag = new EditorTypeConfig(EditorTypeConfig.EDITOR_TYPE_MULTI_LINE_TEXT_EDITOR, EditorTypeConfig.RESULT_TYPE_STRING, ",", "", false),
                                     Style = new DataGridViewCellStyle()
                                     {
-                                        SelectionForeColor = Color.White,
-                                        SelectionBackColor = Color.White,
+                                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                        SelectionBackColor = Theme.GetInstance().AccentColor,
                                         Font = CustomFieldsDataGrid.DefaultCellStyle.Font   
                                     }
                                 };
@@ -2704,6 +2709,43 @@ namespace Win_CBZ.Forms
             TextBoxRomajiServiceHtmlSelector.Text = config.HtmlElementSelector;
 
             CheckBoxHtmlContent.Checked = config.AuthorizationRequired;
+
+            int authTypeIndex = ComboBoxRomajiAuthType.Items.IndexOf(config.AuthorizationHeaderKey);
+            ComboBoxRomajiAuthType.SelectedIndex = authTypeIndex >= 0 ? authTypeIndex : 0;
+
+            TextBoxRomajiAccessToken.Text = config.AccessToken ?? string.Empty;
+            TextBoxRomajiUsername.Text = config.Username ?? string.Empty;
+            TextBoxRomajiPassword.Text = config.Password ?? string.Empty;
+
+            UpdateRomajiAuthControlsState(config);
+        }
+
+        private void UpdateRomajiAuthControlsState(RomajiEditorConfig config)
+        {
+            bool isCustomAndAuthEnabled = config != null && config.Label == "<Custom>" && config.AuthorizationRequired;
+
+            ComboBoxRomajiAuthType.Enabled = isCustomAndAuthEnabled;
+
+            if (!isCustomAndAuthEnabled)
+            {
+                TextBoxRomajiAccessToken.Enabled = false;
+                TextBoxRomajiAccessToken.ReadOnly = true;
+                TextBoxRomajiUsername.Enabled = false;
+                TextBoxRomajiUsername.ReadOnly = true;
+                TextBoxRomajiPassword.Enabled = false;
+                TextBoxRomajiPassword.ReadOnly = true;
+                return;
+            }
+
+            string authType = ComboBoxRomajiAuthType.SelectedItem as string;
+            bool isBasicAuth = authType == RomajiEditorConfig.AuthorizationHeaderBasic;
+
+            TextBoxRomajiAccessToken.Enabled = !isBasicAuth;
+            TextBoxRomajiAccessToken.ReadOnly = isBasicAuth;
+            TextBoxRomajiUsername.Enabled = isBasicAuth;
+            TextBoxRomajiUsername.ReadOnly = !isBasicAuth;
+            TextBoxRomajiPassword.Enabled = isBasicAuth;
+            TextBoxRomajiPassword.ReadOnly = !isBasicAuth;
         }
 
         private void TextBoxRomajiServiceUrl_TextChanged(object sender, EventArgs e)
@@ -2743,6 +2785,54 @@ namespace Win_CBZ.Forms
             if (config != null && config.Label == "<Custom>")
             {
                 config.AuthorizationRequired = CheckBoxHtmlContent.Checked;
+                if (config.AuthorizationRequired && ComboBoxRomajiAuthType.SelectedItem is string authKey)
+                {
+                    config.AuthorizationHeaderKey = authKey;
+                }
+            }
+
+            UpdateRomajiAuthControlsState(config);
+        }
+
+        private void ComboBoxRomajiAuthType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.AuthorizationHeaderKey = ComboBoxRomajiAuthType.SelectedItem as string;
+            }
+
+            UpdateRomajiAuthControlsState(config);
+        }
+
+        private void TextBoxRomajiAccessToken_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.AccessToken = TextBoxRomajiAccessToken.Text;
+            }
+        }
+
+        private void TextBoxRomajiUsername_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.Username = TextBoxRomajiUsername.Text;
+            }
+        }
+
+        private void TextBoxRomajiPassword_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.Password = TextBoxRomajiPassword.Text;
             }
         }
 

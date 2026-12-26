@@ -45,6 +45,7 @@ namespace Win_CBZ
         public const String COLOR_JONQUIL = "FFCC00";
         public const String COLOR_PERIWINKLE = "#FF00FF";
         public const String COLOR_PEACH = "#FFE5B4";
+        public const String COLOR_DARK_ORCHID = "#9932cc";
 
         public const String COLOR_DARK_GRAY_WINDOW_BG = "#1F1F1F";
         public const String COLOR_DARK_GRAY_LIST_CONTROL_BG = "#252526";
@@ -107,6 +108,8 @@ namespace Win_CBZ
             { COLOR_JONQUIL, "Jonquil" },
             { COLOR_PERIWINKLE, "Periwinkle" },
             { COLOR_PEACH, "Peach" },
+            { HTMLColor.ToHexColor(SystemColors.HotTrack), "HotTrack" },
+            { COLOR_DARK_ORCHID, "Dark Orchid" }
         };
 
         public static List<String> GetPalette()

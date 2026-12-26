@@ -81,6 +81,14 @@
             TextBoxRomajiServiceHtmlSelector = new System.Windows.Forms.TextBox();
             labelAuthRoma = new System.Windows.Forms.Label();
             CheckBoxHtmlContent = new System.Windows.Forms.CheckBox();
+            labelAuthType = new System.Windows.Forms.Label();
+            ComboBoxRomajiAuthType = new System.Windows.Forms.ComboBox();
+            labelAccessToken = new System.Windows.Forms.Label();
+            TextBoxRomajiAccessToken = new System.Windows.Forms.TextBox();
+            labelRomajiUsername = new System.Windows.Forms.Label();
+            TextBoxRomajiUsername = new System.Windows.Forms.TextBox();
+            labelRomajiPassword = new System.Windows.Forms.Label();
+            TextBoxRomajiPassword = new System.Windows.Forms.TextBox();
             AppSettingsTabControl = new System.Windows.Forms.TabControl();
             TabPageEssential = new System.Windows.Forms.TabPage();
             EssentialTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -710,9 +718,20 @@
             tableLayoutPanel5.Controls.Add(TextBoxRomajiServiceHtmlSelector, 1, 5);
             tableLayoutPanel5.Controls.Add(labelAuthRoma, 0, 6);
             tableLayoutPanel5.Controls.Add(CheckBoxHtmlContent, 1, 6);
+            tableLayoutPanel5.Controls.Add(labelAuthType, 0, 7);
+            tableLayoutPanel5.Controls.Add(ComboBoxRomajiAuthType, 1, 7);
+            tableLayoutPanel5.Controls.Add(labelAccessToken, 0, 8);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiAccessToken, 1, 8);
+            tableLayoutPanel5.Controls.Add(labelRomajiUsername, 0, 9);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiUsername, 1, 9);
+            tableLayoutPanel5.Controls.Add(labelRomajiPassword, 0, 10);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiPassword, 1, 10);
             tableLayoutPanel5.Location = new System.Drawing.Point(5, 2);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 9;
+            tableLayoutPanel5.RowCount = 12;
+            tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
+            tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
+            tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
@@ -913,6 +932,96 @@
             CheckBoxHtmlContent.TabIndex = 35;
             CheckBoxHtmlContent.UseVisualStyleBackColor = true;
             CheckBoxHtmlContent.CheckStateChanged += CheckBoxHtmlContent_CheckStateChanged;
+            // 
+            // labelAuthType
+            // 
+            labelAuthType.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            labelAuthType.AutoSize = true;
+            labelAuthType.Location = new System.Drawing.Point(9, 432);
+            labelAuthType.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            labelAuthType.Name = "labelAuthType";
+            labelAuthType.Size = new System.Drawing.Size(75, 20);
+            labelAuthType.TabIndex = 36;
+            labelAuthType.Text = "Auth Type";
+            // 
+            // ComboBoxRomajiAuthType
+            // 
+            ComboBoxRomajiAuthType.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ComboBoxRomajiAuthType.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxRomajiAuthType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            ComboBoxRomajiAuthType.FormattingEnabled = true;
+            ComboBoxRomajiAuthType.Items.AddRange(new object[] { "Bearer", "Basic", "Custom" });
+            ComboBoxRomajiAuthType.Location = new System.Drawing.Point(160, 433);
+            ComboBoxRomajiAuthType.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            ComboBoxRomajiAuthType.Name = "ComboBoxRomajiAuthType";
+            ComboBoxRomajiAuthType.Size = new System.Drawing.Size(167, 28);
+            ComboBoxRomajiAuthType.TabIndex = 37;
+            ComboBoxRomajiAuthType.DrawItem += ComboBox_DrawItem;
+            ComboBoxRomajiAuthType.SelectedIndexChanged += ComboBoxRomajiAuthType_SelectedIndexChanged;
+            // 
+            // labelAccessToken
+            // 
+            labelAccessToken.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            labelAccessToken.AutoSize = true;
+            labelAccessToken.Location = new System.Drawing.Point(9, 491);
+            labelAccessToken.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            labelAccessToken.Name = "labelAccessToken";
+            labelAccessToken.Size = new System.Drawing.Size(96, 20);
+            labelAccessToken.TabIndex = 38;
+            labelAccessToken.Text = "Access Token";
+            // 
+            // TextBoxRomajiAccessToken
+            // 
+            TextBoxRomajiAccessToken.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiAccessToken.Location = new System.Drawing.Point(160, 492);
+            TextBoxRomajiAccessToken.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiAccessToken.Name = "TextBoxRomajiAccessToken";
+            TextBoxRomajiAccessToken.Size = new System.Drawing.Size(167, 27);
+            TextBoxRomajiAccessToken.TabIndex = 39;
+            TextBoxRomajiAccessToken.TextChanged += TextBoxRomajiAccessToken_TextChanged;
+            // 
+            // labelRomajiUsername
+            // 
+            labelRomajiUsername.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            labelRomajiUsername.AutoSize = true;
+            labelRomajiUsername.Location = new System.Drawing.Point(9, 550);
+            labelRomajiUsername.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            labelRomajiUsername.Name = "labelRomajiUsername";
+            labelRomajiUsername.Size = new System.Drawing.Size(75, 20);
+            labelRomajiUsername.TabIndex = 40;
+            labelRomajiUsername.Text = "Username";
+            // 
+            // TextBoxRomajiUsername
+            // 
+            TextBoxRomajiUsername.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiUsername.Location = new System.Drawing.Point(160, 551);
+            TextBoxRomajiUsername.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiUsername.Name = "TextBoxRomajiUsername";
+            TextBoxRomajiUsername.Size = new System.Drawing.Size(167, 27);
+            TextBoxRomajiUsername.TabIndex = 41;
+            TextBoxRomajiUsername.TextChanged += TextBoxRomajiUsername_TextChanged;
+            // 
+            // labelRomajiPassword
+            // 
+            labelRomajiPassword.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            labelRomajiPassword.AutoSize = true;
+            labelRomajiPassword.Location = new System.Drawing.Point(9, 609);
+            labelRomajiPassword.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            labelRomajiPassword.Name = "labelRomajiPassword";
+            labelRomajiPassword.Size = new System.Drawing.Size(70, 20);
+            labelRomajiPassword.TabIndex = 42;
+            labelRomajiPassword.Text = "Password";
+            // 
+            // TextBoxRomajiPassword
+            // 
+            TextBoxRomajiPassword.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiPassword.Location = new System.Drawing.Point(160, 610);
+            TextBoxRomajiPassword.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiPassword.Name = "TextBoxRomajiPassword";
+            TextBoxRomajiPassword.Size = new System.Drawing.Size(167, 27);
+            TextBoxRomajiPassword.TabIndex = 43;
+            TextBoxRomajiPassword.UseSystemPasswordChar = true;
+            TextBoxRomajiPassword.TextChanged += TextBoxRomajiPassword_TextChanged;
             // 
             // AppSettingsTabControl
             // 
@@ -3033,5 +3142,13 @@
         private System.Windows.Forms.TextBox TextBoxRomajiServiceHtmlSelector;
         private System.Windows.Forms.Label labelAuthRoma;
         private System.Windows.Forms.CheckBox CheckBoxHtmlContent;
+        private System.Windows.Forms.Label labelAuthType;
+        private System.Windows.Forms.ComboBox ComboBoxRomajiAuthType;
+        private System.Windows.Forms.Label labelAccessToken;
+        private System.Windows.Forms.TextBox TextBoxRomajiAccessToken;
+        private System.Windows.Forms.Label labelRomajiUsername;
+        private System.Windows.Forms.TextBox TextBoxRomajiUsername;
+        private System.Windows.Forms.Label labelRomajiPassword;
+        private System.Windows.Forms.TextBox TextBoxRomajiPassword;
     }
 }
