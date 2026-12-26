@@ -425,6 +425,7 @@ namespace Win_CBZ.Forms
                     customConfig.ContentType = RomajiEditorConfig.ContentType;
                     customConfig.HtmlElementSelector = RomajiEditorConfig.HtmlElementSelector;
                     customConfig.AuthorizationRequired = RomajiEditorConfig.AuthorizationRequired;
+                    customConfig.AuthorizationType = RomajiEditorConfig.AuthorizationType;
                     customConfig.AuthorizationHeaderKey = RomajiEditorConfig.AuthorizationHeaderKey;
                     customConfig.AccessToken = RomajiEditorConfig.AccessToken;
                     customConfig.Username = RomajiEditorConfig.Username;
@@ -2710,9 +2711,10 @@ namespace Win_CBZ.Forms
 
             CheckBoxHtmlContent.Checked = config.AuthorizationRequired;
 
-            int authTypeIndex = ComboBoxRomajiAuthType.Items.IndexOf(config.AuthorizationHeaderKey);
+            int authTypeIndex = ComboBoxRomajiAuthType.Items.IndexOf(config.AuthorizationType);
             ComboBoxRomajiAuthType.SelectedIndex = authTypeIndex >= 0 ? authTypeIndex : 0;
 
+            TextBoxRomajiAuthHeaderKey.Text = config.AuthorizationHeaderKey ?? "Authorization";
             TextBoxRomajiAccessToken.Text = config.AccessToken ?? string.Empty;
             TextBoxRomajiUsername.Text = config.Username ?? string.Empty;
             TextBoxRomajiPassword.Text = config.Password ?? string.Empty;
@@ -2728,6 +2730,8 @@ namespace Win_CBZ.Forms
 
             if (!isCustomAndAuthEnabled)
             {
+                TextBoxRomajiAuthHeaderKey.Enabled = false;
+                TextBoxRomajiAuthHeaderKey.ReadOnly = true;
                 TextBoxRomajiAccessToken.Enabled = false;
                 TextBoxRomajiAccessToken.ReadOnly = true;
                 TextBoxRomajiUsername.Enabled = false;
@@ -2739,7 +2743,10 @@ namespace Win_CBZ.Forms
 
             string authType = ComboBoxRomajiAuthType.SelectedItem as string;
             bool isBasicAuth = authType == RomajiEditorConfig.AuthorizationHeaderBasic;
+            bool isCustomHeaderAuth = authType == RomajiEditorConfig.AuthorizationHeaderCustom;
 
+            TextBoxRomajiAuthHeaderKey.Enabled = isCustomHeaderAuth;
+            TextBoxRomajiAuthHeaderKey.ReadOnly = !isCustomHeaderAuth;
             TextBoxRomajiAccessToken.Enabled = !isBasicAuth;
             TextBoxRomajiAccessToken.ReadOnly = isBasicAuth;
             TextBoxRomajiUsername.Enabled = isBasicAuth;
@@ -2785,9 +2792,9 @@ namespace Win_CBZ.Forms
             if (config != null && config.Label == "<Custom>")
             {
                 config.AuthorizationRequired = CheckBoxHtmlContent.Checked;
-                if (config.AuthorizationRequired && ComboBoxRomajiAuthType.SelectedItem is string authKey)
+                if (config.AuthorizationRequired && ComboBoxRomajiAuthType.SelectedItem is string authType)
                 {
-                    config.AuthorizationHeaderKey = authKey;
+                    config.AuthorizationType = authType;
                 }
             }
 
@@ -2800,10 +2807,20 @@ namespace Win_CBZ.Forms
 
             if (config != null && config.Label == "<Custom>")
             {
-                config.AuthorizationHeaderKey = ComboBoxRomajiAuthType.SelectedItem as string;
+                config.AuthorizationType = ComboBoxRomajiAuthType.SelectedItem as string;
             }
 
             UpdateRomajiAuthControlsState(config);
+        }
+
+        private void TextBoxRomajiAuthHeaderKey_TextChanged(object sender, EventArgs e)
+        {
+            RomajiEditorConfig config = ComboBoxRomajiServices.SelectedItem as RomajiEditorConfig;
+
+            if (config != null && config.Label == "<Custom>")
+            {
+                config.AuthorizationHeaderKey = TextBoxRomajiAuthHeaderKey.Text;
+            }
         }
 
         private void TextBoxRomajiAccessToken_TextChanged(object sender, EventArgs e)

@@ -43,6 +43,8 @@ namespace Win_CBZ.Data
 
         public bool AuthorizationRequired { get; set; }
 
+        public string AuthorizationType { get; set; } = AuthorizationHeaderBearer;
+
         public List<string> TrimContent { get; set; } = new List<string>();
 
         public string AuthorizationHeaderKey { get; set; } = "Authorization";

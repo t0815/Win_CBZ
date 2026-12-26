@@ -333,22 +333,27 @@ namespace Win_CBZ.Forms
                     if (romajiConfig.AuthorizationRequired)
                     {
                         String auth = "";
+                        string headerKey = "Authorization";
 
-                        if (romajiConfig.AuthorizationHeaderKey == RomajiEditorConfig.AuthorizationHeaderBearer)
+                        if (romajiConfig.AuthorizationType == RomajiEditorConfig.AuthorizationHeaderBearer)
                         {
                             auth = $"{RomajiEditorConfig.AuthorizationHeaderBearer} {romajiConfig.AccessToken}";
                         }
-                        else if (romajiConfig.AuthorizationHeaderKey == RomajiEditorConfig.AuthorizationHeaderBasic)
+                        else if (romajiConfig.AuthorizationType == RomajiEditorConfig.AuthorizationHeaderBasic)
                         {
                             var byteArray = Encoding.ASCII.GetBytes($"{romajiConfig.Username}:{romajiConfig.Password}");
                             auth = $"{RomajiEditorConfig.AuthorizationHeaderBasic} {Convert.ToBase64String(byteArray)}";
                         }
-                        else if (romajiConfig.AuthorizationHeaderKey == RomajiEditorConfig.AuthorizationHeaderCustom)
+                        else if (romajiConfig.AuthorizationType == RomajiEditorConfig.AuthorizationHeaderCustom)
                         {
                             auth = $"{romajiConfig.AccessToken}";
+                            if (!string.IsNullOrWhiteSpace(romajiConfig.AuthorizationHeaderKey))
+                            {
+                                headerKey = romajiConfig.AuthorizationHeaderKey;
+                            }
                         }
 
-                        client.DefaultRequestHeaders.Add(romajiConfig.AuthorizationHeaderKey, auth);
+                        client.DefaultRequestHeaders.Add(headerKey, auth);
                     }
 
                     var request = new HttpRequestMessage(method, url);

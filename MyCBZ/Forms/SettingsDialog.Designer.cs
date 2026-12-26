@@ -30,8 +30,8 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SettingsDialog));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             SettingsTablePanel = new System.Windows.Forms.TableLayoutPanel();
             ButtonOk = new System.Windows.Forms.Button();
             HeaderPanel = new System.Windows.Forms.Panel();
@@ -83,6 +83,8 @@
             CheckBoxHtmlContent = new System.Windows.Forms.CheckBox();
             labelAuthType = new System.Windows.Forms.Label();
             ComboBoxRomajiAuthType = new System.Windows.Forms.ComboBox();
+            labelAuthHeaderKey = new System.Windows.Forms.Label();
+            TextBoxRomajiAuthHeaderKey = new System.Windows.Forms.TextBox();
             labelAccessToken = new System.Windows.Forms.Label();
             TextBoxRomajiAccessToken = new System.Windows.Forms.TextBox();
             labelRomajiUsername = new System.Windows.Forms.Label();
@@ -421,7 +423,7 @@
             // AppearanceTabControl
             // 
             AppearanceTabControl.Controls.Add(tabPage6);
-            AppearanceTabControl.Location = new System.Drawing.Point(389, 9);
+            AppearanceTabControl.Location = new System.Drawing.Point(377, 6);
             AppearanceTabControl.Name = "AppearanceTabControl";
             AppearanceTabControl.SelectedIndex = 0;
             AppearanceTabControl.Size = new System.Drawing.Size(170, 169);
@@ -677,11 +679,11 @@
             // EditorSettingsTabControl
             // 
             EditorSettingsTabControl.Controls.Add(tabPage7);
-            EditorSettingsTabControl.Location = new System.Drawing.Point(171, 189);
+            EditorSettingsTabControl.Location = new System.Drawing.Point(287, 345);
             EditorSettingsTabControl.Margin = new System.Windows.Forms.Padding(2);
             EditorSettingsTabControl.Name = "EditorSettingsTabControl";
             EditorSettingsTabControl.SelectedIndex = 0;
-            EditorSettingsTabControl.Size = new System.Drawing.Size(409, 197);
+            EditorSettingsTabControl.Size = new System.Drawing.Size(217, 164);
             EditorSettingsTabControl.TabIndex = 7;
             // 
             // tabPage7
@@ -691,7 +693,7 @@
             tabPage7.Margin = new System.Windows.Forms.Padding(2);
             tabPage7.Name = "tabPage7";
             tabPage7.Padding = new System.Windows.Forms.Padding(2);
-            tabPage7.Size = new System.Drawing.Size(401, 164);
+            tabPage7.Size = new System.Drawing.Size(209, 131);
             tabPage7.TabIndex = 0;
             tabPage7.Text = "Romaji Editor";
             tabPage7.UseVisualStyleBackColor = true;
@@ -720,15 +722,18 @@
             tableLayoutPanel5.Controls.Add(CheckBoxHtmlContent, 1, 6);
             tableLayoutPanel5.Controls.Add(labelAuthType, 0, 7);
             tableLayoutPanel5.Controls.Add(ComboBoxRomajiAuthType, 1, 7);
-            tableLayoutPanel5.Controls.Add(labelAccessToken, 0, 8);
-            tableLayoutPanel5.Controls.Add(TextBoxRomajiAccessToken, 1, 8);
-            tableLayoutPanel5.Controls.Add(labelRomajiUsername, 0, 9);
-            tableLayoutPanel5.Controls.Add(TextBoxRomajiUsername, 1, 9);
-            tableLayoutPanel5.Controls.Add(labelRomajiPassword, 0, 10);
-            tableLayoutPanel5.Controls.Add(TextBoxRomajiPassword, 1, 10);
+            tableLayoutPanel5.Controls.Add(labelAuthHeaderKey, 0, 8);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiAuthHeaderKey, 1, 8);
+            tableLayoutPanel5.Controls.Add(labelAccessToken, 0, 9);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiAccessToken, 1, 9);
+            tableLayoutPanel5.Controls.Add(labelRomajiUsername, 0, 10);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiUsername, 1, 10);
+            tableLayoutPanel5.Controls.Add(labelRomajiPassword, 0, 11);
+            tableLayoutPanel5.Controls.Add(TextBoxRomajiPassword, 1, 11);
             tableLayoutPanel5.Location = new System.Drawing.Point(5, 2);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
-            tableLayoutPanel5.RowCount = 12;
+            tableLayoutPanel5.RowCount = 13;
+            tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
@@ -741,7 +746,7 @@
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
-            tableLayoutPanel5.Size = new System.Drawing.Size(394, 159);
+            tableLayoutPanel5.Size = new System.Drawing.Size(202, 126);
             tableLayoutPanel5.TabIndex = 25;
             // 
             // label26
@@ -959,6 +964,28 @@
             ComboBoxRomajiAuthType.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiAuthType.SelectedIndexChanged += ComboBoxRomajiAuthType_SelectedIndexChanged;
             // 
+            // labelAuthHeaderKey
+            // 
+            labelAuthHeaderKey.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            labelAuthHeaderKey.AutoSize = true;
+            labelAuthHeaderKey.Location = new System.Drawing.Point(9, 491);
+            labelAuthHeaderKey.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
+            labelAuthHeaderKey.Name = "labelAuthHeaderKey";
+            labelAuthHeaderKey.Size = new System.Drawing.Size(83, 20);
+            labelAuthHeaderKey.TabIndex = 38;
+            labelAuthHeaderKey.Text = "Header Key";
+            // 
+            // TextBoxRomajiAuthHeaderKey
+            // 
+            TextBoxRomajiAuthHeaderKey.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TextBoxRomajiAuthHeaderKey.Location = new System.Drawing.Point(160, 492);
+            TextBoxRomajiAuthHeaderKey.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
+            TextBoxRomajiAuthHeaderKey.Name = "TextBoxRomajiAuthHeaderKey";
+            TextBoxRomajiAuthHeaderKey.Size = new System.Drawing.Size(167, 27);
+            TextBoxRomajiAuthHeaderKey.TabIndex = 39;
+            TextBoxRomajiAuthHeaderKey.Text = "Authorization";
+            TextBoxRomajiAuthHeaderKey.TextChanged += TextBoxRomajiAuthHeaderKey_TextChanged;
+            // 
             // labelAccessToken
             // 
             labelAccessToken.Anchor = System.Windows.Forms.AnchorStyles.Left;
@@ -1033,7 +1060,7 @@
             AppSettingsTabControl.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             AppSettingsTabControl.Name = "AppSettingsTabControl";
             AppSettingsTabControl.SelectedIndex = 0;
-            AppSettingsTabControl.Size = new System.Drawing.Size(290, 268);
+            AppSettingsTabControl.Size = new System.Drawing.Size(190, 172);
             AppSettingsTabControl.TabIndex = 3;
             // 
             // TabPageEssential
@@ -1042,7 +1069,7 @@
             TabPageEssential.Controls.Add(EssentialTableLayoutPanel);
             TabPageEssential.Location = new System.Drawing.Point(4, 29);
             TabPageEssential.Name = "TabPageEssential";
-            TabPageEssential.Size = new System.Drawing.Size(282, 235);
+            TabPageEssential.Size = new System.Drawing.Size(182, 139);
             TabPageEssential.TabIndex = 3;
             TabPageEssential.Text = "Essential";
             TabPageEssential.UseVisualStyleBackColor = true;
@@ -1080,7 +1107,7 @@
             EssentialTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 44F));
             EssentialTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 87F));
             EssentialTableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            EssentialTableLayoutPanel.Size = new System.Drawing.Size(282, 235);
+            EssentialTableLayoutPanel.Size = new System.Drawing.Size(182, 139);
             EssentialTableLayoutPanel.TabIndex = 1;
             // 
             // tableLayoutPanel9
@@ -1408,24 +1435,24 @@
             CustomFieldsDataGrid.AllowUserToAddRows = false;
             CustomFieldsDataGrid.AllowUserToDeleteRows = false;
             CustomFieldsDataGrid.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Gold;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            CustomFieldsDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            CustomFieldsDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             CustomFieldsDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             CustomFieldTypesTablePanel.SetColumnSpan(CustomFieldsDataGrid, 4);
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.Gold;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            CustomFieldsDataGrid.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            CustomFieldsDataGrid.DefaultCellStyle = dataGridViewCellStyle4;
             CustomFieldsDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             CustomFieldsDataGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             CustomFieldsDataGrid.Location = new System.Drawing.Point(3, 79);
@@ -3144,6 +3171,8 @@
         private System.Windows.Forms.CheckBox CheckBoxHtmlContent;
         private System.Windows.Forms.Label labelAuthType;
         private System.Windows.Forms.ComboBox ComboBoxRomajiAuthType;
+        private System.Windows.Forms.Label labelAuthHeaderKey;
+        private System.Windows.Forms.TextBox TextBoxRomajiAuthHeaderKey;
         private System.Windows.Forms.Label labelAccessToken;
         private System.Windows.Forms.TextBox TextBoxRomajiAccessToken;
         private System.Windows.Forms.Label labelRomajiUsername;
