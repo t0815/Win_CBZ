@@ -243,11 +243,41 @@ namespace Win_CBZ.Forms
                     if (romajiConfig.Method == RomajiEditorConfig.MethodGet)
                     {
                         search = encoder.Encode(search);
+                        url = url + "?" + romajiConfig.Parameter.Replace("{0}", search);
                     }
 
-                    url = url + "?" + romajiConfig.Parameter.Replace("{0}", search);
+                    var method = HttpMethod.Get;
 
-                    var request = new HttpRequestMessage(HttpMethod.Get, url);
+                    switch (romajiConfig.Method)
+                    {
+                        case RomajiEditorConfig.MethodGet:
+                            method = HttpMethod.Get;
+                            break;
+                        case RomajiEditorConfig.MethodPost:
+                            method = HttpMethod.Post;
+                            break;
+                        default:
+                            method = HttpMethod.Get;
+                            break;
+                    }
+
+                    if (romajiConfig.AuthorizationRequired)
+                    {
+                        client.DefaultRequestHeaders.Add("Authorization", romajiConfig.AuthorizationHeader);
+                    }
+
+                    var request = new HttpRequestMessage(method, url);
+
+                    if (romajiConfig.Method == RomajiEditorConfig.MethodPost)
+                    {
+                        var postData = new Dictionary<string, string>
+                        {
+                            { romajiConfig.Parameter.Split('=')[0], search }
+                        };
+                        request.Method = HttpMethod.Post;
+                        request.Content = new FormUrlEncodedContent(postData);
+                    }
+
                     var resultString = "";
 
                     try
