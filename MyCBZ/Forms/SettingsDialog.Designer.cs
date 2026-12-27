@@ -65,6 +65,7 @@
             EditorSettingsTabControl = new System.Windows.Forms.TabControl();
             tabPage7 = new System.Windows.Forms.TabPage();
             tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
+            pictureBox19 = new System.Windows.Forms.PictureBox();
             label26 = new System.Windows.Forms.Label();
             ComboBoxRomajiServices = new System.Windows.Forms.ComboBox();
             TextBoxRomajiServiceUrl = new System.Windows.Forms.TextBox();
@@ -91,6 +92,12 @@
             TextBoxRomajiUsername = new System.Windows.Forms.TextBox();
             labelRomajiPassword = new System.Windows.Forms.Label();
             TextBoxRomajiPassword = new System.Windows.Forms.TextBox();
+            pictureBox20 = new System.Windows.Forms.PictureBox();
+            pictureBox21 = new System.Windows.Forms.PictureBox();
+            pictureBox22 = new System.Windows.Forms.PictureBox();
+            pictureBox23 = new System.Windows.Forms.PictureBox();
+            pictureBox24 = new System.Windows.Forms.PictureBox();
+            pictureBox25 = new System.Windows.Forms.PictureBox();
             AppSettingsTabControl = new System.Windows.Forms.TabControl();
             TabPageEssential = new System.Windows.Forms.TabPage();
             EssentialTableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -241,7 +248,14 @@
             EditorSettingsTabControl.SuspendLayout();
             tabPage7.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox19).BeginInit();
             flowLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox20).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox21).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox22).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox23).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox24).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox25).BeginInit();
             AppSettingsTabControl.SuspendLayout();
             TabPageEssential.SuspendLayout();
             EssentialTableLayoutPanel.SuspendLayout();
@@ -679,11 +693,11 @@
             // EditorSettingsTabControl
             // 
             EditorSettingsTabControl.Controls.Add(tabPage7);
-            EditorSettingsTabControl.Location = new System.Drawing.Point(287, 345);
+            EditorSettingsTabControl.Location = new System.Drawing.Point(277, 286);
             EditorSettingsTabControl.Margin = new System.Windows.Forms.Padding(2);
             EditorSettingsTabControl.Name = "EditorSettingsTabControl";
             EditorSettingsTabControl.SelectedIndex = 0;
-            EditorSettingsTabControl.Size = new System.Drawing.Size(217, 164);
+            EditorSettingsTabControl.Size = new System.Drawing.Size(263, 209);
             EditorSettingsTabControl.TabIndex = 7;
             // 
             // tabPage7
@@ -693,7 +707,7 @@
             tabPage7.Margin = new System.Windows.Forms.Padding(2);
             tabPage7.Name = "tabPage7";
             tabPage7.Padding = new System.Windows.Forms.Padding(2);
-            tabPage7.Size = new System.Drawing.Size(209, 131);
+            tabPage7.Size = new System.Drawing.Size(255, 176);
             tabPage7.TabIndex = 0;
             tabPage7.Text = "Romaji Editor";
             tabPage7.UseVisualStyleBackColor = true;
@@ -706,6 +720,7 @@
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 43.64508F));
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 56.3549156F));
             tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            tableLayoutPanel5.Controls.Add(pictureBox19, 2, 0);
             tableLayoutPanel5.Controls.Add(label26, 0, 0);
             tableLayoutPanel5.Controls.Add(ComboBoxRomajiServices, 1, 0);
             tableLayoutPanel5.Controls.Add(TextBoxRomajiServiceUrl, 1, 1);
@@ -730,6 +745,12 @@
             tableLayoutPanel5.Controls.Add(TextBoxRomajiUsername, 1, 10);
             tableLayoutPanel5.Controls.Add(labelRomajiPassword, 0, 11);
             tableLayoutPanel5.Controls.Add(TextBoxRomajiPassword, 1, 11);
+            tableLayoutPanel5.Controls.Add(pictureBox20, 2, 2);
+            tableLayoutPanel5.Controls.Add(pictureBox21, 2, 4);
+            tableLayoutPanel5.Controls.Add(pictureBox22, 2, 5);
+            tableLayoutPanel5.Controls.Add(pictureBox23, 2, 7);
+            tableLayoutPanel5.Controls.Add(pictureBox24, 2, 8);
+            tableLayoutPanel5.Controls.Add(pictureBox25, 2, 3);
             tableLayoutPanel5.Location = new System.Drawing.Point(5, 2);
             tableLayoutPanel5.Name = "tableLayoutPanel5";
             tableLayoutPanel5.RowCount = 13;
@@ -746,17 +767,32 @@
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
-            tableLayoutPanel5.Size = new System.Drawing.Size(202, 126);
+            tableLayoutPanel5.Size = new System.Drawing.Size(248, 171);
             tableLayoutPanel5.TabIndex = 25;
+            // 
+            // pictureBox19
+            // 
+            pictureBox19.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox19.Image = Properties.Resources.information;
+            pictureBox19.InitialImage = Properties.Resources.information;
+            pictureBox19.Location = new System.Drawing.Point(186, 0);
+            pictureBox19.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox19.Name = "pictureBox19";
+            pictureBox19.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox19.Size = new System.Drawing.Size(33, 52);
+            pictureBox19.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox19.TabIndex = 44;
+            pictureBox19.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox19, "Select a predifined Servicetemplate or use custom settings.");
             // 
             // label26
             // 
             label26.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label26.AutoSize = true;
-            label26.Location = new System.Drawing.Point(9, 9);
+            label26.Location = new System.Drawing.Point(9, 19);
             label26.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label26.Name = "label26";
-            label26.Size = new System.Drawing.Size(48, 40);
+            label26.Size = new System.Drawing.Size(56, 20);
             label26.TabIndex = 22;
             label26.Text = "Service";
             // 
@@ -766,10 +802,10 @@
             ComboBoxRomajiServices.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             ComboBoxRomajiServices.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiServices.FormattingEnabled = true;
-            ComboBoxRomajiServices.Location = new System.Drawing.Point(76, 20);
+            ComboBoxRomajiServices.Location = new System.Drawing.Point(87, 20);
             ComboBoxRomajiServices.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxRomajiServices.Name = "ComboBoxRomajiServices";
-            ComboBoxRomajiServices.Size = new System.Drawing.Size(59, 28);
+            ComboBoxRomajiServices.Size = new System.Drawing.Size(73, 28);
             ComboBoxRomajiServices.TabIndex = 23;
             ComboBoxRomajiServices.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiServices.SelectedIndexChanged += ComboBoxRomajiServices_SelectedIndexChanged;
@@ -778,10 +814,10 @@
             // TextBoxRomajiServiceUrl
             // 
             TextBoxRomajiServiceUrl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(76, 79);
+            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(87, 79);
             TextBoxRomajiServiceUrl.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiServiceUrl.Name = "TextBoxRomajiServiceUrl";
-            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiServiceUrl.TabIndex = 24;
             TextBoxRomajiServiceUrl.Text = "https://www.romajidesu.com/translator/";
             TextBoxRomajiServiceUrl.TextChanged += TextBoxRomajiServiceUrl_TextChanged;
@@ -801,10 +837,10 @@
             // 
             label28.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label28.AutoSize = true;
-            label28.Location = new System.Drawing.Point(9, 127);
+            label28.Location = new System.Drawing.Point(9, 137);
             label28.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label28.Name = "label28";
-            label28.Size = new System.Drawing.Size(52, 40);
+            label28.Size = new System.Drawing.Size(61, 20);
             label28.TabIndex = 26;
             label28.Text = "Method";
             // 
@@ -813,9 +849,9 @@
             flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.Controls.Add(RadioRomajiMethodGet);
             flowLayoutPanel1.Controls.Add(RadioRomajiMethodPost);
-            flowLayoutPanel1.Location = new System.Drawing.Point(70, 121);
+            flowLayoutPanel1.Location = new System.Drawing.Point(81, 121);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new System.Drawing.Size(80, 53);
+            flowLayoutPanel1.Size = new System.Drawing.Size(92, 53);
             flowLayoutPanel1.TabIndex = 27;
             // 
             // RadioRomajiMethodGet
@@ -853,17 +889,17 @@
             label29.Location = new System.Drawing.Point(9, 177);
             label29.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label29.Name = "label29";
-            label29.Size = new System.Drawing.Size(52, 59);
+            label29.Size = new System.Drawing.Size(63, 59);
             label29.TabIndex = 28;
             label29.Text = "Query Parameter";
             // 
             // TextBoxRomajiServiceParameter
             // 
             TextBoxRomajiServiceParameter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(76, 197);
+            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(87, 197);
             TextBoxRomajiServiceParameter.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiServiceParameter.Name = "TextBoxRomajiServiceParameter";
-            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiServiceParameter.TabIndex = 29;
             TextBoxRomajiServiceParameter.Text = "text";
             TextBoxRomajiServiceParameter.TextChanged += TextBoxRomajiServiceParameter_TextChanged;
@@ -872,10 +908,10 @@
             // 
             label30.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label30.AutoSize = true;
-            label30.Location = new System.Drawing.Point(9, 236);
+            label30.Location = new System.Drawing.Point(9, 245);
             label30.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label30.Name = "label30";
-            label30.Size = new System.Drawing.Size(51, 59);
+            label30.Size = new System.Drawing.Size(61, 40);
             label30.TabIndex = 30;
             label30.Text = "Content-Type";
             // 
@@ -886,10 +922,10 @@
             ComboBoxRomajiServiceContentType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiServiceContentType.FormattingEnabled = true;
             ComboBoxRomajiServiceContentType.Items.AddRange(new object[] { "text/html", "application/json", "application/xml" });
-            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(76, 256);
+            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(87, 256);
             ComboBoxRomajiServiceContentType.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxRomajiServiceContentType.Name = "ComboBoxRomajiServiceContentType";
-            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(59, 28);
+            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(73, 28);
             ComboBoxRomajiServiceContentType.TabIndex = 31;
             ComboBoxRomajiServiceContentType.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiServiceContentType.SelectedIndexChanged += ComboBoxRomajiServiceContentType_SelectedIndexChanged;
@@ -898,20 +934,20 @@
             // 
             label31.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label31.AutoSize = true;
-            label31.Location = new System.Drawing.Point(9, 295);
+            label31.Location = new System.Drawing.Point(9, 304);
             label31.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label31.Name = "label31";
-            label31.Size = new System.Drawing.Size(50, 59);
+            label31.Size = new System.Drawing.Size(63, 40);
             label31.TabIndex = 32;
             label31.Text = "Element Selector";
             // 
             // TextBoxRomajiServiceHtmlSelector
             // 
             TextBoxRomajiServiceHtmlSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(76, 315);
+            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(87, 315);
             TextBoxRomajiServiceHtmlSelector.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiServiceHtmlSelector.Name = "TextBoxRomajiServiceHtmlSelector";
-            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiServiceHtmlSelector.TabIndex = 33;
             TextBoxRomajiServiceHtmlSelector.Text = "romaji";
             TextBoxRomajiServiceHtmlSelector.TextChanged += TextBoxRomajiServiceHtmlSelector_TextChanged;
@@ -920,17 +956,17 @@
             // 
             labelAuthRoma.Anchor = System.Windows.Forms.AnchorStyles.Left;
             labelAuthRoma.AutoSize = true;
-            labelAuthRoma.Location = new System.Drawing.Point(9, 354);
+            labelAuthRoma.Location = new System.Drawing.Point(9, 363);
             labelAuthRoma.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelAuthRoma.Name = "labelAuthRoma";
-            labelAuthRoma.Size = new System.Drawing.Size(50, 59);
+            labelAuthRoma.Size = new System.Drawing.Size(65, 40);
             labelAuthRoma.TabIndex = 34;
             labelAuthRoma.Text = "Authentication";
             // 
             // CheckBoxHtmlContent
             // 
             CheckBoxHtmlContent.AutoSize = true;
-            CheckBoxHtmlContent.Location = new System.Drawing.Point(76, 370);
+            CheckBoxHtmlContent.Location = new System.Drawing.Point(87, 370);
             CheckBoxHtmlContent.Margin = new System.Windows.Forms.Padding(9, 16, 4, 2);
             CheckBoxHtmlContent.Name = "CheckBoxHtmlContent";
             CheckBoxHtmlContent.Size = new System.Drawing.Size(18, 17);
@@ -956,10 +992,10 @@
             ComboBoxRomajiAuthType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiAuthType.FormattingEnabled = true;
             ComboBoxRomajiAuthType.Items.AddRange(new object[] { "Bearer", "Basic", "Custom" });
-            ComboBoxRomajiAuthType.Location = new System.Drawing.Point(76, 433);
+            ComboBoxRomajiAuthType.Location = new System.Drawing.Point(87, 433);
             ComboBoxRomajiAuthType.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxRomajiAuthType.Name = "ComboBoxRomajiAuthType";
-            ComboBoxRomajiAuthType.Size = new System.Drawing.Size(59, 28);
+            ComboBoxRomajiAuthType.Size = new System.Drawing.Size(73, 28);
             ComboBoxRomajiAuthType.TabIndex = 37;
             ComboBoxRomajiAuthType.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiAuthType.SelectedIndexChanged += ComboBoxRomajiAuthType_SelectedIndexChanged;
@@ -971,17 +1007,17 @@
             labelAuthHeaderKey.Location = new System.Drawing.Point(9, 481);
             labelAuthHeaderKey.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelAuthHeaderKey.Name = "labelAuthHeaderKey";
-            labelAuthHeaderKey.Size = new System.Drawing.Size(53, 40);
+            labelAuthHeaderKey.Size = new System.Drawing.Size(62, 40);
             labelAuthHeaderKey.TabIndex = 38;
             labelAuthHeaderKey.Text = "Header Key";
             // 
             // TextBoxRomajiAuthHeaderKey
             // 
             TextBoxRomajiAuthHeaderKey.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiAuthHeaderKey.Location = new System.Drawing.Point(76, 492);
+            TextBoxRomajiAuthHeaderKey.Location = new System.Drawing.Point(87, 492);
             TextBoxRomajiAuthHeaderKey.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiAuthHeaderKey.Name = "TextBoxRomajiAuthHeaderKey";
-            TextBoxRomajiAuthHeaderKey.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiAuthHeaderKey.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiAuthHeaderKey.TabIndex = 39;
             TextBoxRomajiAuthHeaderKey.Text = "Authorization";
             TextBoxRomajiAuthHeaderKey.TextChanged += TextBoxRomajiAuthHeaderKey_TextChanged;
@@ -993,17 +1029,17 @@
             labelAccessToken.Location = new System.Drawing.Point(9, 540);
             labelAccessToken.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelAccessToken.Name = "labelAccessToken";
-            labelAccessToken.Size = new System.Drawing.Size(53, 40);
+            labelAccessToken.Size = new System.Drawing.Size(57, 40);
             labelAccessToken.TabIndex = 38;
             labelAccessToken.Text = "Access Token";
             // 
             // TextBoxRomajiAccessToken
             // 
             TextBoxRomajiAccessToken.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiAccessToken.Location = new System.Drawing.Point(76, 551);
+            TextBoxRomajiAccessToken.Location = new System.Drawing.Point(87, 551);
             TextBoxRomajiAccessToken.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiAccessToken.Name = "TextBoxRomajiAccessToken";
-            TextBoxRomajiAccessToken.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiAccessToken.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiAccessToken.TabIndex = 39;
             TextBoxRomajiAccessToken.TextChanged += TextBoxRomajiAccessToken_TextChanged;
             // 
@@ -1021,10 +1057,10 @@
             // TextBoxRomajiUsername
             // 
             TextBoxRomajiUsername.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiUsername.Location = new System.Drawing.Point(76, 610);
+            TextBoxRomajiUsername.Location = new System.Drawing.Point(87, 610);
             TextBoxRomajiUsername.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiUsername.Name = "TextBoxRomajiUsername";
-            TextBoxRomajiUsername.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiUsername.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiUsername.TabIndex = 41;
             TextBoxRomajiUsername.TextChanged += TextBoxRomajiUsername_TextChanged;
             // 
@@ -1035,20 +1071,110 @@
             labelRomajiPassword.Location = new System.Drawing.Point(9, 658);
             labelRomajiPassword.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelRomajiPassword.Name = "labelRomajiPassword";
-            labelRomajiPassword.Size = new System.Drawing.Size(47, 40);
+            labelRomajiPassword.Size = new System.Drawing.Size(61, 40);
             labelRomajiPassword.TabIndex = 42;
             labelRomajiPassword.Text = "Password";
             // 
             // TextBoxRomajiPassword
             // 
             TextBoxRomajiPassword.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiPassword.Location = new System.Drawing.Point(76, 669);
+            TextBoxRomajiPassword.Location = new System.Drawing.Point(87, 669);
             TextBoxRomajiPassword.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiPassword.Name = "TextBoxRomajiPassword";
-            TextBoxRomajiPassword.Size = new System.Drawing.Size(59, 27);
+            TextBoxRomajiPassword.Size = new System.Drawing.Size(73, 27);
             TextBoxRomajiPassword.TabIndex = 43;
             TextBoxRomajiPassword.UseSystemPasswordChar = true;
             TextBoxRomajiPassword.TextChanged += TextBoxRomajiPassword_TextChanged;
+            // 
+            // pictureBox20
+            // 
+            pictureBox20.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox20.Image = Properties.Resources.information;
+            pictureBox20.InitialImage = Properties.Resources.information;
+            pictureBox20.Location = new System.Drawing.Point(186, 118);
+            pictureBox20.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox20.Name = "pictureBox20";
+            pictureBox20.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox20.Size = new System.Drawing.Size(33, 52);
+            pictureBox20.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox20.TabIndex = 45;
+            pictureBox20.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox20, "What to select?\r\n\r\nIf your service is providing an API interface, those requests\r\nusually are using the POST method. If you want to fetch a public webpage resource,\r\nGET should be used.");
+            // 
+            // pictureBox21
+            // 
+            pictureBox21.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox21.Image = Properties.Resources.information;
+            pictureBox21.InitialImage = Properties.Resources.information;
+            pictureBox21.Location = new System.Drawing.Point(186, 236);
+            pictureBox21.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox21.Name = "pictureBox21";
+            pictureBox21.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox21.Size = new System.Drawing.Size(33, 52);
+            pictureBox21.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox21.TabIndex = 46;
+            pictureBox21.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox21, "The type of content, returned from the request.");
+            // 
+            // pictureBox22
+            // 
+            pictureBox22.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox22.Image = Properties.Resources.information;
+            pictureBox22.InitialImage = Properties.Resources.information;
+            pictureBox22.Location = new System.Drawing.Point(186, 295);
+            pictureBox22.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox22.Name = "pictureBox22";
+            pictureBox22.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox22.Size = new System.Drawing.Size(33, 52);
+            pictureBox22.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox22.TabIndex = 47;
+            pictureBox22.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox22, resources.GetString("pictureBox22.ToolTip"));
+            // 
+            // pictureBox23
+            // 
+            pictureBox23.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox23.Image = Properties.Resources.information;
+            pictureBox23.InitialImage = Properties.Resources.information;
+            pictureBox23.Location = new System.Drawing.Point(186, 413);
+            pictureBox23.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox23.Name = "pictureBox23";
+            pictureBox23.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox23.Size = new System.Drawing.Size(33, 52);
+            pictureBox23.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox23.TabIndex = 48;
+            pictureBox23.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox23, resources.GetString("pictureBox23.ToolTip"));
+            // 
+            // pictureBox24
+            // 
+            pictureBox24.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox24.Image = Properties.Resources.information;
+            pictureBox24.InitialImage = Properties.Resources.information;
+            pictureBox24.Location = new System.Drawing.Point(186, 472);
+            pictureBox24.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox24.Name = "pictureBox24";
+            pictureBox24.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox24.Size = new System.Drawing.Size(33, 52);
+            pictureBox24.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox24.TabIndex = 49;
+            pictureBox24.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox24, "Customizes the HTTP-Header key name, which is used to send the\r\nauthentication credentials.\r\n\r\n(default = Authorization)");
+            // 
+            // pictureBox25
+            // 
+            pictureBox25.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox25.Image = Properties.Resources.information;
+            pictureBox25.InitialImage = Properties.Resources.information;
+            pictureBox25.Location = new System.Drawing.Point(186, 177);
+            pictureBox25.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
+            pictureBox25.Name = "pictureBox25";
+            pictureBox25.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
+            pictureBox25.Size = new System.Drawing.Size(33, 52);
+            pictureBox25.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox25.TabIndex = 50;
+            pictureBox25.TabStop = false;
+            SettingsTooltip.SetToolTip(pictureBox25, resources.GetString("pictureBox25.ToolTip"));
             // 
             // AppSettingsTabControl
             // 
@@ -2904,8 +3030,15 @@
             tabPage7.ResumeLayout(false);
             tableLayoutPanel5.ResumeLayout(false);
             tableLayoutPanel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox19).EndInit();
             flowLayoutPanel1.ResumeLayout(false);
             flowLayoutPanel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox20).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox21).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox22).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox23).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox24).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox25).EndInit();
             AppSettingsTabControl.ResumeLayout(false);
             TabPageEssential.ResumeLayout(false);
             EssentialTableLayoutPanel.ResumeLayout(false);
@@ -3180,5 +3313,12 @@
         private System.Windows.Forms.TextBox TextBoxRomajiUsername;
         private System.Windows.Forms.Label labelRomajiPassword;
         private System.Windows.Forms.TextBox TextBoxRomajiPassword;
+        private System.Windows.Forms.PictureBox pictureBox19;
+        private System.Windows.Forms.PictureBox pictureBox20;
+        private System.Windows.Forms.PictureBox pictureBox21;
+        private System.Windows.Forms.PictureBox pictureBox22;
+        private System.Windows.Forms.PictureBox pictureBox23;
+        private System.Windows.Forms.PictureBox pictureBox24;
+        private System.Windows.Forms.PictureBox pictureBox25;
     }
 }
