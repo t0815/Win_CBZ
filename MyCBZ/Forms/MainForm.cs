@@ -3683,50 +3683,38 @@ namespace Win_CBZ
 
         private void MetaDataGrid_ComboBoxDrawItem(object sender, DrawItemEventArgs e)
         {
-            if (e.Index < 0)
+            if (e.Index < 0 || sender is not ComboBox comboBox)
             {
                 return;
             }
 
-            if (sender as ComboBox == null)
+            MetaDataFieldType fieldType = comboBox.Tag as MetaDataFieldType;
+            bool isSelected = e.State.HasFlag(DrawItemState.Selected);
+            Color backColor = isSelected ? Theme.GetInstance().AccentColor : Color.White;
+            Color foreColor = isSelected ? Theme.GetInstance().SelectionTextColor : Theme.GetInstance().TextColor;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
             {
-                return;
+                e.Graphics.FillRectangle(backBrush, e.Bounds);
             }
 
-            MetaDataFieldType fieldType = ((ComboBox)sender).Tag as MetaDataFieldType;
+            string text = comboBox.Items[e.Index].ToString();
+            float textX = e.Bounds.X;
 
-            Pen pen = new Pen(Color.Black, 1);
-            Font font = ((ComboBox)sender).Font; //new Font("Verdana", 9f, FontStyle.Regular);
-            SolidBrush textBrush = new SolidBrush(Theme.GetInstance().TextColor);
-
-            if (e.State.HasFlag(DrawItemState.Selected))
+            if (fieldType != null && !string.IsNullOrEmpty(fieldType.AutoCompleteImageKey))
             {
-                e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().AccentColor), e.Bounds);
-                textBrush = new SolidBrush(Theme.GetInstance().SelectionTextColor);
-            }
-            else
-            {
-                e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(255, 255, 255)), e.Bounds);
-            }
-
-            if (fieldType != null)
-            {
-                if (fieldType.AutoCompleteImageKey != null && fieldType.AutoCompleteImageKey.Length > 0)
+                int imageIndex = AutocompleteIcons.Images.IndexOfKey(fieldType.AutoCompleteImageKey);
+                if (imageIndex >= 0)
                 {
-                    Image img = AutocompleteIcons.Images[fieldType.AutoCompleteImageKey];
-                    e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y + 1));
-                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X + 18, e.Bounds.Y + 2));
-                }
-                else
-                {
-                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 2));
+                    AutocompleteIcons.Draw(e.Graphics, e.Bounds.X, e.Bounds.Y + 1, imageIndex);
+                    textX += 18;
                 }
             }
-            else
-            {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 2));
-            }
 
+            using (SolidBrush textBrush = new SolidBrush(foreColor))
+            {
+                e.Graphics.DrawString(text, comboBox.Font, textBrush, new PointF(textX, e.Bounds.Y + 2));
+            }
         }
 
         private void MetaDataGrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
@@ -3762,6 +3750,7 @@ namespace Win_CBZ
                             comboBox.Height = 20;
                             comboBox.DrawMode = DrawMode.OwnerDrawFixed;
                             comboBox.ItemHeight = 18;
+                            comboBox.DrawItem -= MetaDataGrid_ComboBoxDrawItem;
                             comboBox.DrawItem += MetaDataGrid_ComboBoxDrawItem;
                             comboBox.Tag = fieldType;
                         }

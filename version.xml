@@ -7,6 +7,7 @@
       <change>Add: new Romaji Editor</change>
       <change>Fix: several drawing issues and missing color applications</change>
       <change>Add: Make selection text color configurable</change>
+      <change>Fix: ComboBox draw item event handler subscription issue (lagging owner drawing)</change>
     </changes>
   </notes>
   <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.1</url>
