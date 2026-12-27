@@ -401,6 +401,11 @@ namespace Win_CBZ
 
             AddMetaDataRowBtn.BackColor = Theme.GetInstance().ButtonColor;
             RemoveMetadataRowBtn.BackColor = Theme.GetInstance().ButtonColor;
+
+            AutoCompleteItems.Colors.HighlightingColor = Theme.GetInstance().AccentColor;
+            AutoCompleteItems.Colors.SelectedForeColor = Theme.GetInstance().SelectionTextColor;
+            AutoCompleteItems.Colors.SelectedBackColor = Theme.GetInstance().AccentColor;
+            AutoCompleteItems.Colors.SelectedBackColor2 = Theme.GetInstance().AccentColor;
         }
 
         private ProjectModel NewProjectModel()

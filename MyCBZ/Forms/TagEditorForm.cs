@@ -46,6 +46,11 @@ namespace Win_CBZ.Forms
             InitializeComponent();
 
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
+            
+            Autocomplete.Colors.HighlightingColor = Theme.GetInstance().AccentColor;
+            Autocomplete.Colors.SelectedForeColor = Theme.GetInstance().SelectionTextColor;
+            Autocomplete.Colors.SelectedBackColor = Theme.GetInstance().AccentColor;
+            Autocomplete.Colors.SelectedBackColor2 = Theme.GetInstance().AccentColor;
 
             Validation = new DataValidation();
             SelectedTags = new List<FlowLayoutPanel>();

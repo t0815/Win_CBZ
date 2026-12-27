@@ -37,6 +37,11 @@ namespace Win_CBZ.Forms
             Theme.GetInstance().ApplyThemeDataGid(DatagridUserKeyFilter);
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
 
+            AutoCompleteDefaultKeys.Colors.HighlightingColor = Theme.GetInstance().AccentColor;
+            AutoCompleteDefaultKeys.Colors.SelectedForeColor = Theme.GetInstance().SelectionTextColor;
+            AutoCompleteDefaultKeys.Colors.SelectedBackColor = Theme.GetInstance().AccentColor;
+            AutoCompleteDefaultKeys.Colors.SelectedBackColor2 = Theme.GetInstance().AccentColor;
+
             FilterKeys = Win_CBZSettings.Default.KeyFilter?.OfType<string>().ToArray();
             BaseContitionType = Win_CBZSettings.Default.KeyFilterBaseContitionType;
 

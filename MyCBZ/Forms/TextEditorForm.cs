@@ -37,6 +37,11 @@ namespace Win_CBZ.Forms
 
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
 
+            AutoCompleteItems.Colors.HighlightingColor = Theme.GetInstance().AccentColor;
+            AutoCompleteItems.Colors.SelectedForeColor = Theme.GetInstance().SelectionTextColor;
+            AutoCompleteItems.Colors.SelectedBackColor = Theme.GetInstance().AccentColor;
+            AutoCompleteItems.Colors.SelectedBackColor2 = Theme.GetInstance().AccentColor;
+
             Validation = new DataValidation();
 
             Config = editorTypeConfig;
