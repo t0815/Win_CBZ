@@ -26,6 +26,7 @@ namespace Win_CBZ.Models
             EDITOR_TYPE_MULTI_LINE_TEXT_EDITOR,
             EDITOR_TYPE_LANGUAGE_EDITOR,
             EDITOR_TYPE_TAG_EDITOR,
+            EDITOR_TYPE_ROMAJI_EDITOR,
             // EditorTypeConfig.EDITOR_TYPE_VARIABLE_EDITOR,  // todo: implement v1.1
         };
 

@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using System.Xml;
 using Win_CBZ.Extensions;
 using Win_CBZ.Helper;
+using static System.Windows.Forms.Control;
 
 namespace Win_CBZ
 {
@@ -22,8 +23,8 @@ namespace Win_CBZ
         public const String THEME_LIGHT = "Light";
         public const String THEME_DARK = "Dark";
         public const String THEME_SYSTEM = "System";
-
         public const String COLOR_NAME_ACCENT = "AccentColor";
+        public const String COLOR_NAME_SELECTION_TEXT = "SelectionTextColor";
         public const String COLOR_NAME_LIST_BACKGROUND = "ListBackgroundColor";
         public const String COLOR_NAME_TEXT = "TextColor";
         public const String COLOR_NAME_BUTTON = "ButtonColor";
@@ -40,6 +41,7 @@ namespace Win_CBZ
         public Dictionary<string, string> ThemeLightColors = new Dictionary<string, string>()
         {
             { COLOR_NAME_ACCENT, Colors.COLOR_GOLD },
+            { COLOR_NAME_SELECTION_TEXT, Colors.COLOR_WHITE },
             { COLOR_NAME_LIST_BACKGROUND, "#ffffff" },
             { COLOR_NAME_TEXT, "#000000" },
             { COLOR_NAME_BUTTON, "#d3d3d3" },
@@ -56,6 +58,18 @@ namespace Win_CBZ
         public Dictionary<string, string> ThemeDarkColors = new Dictionary<string, string>()
         {
             { "AccentColor", Colors.COLOR_GOLD },
+            { "SelectionTextColor", Colors.COLOR_WHITE },
+            { "ListBackgroundColor", "#2d2d2d" },
+            { "TextColor", "#ffffff" },
+            { "ButtonColor", "#505050" },
+            { "WindowBackgroundColor", "#1b1b1b" },
+            { "InputFieldColor", "#3d3d3d" },
+            { "DialogHeaderBackground", "#2d2d2d" },
+            { "TabBackgroundColor", "#2d2d2d" },
+            { "ButtonHighlightColor", "#606060" },
+            { "ButtonBorderColor", "#808080" },
+            { "ButtonTextColor", "#ffffff" },
+            { "ButtonPressedColor", "#404040" },
 
         };
 
@@ -76,6 +90,10 @@ namespace Win_CBZ
                 case COLOR_NAME_ACCENT:
                     AccentColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
                     break;
+
+                case COLOR_NAME_SELECTION_TEXT:
+                    SelectionTextColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
+                    break;  
 
                 case COLOR_NAME_BUTTON:
                     ButtonColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
@@ -134,6 +152,9 @@ namespace Win_CBZ
                 case COLOR_NAME_ACCENT:
                     return HTMLColor.ToHexColor(AccentColor);
 
+                case COLOR_NAME_SELECTION_TEXT:
+                    return HTMLColor.ToHexColor(SelectionTextColor);
+
                 case COLOR_NAME_BUTTON:
                     return HTMLColor.ToHexColor(ButtonColor);
 
@@ -179,6 +200,9 @@ namespace Win_CBZ
             {
                 case COLOR_NAME_ACCENT:
                     AccentColor = colorValue;
+                    break;
+                case COLOR_NAME_SELECTION_TEXT:
+                    SelectionTextColor = colorValue;
                     break;
                 case COLOR_NAME_BUTTON:
                     ButtonColor = colorValue;
@@ -320,6 +344,10 @@ namespace Win_CBZ
                         AccentColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
                         break;
 
+                    case COLOR_NAME_SELECTION_TEXT:
+                        SelectionTextColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
+                        break;
+
                     case COLOR_NAME_LIST_BACKGROUND:
                         ListBackgroundColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
                         break;
@@ -380,6 +408,7 @@ namespace Win_CBZ
         {
             Theme theme = new Theme();
             theme.AccentColor = this.AccentColor;
+            theme.SelectionTextColor = this.SelectionTextColor;
             theme.TextColor = this.TextColor;
             theme.BackgroundColorApp = this.BackgroundColorApp;
             theme.ListBackgroundColor = this.ListBackgroundColor;
@@ -420,6 +449,8 @@ namespace Win_CBZ
         }
 
         public Color AccentColor { get; set; } = System.Drawing.ColorTranslator.FromHtml(Colors.COLOR_GOLD);
+
+        public Color SelectionTextColor { get; set; } = System.Drawing.Color.White;
 
         public Color TextColor { get; set; } = System.Drawing.Color.Black;
 
@@ -510,6 +541,11 @@ namespace Win_CBZ
             //form.ForeColor = TextColor;
             //form.Invalidate();
 
+            form.Controls.OfType<Control>().Each(c =>
+            {
+                ApplyTheme(c.Controls);
+            });
+
             return this;
         }
 
@@ -527,18 +563,40 @@ namespace Win_CBZ
             //tabControl.ForeColor = TextColor;
             foreach (TabPage tab in tabControl.TabPages)
             {
-                //tab.BackColor = Color.Transparent;
+                //tab.BackColor = TabContainerColor;
                 //tab.ForeColor = TextColor;
 
-                ApplyThemeContainer(tab.Container);
+                ApplyTheme(tab.Controls);
             }
 
             return this;
         }
 
-        public Theme ApplyTheme(TableLayoutControlCollection container)
+        public Theme ApplyTheme(ControlCollection container)
         {
             //Theme theme = Theme.GetInstance();
+
+            container.OfType<Panel>().Each<Panel>(p =>
+            {
+                //p.BackColor = BackgroundColorApp;
+                //p.ForeColor = TextColor;
+                ApplyTheme(p.Controls);
+            });
+
+            container.OfType<SplitContainer>().Each<SplitContainer>(sc =>
+            {
+                //sc.BackColor = BackgroundColorApp;
+                //sc.ForeColor = TextColor;
+                ApplyTheme(sc.Panel1.Controls);
+                ApplyTheme(sc.Panel2.Controls);
+            });
+
+            container.OfType<TableLayoutPanel>().Each<TableLayoutPanel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                //tl.ForeColor = TextColor;
+                ApplyTheme(tl.Controls);
+            });
 
             container.OfType<Button>().Each(b =>
             {
@@ -546,7 +604,7 @@ namespace Win_CBZ
                 b.ForeColor = ButtonTextColor;
                 b.FlatAppearance.MouseOverBackColor = ButtonHoverColor;
                 b.FlatAppearance.BorderColor = ButtonBorderColor;
-                //b.FlatAppearance.MouseDownBackColor = ButtonHoverColor;
+                b.FlatAppearance.MouseDownBackColor = ButtonPressedColor;
 
                 //b.FlatAppearance.MouseOverBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.8f);
                 //b.FlatAppearance.MouseDownBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.6f);
@@ -585,7 +643,7 @@ namespace Win_CBZ
             {
                 //lb.BackColor = ListBackgroundColor;
                 //lb.ForeColor = TextColor;
-               
+                
             });
 
             container.OfType<ExtendetListView>().Each<ExtendetListView>(lv =>
@@ -593,8 +651,8 @@ namespace Win_CBZ
                 //lv.BackColor = ListBackgroundColor;
                 //lv.ForeColor = TextColor;
                 lv.SelectionColor = AccentColor;
+                lv.SelectionTextColor = SelectionTextColor;
             });
-
 
             //Control.ControlCollection controls = container.OfType<Control>().SelectMany(c => c.Controls.OfType<Control>());
 
@@ -609,7 +667,7 @@ namespace Win_CBZ
                 b.ForeColor = ButtonTextColor;
                 b.FlatAppearance.MouseOverBackColor = ButtonHoverColor;
                 b.FlatAppearance.BorderColor = ButtonBorderColor;
-                //b.FlatAppearance.MouseDownBackColor = ButtonHoverColor;
+                b.FlatAppearance.MouseDownBackColor = ButtonPressedColor;
                 //b.FlatAppearance.MouseOverBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.8f);
                 //b.FlatAppearance.MouseDownBackColor = HTMLColor.AdjustBrightness(HTMLColor.ToColor(ButtonColor), 0.6f);
             });
@@ -657,6 +715,26 @@ namespace Win_CBZ
                 //lv.BackColor = ListBackgroundColor;
                 //lv.ForeColor = TextColor;
                 lv.SelectionColor = AccentColor;
+                lv.SelectionTextColor = SelectionTextColor;
+            });
+
+            container?.Components.OfType<TableLayoutPanel>().Each<TableLayoutPanel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
+            });
+
+            container?.Components.OfType<Panel>().Each<Panel>(tl =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(tl.Controls);
+            });
+
+            container?.Components.OfType<SplitContainer>().Each<SplitContainer>(sc =>
+            {
+                //tl.BackColor = BackgroundColorApp;
+                ApplyTheme(sc.Panel1.Controls);
+                ApplyTheme(sc.Panel2.Controls);
             });
 
             return this;

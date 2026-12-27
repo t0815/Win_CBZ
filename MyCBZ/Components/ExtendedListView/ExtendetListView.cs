@@ -549,9 +549,12 @@ namespace Win_CBZ
                         if (this.FullRowSelect || e.ColumnIndex == 0)
                         { 
                             e.Graphics.FillRectangle(new SolidBrush(this._selectionColor), rectangle);
+                            textColor = this._selectedTextColor;
+                        } else
+                        {
+                            //textColor = this._color;
                         }
-                        
-                        textColor = this._selectedTextColor;
+                               
                     }
                 }
                 else
@@ -562,7 +565,11 @@ namespace Win_CBZ
                         highlightColor = this._selectionInactiveColor;
                     } else
                     {
-                        textColor = this._selectedTextColor;
+                        if (this.FullRowSelect || e.ColumnIndex == 0)
+                        {
+                            textColor = this._selectedTextColor;
+                        }
+                            
                     }
 
                     // Draw the background and focus rectangle for a selected item.

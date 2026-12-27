@@ -21,12 +21,7 @@ namespace Win_CBZ.Forms
         {
             InitializeComponent();
 
-            //Theme.GetInstance().ApplyTheme(flowLayoutPanel1.Controls);
-
-            ButtonCloseDialog.BackColor = Theme.GetInstance().ButtonColor;
-            ButtonCloseDialog.ForeColor = Theme.GetInstance().ButtonTextColor;
-            ButtonCloseDialog.FlatAppearance.BorderColor = Theme.GetInstance().ComboBorderColor;
-            ButtonCloseDialog.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            Theme.GetInstance().ApplyTheme(DialogButtonsPanel.Controls);
 
             AppNameLabel.Text = Assembly.GetExecutingAssembly().GetName().Name;
             AppVersionLabel.Text = "v" + Assembly.GetExecutingAssembly().GetName().Version;

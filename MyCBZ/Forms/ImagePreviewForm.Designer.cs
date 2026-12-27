@@ -198,6 +198,7 @@
             PageImagePreview.TabIndex = 1;
             PageImagePreview.TabStop = false;
             PageImagePreview.WaitOnLoad = true;
+            PageImagePreview.LoadCompleted += PageImagePreview_LoadCompleted_1;
             // 
             // ListboxChapters
             // 
@@ -208,7 +209,7 @@
             ListboxChapters.ItemHeight = 73;
             ListboxChapters.Location = new System.Drawing.Point(0, 0);
             ListboxChapters.Name = "ListboxChapters";
-            ListboxChapters.Size = new System.Drawing.Size(75, 78);
+            ListboxChapters.Size = new System.Drawing.Size(94, 98);
             ListboxChapters.TabIndex = 0;
             ListboxChapters.DrawItem += ListboxChapters_DrawItem;
             ListboxChapters.SelectedIndexChanged += ListboxChapters_SelectedIndexChanged;

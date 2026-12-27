@@ -689,9 +689,9 @@ namespace Win_CBZ.Forms
 
             if (SelectedPages.Count > 0)
             {
-                LoadingIndicator.BringToFront();
-                LoadingIndicator.Enabled = true;
-                LoadingIndicator.Visible = true;
+                
+                //LoadingIndicator.Enabled = true;
+                //LoadingIndicator.Visible = true;
             }
 
             Task<List<Page>> loadingTask = new Task<List<Page>>(() =>
@@ -1033,9 +1033,8 @@ namespace Win_CBZ.Forms
                     Invoke(new Action(() =>
                     {
                         ButtonOk.Enabled = true;
-                        LoadingIndicator.Enabled = false;
-                        LoadingIndicator.Visible = false;
-                        LoadingIndicator.SendToBack();
+                        //LoadingIndicator.Enabled = false;
+                        //LoadingIndicator.Visible = false;
                     }));
                 }
             });

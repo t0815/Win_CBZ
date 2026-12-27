@@ -82,6 +82,8 @@ namespace Win_CBZ
 
         private List<GlobalAction> CurrentGlobalActions;
 
+        private AnimOfDots.DotFlashing AnimationDots;
+
         private bool ApplyUserKeyFilter = false;
 
         private bool UseOffset = false;
@@ -96,6 +98,20 @@ namespace Win_CBZ
 
             PagesList.Invalidated += ListView_Invalidated;
             ImageTaskListView.Invalidated += ListView_Invalidated;
+
+            //BackgroundTaskStatusPanel.Visible = true;
+
+            BackgroundTaskStatusLabel.Text = "Working...";
+
+            AnimationDots = new AnimOfDots.DotFlashing();
+            
+            BackgroundTaskStatusPanel.Controls.Add(AnimationDots);
+            BackgroundTaskStatusPanel.Controls.SetChildIndex(AnimationDots, 0);
+            AnimationDots.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Bottom;
+            AnimationDots.Width = 32;
+            AnimationDots.Height = 20;
+
+            AnimationDots.Start();
 
             try
             {
@@ -141,6 +157,8 @@ namespace Win_CBZ
             if (Program.DebugMode)
             {
                 Text += " [DEBUG MODE]";
+
+                ToolButtonEditImage.Visible = true;
             }
 
             if (Win_CBZSettings.Default.AutoUpdateInterval == 0)
@@ -221,6 +239,16 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.Save();
             }
 
+            string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
+                ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
+                : Array.Empty<string>();
+
+            RomajiEditorConfig rc = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
+
+            Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
+            Win_CBZSettings.Default.RomajiEditorConfig.Clear();
+            Win_CBZSettings.Default.RomajiEditorConfig.AddRange(ConfigObjectHelper.GetInstance().ConfigToXml<RomajiEditorConfig>(rc));
+
             int currentMigrationVersion = Win_CBZSettings.Default.SettingsVersion;
             try
             {
@@ -267,6 +295,7 @@ namespace Win_CBZ
             }
 
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, Win_CBZSettings.Default.AccentColor);
+            Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, Win_CBZSettings.Default.SelectionTextColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TEXT, Win_CBZSettings.Default.TextColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_LIST_BACKGROUND, Win_CBZSettings.Default.ListBackgroundColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, Win_CBZSettings.Default.ButtonColor);
@@ -299,10 +328,16 @@ namespace Win_CBZ
             //ForeColor = Theme.GetInstance().TextColor;
 
             PagesList.SelectionColor = Theme.GetInstance().AccentColor;
+            PagesList.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
+            //PagesList.BackColor = Theme.GetInstance().ListBackgroundColor;
             ImageTaskListView.SelectionColor = Theme.GetInstance().AccentColor;
+            //ImageTaskListView.BackColor = Theme.GetInstance().ListBackgroundColor;
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
             //MetaDataGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
-            
+
+            //PageThumbsListBox.SelectionColor = Theme.GetInstance().AccentColor;
+            //PageThumbsListBox.BackColor = Theme.GetInstance().ListBackgroundColor;
+
             ButtonFilter.ForeColor = Theme.GetInstance().ButtonTextColor;
             ButtonFilter.BackColor = ApplyUserKeyFilter ? Theme.GetInstance().AccentColor : Theme.GetInstance().ButtonColor;
             ButtonFilter.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
@@ -312,36 +347,45 @@ namespace Win_CBZ
             ButtonConfigureKeyFilter.BackColor = Theme.GetInstance().ButtonColor;
             ButtonConfigureKeyFilter.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             ButtonConfigureKeyFilter.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            ButtonConfigureKeyFilter.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             BtnAddMetaData.ForeColor = Theme.GetInstance().ButtonTextColor; 
             BtnAddMetaData.BackColor = Theme.GetInstance().ButtonColor;
             BtnAddMetaData.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             BtnAddMetaData.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            BtnAddMetaData.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             BtnRemoveMetaData.ForeColor = Theme.GetInstance().ButtonTextColor;
             BtnRemoveMetaData.BackColor = Theme.GetInstance().ButtonColor;
             BtnRemoveMetaData.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             BtnRemoveMetaData.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            BtnRemoveMetaData.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             AddMetaDataRowBtn.ForeColor = Theme.GetInstance().ButtonTextColor;
             AddMetaDataRowBtn.BackColor = Theme.GetInstance().ButtonColor;
             AddMetaDataRowBtn.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             AddMetaDataRowBtn.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            AddMetaDataRowBtn.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             RemoveMetadataRowBtn.ForeColor = Theme.GetInstance().ButtonTextColor;
             RemoveMetadataRowBtn.BackColor = Theme.GetInstance().ButtonColor;
             RemoveMetadataRowBtn.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             RemoveMetadataRowBtn.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            RemoveMetadataRowBtn.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             GetImageProcessExcludesFromSelectedButton.ForeColor = Theme.GetInstance().ButtonTextColor;
             GetImageProcessExcludesFromSelectedButton.BackColor = Theme.GetInstance().ButtonColor;
             GetImageProcessExcludesFromSelectedButton.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             GetImageProcessExcludesFromSelectedButton.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            GetImageProcessExcludesFromSelectedButton.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
 
             btnGetExcludesFromSelectedPages.ForeColor = Theme.GetInstance().ButtonTextColor;
             btnGetExcludesFromSelectedPages.BackColor = Theme.GetInstance().ButtonColor;
             btnGetExcludesFromSelectedPages.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
             btnGetExcludesFromSelectedPages.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            btnGetExcludesFromSelectedPages.FlatAppearance.MouseDownBackColor = Theme.GetInstance().ButtonPressedColor;
+
+            Theme.GetInstance().ApplyThemeTab(TabControlPageSettings);
 
             if (MetaDataGrid.Columns.Count > 0)
             {
@@ -852,8 +896,8 @@ namespace Win_CBZ
                         }
 
                         item.Tag = e.Page;
-                        item.BackColor = Color.White;
-                        item.ForeColor = Color.Black;
+                        item.BackColor = Theme.GetInstance().ListBackgroundColor;
+                        item.ForeColor = Theme.GetInstance().TextColor;
 
                         if (e.Page != null)
                         {
@@ -3639,47 +3683,38 @@ namespace Win_CBZ
 
         private void MetaDataGrid_ComboBoxDrawItem(object sender, DrawItemEventArgs e)
         {
-            if (e.Index < 0)
+            if (e.Index < 0 || sender is not ComboBox comboBox)
             {
                 return;
             }
 
-            if (sender as ComboBox == null)
+            MetaDataFieldType fieldType = comboBox.Tag as MetaDataFieldType;
+            bool isSelected = e.State.HasFlag(DrawItemState.Selected);
+            Color backColor = isSelected ? Theme.GetInstance().AccentColor : Color.White;
+            Color foreColor = isSelected ? Theme.GetInstance().SelectionTextColor : Theme.GetInstance().TextColor;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
             {
-                return;
+                e.Graphics.FillRectangle(backBrush, e.Bounds);
             }
 
-            MetaDataFieldType fieldType = ((ComboBox)sender).Tag as MetaDataFieldType;
+            string text = comboBox.Items[e.Index].ToString();
+            float textX = e.Bounds.X;
 
-            Pen pen = new Pen(Color.Black, 1);
-            Font font = new Font("Verdana", 9f, FontStyle.Regular);
-
-            if (e.State.HasFlag(DrawItemState.Selected))
+            if (fieldType != null && !string.IsNullOrEmpty(fieldType.AutoCompleteImageKey))
             {
-                e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().AccentColor), e.Bounds);
-            }
-            else
-            {
-                e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(255, 255, 255)), e.Bounds);
-            }
-            if (fieldType != null)
-            {
-                if (fieldType.AutoCompleteImageKey != null && fieldType.AutoCompleteImageKey.Length > 0)
+                int imageIndex = AutocompleteIcons.Images.IndexOfKey(fieldType.AutoCompleteImageKey);
+                if (imageIndex >= 0)
                 {
-                    Image img = AutocompleteIcons.Images[fieldType.AutoCompleteImageKey];
-                    e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
-                }
-                else
-                {
-                    e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X, e.Bounds.Y + 1));
+                    AutocompleteIcons.Draw(e.Graphics, e.Bounds.X, e.Bounds.Y + 1, imageIndex);
+                    textX += 18;
                 }
             }
-            else
-            {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X, e.Bounds.Y + 1));
-            }
 
+            using (SolidBrush textBrush = new SolidBrush(foreColor))
+            {
+                e.Graphics.DrawString(text, comboBox.Font, textBrush, new PointF(textX, e.Bounds.Y + 2));
+            }
         }
 
         private void MetaDataGrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
@@ -3687,10 +3722,13 @@ namespace Win_CBZ
             DataGridViewCellStyle dataGridViewCellStyle = new DataGridViewCellStyle
             {
                 ForeColor = e.CellStyle.ForeColor,
-                BackColor = Color.White, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
+                BackColor = e.CellStyle.BackColor, //HTMLColor.ToColor(Colors.COLOR_LIGHT_BLUE);
                 SelectionForeColor = Color.Black,
-                SelectionBackColor = e.CellStyle.SelectionBackColor
+                SelectionBackColor = e.CellStyle.SelectionBackColor,
+                Font = e.CellStyle.Font
             };
+
+            Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
 
             e.CellStyle = dataGridViewCellStyle;
             if (MetaDataGrid.SelectedCells.Count == 1)
@@ -3705,12 +3743,14 @@ namespace Win_CBZ
                         ComboBox comboBox = e.Control as ComboBox;
                         if (comboBox != null)
                         {
-                            Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
-                            comboBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            
+                            comboBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            comboBox.BackColor = dataGridViewCellStyle.BackColor;
                             comboBox.FlatStyle = FlatStyle.Popup;
                             comboBox.Height = 20;
                             comboBox.DrawMode = DrawMode.OwnerDrawFixed;
                             comboBox.ItemHeight = 18;
+                            comboBox.DrawItem -= MetaDataGrid_ComboBoxDrawItem;
                             comboBox.DrawItem += MetaDataGrid_ComboBoxDrawItem;
                             comboBox.Tag = fieldType;
                         }
@@ -3720,7 +3760,8 @@ namespace Win_CBZ
                         TextBox textBox = e.Control as TextBox;
                         if (textBox != null)
                         {
-                            textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
 
                         }
                     }
@@ -3729,8 +3770,8 @@ namespace Win_CBZ
                         TextBox textBox = e.Control as TextBox;
                         if (textBox != null)
                         {
-                            textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
-
+                            textBox.Font = dgFont; //   new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
                             textBox.KeyDown += DataGridTextBoxKeyDown;
 
                             var items = new List<AutocompleteItem>();
@@ -3750,7 +3791,8 @@ namespace Win_CBZ
                         TextBox textBox = e.Control as TextBox;
                         if (textBox != null)
                         {
-                            textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                            textBox.BackColor = dataGridViewCellStyle.BackColor;
                             AutoCompleteItems.Items = new string[0];
                             AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                         }
@@ -3761,7 +3803,8 @@ namespace Win_CBZ
                     TextBox textBox = e.Control as TextBox;
                     if (textBox != null)
                     {
-                        textBox.Font = new Font("Verdana", 9f, FontStyle.Regular);
+                        textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
+                        textBox.BackColor = dataGridViewCellStyle.BackColor;
                         AutoCompleteItems.Items = new string[0];
                         AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                     }
@@ -4040,6 +4083,7 @@ namespace Win_CBZ
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
                                             SelectionBackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                             ForeColor = Color.Black,
+                                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                             //Font = new Font("Tahoma", 10f, FontStyle.Regular),
                                         };
@@ -4057,7 +4101,7 @@ namespace Win_CBZ
                                         {
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
                                             SelectionBackColor = Theme.GetInstance().AccentColor,
-                                            SelectionForeColor = Color.Black,
+                                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                         };
                                         //c. = isAutoComplete;
@@ -4089,6 +4133,7 @@ namespace Win_CBZ
                                         {
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
                                             SelectionBackColor = Theme.GetInstance().AccentColor,
+                                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             ForeColor = Color.Black,
                                             BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                         };
@@ -4122,7 +4167,7 @@ namespace Win_CBZ
                                                 SelectionForeColor = Color.White,
                                                 SelectionBackColor = Color.White,
                                                 ForeColor = Color.Black,
-                                                BackColor = Color.White,
+                                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                             },
                                             ToolTipText = entry.Type.EditorConfig.ToString(),
                                         };
@@ -4154,6 +4199,7 @@ namespace Win_CBZ
                             {
                                 Font = new Font("Verdana", 9f, FontStyle.Regular),
                                 SelectionBackColor = selectionColor,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 ForeColor = Color.Black,
                                 BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                             };
@@ -4387,9 +4433,10 @@ namespace Win_CBZ
                     senderGrid.BeginEdit(true);
                 }
                 else if (senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex] is DataGridViewTextBoxCell)
-                { // && fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE) {
-                  //DataGridViewTextBoxCell textCell = senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex] as DataGridViewTextBoxCell;
-                  //value = textCell.Value?.ToString();
+                { 
+                    // && fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE) {
+                    //DataGridViewTextBoxCell textCell = senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex] as DataGridViewTextBoxCell;
+                    //value = textCell.Value?.ToString();
                 }
 
             }
@@ -4450,6 +4497,29 @@ namespace Win_CBZ
                             }
                         }
                         break;
+                    case EditorTypeConfig.EDITOR_TYPE_ROMAJI_EDITOR:
+                        {
+                            string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
+                                ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
+                                : Array.Empty<string>();
+
+                            RomajiEditorConfig romajiConfig = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
+
+                            using (RomajiEditorForm romajiEditor = new RomajiEditorForm(fieldType.EditorConfig, romajiConfig))
+                            {
+                                DialogResult r = romajiEditor.ShowDialog();
+                                if (r == DialogResult.OK)
+                                {
+                                    if (romajiEditor.config.Result != null)
+                                    {
+                                        senderGrid.Rows[e.RowIndex].Cells[e.ColumnIndex - 1].Value = romajiEditor.config.Result.ToString();
+                                        // todo: evaluate-> dont directly update autocompletes... only after saving?
+                                        //MetaDataFieldConfig.GetInstance().UpdateAutoCompleteOptions(fieldType.Name, romajiEditor.config.Result.ToString());
+                                    }
+                                }
+                            }
+                        }
+                        break;
                     default:
                         {
                             if (fieldType.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX)
@@ -4458,7 +4528,7 @@ namespace Win_CBZ
                                 comboCell.Style = new DataGridViewCellStyle()
                                 {
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                    SelectionForeColor = Color.Black,
+                                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = Color.White,
                                 };
@@ -4552,6 +4622,7 @@ namespace Win_CBZ
                     MetaDataGrid.Rows[i].Cells[j].Style = new DataGridViewCellStyle()
                     {
                         SelectionBackColor = selectionColor,
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                         ForeColor = Color.Black,
                         BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                     };
@@ -4750,7 +4821,7 @@ namespace Win_CBZ
                                     c.Style = new DataGridViewCellStyle()
                                     {
                                         Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                        SelectionForeColor = Color.Black,
+                                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                         SelectionBackColor = Theme.GetInstance().AccentColor,
                                         BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                     };
@@ -4769,7 +4840,7 @@ namespace Win_CBZ
                                         Style = new DataGridViewCellStyle()
                                         {
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                            SelectionForeColor = Color.Black,
+                                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             SelectionBackColor = Theme.GetInstance().AccentColor,
                                             BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                         },
@@ -4795,7 +4866,7 @@ namespace Win_CBZ
                                 c.Style = new DataGridViewCellStyle()
                                 {
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                    SelectionForeColor = Color.Black,
+                                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
@@ -4813,7 +4884,7 @@ namespace Win_CBZ
                                 c.Style = new DataGridViewCellStyle()
                                 {
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                    SelectionForeColor = Color.Black,
+                                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
@@ -4831,7 +4902,7 @@ namespace Win_CBZ
                                 c.Style = new DataGridViewCellStyle()
                                 {
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                    SelectionForeColor = Color.Black,
+                                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
@@ -4847,10 +4918,10 @@ namespace Win_CBZ
                                     Tag = updatedEntry.Type,
                                     Style = new DataGridViewCellStyle()
                                     {
-                                        SelectionForeColor = Color.White,
-                                        SelectionBackColor = Color.White,
-                                        ForeColor = Color.Black,
-                                        BackColor = Color.White,
+                                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                        SelectionBackColor = Theme.GetInstance().AccentColor,
+                                        ForeColor = Theme.GetInstance().TextColor,
+                                        BackColor = Theme.GetInstance().ListBackgroundColor,
                                     }
                                 };
 
@@ -4867,7 +4938,7 @@ namespace Win_CBZ
                                 bc.Style = new DataGridViewCellStyle()
                                 {
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
-                                    SelectionForeColor = Color.Black,
+                                    SelectionForeColor = Theme.GetInstance().SelectionTextColor ,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
                                     BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
@@ -5796,6 +5867,7 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.AutoupdateType = settingsDialog.AutoUpdateCheckIntervalType;
 
                 Win_CBZSettings.Default.AccentColor = settingsDialog.AccentColor;
+                Win_CBZSettings.Default.SelectionTextColor = settingsDialog.SelectionTextColor;
                 Win_CBZSettings.Default.ButtonColor = settingsDialog.ButtonColor;
                 Win_CBZSettings.Default.ButtonHighlightColor = settingsDialog.ButtonHighlightColor;
                 Win_CBZSettings.Default.ButtonBorderColor = settingsDialog.ButtonBorderColor;
@@ -5804,19 +5876,25 @@ namespace Win_CBZ
 
                 Win_CBZSettings.Default.SplitMinPercentageMatch = settingsDialog.MinSplitPercentageMatch;
 
+                Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
+                Win_CBZSettings.Default.RomajiEditorConfig.Clear();
+                Win_CBZSettings.Default.RomajiEditorConfig.AddRange(
+                    ConfigObjectHelper.GetInstance().ConfigToXml(settingsDialog.RomajiEditorConfig));
+
                 //Win_CBZSettings.Default.TextColor = settingsDialog.TextColor;
                 //Win_CBZSettings.Default.WindowBackgroundColor = settingsDialog.WindowBackgroundColor;
                 //Win_CBZSettings.Default.InputFieldColor = settingsDialog.InputFieldColor;
                 //Win_CBZSettings.Default.TabBackgroundColor = settingsDialog.TabBackgroundColor;
+                //Win_CBZSettings.Default.ListBackgroundColor = settingsDialog.ListBackgroundColor;
 
 
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, settingsDialog.AccentColor);
+                Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, settingsDialog.SelectionTextColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, settingsDialog.ButtonColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_HIGHLIGHT, settingsDialog.ButtonHighlightColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_BORDER, settingsDialog.ButtonBorderColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_TEXT, settingsDialog.ButtonTextColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_PRESSED, settingsDialog.ButtonPressedColor);
-
                 //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_LIST_BACKGROUND, settingsDialog.ListBackgroundColor);
                 //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TEXT, settingsDialog.TextColor);
                 //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_WINDOW_BACKGROUND, settingsDialog.WindowBackgroundColor);
@@ -6015,8 +6093,8 @@ namespace Win_CBZ
             ListViewItem item = e.Item as ListViewItem;
             Page page = (Page)item.Tag;
             Pen borderPen;
-            Pen captionPen = new Pen(Color.Black, 1);
-            Brush textBrush = Brushes.Black;
+            Pen captionPen = new Pen(Theme.GetInstance().TextColor, 1);
+            Brush textBrush = new SolidBrush(Theme.GetInstance().TextColor);
             Brush textBGBrush = Brushes.White;
             Font textFont = SystemFonts.CaptionFont;
             if (e.Item.Selected)
@@ -7664,6 +7742,8 @@ namespace Win_CBZ
             if (e.State.HasFlag(DrawItemState.Selected))
             {
                 borderPen = new Pen(Theme.GetInstance().AccentColor, 2);
+                captionPen = new Pen(Theme.GetInstance().AccentColor, 1);
+                textBrush = new SolidBrush(Theme.GetInstance().SelectionTextColor);
             }
             else
             {
@@ -8398,16 +8478,18 @@ namespace Win_CBZ
                 return;
             }
 
-            Pen pen = new Pen(Color.Black, 1);
-            Font font = new Font("Verdana", 9f, FontStyle.Regular);
+            Pen pen = new Pen(Theme.GetInstance().InputFieldTextColor, 1);
+            Font font = ((ComboBox)sender).Font; //new Font("Verdana", 9f, FontStyle.Regular);
+            Color textColor = Theme.GetInstance().InputFieldTextColor;
 
             if (e.State.HasFlag(DrawItemState.Selected))
             {
                 e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().AccentColor), e.Bounds);
+                textColor = Theme.GetInstance().SelectionTextColor;
             }
             else
             {
-                e.Graphics.FillRectangle(new SolidBrush(Color.FromArgb(255, 255, 255)), e.Bounds);
+                e.Graphics.FillRectangle(new SolidBrush(Theme.GetInstance().InputFieldColor), e.Bounds);
             }
 
             String icon = ((ComboBox)sender).Tag as String;
@@ -8415,12 +8497,12 @@ namespace Win_CBZ
             if (ComboIcons.Images.ContainsKey(icon))
             {
                 Image img = ComboIcons.Images[icon];
-                e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y));
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 18, e.Bounds.Y + 1));
+                e.Graphics.DrawImage(img, new Point(e.Bounds.X, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X + 18, e.Bounds.Y));
             }
             else
             {
-                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(Color.Black), new PointF(e.Bounds.X + 1, e.Bounds.Y + 1));
+                e.Graphics.DrawString(((ComboBox)sender).Items[e.Index].ToString(), font, new SolidBrush(textColor), new PointF(e.Bounds.X, e.Bounds.Y));
             }
         }
 

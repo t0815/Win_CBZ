@@ -48,7 +48,7 @@ namespace Win_CBZ.Forms
         {
             InitializeComponent();
 
-            Theme.GetInstance().ApplyTheme(BookmarkEditorTableLayout.Controls);
+            Theme.GetInstance().ApplyThemeGeneral(this);
 
             PagesList.SelectionColor = Theme.GetInstance().AccentColor;
 

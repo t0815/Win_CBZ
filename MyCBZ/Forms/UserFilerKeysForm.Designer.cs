@@ -265,12 +265,14 @@ namespace Win_CBZ.Forms
             dataGridViewCellStyle1.SelectionForeColor = Color.Black;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
             DatagridUserKeyFilter.DefaultCellStyle = dataGridViewCellStyle1;
+            DatagridUserKeyFilter.EditMode = DataGridViewEditMode.EditOnKeystroke;
             DatagridUserKeyFilter.Location = new Point(15, 131);
             DatagridUserKeyFilter.Name = "DatagridUserKeyFilter";
             DatagridUserKeyFilter.RowHeadersWidth = 51;
             DatagridUserKeyFilter.SelectionMode = DataGridViewSelectionMode.CellSelect;
             DatagridUserKeyFilter.Size = new Size(449, 153);
             DatagridUserKeyFilter.TabIndex = 29;
+            DatagridUserKeyFilter.CellValueChanged += DatagridUserKeyFilter_CellValueChanged;
             // 
             // pictureBox2
             // 

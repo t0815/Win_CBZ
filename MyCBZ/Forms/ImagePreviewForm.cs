@@ -76,6 +76,7 @@ namespace Win_CBZ
                 {
                     PageImagePreview.ImageLocation = null;
                 }
+                ResetImagePreviewScrollPosition();
 
                 chapterExtractionTask = new Task<bool>(() =>
                 {
@@ -125,7 +126,7 @@ namespace Win_CBZ
                                         toolStripLabel3.Visible = false;
                                     }));
                                 }
-                                
+
                                 return;
                             }
 
@@ -188,8 +189,8 @@ namespace Win_CBZ
 
         private void PageImagePreview_LoadCompleted(object sender, AsyncCompletedEventArgs e)
         {
-            SplitBoxPageView.Panel1.VerticalScroll.Value = 0;
             HandleWindowSize(displayPage);
+            ResetImagePreviewScrollPosition();
         }
 
         private void ImagePreviewForm_FormClosed(object sender, FormClosedEventArgs e)
@@ -313,6 +314,7 @@ namespace Win_CBZ
                 {
                     PageImagePreview.ImageLocation = null;
                 }
+                ResetImagePreviewScrollPosition();
 
                 currentId = displayPage.Id;
                 currentIndex = displayPage.Index;
@@ -396,9 +398,10 @@ namespace Win_CBZ
             */
         }
 
-        private void PageImagePreview_BindingContextChanged(object sender, EventArgs e)
+        private void ResetImagePreviewScrollPosition()
         {
-            SplitBoxPageView.Panel1.VerticalScroll.Value = 0;
+            SplitBoxPageView.Panel1.PerformLayout();
+            SplitBoxPageView.Panel1.AutoScrollPosition = Point.Empty;
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
@@ -461,7 +464,8 @@ namespace Win_CBZ
                     try
                     {
                         e.Graphics.DrawImage(ChapterImagesList.Images[page.Id], e.Bounds.X + 3, e.Bounds.Y + 3);
-                    } catch (Exception ex)
+                    }
+                    catch (Exception ex)
                     {
 
                     }
@@ -492,11 +496,16 @@ namespace Win_CBZ
             TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_EXTRACT_CHAPTER_IMAGES).Cancel();
 
             //if (chapterExtractionTask != null && chapterExtractionTask.Status == TaskStatus.Running)
-           // {
-           //     ApplicationMessage.ShowWarning("Please wait until the chapter extraction is finished before closing the preview window.", "Chapter extraction still running!", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
-           //
-           //     e.Cancel = true;
-           // }
+            // {
+            //     ApplicationMessage.ShowWarning("Please wait until the chapter extraction is finished before closing the preview window.", "Chapter extraction still running!", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+            //
+            //     e.Cancel = true;
+            // }
+        }
+
+        private void PageImagePreview_LoadCompleted_1(object sender, AsyncCompletedEventArgs e)
+        {
+
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using LoadingIndicator.WinForms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -200,7 +199,22 @@ namespace Win_CBZ.Forms
             {
                 PictureBox pictureBox = sender as PictureBox;
 
-                PictureBoxHoverColor.BackColor = pictureBox.Image.ToBitmap().GetPixel(e.X, e.Y);
+                if (pictureBox?.Image == null)
+                {
+                    return;
+                }
+
+                if (pictureBox.Image is Bitmap bitmap)
+                {
+                    PictureBoxHoverColor.BackColor = bitmap.GetPixel(e.X, e.Y);
+                }
+                else
+                {
+                    using (Bitmap bmp = new Bitmap(pictureBox.Image))
+                    {
+                        PictureBoxHoverColor.BackColor = bmp.GetPixel(e.X, e.Y);
+                    }
+                }
 
                 if (e.Button == MouseButtons.Left)
                 {
