@@ -13,6 +13,7 @@ using System.Runtime.Versioning;
 using System.Security.Policy;
 using System.Text;
 using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
@@ -395,11 +396,14 @@ namespace Win_CBZ.Forms
                                         }
                                         else if (romajiConfig.ContentType == "application/json")
                                         {
-                                            var jsonDoc = System.Text.Json.JsonDocument.Parse(responseText);
-                                            if (jsonDoc.RootElement.TryGetProperty(romajiConfig.HtmlElementSelector, out var romajiElement))
+                                            using (var jsonDoc = JsonDocument.Parse(responseText))
                                             {
-                                                resultString = romajiElement.GetString()?.Trim();
-                                                results.Add(resultString);
+                                                string selector = romajiConfig.HtmlElementSelector?.Trim() ?? string.Empty;
+                                                string[] segments = string.IsNullOrEmpty(selector)
+                                                    ? Array.Empty<string>()
+                                                    : selector.Split('.', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+                                                ExtractJsonValuesByPath(jsonDoc.RootElement, segments, 0, results);
                                             }
                                         }
                                         else if (romajiConfig.ContentType == "application/xml" || romajiConfig.ContentType == "text/xml")
@@ -468,34 +472,37 @@ namespace Win_CBZ.Forms
 
                 if (t.Result.StatusCode == 200)
                 {
-                    ResultText = t.Result.Results.First<string>();
-
-                    foreach (var key in t.Result.Results)
+                    if (t.Result.Results.Count > 0)
                     {
+                        ResultText = t.Result.Results.First<string>();
 
-                        Invoke(new Action(() =>
+                        foreach (var key in t.Result.Results)
                         {
-                            DataGridResults.Rows.Add(key);
-                        }));
-                    }
 
-                    for (int i = 0; i < DataGridResults.Rows.Count; i++)
-                    {
-                        Color selectionColor = Theme.GetInstance().AccentColor;
-
-                        if (DataGridResults.Rows[i].Cells[0] is DataGridViewButtonCell)
-                        {
-                            selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                            Invoke(new Action(() =>
+                            {
+                                DataGridResults.Rows.Add(key);
+                            }));
                         }
 
-                        DataGridResults.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
+                        for (int i = 0; i < DataGridResults.Rows.Count; i++)
                         {
-                            Font = new Font("Verdana", 9f, FontStyle.Regular),
-                            SelectionBackColor = selectionColor,
-                            SelectionForeColor = Theme.GetInstance().SelectionTextColor,
-                            ForeColor = Color.Black,
-                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
-                        };
+                            Color selectionColor = Theme.GetInstance().AccentColor;
+
+                            if (DataGridResults.Rows[i].Cells[0] is DataGridViewButtonCell)
+                            {
+                                selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                            }
+
+                            DataGridResults.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
+                            {
+                                Font = new Font("Verdana", 9f, FontStyle.Regular),
+                                SelectionBackColor = selectionColor,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                ForeColor = Color.Black,
+                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                            };
+                        }
                     }
                 }
                 else
@@ -508,6 +515,60 @@ namespace Win_CBZ.Forms
             });
 
             fetch.Start();
+        }
+
+        private static void ExtractJsonValuesByPath(JsonElement current, string[] segments, int index, List<string> results)
+        {
+            if (index >= segments.Length)
+            {
+                if (current.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement item in current.EnumerateArray())
+                    {
+                        ExtractJsonValuesByPath(item, segments, index, results);
+                    }
+                }
+                else if (current.ValueKind != JsonValueKind.Null && current.ValueKind != JsonValueKind.Undefined)
+                {
+                    string value = current.ValueKind == JsonValueKind.String
+                        ? current.GetString()?.Trim()
+                        : current.ToString()?.Trim();
+
+                    if (!string.IsNullOrEmpty(value))
+                    {
+                        results.Add(value);
+                    }
+                }
+
+                return;
+            }
+
+            string segment = segments[index];
+
+            if (current.ValueKind == JsonValueKind.Object)
+            {
+                if (current.TryGetProperty(segment, out JsonElement next))
+                {
+                    ExtractJsonValuesByPath(next, segments, index + 1, results);
+                }
+            }
+            else if (current.ValueKind == JsonValueKind.Array)
+            {
+                if (int.TryParse(segment, out int arrayIndex))
+                {
+                    if (arrayIndex >= 0 && arrayIndex < current.GetArrayLength())
+                    {
+                        ExtractJsonValuesByPath(current[arrayIndex], segments, index + 1, results);
+                    }
+                }
+                else
+                {
+                    foreach (JsonElement item in current.EnumerateArray())
+                    {
+                        ExtractJsonValuesByPath(item, segments, index, results);
+                    }
+                }
+            }
         }
 
         private void DataGridResults_CellClick(object sender, DataGridViewCellEventArgs e)

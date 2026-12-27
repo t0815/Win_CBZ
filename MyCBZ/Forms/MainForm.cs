@@ -157,6 +157,8 @@ namespace Win_CBZ
             if (Program.DebugMode)
             {
                 Text += " [DEBUG MODE]";
+
+                ToolButtonEditImage.Visible = true;
             }
 
             if (Win_CBZSettings.Default.AutoUpdateInterval == 0)
@@ -242,8 +244,6 @@ namespace Win_CBZ
                 : Array.Empty<string>();
 
             RomajiEditorConfig rc = ConfigObjectHelper.GetInstance().GetEditorConfig<RomajiEditorConfig>(romajiConfigXml);
-
-            rc = ConfigObjectHelper.GetInstance().GetDefaultRomajiEditorConfig<RomajiEditorConfig>();
 
             Win_CBZSettings.Default.RomajiEditorConfig ??= new System.Collections.Specialized.StringCollection();
             Win_CBZSettings.Default.RomajiEditorConfig.Clear();
