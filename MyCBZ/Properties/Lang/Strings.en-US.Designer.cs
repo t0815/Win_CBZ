@@ -341,5 +341,13 @@ namespace Win_CBZ.Properties.Lang
         internal static string WarningValidationMetadataKeysAlpha => ResourceManager.GetString("WarningValidationMetadataKeysAlpha", resourceCulture);
         internal static string WarningWaitCurrentOperation => ResourceManager.GetString("WarningWaitCurrentOperation", resourceCulture);
         internal static string Yes => ResourceManager.GetString("Yes", resourceCulture);
+        internal static string UpdateIndexMetadataStatus => ResourceManager.GetString("UpdateIndexMetadataStatus", resourceCulture);
+        internal static string ValidationTagUnknown => ResourceManager.GetString("ValidationTagUnknown", resourceCulture);
+        internal static string ValidationDuplicateKeyMessage => ResourceManager.GetString("ValidationDuplicateKeyMessage", resourceCulture);
+        internal static string MetadataValidationErrorHeadline => ResourceManager.GetString("MetadataValidationErrorHeadline", resourceCulture);
+        internal static string MetadataValidationTagErrorHeadline => ResourceManager.GetString("MetadataValidationTagErrorHeadline", resourceCulture);
+        internal static string ValidationMetadataKeysInvalidSummary => ResourceManager.GetString("ValidationMetadataKeysInvalidSummary", resourceCulture);
+        internal static string ExtractFilesPathNotFound => ResourceManager.GetString("ExtractFilesPathNotFound", resourceCulture);
+        internal static string ExtractFiles => ResourceManager.GetString("ExtractFiles", resourceCulture);
     }
 }

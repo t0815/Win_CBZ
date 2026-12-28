@@ -80,7 +80,7 @@ namespace Win_CBZ.Forms
                 if (!di.Exists)
                 {
                     CanClose = false;
-                    ApplicationMessage.ShowWarning("Selected Path does not exist! Please choose an other one!", "Extract Files");
+                    ApplicationMessage.ShowWarning(Properties.Lang.Strings.ExtractFilesPathNotFound, Properties.Lang.Strings.ExtractFiles);
                     return;
                 }
                 TargetFolder = TextBoxOutputFolder.Text;

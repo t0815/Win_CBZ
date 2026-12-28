@@ -1038,4 +1038,36 @@ CBZ needs to contain XML pageindex in order to set Bookmarks. Please enable it i
   <data name="TitleErrorSavingPage" xml:space="preserve">
     <value>Error saving Page</value>
   </data>
+  <data name="UpdateIndexMetadataStatus" xml:space="preserve">
+    <value>Updating index metadata...</value>
+  </data>
+  <data name="ValidationTagUnknown" xml:space="preserve">
+    <value>Tag Validation failed! The folliwing tags where not found in known list of tags:
+
+
+{0}</value>
+  </data>
+  <data name="ValidationDuplicateKeyMessage" xml:space="preserve">
+    <value>Metadata Validation failed! The folliwing keys are duplicated:
+
+{0}</value>
+  </data>
+  <data name="MetadataValidationErrorHeadline" xml:space="preserve">
+    <value>Metadata Validation Error</value>
+  </data>
+  <data name="TagValidationErrorHeadline" xml:space="preserve">
+    <value>Tag Validation Error</value>
+  </data>
+  <data name="ValidationMetadataKeysInvalidSummary" xml:space="preserve">
+    <value>Metadata validation failed!
+The following keys are not valid:
+
+{0}</value>
+  </data>
+  <data name="ExtractFilesPathNotFound" xml:space="preserve">
+    <value>Selected Path does not exist! Please choose an other one!</value>
+  </data>
+  <data name="ExtractFiles" xml:space="preserve">
+    <value>Extract Files</value>
+  </data>
 </root>

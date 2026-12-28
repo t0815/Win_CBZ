@@ -92,7 +92,7 @@ namespace Win_CBZ.Data
 
                     if (entry != null && !Regex.IsMatch(entry.Key, @"^[a-z]+$", RegexOptions.IgnoreCase))
                     {
-                        throw new MetaDataValidationException(entry, null, "Key with name ['" + entry.Key + "'] must contain only values between ['a-zA-Z']!", showError);
+                        throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationKeyAlphaOnly, entry.Key), showError);
                     }
 
                   
@@ -115,7 +115,7 @@ namespace Win_CBZ.Data
 
             if (duplicates.Length > 0)
             {
-                metaDataEntryErrors.Add("Duplicate keys ['" + String.Join(",", duplicates) + "'] not allowed!");
+                metaDataEntryErrors.Add(string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, String.Join(",", duplicates)));
                 error = true;
             }
 
@@ -133,7 +133,7 @@ namespace Win_CBZ.Data
                         MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, errorText);
                     }
                                        
-                    DialogResult r = ApplicationMessage.ShowWarning("Metadata validation failed!\r\nThe following keys are not valid:\r\n\r\n" + lines, "Metadata Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);                  
+                    DialogResult r = ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.ValidationMetadataKeysInvalidSummary, lines), Properties.Lang.Strings.MetadataValidationErrorHeadline, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);                  
                 }
             }
 
@@ -167,7 +167,7 @@ namespace Win_CBZ.Data
                 if (showError)
                 {
                     MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogMetadataValidationDuplicateKeys, errorText));
-                    DialogResult r = ApplicationMessage.ShowWarning("Metadata Validation failed! The folliwing keys are duplicated:\r\n\r\n" + lines, "Metadata Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
+                    DialogResult r = ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.ValidationDuplicateKeyMessage, lines), Properties.Lang.Strings.MetadataValidationErrorHeadline, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
 
                     if (r == DialogResult.Ignore)
                     {
@@ -256,7 +256,7 @@ namespace Win_CBZ.Data
                 if (showError)
                 {
                     MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogTagValidationInvalidTags, errorText));
-                    DialogResult r = ApplicationMessage.ShowWarning("Tag Validation failed! The folliwing tags where not found in known list of tags:\r\n\r\n" + lines, "Tag Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
+                    DialogResult r = ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.ValidationTagUnknown, lines), Properties.Lang.Strings.MetadataValidationTagErrorHeadline, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
 
                     if (r == DialogResult.Ignore)
                     {

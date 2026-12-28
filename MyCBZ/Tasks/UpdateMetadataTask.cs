@@ -110,7 +110,7 @@ namespace Win_CBZ.Tasks
                             handler?.Invoke(null, new GeneralTaskProgressEvent(
                                     GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX,
                                     GeneralTaskProgressEvent.TASK_STATUS_RUNNING,
-                                    "Updating index metadata...",
+                                    Properties.Lang.Strings.UpdateIndexMetadataStatus,
                                     current,
                                     total,
                                     popState, 
@@ -144,7 +144,7 @@ namespace Win_CBZ.Tasks
                 handler?.Invoke(null, new GeneralTaskProgressEvent(
                         GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX,
                         GeneralTaskProgressEvent.TASK_STATUS_COMPLETED,
-                        "Ready.",
+                        Properties.Lang.Strings.StatusReady,
                         current,
                         total,
                         popState, 
