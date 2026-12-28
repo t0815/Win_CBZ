@@ -725,6 +725,21 @@ namespace Win_CBZ.Forms
                         if (type.Name == key.ToString())
                         {
                             int selectedIndex = Array.IndexOf(MetaDataFieldType.FieldTypes, type.FieldType);
+
+                            // Keyname
+                            DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+                            tb.Value = type.Name;
+                            tb.Style = new DataGridViewCellStyle()
+                            {
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                SelectionBackColor = Theme.GetInstance().AccentColor,
+                                BackColor = Color.White,
+                                Font = CustomFieldsDataGrid.DefaultCellStyle.Font
+                            };
+
+                            CustomFieldsDataGrid.Rows[i].Cells[0] = tb;
+
+                            // FieldType
                             DataGridViewComboBoxCell cc = new DataGridViewComboBoxCell();
                             cc.Items.AddRange(MetaDataFieldType.FieldTypes);
                             cc.Value = type.FieldType; // selectedIndex > -1 ? selectedIndex : 0;
@@ -755,6 +770,18 @@ namespace Win_CBZ.Forms
                             };
 
                             CustomFieldsDataGrid.Rows[i].Cells[2] = cc;
+
+                            tb = new DataGridViewTextBoxCell();
+                            tb.Value = type.Options;
+                            tb.Style = new DataGridViewCellStyle()
+                            {
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                SelectionBackColor = Theme.GetInstance().AccentColor,
+                                BackColor = Color.White,
+                                Font = CustomFieldsDataGrid.DefaultCellStyle.Font
+                            };
+
+                            CustomFieldsDataGrid.Rows[i].Cells[3] = tb;
 
                             if (type.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE ||
                                 type.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX)
@@ -822,7 +849,7 @@ namespace Win_CBZ.Forms
 
                             CustomFieldsDataGrid.Rows[i].Cells[5].ReadOnly = disable;
 
-                            DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+                            tb = new DataGridViewTextBoxCell();
                             tb.Value = type.MultiValueSeparator;
 
                             tb.Style = new DataGridViewCellStyle()
@@ -834,7 +861,6 @@ namespace Win_CBZ.Forms
                             };
 
                             CustomFieldsDataGrid.Rows[i].Cells[6] = tb;
-
                             CustomFieldsDataGrid.Rows[i].Cells[6].ReadOnly = !type.MultiValued;
 
                             cb = new DataGridViewCheckBoxCell();

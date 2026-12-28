@@ -154,12 +154,18 @@ namespace Win_CBZ
 
             Program.DebugMode = Win_CBZSettings.Default.DebugMode == "3ab980acc9ab16b";
 
+            // -------------------------- DEBUG MODE ------------------------------
+
+            DebugToolsToolStripMenuItem.Visible = Program.DebugMode;
+
             if (Program.DebugMode)
             {
                 Text += " [DEBUG MODE]";
 
                 ToolButtonEditImage.Visible = true;
             }
+
+            // ---------------------------------------------------------------------
 
             if (Win_CBZSettings.Default.AutoUpdateInterval == 0)
             {
@@ -474,12 +480,6 @@ namespace Win_CBZ
                 }
 
                 Program.ProjectModel.CompatibilityMode = CheckBoxCompatibilityMode.Checked;
-
-                // ---------------------------- DEBUG --------------------------------
-                DebugToolsToolStripMenuItem.Visible = Program.DebugMode;
-
-
-                // -------------------------------------------------------------------
 
 
                 TextBoxMetaDataFilename.Text = Win_CBZSettings.Default.MetaDataFilename;
