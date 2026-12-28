@@ -171,6 +171,7 @@
 
 at: {1}
 Line: {2}
+
 Application will terminate.</value>
   </data>
   <data name="RomajiServiceDefaultDescription" xml:space="preserve">
@@ -812,6 +813,7 @@ Please wait until those have completed and try again!</value>
   </data>
   <data name="InfoErrorClearingAppCache" xml:space="preserve">
     <value>Error clearing Applicaiton cache.
+
 Files deleted: 0,
 Files failed/skipped: ?
 Disk space reclaimed: 0 Bytes</value>
@@ -830,6 +832,7 @@ Disk space reclaimed: 0 Bytes</value>
   </data>
   <data name="InfoAppCacheCleared" xml:space="preserve">
     <value>Applicaiton cache cleared.
+
 Files deleted: {0},
 Files failed/skipped: {1}
 Disk space reclaimed: {2}</value>
@@ -1069,5 +1072,75 @@ The following keys are not valid:
   </data>
   <data name="ExtractFiles" xml:space="preserve">
     <value>Extract Files</value>
+  </data>
+  <data name="ErrorInvalidHexColorFormat" xml:space="preserve">
+    <value>Invalid hex color format. Expected format: RRGGBB</value>
+  </data>
+  <data name="ErrorTokenStoreNotInitialized" xml:space="preserve">
+    <value>Error! TokenStore- Provider not initialized. Call 'GetInstance()' first!</value>
+  </data>
+  <data name="ErrorRandomIdNotInitialized" xml:space="preserve">
+    <value>Error! RandomID- Provider not initialized. Call 'GetInstance()' first!</value>
+  </data>
+  <data name="LogWarningMetaDataEntryRemoveRowError" xml:space="preserve">
+    <value>MainForm::MetaDataEntryChanged(), Error removing row! [{0}]</value>
+  </data>
+  <data name="LogWarningMetaDataEntryInvalidIndex" xml:space="preserve">
+    <value>MainForm::MetaDataEntryChanged(), index &lt; 0!</value>
+  </data>
+  <data name="LogErrorSavingPageToDisk" xml:space="preserve">
+    <value>Error saving page to disk [{0}]</value>
+  </data>
+  <data name="ErrorNullValueNotAllowed" xml:space="preserve">
+    <value>Invalid Value! NULL is not allowed. Select at least 1 value.</value>
+  </data>
+  <data name="ErrorEnterSearchTerm" xml:space="preserve">
+    <value>Please enter a search term.</value>
+  </data>
+  <data name="TitleInvalidSearchTerm" xml:space="preserve">
+    <value>Invalid Search Term</value>
+  </data>
+  <data name="ToolTipAutocompleteIcon" xml:space="preserve">
+    <value>Set an icon to be displayed in autocomplete menus</value>
+  </data>
+  <data name="ToolTipMultiValuedField" xml:space="preserve">
+    <value>Indicates, this field can have multiple values</value>
+  </data>
+  <data name="ToolTipMultiValuedSeparator" xml:space="preserve">
+    <value>Set separator for multivalued field</value>
+  </data>
+  <data name="ToolTipAutoUpdateItemList" xml:space="preserve">
+    <value>Update this Itemlist with new user-input values automatically</value>
+  </data>
+  <data name="ErrorFileNotFound" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="ErrorCheckingUpdatesDialog" xml:space="preserve">
+    <value>An error occurred while checking for updates!
+{0}</value>
+  </data>
+  <data name="ErrorInvalidWebpStream" xml:space="preserve">
+    <value>The provided stream is not a valid WebP image.</value>
+  </data>
+  <data name="ErrorLocalFileInvalidDirectory" xml:space="preserve">
+    <value>LocalFile: Invalid Directory ('{0}')</value>
+  </data>
+  <data name="LogUnableParseFilesNullList" xml:space="preserve">
+    <value>Unable to parse files! [ProjectModel::ParseFilesProc(), parameter FileNamesToAdd was NULL] </value>
+  </data>
+  <data name="LogUnableUpdatePageIndicesNullPages" xml:space="preserve">
+    <value>Unable to update page indices! [ProjectModel::UpdatePageIndicesProc(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogUnableApplyRenamingNullPages" xml:space="preserve">
+    <value>Unable to apply renaming! [ProjectModel::AutoRenameAllPagesProc(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogFailedRenamePage" xml:space="preserve">
+    <value>Failed to rename page [{0}].</value>
+  </data>
+  <data name="LogUnableRestoreRenamingNullPages" xml:space="preserve">
+    <value>Unable to restore renaming! [ProjectModel::RestoreOriginalNamesProc(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogUnableRunRenamingScriptNullPages" xml:space="preserve">
+    <value>Unable to run renaming-script! [ProjectModel::RunRenameScriptsForPages(), parameter PAGES was NULL] </value>
   </data>
 </root>

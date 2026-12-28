@@ -22,7 +22,7 @@ namespace Win_CBZ.Helper
         {
             if (RandomProvider == null)
             {
-                throw new ApplicationException("Error! RandomID- Provider not initialized. Call 'GetInstance()' first!", false);
+                throw new ApplicationException(Properties.Lang.Strings.ErrorRandomIdNotInitialized, false);
             }
 
             return RandomProvider.Next().ToString("X");

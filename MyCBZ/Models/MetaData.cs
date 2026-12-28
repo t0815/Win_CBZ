@@ -339,7 +339,7 @@ namespace Win_CBZ
             
             if (pages == null) 
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to rebuild Index! [MetaData::RebuildPageMetaData(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRebuildIndexNullPages));
 
                 return; 
             }

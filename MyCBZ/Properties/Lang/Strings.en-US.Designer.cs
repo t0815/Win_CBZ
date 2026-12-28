@@ -75,6 +75,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ErrorAssignErrorToControl => ResourceManager.GetString("ErrorAssignErrorToControl", resourceCulture);
         internal static string ErrorBackgroundOperationsRunning => ResourceManager.GetString("ErrorBackgroundOperationsRunning", resourceCulture);
         internal static string ErrorBookmarkExists => ResourceManager.GetString("ErrorBookmarkExists", resourceCulture);
+        internal static string ErrorCheckingUpdatesDialog => ResourceManager.GetString("ErrorCheckingUpdatesDialog", resourceCulture);
         internal static string ErrorConfigDeserialize => ResourceManager.GetString("ErrorConfigDeserialize", resourceCulture);
         internal static string ErrorConfigTypeNotSupported => ResourceManager.GetString("ErrorConfigTypeNotSupported", resourceCulture);
         internal static string ErrorCreateCopyFromPageMemoryStream => ResourceManager.GetString("ErrorCreateCopyFromPageMemoryStream", resourceCulture);
@@ -87,31 +88,38 @@ namespace Win_CBZ.Properties.Lang
         internal static string ErrorDisallowedCharacters => ResourceManager.GetString("ErrorDisallowedCharacters", resourceCulture);
         internal static string ErrorDuplicateEntryDetected => ResourceManager.GetString("ErrorDuplicateEntryDetected", resourceCulture);
         internal static string ErrorEnterBookmarkName => ResourceManager.GetString("ErrorEnterBookmarkName", resourceCulture);
+        internal static string ErrorEnterSearchTerm => ResourceManager.GetString("ErrorEnterSearchTerm", resourceCulture);
         internal static string ErrorExtractingImageFromArchive => ResourceManager.GetString("ErrorExtractingImageFromArchive", resourceCulture);
         internal static string ErrorExtractThreadsRunning => ResourceManager.GetString("ErrorExtractThreadsRunning", resourceCulture);
         internal static string ErrorFetchingRomaji => ResourceManager.GetString("ErrorFetchingRomaji", resourceCulture);
         internal static string ErrorFileAnalyzerRunning => ResourceManager.GetString("ErrorFileAnalyzerRunning", resourceCulture);
+        internal static string ErrorFileNotFound => ResourceManager.GetString("ErrorFileNotFound", resourceCulture);
         internal static string ErrorFormatNotSupported => ResourceManager.GetString("ErrorFormatNotSupported", resourceCulture);
         internal static string ErrorGettingPageMetaEntry => ResourceManager.GetString("ErrorGettingPageMetaEntry", resourceCulture);
         internal static string ErrorImageFormatNotSupported => ResourceManager.GetString("ErrorImageFormatNotSupported", resourceCulture);
         internal static string ErrorImageMemoryStreamNotReadable => ResourceManager.GetString("ErrorImageMemoryStreamNotReadable", resourceCulture);
         internal static string ErrorImageStreamNotReadable => ResourceManager.GetString("ErrorImageStreamNotReadable", resourceCulture);
         internal static string ErrorImageToWebp => ResourceManager.GetString("ErrorImageToWebp", resourceCulture);
+        internal static string ErrorInvalidHexColorFormat => ResourceManager.GetString("ErrorInvalidHexColorFormat", resourceCulture);
         internal static string ErrorInvalidOperation => ResourceManager.GetString("ErrorInvalidOperation", resourceCulture);
         internal static string ErrorInvalidRomajiCustomData => ResourceManager.GetString("ErrorInvalidRomajiCustomData", resourceCulture);
+        internal static string ErrorInvalidWebpStream => ResourceManager.GetString("ErrorInvalidWebpStream", resourceCulture);
         internal static string ErrorLoadingImage => ResourceManager.GetString("ErrorLoadingImage", resourceCulture);
         internal static string ErrorLoadingImageFromLocalFile => ResourceManager.GetString("ErrorLoadingImageFromLocalFile", resourceCulture);
         internal static string ErrorLoadingImageFromMemory => ResourceManager.GetString("ErrorLoadingImageFromMemory", resourceCulture);
         internal static string ErrorLoadingImageProperties => ResourceManager.GetString("ErrorLoadingImageProperties", resourceCulture);
         internal static string ErrorLoadingOrExtractingImage => ResourceManager.GetString("ErrorLoadingOrExtractingImage", resourceCulture);
+        internal static string ErrorLocalFileInvalidDirectory => ResourceManager.GetString("ErrorLocalFileInvalidDirectory", resourceCulture);
         internal static string ErrorMustBeCustomTextCell => ResourceManager.GetString("ErrorMustBeCustomTextCell", resourceCulture);
         internal static string ErrorNoBookmarkSelected => ResourceManager.GetString("ErrorNoBookmarkSelected", resourceCulture);
+        internal static string ErrorNullValueNotAllowed => ResourceManager.GetString("ErrorNullValueNotAllowed", resourceCulture);
         internal static string ErrorOpenThreadRunning => ResourceManager.GetString("ErrorOpenThreadRunning", resourceCulture);
         internal static string ErrorOtherOperationsRunning => ResourceManager.GetString("ErrorOtherOperationsRunning", resourceCulture);
         internal static string ErrorOutputTypeStringsNotSupported => ResourceManager.GetString("ErrorOutputTypeStringsNotSupported", resourceCulture);
         internal static string ErrorPageAlreadyExists => ResourceManager.GetString("ErrorPageAlreadyExists", resourceCulture);
         internal static string ErrorProcessImageEmpty => ResourceManager.GetString("ErrorProcessImageEmpty", resourceCulture);
         internal static string ErrorProcessImageStreamNotReadable => ResourceManager.GetString("ErrorProcessImageStreamNotReadable", resourceCulture);
+        internal static string ErrorRandomIdNotInitialized => ResourceManager.GetString("ErrorRandomIdNotInitialized", resourceCulture);
         internal static string ErrorReadingSourceStream => ResourceManager.GetString("ErrorReadingSourceStream", resourceCulture);
         internal static string ErrorRenamePageDuplicate => ResourceManager.GetString("ErrorRenamePageDuplicate", resourceCulture);
         internal static string ErrorRenamePageNotPermitted => ResourceManager.GetString("ErrorRenamePageNotPermitted", resourceCulture);
@@ -122,6 +130,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ErrorSavingPageToDisk => ResourceManager.GetString("ErrorSavingPageToDisk", resourceCulture);
         internal static string ErrorSelectPageForBookmark => ResourceManager.GetString("ErrorSelectPageForBookmark", resourceCulture);
         internal static string ErrorSelectPagesForBookmarks => ResourceManager.GetString("ErrorSelectPagesForBookmarks", resourceCulture);
+        internal static string ErrorTokenStoreNotInitialized => ResourceManager.GetString("ErrorTokenStoreNotInitialized", resourceCulture);
         internal static string ErrorUnhandledException => ResourceManager.GetString("ErrorUnhandledException", resourceCulture);
         internal static string ErrorUpdatePageFromSource => ResourceManager.GetString("ErrorUpdatePageFromSource", resourceCulture);
         internal static string ErrorUpdatePageFromSourceStream => ResourceManager.GetString("ErrorUpdatePageFromSourceStream", resourceCulture);
@@ -132,6 +141,8 @@ namespace Win_CBZ.Properties.Lang
         internal static string ErrorWebpDecode => ResourceManager.GetString("ErrorWebpDecode", resourceCulture);
         internal static string ErrorWebpEncode => ResourceManager.GetString("ErrorWebpEncode", resourceCulture);
         internal static string ErrorWebpToPng => ResourceManager.GetString("ErrorWebpToPng", resourceCulture);
+        internal static string ExtractFiles => ResourceManager.GetString("ExtractFiles", resourceCulture);
+        internal static string ExtractFilesPathNotFound => ResourceManager.GetString("ExtractFilesPathNotFound", resourceCulture);
         internal static string Ignore => ResourceManager.GetString("Ignore", resourceCulture);
         internal static string InfoAllPagesAssignedTask => ResourceManager.GetString("InfoAllPagesAssignedTask", resourceCulture);
         internal static string InfoAppCacheCleared => ResourceManager.GetString("InfoAppCacheCleared", resourceCulture);
@@ -171,9 +182,11 @@ namespace Win_CBZ.Properties.Lang
         internal static string LogErrorProcessingImages => ResourceManager.GetString("LogErrorProcessingImages", resourceCulture);
         internal static string LogErrorRebuildingPageMetadata => ResourceManager.GetString("LogErrorRebuildingPageMetadata", resourceCulture);
         internal static string LogErrorRenamerScript => ResourceManager.GetString("LogErrorRenamerScript", resourceCulture);
+        internal static string LogErrorSavingPageToDisk => ResourceManager.GetString("LogErrorSavingPageToDisk", resourceCulture);
         internal static string LogErrorUpdatingCompressedEntryNotFound => ResourceManager.GetString("LogErrorUpdatingCompressedEntryNotFound", resourceCulture);
         internal static string LogErrorUpdatingResultImages => ResourceManager.GetString("LogErrorUpdatingResultImages", resourceCulture);
         internal static string LogFailedReadPagesIndexAttrib => ResourceManager.GetString("LogFailedReadPagesIndexAttrib", resourceCulture);
+        internal static string LogFailedRenamePage => ResourceManager.GetString("LogFailedRenamePage", resourceCulture);
         internal static string LogFailedUpdatePageIndexMetadata => ResourceManager.GetString("LogFailedUpdatePageIndexMetadata", resourceCulture);
         internal static string LogFieldTypeConfigError => ResourceManager.GetString("LogFieldTypeConfigError", resourceCulture);
         internal static string LogInfoArchivePageIndexDisabled => ResourceManager.GetString("LogInfoArchivePageIndexDisabled", resourceCulture);
@@ -187,8 +200,13 @@ namespace Win_CBZ.Properties.Lang
         internal static string LogNoPageIndexWrittenDisabled => ResourceManager.GetString("LogNoPageIndexWrittenDisabled", resourceCulture);
         internal static string LogTagValidationInvalidTags => ResourceManager.GetString("LogTagValidationInvalidTags", resourceCulture);
         internal static string LogTagValidationNoTags => ResourceManager.GetString("LogTagValidationNoTags", resourceCulture);
+        internal static string LogUnableApplyRenamingNullPages => ResourceManager.GetString("LogUnableApplyRenamingNullPages", resourceCulture);
+        internal static string LogUnableParseFilesNullList => ResourceManager.GetString("LogUnableParseFilesNullList", resourceCulture);
         internal static string LogUnableRebuildIndexNullPages => ResourceManager.GetString("LogUnableRebuildIndexNullPages", resourceCulture);
+        internal static string LogUnableRestoreRenamingNullPages => ResourceManager.GetString("LogUnableRestoreRenamingNullPages", resourceCulture);
+        internal static string LogUnableRunRenamingScriptNullPages => ResourceManager.GetString("LogUnableRunRenamingScriptNullPages", resourceCulture);
         internal static string LogUnableToReadImage => ResourceManager.GetString("LogUnableToReadImage", resourceCulture);
+        internal static string LogUnableUpdatePageIndicesNullPages => ResourceManager.GetString("LogUnableUpdatePageIndicesNullPages", resourceCulture);
         internal static string LogValidationDefaultMetaKeysAlpha => ResourceManager.GetString("LogValidationDefaultMetaKeysAlpha", resourceCulture);
         internal static string LogValidationDuplicateTags => ResourceManager.GetString("LogValidationDuplicateTags", resourceCulture);
         internal static string LogValidationMetadataKeysAlpha => ResourceManager.GetString("LogValidationMetadataKeysAlpha", resourceCulture);
@@ -209,6 +227,8 @@ namespace Win_CBZ.Properties.Lang
         internal static string LogWarningFailedSetInterpolation => ResourceManager.GetString("LogWarningFailedSetInterpolation", resourceCulture);
         internal static string LogWarningInitProjectParseDefaultMeta => ResourceManager.GetString("LogWarningInitProjectParseDefaultMeta", resourceCulture);
         internal static string LogWarningMetadataEncrypted => ResourceManager.GetString("LogWarningMetadataEncrypted", resourceCulture);
+        internal static string LogWarningMetaDataEntryInvalidIndex => ResourceManager.GetString("LogWarningMetaDataEntryInvalidIndex", resourceCulture);
+        internal static string LogWarningMetaDataEntryRemoveRowError => ResourceManager.GetString("LogWarningMetaDataEntryRemoveRowError", resourceCulture);
         internal static string LogWarningNoMetadataInArchive => ResourceManager.GetString("LogWarningNoMetadataInArchive", resourceCulture);
         internal static string LogWarningOperationCanceled => ResourceManager.GetString("LogWarningOperationCanceled", resourceCulture);
         internal static string LogWarningPagesMissingFromArchive => ResourceManager.GetString("LogWarningPagesMissingFromArchive", resourceCulture);
@@ -219,6 +239,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string LogWarningSkippingFilteredFilename => ResourceManager.GetString("LogWarningSkippingFilteredFilename", resourceCulture);
         internal static string LogWarningSkippingFolderEntry => ResourceManager.GetString("LogWarningSkippingFolderEntry", resourceCulture);
         internal static string LogWarningWrongAppStateFileNotExist => ResourceManager.GetString("LogWarningWrongAppStateFileNotExist", resourceCulture);
+        internal static string MetadataValidationErrorHeadline => ResourceManager.GetString("MetadataValidationErrorHeadline", resourceCulture);
         internal static string No => ResourceManager.GetString("No", resourceCulture);
         internal static string Ok => ResourceManager.GetString("Ok", resourceCulture);
         internal static string Page => ResourceManager.GetString("Page", resourceCulture);
@@ -233,6 +254,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string StatusUpdatingPageMetadataBookmarks => ResourceManager.GetString("StatusUpdatingPageMetadataBookmarks", resourceCulture);
         internal static string StatusUpdatingProcessedPages => ResourceManager.GetString("StatusUpdatingProcessedPages", resourceCulture);
         internal static string StatusWorking => ResourceManager.GetString("StatusWorking", resourceCulture);
+        internal static string TagValidationErrorHeadline => ResourceManager.GetString("TagValidationErrorHeadline", resourceCulture);
         internal static string ThemeDescAccentColor => ResourceManager.GetString("ThemeDescAccentColor", resourceCulture);
         internal static string ThemeDescButtonBorderColor => ResourceManager.GetString("ThemeDescButtonBorderColor", resourceCulture);
         internal static string ThemeDescButtonColor => ResourceManager.GetString("ThemeDescButtonColor", resourceCulture);
@@ -273,6 +295,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string TitleFailedToMovePage => ResourceManager.GetString("TitleFailedToMovePage", resourceCulture);
         internal static string TitleInitError => ResourceManager.GetString("TitleInitError", resourceCulture);
         internal static string TitleInvalidMetadata => ResourceManager.GetString("TitleInvalidMetadata", resourceCulture);
+        internal static string TitleInvalidSearchTerm => ResourceManager.GetString("TitleInvalidSearchTerm", resourceCulture);
         internal static string TitleInvalidValue => ResourceManager.GetString("TitleInvalidValue", resourceCulture);
         internal static string TitleMetadataError => ResourceManager.GetString("TitleMetadataError", resourceCulture);
         internal static string TitleMetadataRequired => ResourceManager.GetString("TitleMetadataRequired", resourceCulture);
@@ -297,7 +320,13 @@ namespace Win_CBZ.Properties.Lang
         internal static string TitleUserSettingsUpdated => ResourceManager.GetString("TitleUserSettingsUpdated", resourceCulture);
         internal static string TitleValidationError => ResourceManager.GetString("TitleValidationError", resourceCulture);
         internal static string TitleXmlPageIndexRequired => ResourceManager.GetString("TitleXmlPageIndexRequired", resourceCulture);
+        internal static string ToolTipAutocompleteIcon => ResourceManager.GetString("ToolTipAutocompleteIcon", resourceCulture);
+        internal static string ToolTipAutoUpdateItemList => ResourceManager.GetString("ToolTipAutoUpdateItemList", resourceCulture);
+        internal static string ToolTipMultiValuedField => ResourceManager.GetString("ToolTipMultiValuedField", resourceCulture);
+        internal static string ToolTipMultiValuedSeparator => ResourceManager.GetString("ToolTipMultiValuedSeparator", resourceCulture);
+        internal static string UpdateIndexMetadataStatus => ResourceManager.GetString("UpdateIndexMetadataStatus", resourceCulture);
         internal static string ValidationDefaultMetaKeysAlpha => ResourceManager.GetString("ValidationDefaultMetaKeysAlpha", resourceCulture);
+        internal static string ValidationDuplicateKeyMessage => ResourceManager.GetString("ValidationDuplicateKeyMessage", resourceCulture);
         internal static string ValidationDuplicateKeysNotAllowed => ResourceManager.GetString("ValidationDuplicateKeysNotAllowed", resourceCulture);
         internal static string ValidationDuplicateMetadataEditorKey => ResourceManager.GetString("ValidationDuplicateMetadataEditorKey", resourceCulture);
         internal static string ValidationDuplicateTags => ResourceManager.GetString("ValidationDuplicateTags", resourceCulture);
@@ -313,6 +342,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ValidationKeyAlphaOnly => ResourceManager.GetString("ValidationKeyAlphaOnly", resourceCulture);
         internal static string ValidationKeyNotAllowed => ResourceManager.GetString("ValidationKeyNotAllowed", resourceCulture);
         internal static string ValidationMetadataEditorKeyAlpha => ResourceManager.GetString("ValidationMetadataEditorKeyAlpha", resourceCulture);
+        internal static string ValidationMetadataKeysInvalidSummary => ResourceManager.GetString("ValidationMetadataKeysInvalidSummary", resourceCulture);
         internal static string ValidationMetaKeyAlphaOnly => ResourceManager.GetString("ValidationMetaKeyAlphaOnly", resourceCulture);
         internal static string ValidationMetaKeyNotAllowed => ResourceManager.GetString("ValidationMetaKeyNotAllowed", resourceCulture);
         internal static string ValidationMetaValueKeyNotAllowed => ResourceManager.GetString("ValidationMetaValueKeyNotAllowed", resourceCulture);
@@ -324,6 +354,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ValidationPageNameExists => ResourceManager.GetString("ValidationPageNameExists", resourceCulture);
         internal static string ValidationSelectionFormat => ResourceManager.GetString("ValidationSelectionFormat", resourceCulture);
         internal static string ValidationStartIndexNumeric => ResourceManager.GetString("ValidationStartIndexNumeric", resourceCulture);
+        internal static string ValidationTagUnknown => ResourceManager.GetString("ValidationTagUnknown", resourceCulture);
         internal static string ValidationTempPathNotExists => ResourceManager.GetString("ValidationTempPathNotExists", resourceCulture);
         internal static string WarningClipboardNoBookmarks => ResourceManager.GetString("WarningClipboardNoBookmarks", resourceCulture);
         internal static string WarningErrorRemovingMetadataEntry => ResourceManager.GetString("WarningErrorRemovingMetadataEntry", resourceCulture);
@@ -341,13 +372,5 @@ namespace Win_CBZ.Properties.Lang
         internal static string WarningValidationMetadataKeysAlpha => ResourceManager.GetString("WarningValidationMetadataKeysAlpha", resourceCulture);
         internal static string WarningWaitCurrentOperation => ResourceManager.GetString("WarningWaitCurrentOperation", resourceCulture);
         internal static string Yes => ResourceManager.GetString("Yes", resourceCulture);
-        internal static string UpdateIndexMetadataStatus => ResourceManager.GetString("UpdateIndexMetadataStatus", resourceCulture);
-        internal static string ValidationTagUnknown => ResourceManager.GetString("ValidationTagUnknown", resourceCulture);
-        internal static string ValidationDuplicateKeyMessage => ResourceManager.GetString("ValidationDuplicateKeyMessage", resourceCulture);
-        internal static string MetadataValidationErrorHeadline => ResourceManager.GetString("MetadataValidationErrorHeadline", resourceCulture);
-        internal static string MetadataValidationTagErrorHeadline => ResourceManager.GetString("MetadataValidationTagErrorHeadline", resourceCulture);
-        internal static string ValidationMetadataKeysInvalidSummary => ResourceManager.GetString("ValidationMetadataKeysInvalidSummary", resourceCulture);
-        internal static string ExtractFilesPathNotFound => ResourceManager.GetString("ExtractFilesPathNotFound", resourceCulture);
-        internal static string ExtractFiles => ResourceManager.GetString("ExtractFiles", resourceCulture);
     }
 }

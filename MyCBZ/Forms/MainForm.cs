@@ -4356,13 +4356,13 @@ namespace Win_CBZ
                                 }
                                 catch (Exception e)
                                 {
-                                    AppEventHandler.OnMessageLogged(sender, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "MainForm::MetaDataEntryChanged(), Error removing row! [" + e.Message + "]"));
+                                    AppEventHandler.OnMessageLogged(sender, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningMetaDataEntryRemoveRowError, e.Message)));
                                 }
                             }
                         }
                         else
                         {
-                            AppEventHandler.OnMessageLogged(sender, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "MainForm::MetaDataEntryChanged(), index < 0!"));
+                            AppEventHandler.OnMessageLogged(sender, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogWarningMetaDataEntryInvalidIndex));
                         }
                     }
                 }));
@@ -9079,7 +9079,7 @@ namespace Win_CBZ
                         }
                     } catch (ApplicationException ae)
                     {
-                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error saving page to disk [" + ae.Message + "]"));
+                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorSavingPageToDisk, ae.Message)));
 
                         if (ae.ShowErrorDialog)
                         {

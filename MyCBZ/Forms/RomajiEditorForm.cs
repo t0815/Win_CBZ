@@ -189,7 +189,7 @@ namespace Win_CBZ.Forms
 
                         if (duplicates.Count > 0)
                         {
-                            ApplicationMessage.ShowError("Invalid Value! Duplicate entry detected.\r\n\r\n" + String.Join("\r\n", duplicates), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDuplicateEntryDetected, String.Join("\r\n", duplicates)), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                             DialogResult = DialogResult.None;
 
@@ -204,7 +204,7 @@ namespace Win_CBZ.Forms
 
                     if (ResultText == null)
                     {
-                        ApplicationMessage.ShowError("Invalid Value! NULL is not allowed. Select at least 1 value.", "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorNullValueNotAllowed, Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
 
@@ -213,7 +213,7 @@ namespace Win_CBZ.Forms
 
                     if (ResultText.Contains('|') || ResultText.Contains(','))
                     {
-                        ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\",\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDisallowedCharacters, String.Join("\r\n", new string[] { "\",\"", "\"|\"" })), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
                     }
@@ -282,7 +282,7 @@ namespace Win_CBZ.Forms
         {
             if (ToolStripTextBoxSearch.Text.Length == 0)
             {
-                ApplicationMessage.ShowError("Please enter a search term.", "Invalid Search Term", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorEnterSearchTerm, Properties.Lang.Strings.TitleInvalidSearchTerm, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                 return;
             }
 

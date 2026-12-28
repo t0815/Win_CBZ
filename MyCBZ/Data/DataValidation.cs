@@ -256,7 +256,7 @@ namespace Win_CBZ.Data
                 if (showError)
                 {
                     MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogTagValidationInvalidTags, errorText));
-                    DialogResult r = ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.ValidationTagUnknown, lines), Properties.Lang.Strings.MetadataValidationTagErrorHeadline, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
+                    DialogResult r = ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.ValidationTagUnknown, lines), Properties.Lang.Strings.TagValidationErrorHeadline, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
 
                     if (r == DialogResult.Ignore)
                     {

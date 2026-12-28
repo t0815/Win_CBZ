@@ -2166,7 +2166,7 @@ namespace Win_CBZ
             {
                 pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
 
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to load image metadata for page ['" + page.Name + "']! [" + pe.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
             }
             finally
             {
@@ -2481,7 +2481,7 @@ namespace Win_CBZ
 
             if (tParams?.FileNamesToAdd == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to parse files! [ProjectModel::ParseFilesProc(), parameter FileNamesToAdd was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableParseFilesNullList));
 
                 return; 
             }
@@ -2657,7 +2657,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to update page indices! [ProjectModel::UpdatePageIndicesProc(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableUpdatePageIndicesNullPages));
 
                 return;
             }
@@ -2940,7 +2940,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to apply renaming! [ProjectModel::AutoRenameAllPagesProc(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableApplyRenamingNullPages));
 
                 return;
             }
@@ -2957,7 +2957,7 @@ namespace Win_CBZ
                     }
                     catch (Exception)
                     {
-                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to rename page [" + page.Name + "]."));
+                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedRenamePage, page.Name)));
                     }
 
                     AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
@@ -3037,7 +3037,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to restore renaming! [ProjectModel::RestoreOriginalNamesProc(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRestoreRenamingNullPages));
 
                 return;
             }
@@ -3279,7 +3279,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to run renaming-script! [ProjectModel::RunRenameScriptsForPages(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRunRenamingScriptNullPages));
 
                 return;
             }
@@ -3302,7 +3302,7 @@ namespace Win_CBZ
                         }
                         catch (Exception)
                         {
-                            AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to rename page [" + page.Name + "]."));
+                            AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedRenamePage, page.Name)));
                         }
 
                         AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));

@@ -881,9 +881,9 @@ namespace Win_CBZ.Forms
                                 }
 
                                 textBoxKey.Text = "";
-                                LabelDimensions.Text = "Multiple dimensions";
-                                LabelDpi.Text = "Multiple";
-                                LabelImageFormat.Text = "Multiple formats";
+                                LabelDimensions.Text = Properties.Lang.Strings.LabelMultipleDimensions;
+                                LabelDpi.Text = Properties.Lang.Strings.LabelMultiple;
+                                LabelImageFormat.Text = Properties.Lang.Strings.LabelMultipleFormats;
                                 TextBoxFileLocation.Text = "";
 
                                 foreach (Page page in SelectedPages)

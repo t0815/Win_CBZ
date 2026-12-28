@@ -77,7 +77,7 @@ namespace Win_CBZ.Forms
 
                     if (TextBoxOutput.Text.Contains("|") || TextBoxOutput.Text.Contains(","))
                     {
-                        ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\",\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDisallowedCharacters, String.Join("\r\n", new string[] { "\",\"", "\"|\"" })), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
                     }

@@ -647,7 +647,7 @@ namespace Win_CBZ.Forms
             {
                 DataPropertyName = "AutocompleteIcon",
                 HeaderText = Properties.Lang.Strings.ColumnHeaderIcontype,
-                ToolTipText = "Set an icon to be displayed in autocomplete menus",
+                ToolTipText = Properties.Lang.Strings.ToolTipAutocompleteIcon,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 70,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -657,7 +657,7 @@ namespace Win_CBZ.Forms
             {
                 DataPropertyName = "MultiValued",
                 HeaderText = Properties.Lang.Strings.ColumnHeaderMultiValued,
-                ToolTipText = "Indicates, this field can have multiple values",
+                ToolTipText = Properties.Lang.Strings.ToolTipMultiValuedField,
                 CellTemplate = new DataGridViewCheckBoxCell(),
                 Width = 30,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -667,7 +667,7 @@ namespace Win_CBZ.Forms
             {
                 DataPropertyName = "ValueSeparator",
                 HeaderText = Properties.Lang.Strings.ColumnHeaderValueSeparator,
-                ToolTipText = "Set separator for multivalued field",
+                ToolTipText = Properties.Lang.Strings.ToolTipMultiValuedSeparator,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 70,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -677,7 +677,7 @@ namespace Win_CBZ.Forms
             {
                 DataPropertyName = "AutoAddNew",
                 HeaderText = "[+]",
-                ToolTipText = "Update this Itemlist with new user-input values automatically",
+                ToolTipText = Properties.Lang.Strings.ToolTipAutoUpdateItemList,
                 CellTemplate = new DataGridViewCheckBoxCell(),
                 Width = 30,
                 SortMode = DataGridViewColumnSortMode.Automatic,
