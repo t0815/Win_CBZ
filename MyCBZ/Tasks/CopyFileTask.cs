@@ -148,7 +148,7 @@ namespace Win_CBZ.Tasks
 
                 if (source == null || !source.CanRead || !source.CanSeek)
                 {
-                    throw new ApplicationException("Error reading source-stream!", inBackground);
+                    throw new ApplicationException(Properties.Lang.Strings.ErrorReadingSourceStream, inBackground);
                 }
 
                 using (FileStream targetStream = new FileStream(destination.FullPath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.ReadWrite))

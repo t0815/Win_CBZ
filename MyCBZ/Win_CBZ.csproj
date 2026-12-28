@@ -159,6 +159,10 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Lang\Strings.en-US.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Win_CBZ.Properties.Lang.Strings.en-US.resources</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Update="Properties\Settings.settings">

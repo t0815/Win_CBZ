@@ -74,7 +74,7 @@ namespace Win_CBZ.Tasks
 
                 if (pages == null)
                 {
-                    AppEventHandler.OnMessageLogged(null, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to rebuild Index! [MetaData::RebuildPageMetaData(), parameter PAGES was NULL] "));
+                    AppEventHandler.OnMessageLogged(null, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRebuildIndexNullPages));
 
                     return result;
                 }
@@ -134,7 +134,7 @@ namespace Win_CBZ.Tasks
                     }
                     catch (Exception ex)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error rebuilding <pages> metadata for pagee->" + page.Name + "! [" + ex.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogErrorRebuildingPageMetadata, page.Name, ex.Message));
                         //throw new MetaDataPageEntryException(newPageEntry, "Error rebuilding <pages> metadata for page->" + page.Name + "! [" + ex.Message + "]");
                     }
                 }

@@ -149,9 +149,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_ACCENT,
-                Label = "Accent Color",
+                Label = Properties.Lang.Strings.ThemeLabelAccentColor,
                 ColorValue = Colors.COLOR_GOLD,
-                Description = "Main accent color used for buttons, highlights and selection.",
+                Description = Properties.Lang.Strings.ThemeDescAccentColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.HotTrack),
                 Category = "Main",
                 ExampleValues = new List<string>() {HTMLColor.ToHexColor(SystemColors.HotTrack), Colors.COLOR_GOLD,
@@ -165,9 +165,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_SELECTION_TEXT,
-                Label = "Selection Text Color",
+                Label = Properties.Lang.Strings.ThemeLabelSelectionTextColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.Window),
-                Description = "Text color for selected items",
+                Description = Properties.Lang.Strings.ThemeDescSelectionTextColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlText), Colors.COLOR_WHITE }
@@ -176,9 +176,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_WINDOW_BACKGROUND,
-                Label = "Window Background Color",
+                Label = Properties.Lang.Strings.ThemeLabelWindowBackgroundColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.Control),
-                Description = "Background color for the main window.",
+                Description = Properties.Lang.Strings.ThemeDescWindowBackgroundColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_WHITE }
@@ -186,9 +186,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_TEXT,
-                Label = "Text Color",
+                Label = Properties.Lang.Strings.ThemeLabelTextColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.ControlText),
-                Description = "Standard text color on all surfaces",
+                Description = Properties.Lang.Strings.ThemeDescTextColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.ControlText),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlText), Colors.COLOR_DARK_GRAY_TEXT_COLOR }
@@ -197,9 +197,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON,
-                Label = "Button Color",
+                Label = Properties.Lang.Strings.ThemeLabelButtonColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.Control),
-                Description = "Main background color used for buttons.",
+                Description = Properties.Lang.Strings.ThemeDescButtonColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_DARK_GRAY_BUTTON_FACE, Colors.COLOR_WHITE, Colors.COLOR_SKY_BLUE, Colors.COLOR_GOLD }
@@ -207,9 +207,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_TEXT,
-                Label = "Button Text Color",
+                Label = Properties.Lang.Strings.ThemeLabelButtonTextColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.ControlText),
-                Description = "Font color for button captions.",
+                Description = Properties.Lang.Strings.ThemeDescButtonTextColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.ControlText),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlText), Colors.COLOR_DARK_GRAY_TEXT_COLOR, HTMLColor.ToHexColor(SystemColors.HotTrack), Colors.COLOR_GOLD, Colors.COLOR_TANGERINE }
@@ -217,9 +217,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_HIGHLIGHT,
-                Label = "Button Color Highlight",
+                Label = Properties.Lang.Strings.ThemeLabelButtonHighlightColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.ButtonHighlight),
-                Description = "Hover color buttons.",
+                Description = Properties.Lang.Strings.ThemeDescButtonHighlightColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.ButtonHighlight),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_WHITE, Colors.COLOR_GOLD }
@@ -227,9 +227,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_PRESSED,
-                Label = "Button Pressed Color",
+                Label = Properties.Lang.Strings.ThemeLabelButtonPressedColor,
                 ColorValue = "#E3E3E3",
-                Description = "Background color used for pressed state of buttons.",
+                Description = Properties.Lang.Strings.ThemeDescButtonPressedColor,
                 DefaultValue = "#E3E3E3",
                 Category = "Main",
                 ExampleValues = new List<string>() { "#E3E3E3", HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_SKY_BLUE, Colors.COLOR_GOLD, Colors.COLOR_TANGERINE }
@@ -237,9 +237,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_BUTTON_BORDER,
-                Label = "Button Border Color",
+                Label = Properties.Lang.Strings.ThemeLabelButtonBorderColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.ControlDark),
-                Description = "Border color for buttons.",
+                Description = Properties.Lang.Strings.ThemeDescButtonBorderColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.ControlDarkDark),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlDarkDark), HTMLColor.ToHexColor(SystemColors.ControlDark), Colors.COLOR_DARK_GRAY_BUTTON_FACE_ACTIVE, Colors.COLOR_PLUM }
@@ -248,9 +248,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_LIST_BACKGROUND,
-                Label = "Lists Background Color",
+                Label = Properties.Lang.Strings.ThemeLabelListsBackgroundColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.Window),
-                Description = "Background color used for Listviews, Listboxes and Comboboxes.",
+                Description = Properties.Lang.Strings.ThemeDescListsBackgroundColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Window), Colors.COLOR_DARK_GRAY_LIST_CONTROL_BG }
@@ -258,9 +258,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_INPUT_FIELD,
-                Label = "Input Background Color",
+                Label = Properties.Lang.Strings.ThemeLabelInputBackgroundColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.Window),
-                Description = "Background Color for all Inputfields.",
+                Description = Properties.Lang.Strings.ThemeDescInputBackgroundColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Window), Colors.COLOR_DARK_GRAY_TEXT_CONTROL_BG }
@@ -268,9 +268,9 @@ namespace Win_CBZ.Forms
             new ThemeColorMapping()
             {
                 ColorName = Theme.COLOR_NAME_TAB_BACKGROUND,
-                Label = "Tab Page Background Color",
+                Label = Properties.Lang.Strings.ThemeLabelTabPageBackgroundColor,
                 ColorValue = HTMLColor.ToHexColor(SystemColors.Window),
-                Description = "Background Color for all Inputfields.",
+                Description = Properties.Lang.Strings.ThemeDescTabPageBackgroundColor,
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Window), Colors.COLOR_DARK_GRAY_ACTIVE_TAB }
@@ -286,7 +286,7 @@ namespace Win_CBZ.Forms
                 Url = "https://www.romajidesu.com/romaji_kana",
                 Method = RomajiEditorConfig.MethodGet,
                 Parameter = "text={0}",
-                Description = "Default romaji conversion service.",
+                Description = Properties.Lang.Strings.RomajiServiceDefaultDescription,
                 ContentType = "text/html",
                 HtmlElementSelector = "#main-content .page-read dl div:nth-child(3) dd span",
                 AuthorizationRequired = false,
@@ -297,7 +297,7 @@ namespace Win_CBZ.Forms
                 Url = "",
                 Method = RomajiEditorConfig.MethodPost,
                 Parameter = "q={0}",
-                Description = "Custom romaji conversion service.",
+                Description = Properties.Lang.Strings.RomajiServiceCustomDescription,
                 ContentType = "application/json",
                 HtmlElementSelector = "romaji",
                 AuthorizationRequired = false,
@@ -609,7 +609,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "Name",
-                HeaderText = "Key Name",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderKeyName,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 100,
                 Frozen = true,
@@ -619,7 +619,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "Type",
-                HeaderText = "Field Type",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderFieldType,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 120,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -628,7 +628,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "Editor",
-                HeaderText = "Editor",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderEditor,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 120,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -637,7 +637,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "Items",
-                HeaderText = "Items/Autocomplete",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderItemsAutocomplete,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 140,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -646,7 +646,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "AutocompleteIcon",
-                HeaderText = "Icontype",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderIcontype,
                 ToolTipText = "Set an icon to be displayed in autocomplete menus",
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 70,
@@ -656,7 +656,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "MultiValued",
-                HeaderText = "Multi- valued",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderMultiValued,
                 ToolTipText = "Indicates, this field can have multiple values",
                 CellTemplate = new DataGridViewCheckBoxCell(),
                 Width = 30,
@@ -666,7 +666,7 @@ namespace Win_CBZ.Forms
             CustomFieldsDataGrid.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "ValueSeparator",
-                HeaderText = "Value Separator",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderValueSeparator,
                 ToolTipText = "Set separator for multivalued field",
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 70,
@@ -915,9 +915,9 @@ namespace Win_CBZ.Forms
                     string defaultKeys = String.Join("", Program.ProjectModel.MetaData.GetDefaultEntries().Select(k => k.Key).ToArray());
                     if (!Regex.IsMatch(defaultKeys, @"^[a-z]+$", RegexOptions.IgnoreCase))
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Validateion Error! Default Metadata-Keys must contain only values between ['a-zA-Z']");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogValidationDefaultMetaKeysAlpha);
 
-                        throw new MetaDataValidationException("", defaultKeys, "CustomDefaultKeys", "Validation Error! Default Metadata-Keys must contain only values between ['a-zA-Z']!", true, false);
+                        throw new MetaDataValidationException("", defaultKeys, "CustomDefaultKeys", Properties.Lang.Strings.ValidationDefaultMetaKeysAlpha, true, false);
                     }
 
                     if (CheckBoxValidateTags.Checked)
@@ -927,15 +927,15 @@ namespace Win_CBZ.Forms
                         if (duplicateTags.Length > 0)
                         {
                             //ApplicationMessage.ShowWarning("Validateion Error! Duplicate Tags [" + duplicateTags.Select(r => r + ", ") + "] not allowed!", "Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Validateion Error! Duplicate Tags [" + String.Join(",", duplicateTags) + "] not allowed!");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogValidationDuplicateTags, String.Join(",", duplicateTags)));
 
-                            throw new MetaDataValidationException("", ValidTags.Text, "ValidTags", "Validation Error! Duplicate Tags [" + String.Join(",", duplicateTags) + "] not allowed!");
+                            throw new MetaDataValidationException("", ValidTags.Text, "ValidTags", string.Format(Properties.Lang.Strings.ValidationDuplicateTags, String.Join(",", duplicateTags)));
                         }
                     }
 
                     if (ComboBoxFileName.Text.Length == 0)
                     {
-                        throw new MetaDataValidationException("", ComboBoxFileName.Text, "ComboBoxFileName", "Validation Error! Empty Metadata- Filename not allowed!");
+                        throw new MetaDataValidationException("", ComboBoxFileName.Text, "ComboBoxFileName", Properties.Lang.Strings.ValidationEmptyMetadataFilename);
                     }
                     else
                     {
@@ -948,14 +948,14 @@ namespace Win_CBZ.Forms
                     {
                         if (t.Name.Length == 0)
                         {
-                            throw new MetaDataValidationException("", t.Name, "CustomFieldsDataGrid." + rowIndex.ToString(), "Validation Error! Empty Metadata- Editor Key/Fieldname not allowed!");
+                            throw new MetaDataValidationException("", t.Name, "CustomFieldsDataGrid." + rowIndex.ToString(), Properties.Lang.Strings.ValidationEmptyMetadataEditorKey);
                         }
 
                         if (!Regex.IsMatch(t.Name, @"^[a-z]+$", RegexOptions.IgnoreCase))
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Validateion Error! Default Metadata-Keys must contain only values between ['a-zA-Z']");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogValidationDefaultMetaKeysAlpha);
 
-                            throw new MetaDataValidationException("", t.Name, "CustomFieldsDataGrid." + rowIndex.ToString(), "Validation Error! Metadata- Editor Key/Fieldname must contain only values between ['a-zA-Z']!", true, false);
+                            throw new MetaDataValidationException("", t.Name, "CustomFieldsDataGrid." + rowIndex.ToString(), Properties.Lang.Strings.ValidationMetadataEditorKeyAlpha, true, false);
                         }
 
                         int checkedRows = 0;
@@ -971,7 +971,7 @@ namespace Win_CBZ.Forms
 
                             if (checkedRows > 1)
                             {
-                                throw new MetaDataValidationException("", t.Name, "CustomFieldsDataGrid." + checkRowÍndex.ToString(), "Validation Error! Duplicate Metadata- Editor Key/Fieldname not allowed!");
+                                throw new MetaDataValidationException("", t.Name, "CustomFieldsDataGrid." + checkRowÍndex.ToString(), Properties.Lang.Strings.ValidationDuplicateMetadataEditorKey);
                             }
 
                             checkRowÍndex++;
@@ -982,30 +982,30 @@ namespace Win_CBZ.Forms
 
                     if (TextBoxTempPath.Text.Length == 0)
                     {
-                        throw new MetaDataValidationException("", TextBoxTempPath.Text, "TextBoxTempPath", "Validation Error! Empty Temporary-Path not allowed!");
+                        throw new MetaDataValidationException("", TextBoxTempPath.Text, "TextBoxTempPath", Properties.Lang.Strings.ValidationEmptyTempPath);
                     }
 
                     if (!System.IO.Directory.Exists(PathHelper.ResolvePath(TextBoxTempPath.Text)))
                     {
-                        throw new MetaDataValidationException("", TextBoxTempPath.Text, "TextBoxTempPath", "Validation Error! Temporary-Path ['" + PathHelper.ResolvePath(TextBoxTempPath.Text) + "'] does not exist!");
+                        throw new MetaDataValidationException("", TextBoxTempPath.Text, "TextBoxTempPath", string.Format(Properties.Lang.Strings.ValidationTempPathNotExists, PathHelper.ResolvePath(TextBoxTempPath.Text)));
                     }
 
                     if (FilterNewPagesByExtCheckBox.Checked && ImageFileExtensions.Count == 0)
                     {
-                        throw new MetaDataValidationException("", "", "FilterNewPagesByExtCheckBox", "Validation Error! No Image-Extensions defined for filtering new pages!");
+                        throw new MetaDataValidationException("", "", "FilterNewPagesByExtCheckBox", Properties.Lang.Strings.ValidationNoImageExtensions);
                     }
 
                     ImageFileExtensions.ForEach(ext =>
                     {
                         if (ext.Length == 0)
                         {
-                            throw new MetaDataValidationException("", ext, "ExtensionList", "Validation Error! Empty Image-Extension not allowed!");
+                            throw new MetaDataValidationException("", ext, "ExtensionList", Properties.Lang.Strings.ValidationEmptyImageExtension);
                         }
 
                         if (!Regex.IsMatch(ext, @"^[a-z0-9]+$", RegexOptions.IgnoreCase))
                         {
                             //MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Validateion Error! Image-Extensions must contain only values between ['a-zA-Z0-9']");
-                            throw new MetaDataValidationException("", ext, "ExtensionList", "Validation Error! Image-Extensions must contain only values between ['a-zA-Z0-9']!", true, false);
+                            throw new MetaDataValidationException("", ext, "ExtensionList", Properties.Lang.Strings.ValidationImageExtensionAlphaNum, true, false);
                         }
                     });
 
@@ -1013,13 +1013,13 @@ namespace Win_CBZ.Forms
                     {
                         if (name.Length == 0)
                         {
-                            throw new MetaDataValidationException("", name, "FilenameList", "Validation Error! Empty Filtered-Filename not allowed!");
+                            throw new MetaDataValidationException("", name, "FilenameList", Properties.Lang.Strings.ValidationEmptyFilteredFilename);
                         }
 
                         if (Regex.IsMatch(name, @"^[+|;\\]+", RegexOptions.IgnoreCase))
                         {
                             //MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Validateion Error! Filtered-Filenames must not contain ['|\\+;']");
-                            throw new MetaDataValidationException("", name, "FilenameList", "Validation Error! Filtered-Filenames must not contain ['|\\+;']!", true, false);
+                            throw new MetaDataValidationException("", name, "FilenameList", Properties.Lang.Strings.ValidationFilteredFilenameChars, true, false);
                         }
                     });
 
@@ -1206,7 +1206,7 @@ namespace Win_CBZ.Forms
                     }
                     catch
                     {
-                        ApplicationMessage.ShowError("Failed to assign error to control! Control '${controlName}' not found!", "Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorAssignErrorToControl, controlName), Properties.Lang.Strings.TitleError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                     }
 
@@ -1223,7 +1223,7 @@ namespace Win_CBZ.Forms
                         MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, mv.Message);
                     }
 
-                    ApplicationMessage.ShowWarning(mv.Message, "Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(mv.Message, Properties.Lang.Strings.TitleValidationError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
         }
@@ -1232,7 +1232,7 @@ namespace Win_CBZ.Forms
         {
             if (CustomDefaultKeys.Text.Length > 0)
             {
-                DialogResult r = ApplicationMessage.ShowConfirmation("Are you sure you want to reset all Metadata -Keys to default?", "Please confirm", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+                DialogResult r = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmResetMetadataKeys, Properties.Lang.Strings.TitlePleaseConfirm, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
                 if (r == DialogResult.Yes)
                 {
                     CustomDefaultKeys.Text = Program.ProjectModel.MetaData.GetDefaultKeys();
@@ -2126,7 +2126,7 @@ namespace Win_CBZ.Forms
 
         private void RestoreFieldTypesButton_Click(object sender, EventArgs e)
         {
-            DialogResult r = ApplicationMessage.ShowConfirmation("Are you sure you want to reset all MetaData -Editor FieldTypes to their default configuration?", "Please confirm", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+            DialogResult r = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmResetMetadataFieldTypes, Properties.Lang.Strings.TitlePleaseConfirm, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
             if (r == DialogResult.Yes)
             {
                 CustomFieldTypesSettings.Clear();
@@ -2150,7 +2150,7 @@ namespace Win_CBZ.Forms
                         }
                         catch (Exception ex)
                         {
-                            ApplicationMessage.ShowError("Error restoring defaul Fieldtypes.\r\n" + ex.Message, "Error resoring defaults", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorRestoringDefaultFieldTypes, ex.Message), Properties.Lang.Strings.TitleErrorRestoringDefaults, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                         }
                     }
                 }
@@ -2201,7 +2201,7 @@ namespace Win_CBZ.Forms
 
                 if (nextOccurence < 0)
                 {
-                    ApplicationMessage.Show("Search reached the end of the document. Starting from the beginning.", "Search", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.Show(Properties.Lang.Strings.InfoSearchReachedEnd, Properties.Lang.Strings.TitleSearch, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                     lastSearchOccurence = 0;
                 }

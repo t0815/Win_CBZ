@@ -89,7 +89,7 @@ namespace Win_CBZ.Forms
 
                     if (Config.ResultType == EditorTypeConfig.RESULT_TYPE_STRINGS)
                     {
-                        throw new ApplicationException("Output type Strings[] not supported by this editor!", true);
+                        throw new ApplicationException(Properties.Lang.Strings.ErrorOutputTypeStringsNotSupported, true);
                     }
 
                     Config.Result = result;

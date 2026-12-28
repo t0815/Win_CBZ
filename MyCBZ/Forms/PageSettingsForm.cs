@@ -79,19 +79,19 @@ namespace Win_CBZ.Forms
                         }
                         catch (Exception ex)
                         {
-                            throw new PageValidationException(Pages[0], "PageIndexTextbox", "Invalid page index! Index must be nummeric [0-9]!", true);
+                            throw new PageValidationException(Pages[0], "PageIndexTextbox", Properties.Lang.Strings.ValidationPageIndexNumeric, true);
                         }
 
                         if (newIndex < 1 || newIndex > Program.ProjectModel.Pages.Count)
                         {
-                            throw new PageValidationException(Pages[0], "PageIndexTextbox", "Invalid page index! Value must not be < 1 and not > " + maxIndex.ToString() + ".", true);
+                            throw new PageValidationException(Pages[0], "PageIndexTextbox", string.Format(Properties.Lang.Strings.ValidationPageIndexRange, maxIndex), true);
                         }
 
                         ErrorProvider.SetError(PageIndexTextbox, null);
 
                         if (PageNameTextBox.Text.Trim().Length == 0)
                         {
-                            throw new PageValidationException(Pages[0], "PageNameTextBox", "Page name must not be empty!", true);
+                            throw new PageValidationException(Pages[0], "PageNameTextBox", Properties.Lang.Strings.ValidationPageNameEmpty, true);
                         }
 
                         Page existing = Program.ProjectModel.Pages.Find(p => p.Name.ToLower() == PageNameTextBox.Text.ToLower());
@@ -100,7 +100,7 @@ namespace Win_CBZ.Forms
                         {
                             if (existing.Id != Pages[0].Id)
                             {
-                                throw new PageValidationException(Pages[0], "PageNameTextBox", @"Page with the name [" + PageNameTextBox.Text + "] already exists!\r\nA different page with the same name already exists at Index " + existing.Index + ".", true);
+                                throw new PageValidationException(Pages[0], "PageNameTextBox", string.Format(Properties.Lang.Strings.ValidationPageNameExists, PageNameTextBox.Text, existing.Index), true);
                             }
                         }
 
@@ -128,7 +128,7 @@ namespace Win_CBZ.Forms
                     MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, pv.Message);
                 }
                 
-                ApplicationMessage.ShowWarning(pv.Message, "Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.ShowWarning(pv.Message, Properties.Lang.Strings.TitleValidationError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
             }
         }
 
@@ -288,7 +288,7 @@ namespace Win_CBZ.Forms
             }
             else if (Pages.Count > 1)
             {
-                DialogResult result = ApplicationMessage.ShowConfirmation("Are you sure you want to regenerate Keys for all Pages?", "Regenerate all Keys", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+                DialogResult result = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmRegenerateAllKeys, Properties.Lang.Strings.TitleRegenerateAllKeys, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
                 if (result == DialogResult.Yes)
                 {
                     foreach (Page page in Pages)
@@ -443,7 +443,7 @@ namespace Win_CBZ.Forms
 
                                     ImagePreviewButton.BackgroundImage = Image.FromHbitmap(t.Result.GetHbitmap());
 
-                                    LabelDimensions.Text = FirstPage.Format.W.ToString() + " x " + FirstPage.Format.H.ToString() + " px";
+                                    LabelDimensions.Text = string.Format(Properties.Lang.Strings.LabelDimensionsFormat, FirstPage.Format.W, FirstPage.Format.H);
                                     LabelDpi.Text = FirstPage.Format.DPI.ToString();
                                     LabelImageFormat.Text = FirstPage.Format.Name;
                                     if (FirstPage.Format?.ColorPalette != null)
@@ -551,7 +551,7 @@ namespace Win_CBZ.Forms
                     }
 
                     CheckBoxDoublePage.Checked = FirstPage.DoublePage;
-                    IsCompressedLabel.Text = FirstPage.Compressed ? "Yes" : "No";
+                    IsCompressedLabel.Text = FirstPage.Compressed ? Properties.Lang.Strings.Yes : Properties.Lang.Strings.No;
                 }
                 else
                 {
@@ -561,14 +561,14 @@ namespace Win_CBZ.Forms
 
                     if (Pages.Count > 1)
                     {
-                        ImagePreviewButton.Text = "[" + Pages.Count.ToString() + " Pages]";
+                        ImagePreviewButton.Text = string.Format(Properties.Lang.Strings.ButtonPagesCountFormat, Pages.Count);
                         ImagePreviewButton.BackgroundImage = null;
                     }
 
                     textBoxKey.Text = "";
-                    LabelDimensions.Text = "Multiple dimensions";
-                    LabelDpi.Text = "Multiple";
-                    LabelImageFormat.Text = "Multiple formats";
+                    LabelDimensions.Text = Properties.Lang.Strings.LabelMultipleDimensions;
+                    LabelDpi.Text = Properties.Lang.Strings.LabelMultiple;
+                    LabelImageFormat.Text = Properties.Lang.Strings.LabelMultipleFormats;
                     TextBoxFileLocation.Text = "";
 
                     countDeletedStates = 0;
@@ -775,7 +775,7 @@ namespace Win_CBZ.Forms
                             {
                                 ImagePreviewButton.BackgroundImage = Image.FromHbitmap(t.Result.Item2.GetHbitmap());
 
-                                LabelDimensions.Text = FirstPage.Format.W.ToString() + " x " + FirstPage.Format.H.ToString() + " px";
+                                LabelDimensions.Text = string.Format(Properties.Lang.Strings.LabelDimensionsFormat, FirstPage.Format.W, FirstPage.Format.H);
                                 LabelDpi.Text = FirstPage.Format.DPI.ToString();
                                 LabelImageFormat.Text = FirstPage.Format.Name;
                                 if (FirstPage.Format?.ColorPalette != null)
@@ -863,7 +863,7 @@ namespace Win_CBZ.Forms
                                 }
 
                                 CheckBoxDoublePage.Checked = FirstPage.DoublePage;
-                                IsCompressedLabel.Text = FirstPage.Compressed ? "Yes" : "No";
+                                IsCompressedLabel.Text = FirstPage.Compressed ? Properties.Lang.Strings.Yes : Properties.Lang.Strings.No;
                             }));
                         }
                         else
@@ -876,7 +876,7 @@ namespace Win_CBZ.Forms
 
                                 if (SelectedPages.Count > 1)
                                 {
-                                    ImagePreviewButton.Text = "[" + SelectedPages.Count.ToString() + " Pages]";
+                                    ImagePreviewButton.Text = string.Format(Properties.Lang.Strings.ButtonPagesCountFormat, SelectedPages.Count);
                                     ImagePreviewButton.BackgroundImage = null;
                                 }
 
@@ -1070,7 +1070,7 @@ namespace Win_CBZ.Forms
                                 {
                                     ImagePreviewButton.BackgroundImage = Image.FromHbitmap(t.Result.GetHbitmap());
 
-                                    LabelDimensions.Text = FirstPage.Format.W.ToString() + " x " + FirstPage.Format.H.ToString() + " px";
+                                    LabelDimensions.Text = string.Format(Properties.Lang.Strings.LabelDimensionsFormat, FirstPage.Format.W, FirstPage.Format.H);
                                     LabelDpi.Text = FirstPage.Format.DPI.ToString();
                                     LabelImageFormat.Text = FirstPage.Format.Name;
                                     if (FirstPage.Format?.ColorPalette != null)
@@ -1133,7 +1133,7 @@ namespace Win_CBZ.Forms
 
             if (Win_CBZSettings.Default.WriteXmlPageIndex == false)
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("Currently writing XML- pageindex is disabled!\r\nCBZ needs to contain XML pageindex in order to define individual pagetypes. Please enable it in Application settings under 'CBZ -> Compatibility' first.", "XML pageindex required", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.InfoXmlPageIndexRequired, Properties.Lang.Strings.TitleXmlPageIndexRequired, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                 ComboBoxPageType.Tag = 1;
                 ComboBoxPageType.Text = "Story";
@@ -1144,7 +1144,7 @@ namespace Win_CBZ.Forms
 
             if (Win_CBZSettings.Default.WriteXmlPageIndex && !Program.ProjectModel.MetaData.Exists())
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("Currently no metadata available!\r\nCBZ needs to contain XML metadata (" + Win_CBZSettings.Default.MetaDataFilename + ") in order to define individual pagetypes. Add a new set of Metadata first.", "Metadata required", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_OK);
+                DialogResult res = ApplicationMessage.ShowConfirmation(string.Format(Properties.Lang.Strings.InfoMetadataRequired, Win_CBZSettings.Default.MetaDataFilename), Properties.Lang.Strings.TitleMetadataRequired, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                 ComboBoxPageType.Tag = 1;
                 ComboBoxPageType.Text = "Story";

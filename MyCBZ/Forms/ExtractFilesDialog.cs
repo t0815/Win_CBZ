@@ -65,7 +65,7 @@ namespace Win_CBZ.Forms
             if (SelectedPages != null && SelectedPages.Count > 0)
             {
                 RadioButtonExtractSelected.Enabled = true;
-                RadioButtonExtractSelected.Text = "Selected Pages (" + SelectedPages.Count.ToString() + ")";
+                RadioButtonExtractSelected.Text = string.Format(Properties.Lang.Strings.RadioSelectedPages, SelectedPages.Count);
                 RadioButtonExtractSelected.Checked = true;
                 ExtractType = 1;
             }           

@@ -85,7 +85,7 @@ namespace Win_CBZ.Data
                 {
                     if (Program.ProjectModel.MetaData.ProtectedKeys.IndexOf(entry.Key.ToLower()) != -1)
                     {
-                        throw new MetaDataValidationException(entry, null, "Key with name ['" + entry.Key + "'] is not allowed!", showError);
+                        throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationKeyNotAllowed, entry.Key), showError);
                     }
 
                     //Regex re = Regex.("/[a-z]+$/gi");
@@ -126,7 +126,7 @@ namespace Win_CBZ.Data
 
                 if (showError)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Metadata validation failed!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogMetadataValidationFailed);
 
                     foreach (String errorText in metaDataEntryErrors)
                     {
@@ -166,7 +166,7 @@ namespace Win_CBZ.Data
 
                 if (showError)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Metadata Validation failed! Duplicate Keys [" + errorText + "] found.");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogMetadataValidationDuplicateKeys, errorText));
                     DialogResult r = ApplicationMessage.ShowWarning("Metadata Validation failed! The folliwing keys are duplicated:\r\n\r\n" + lines, "Metadata Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
 
                     if (r == DialogResult.Ignore)
@@ -244,7 +244,7 @@ namespace Win_CBZ.Data
             }
             else
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, "Tag Validation: No Tags to validate.");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, Properties.Lang.Strings.LogTagValidationNoTags);
             }
 
             if (unknownTagsList.Count > 0)
@@ -255,7 +255,7 @@ namespace Win_CBZ.Data
 
                 if (showError)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Tag Validation: Failed to validate Tags. Invalid Tags [" + errorText + "] found.");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogTagValidationInvalidTags, errorText));
                     DialogResult r = ApplicationMessage.ShowWarning("Tag Validation failed! The folliwing tags where not found in known list of tags:\r\n\r\n" + lines, "Tag Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
 
                     if (r == DialogResult.Ignore)

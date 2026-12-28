@@ -118,14 +118,14 @@ namespace Win_CBZ.Forms
                 if (romajiConfig == null)
                 {
 
-                    throw new Exception("Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.");
+                    throw new Exception(Properties.Lang.Strings.ErrorInvalidRomajiCustomData);
 
                 }
 
                 DataGridResults.Columns.Add(new DataGridViewColumn()
                 {
                     DataPropertyName = "Romaji",
-                    HeaderText = "Romaji",
+                    HeaderText = Properties.Lang.Strings.ColumnHeaderRomaji,
                     CellTemplate = new DataGridViewTextBoxCell(),
                     Width = 250,
                     Frozen = true,
@@ -426,7 +426,7 @@ namespace Win_CBZ.Forms
                                     else
                                     {
                                         result.Results = null;
-                                        result.StatusMessage = $"Error occurred while fetching romaji results: {response.ReasonPhrase}";
+                                        result.StatusMessage = string.Format(Properties.Lang.Strings.ErrorFetchingRomaji, response.ReasonPhrase);
 
                                     }
 
@@ -439,7 +439,7 @@ namespace Win_CBZ.Forms
                     catch (Exception ex)
                     {
                         result.StatusCode = 500;
-                        result.StatusMessage = $"Error occurred while fetching romaji results: {ex.Message}";                      
+                        result.StatusMessage = string.Format(Properties.Lang.Strings.ErrorFetchingRomaji, ex.Message);                      
 
                         /*
                         handler?.Invoke(null, new GeneralTaskProgressEvent
@@ -509,7 +509,7 @@ namespace Win_CBZ.Forms
                 {
                     Invoke(new Action(() =>
                     {
-                        ApplicationMessage.ShowError(t.Result.StatusMessage, "Romaji Fetch Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(t.Result.StatusMessage, Properties.Lang.Strings.TitleRomajiFetchError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                     }));
                 }
             });

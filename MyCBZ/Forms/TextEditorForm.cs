@@ -118,7 +118,7 @@ namespace Win_CBZ.Forms
 
                         if (duplicates.Count > 0)
                         {
-                            ApplicationMessage.ShowError("Invalid Value! Duplicate entry detected.\r\n\r\n" + String.Join("\r\n", duplicates), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDuplicateEntryDetected, String.Join("\r\n", duplicates)), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                             DialogResult = DialogResult.None;
 
@@ -132,7 +132,7 @@ namespace Win_CBZ.Forms
 
                     if (ItemsText.Text.Contains("|") || ItemsText.Text.Contains(Config.Separator))
                     {
-                        ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\"" + Config.Separator == " " ? "<SPACE>" : Config.Separator + "\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDisallowedCharacters, String.Join("\r\n", new string[] { "\"" + Config.Separator == " " ? "<SPACE>" : Config.Separator + "\"", "\"|\"" })), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
                     }
@@ -190,7 +190,7 @@ namespace Win_CBZ.Forms
 
                 if (nextOccurence < 0)
                 {
-                    ApplicationMessage.Show("Search reached the end of the document. Starting from the beginning.", "Search", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.Show(Properties.Lang.Strings.InfoSearchReachedEnd, Properties.Lang.Strings.TitleSearch, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                     lastSearchOccurence = 0;
                 }

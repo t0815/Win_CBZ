@@ -101,7 +101,7 @@ namespace Win_CBZ
 
             //BackgroundTaskStatusPanel.Visible = true;
 
-            BackgroundTaskStatusLabel.Text = "Working...";
+            BackgroundTaskStatusLabel.Text = Properties.Lang.Strings.StatusWorking;
 
             AnimationDots = new AnimOfDots.DotFlashing();
             
@@ -119,16 +119,16 @@ namespace Win_CBZ
             }
             catch (MetaDataValidationException ve)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to initialize ProjectModel.\nFailed to parse default metadata entry ['" + ve.Item.Key + "']!  [" + ve.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningInitProjectParseDefaultMeta, ve.Item.Key, ve.Message));
 
                 if (ve.ShowErrorDialog)
                 {
-                    ApplicationMessage.ShowWarning("Failed to initialize ProjectModel.\n" + ve.Message, "Initialization Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningInitProjectFailed, ve.Message), Properties.Lang.Strings.TitleInitError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry! [" + e.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningParseDefaultMetaEntry, e.Message));
             }
 
 
@@ -183,7 +183,7 @@ namespace Win_CBZ
                     }
                     catch (Exception e)
                     {
-                        ApplicationMessage.ShowWarning("Failed to load setting for 'Splitter1'.\n" + e.Message, "Initialization Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningLoadSplitterSetting, "Splitter1", e.Message), Properties.Lang.Strings.TitleInitError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
 
                     try
@@ -192,7 +192,7 @@ namespace Win_CBZ
                     }
                     catch (Exception e)
                     {
-                        ApplicationMessage.ShowWarning("Failed to load setting for 'Splitter4'.\n" + e.Message, "Initialization Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningLoadSplitterSetting, "Splitter4", e.Message), Properties.Lang.Strings.TitleInitError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
 
                     try
@@ -201,7 +201,7 @@ namespace Win_CBZ
                     }
                     catch (Exception e)
                     {
-                        ApplicationMessage.ShowWarning("Failed to load setting for 'Splitter2'.\n" + e.Message, "Initialization Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningLoadSplitterSetting, "Splitter2", e.Message), Properties.Lang.Strings.TitleInitError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
 
                     try
@@ -210,7 +210,7 @@ namespace Win_CBZ
                     }
                     catch (Exception e)
                     {
-                        ApplicationMessage.ShowWarning("Failed to load setting for 'Splitter3'.\n" + e.Message, "Initialization Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningLoadSplitterSetting, "Splitter3", e.Message), Properties.Lang.Strings.TitleInitError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -258,7 +258,7 @@ namespace Win_CBZ
                     Win_CBZSettings.Default.SettingsVersion = updatedVersion;
                     Win_CBZSettings.Default.Save();
 
-                    ApplicationMessage.Show("Your configuration has been updated to version: " + updatedVersion.ToString() + "\r\nPlease revise your applicaiton configuration.", "User settings updated", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.Show(string.Format(Properties.Lang.Strings.InfoConfigUpdated, updatedVersion), Properties.Lang.Strings.TitleUserSettingsUpdated, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                 }
             }
@@ -268,7 +268,7 @@ namespace Win_CBZ
 
                 if (ex.ShowErrorDialog)
                 {
-                    DialogResult res = ApplicationMessage.ShowWarning("Failed to patch User-Settings to Version: " + ex.CurrentVersion.ToString() + "\r\n" + ex.SourceException.ToString(), "Could not patch UserSettings", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
+                    DialogResult res = ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningFailedPatchUserSettings, ex.CurrentVersion, ex.SourceException), Properties.Lang.Strings.TitleCouldNotPatchUserSettings, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
                     if (res == DialogResult.OK)
                     {
                         Win_CBZSettings.Default.SettingsVersion = ex.LastSuccessFulPatchedVersion;
@@ -443,7 +443,7 @@ namespace Win_CBZ
             if (!WindowShown)
             {
 
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, Assembly.GetExecutingAssembly().GetName().Name + " v" + Assembly.GetExecutingAssembly().GetName().Version + "  - Welcome!");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, string.Format(Properties.Lang.Strings.LogInfoWelcomeVersion, Assembly.GetExecutingAssembly().GetName().Name, Assembly.GetExecutingAssembly().GetName().Version));
 
                 FileSettingsTablePanel.Width = MainSplitBox.SplitterDistance - 24;
                 TablePanePageAdjustments.Width = MainSplitBox.SplitterDistance - 32;
@@ -589,7 +589,7 @@ namespace Win_CBZ
 
                     if (c.ShowErrorDialog)
                     {
-                        ApplicationMessage.ShowWarning(c.Message, "Concurrency Exception", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrencyException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -602,7 +602,7 @@ namespace Win_CBZ
                 MessageLogListView.Invoke(new Action(() =>
                 {
                     MessageLogListView.Items.Clear();
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, Assembly.GetExecutingAssembly().GetName().Name + " v" + Assembly.GetExecutingAssembly().GetName().Version + "  - Welcome!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, string.Format(Properties.Lang.Strings.LogInfoWelcomeVersion, Assembly.GetExecutingAssembly().GetName().Name, Assembly.GetExecutingAssembly().GetName().Version));
                 }));
             }
         }
@@ -639,7 +639,7 @@ namespace Win_CBZ
 
             if (Program.ProjectModel.IsChanged && !Program.ProjectModel.IsSaved)
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("There are unsaved changes to the current CBZ-Archive.\nAre you sure you want to discard them and open a new file?", "Unsaved changes...");
+                DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmDiscardChangesOpenNew, Properties.Lang.Strings.TitleUnsavedChanges);
                 if (res == DialogResult.Yes)
                 {
                     openCBFResult = OpenCBFDialog.ShowDialog();
@@ -666,7 +666,7 @@ namespace Win_CBZ
 
                             TextBoxExcludePagesImageProcessing.Text = "";
                             RenamerExcludePages.Text = "";
-                            PageCountStatusLabel.Text = "0 Pages";
+                            PageCountStatusLabel.Text = string.Format(Properties.Lang.Strings.LabelPagesCountFormat, 0);
                             ImageTaskListView.Items.Clear();
                             Program.ProjectModel.IsChanged = false;
                             Program.ProjectModel.Pages.Clear();
@@ -764,7 +764,7 @@ namespace Win_CBZ
                 }
                 else
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Wrong application state. Current File does not exists! [" + Program.ProjectModel.FileName + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningWrongAppStateFileNotExist, Program.ProjectModel.FileName));
                     SaveAsToolStripMenuItem.Enabled = true;
                     SaveAsToolStripMenuItem_Click(sender, e);
                 }
@@ -801,11 +801,11 @@ namespace Win_CBZ
             {
                 if (e.ValidationErrors.Length > 0)
                 {
-                    ApplicationMessage.ShowCustom("Validation finished with Errors:\r\n\r\n" + e.ValidationErrors.Select(s => s + "\r\n").Aggregate((a, b) => a + b), "CBZ Archive validation failed!", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK, ScrollBars.Both, 560);
+                    ApplicationMessage.ShowCustom(string.Format(Properties.Lang.Strings.InfoValidationFinishedWithErrors, e.ValidationErrors.Select(s => s + "\r\n").Aggregate((a, b) => a + b)), Properties.Lang.Strings.TitleCbzValidationFailed, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK, ScrollBars.Both, 560);
                 }
                 else
                 {
-                    ApplicationMessage.Show("Validation Successful! CBZ Archive is valid, no problems detected.", "CBZ Archive validation successful!", ApplicationMessage.DialogType.MT_CHECK, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.Show(Properties.Lang.Strings.InfoValidationSuccessful, Properties.Lang.Strings.TitleCbzValidationSuccessful, ApplicationMessage.DialogType.MT_CHECK, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
         }
@@ -998,7 +998,7 @@ namespace Win_CBZ
                 {
                     Invoke(new Action(() =>
                     {
-                        PageCountStatusLabel.Text = Program.ProjectModel.GetPageCount().ToString() + " Pages";
+                        PageCountStatusLabel.Text = string.Format(Properties.Lang.Strings.LabelPagesCountFormat, Program.ProjectModel.GetPageCount());
                     }));
                 }
 
@@ -1053,14 +1053,14 @@ namespace Win_CBZ
 
                         if (e.Operation == FileOperationEvent.OPERATION_COPY)
                         {
-                            ApplicationStatusLabel.Text = "Copying file...";
+                            ApplicationStatusLabel.Text = Properties.Lang.Strings.StatusCopyingFile;
                         }
 
                     }
                     else
                     {
                         MainToolStripProgressBar.Value = 0;
-                        ApplicationStatusLabel.Text = "Ready.";
+                        ApplicationStatusLabel.Text = Properties.Lang.Strings.StatusReady;
 
                     }
                 }));
@@ -1467,7 +1467,7 @@ namespace Win_CBZ
                             if (!page.ThumbnailError)
                             {
                                 page.ThumbnailError = true;
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error generating Thumbnail for Page '" + page.Name + "' (" + page.Id + ") [" + e.Message + "]");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorGeneratingThumbnail, page.Name, page.Id, e.Message));
                             }
                         }
                     }
@@ -1608,7 +1608,7 @@ namespace Win_CBZ
                                 if (!page.ThumbnailError)
                                 {
                                     page.ThumbnailError = true;
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error generating Thumbnail for Page '" + page.Name + "' (" + page.Id + ") [" + e.Message + "]");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorGeneratingThumbnail, page.Name, page.Id, e.Message));
                                 }
                             }
                             finally
@@ -1622,7 +1622,7 @@ namespace Win_CBZ
                     }
                     catch (Exception eo)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error in thumb-generation thread! [" + eo.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorThumbThread, eo.Message));
                     }
 
 
@@ -1655,7 +1655,7 @@ namespace Win_CBZ
                             }
                             catch (Exception e)
                             {
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error generating Thumbnail for Page '" + page.Name + "' (" + page.Id + ") [" + e.Message + "]");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorGeneratingThumbnail, page.Name, page.Id, e.Message));
                             }
                             finally
                             {
@@ -1769,7 +1769,7 @@ namespace Win_CBZ
                     if (!page.ThumbnailError)
                     {
                         page.ThumbnailError = true;
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error loading Image-Info for Page '" + page.Name + "' (" + page.Id + ") [" + e.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorLoadingImageInfo, page.Name, page.Id, e.Message));
                     }
                 }
                 finally
@@ -1854,7 +1854,7 @@ namespace Win_CBZ
                     }
                     catch (Exception e)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error loading Image-Info for Page '" + page.Name + "' (" + page.Id + ") [" + e.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorLoadingImageInfo, page.Name, page.Id, e.Message));
                     }
 
                     Thread.Sleep(1);
@@ -2059,7 +2059,7 @@ namespace Win_CBZ
                         Program.ProjectModel.ArchiveState = e.State;
                         if (e.ArchiveInfo != null)
                         {
-                            PageCountStatusLabel.Text = e.ArchiveInfo.GetPageCount().ToString() + " Pages";
+                            PageCountStatusLabel.Text = string.Format(Properties.Lang.Strings.LabelPagesCountFormat, e.ArchiveInfo.GetPageCount());
                         }
                         DisableControllsForApplicationState(e.State);
                     }));
@@ -2444,7 +2444,7 @@ namespace Win_CBZ
 
                     FileNameLabel.Text = filename;
                     ApplicationStatusLabel.Text = info;
-                    PageCountStatusLabel.Text = e.ArchiveInfo.GetPageCount().ToString() + " Pages";
+                    PageCountStatusLabel.Text = string.Format(Properties.Lang.Strings.LabelPagesCountFormat, e.ArchiveInfo.GetPageCount());
 
                     DisableControllsForArchiveState(e.ArchiveInfo, e.State);
                 }));
@@ -2984,7 +2984,7 @@ namespace Win_CBZ
             {
                 if (Program.ProjectModel.IsChanged && !Program.ProjectModel.IsSaved)
                 {
-                    DialogResult res = ApplicationMessage.ShowConfirmation("There are unsaved changes to the current CBZ-Archive.\nAre you sure you want to discard them and create a new file?", "Unsaved changes...");
+                    DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmDiscardChangesCreateNew, Properties.Lang.Strings.TitleUnsavedChanges);
                     if (res == DialogResult.Yes)
                     {
 
@@ -3014,7 +3014,7 @@ namespace Win_CBZ
 
                 if (ArchiveProcessing())
                 {
-                    ApplicationMessage.ShowWarning("Please wait until current operation has finished.", "Still operations in progress", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningWaitCurrentOperation, Properties.Lang.Strings.TitleStillOperationsInProgress, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
         }
@@ -3046,12 +3046,12 @@ namespace Win_CBZ
         {
             if (ArchiveProcessing())
             {
-                DialogResult res = ApplicationMessage.ShowWarning("Warning, there are currently still Tasks running in the Background.\nIt is advised to wait until current operation has finished.", "Still operations in progress", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_QUIT | ApplicationMessage.DialogButtons.MB_CANCEL);
+                DialogResult res = ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningTasksStillRunningQuit, Properties.Lang.Strings.TitleStillOperationsInProgress, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_QUIT | ApplicationMessage.DialogButtons.MB_CANCEL);
                 if (res == DialogResult.Yes)
                 {
                     if (Program.ProjectModel.IsChanged && !Program.ProjectModel.IsSaved)
                     {
-                        res = ApplicationMessage.ShowConfirmation("There are unsaved changes to the current CBZ-Archive.\nAre you sure you want to quit anyway?", "Unsaved changes...");
+                        res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmDiscardChangesQuit, Properties.Lang.Strings.TitleUnsavedChanges);
                         if (res == DialogResult.Yes)
                         {
                             e.Cancel = false || ArchiveProcessing();
@@ -3081,7 +3081,7 @@ namespace Win_CBZ
             {
                 if (Program.ProjectModel.IsChanged && !Program.ProjectModel.IsSaved)
                 {
-                    DialogResult res = ApplicationMessage.ShowConfirmation("There are unsaved changes to the current CBZ-Archive.\nAre you sure you want to quit anyway?", "Unsaved changes...");
+                    DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmDiscardChangesQuit, Properties.Lang.Strings.TitleUnsavedChanges);
                     if (res == DialogResult.Yes)
                     {
                         e.Cancel = false || ArchiveProcessing();
@@ -3218,7 +3218,7 @@ namespace Win_CBZ
                             MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, eduplicate.Message);
                             if (eduplicate.ShowErrorDialog)
                             {
-                                ApplicationMessage.ShowWarning("Error renaming page\r\n" + eduplicate.Message, "Error renaming page", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningErrorRenamingPage, eduplicate.Message), Properties.Lang.Strings.TitleErrorRenamingPage, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                             }
                         }
                         catch (PageException pe)
@@ -3236,7 +3236,7 @@ namespace Win_CBZ
                             MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, ae.Message);
                             if (ae.ShowErrorDialog)
                             {
-                                ApplicationMessage.ShowWarning("Error renaming page\r\n" + ae.Message, "Error renaming page", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningErrorRenamingPage, ae.Message), Properties.Lang.Strings.TitleErrorRenamingPage, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                             }
                         }
                         catch (Exception ex)
@@ -3312,7 +3312,7 @@ namespace Win_CBZ
                         newIndex = PagesList.Items.Count - 1;
                     } catch (Exception me)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to move page to index= " + newIndex + "!  [" + me.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedMovePage, newIndex, me.Message));
                     }
                 }
 
@@ -3532,7 +3532,7 @@ namespace Win_CBZ
             {
                 if ((Program.ProjectModel.MetaData.HasValues() || Program.ProjectModel.MetaData.HasRemovedValues()) && Program.ProjectModel.Exists())
                 {
-                    if (ApplicationMessage.ShowConfirmation("Are you sure you want to remove existing Metadata from Archive?", "Remove existing Meta-Data") == DialogResult.Yes)
+                    if (ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmRemoveExistingMetadata, Properties.Lang.Strings.TitleRemoveExistingMetadata) == DialogResult.Yes)
                     {
                         RemoveMetaData();
                     }
@@ -3597,7 +3597,7 @@ namespace Win_CBZ
                     }
                     else
                     {
-                        ApplicationMessage.ShowWarning("Error removing Metadata entry. Given entry does not exist in Collection.", "Error removing Metadata entry", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningErrorRemovingMetadataEntry, Properties.Lang.Strings.TitleErrorRemovingMetadataEntry, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -3669,7 +3669,7 @@ namespace Win_CBZ
 
                 if (ve.ShowErrorDialog && MetaDataGrid.IsCurrentCellInEditMode)
                 {
-                    dlgResult = ApplicationMessage.ShowWarning(ve.Message, "Metadata validation", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
+                    dlgResult = ApplicationMessage.ShowWarning(ve.Message, Properties.Lang.Strings.TitleMetadataValidation, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
                 }
 
                 if (ve.RemoveEntry && dlgResult != DialogResult.Ignore)
@@ -3895,16 +3895,16 @@ namespace Win_CBZ
             }
             catch (MetaDataValidationException ve)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry ['" + ve.Item.Key + "']!  [" + ve.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedParseDefaultMeta, ve.Item.Key, ve.Message));
 
                 if (ve.ShowErrorDialog)
                 {
-                    ApplicationMessage.ShowWarning("Failed to create Metadata.\n" + ve.Message, "Metadata Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningFailedCreateMetadata, ve.Message), Properties.Lang.Strings.TitleMetadataError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry! [" + e.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningParseDefaultMetaEntry, e.Message));
             }
 
             if (ApplyUserKeyFilter)
@@ -4000,7 +4000,7 @@ namespace Win_CBZ
                             MetaDataGrid.Columns.Add(new DataGridViewColumn()
                             {
                                 DataPropertyName = "Key",
-                                HeaderText = "Key",
+                                HeaderText = Properties.Lang.Strings.ColumnHeaderKey,
                                 CellTemplate = new DataGridViewTextBoxCell(),
                                 Width = 150,
                                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -4009,7 +4009,7 @@ namespace Win_CBZ
                             MetaDataGrid.Columns.Add(new DataGridViewColumn()
                             {
                                 DataPropertyName = "Value",
-                                HeaderText = "Value",
+                                HeaderText = Properties.Lang.Strings.ColumnHeaderValue,
                                 CellTemplate = new DataGridViewTextBoxCell(),
                                 Width = 250,
                                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -4964,7 +4964,7 @@ namespace Win_CBZ
 
                 if (ve.ShowErrorDialog && MetaDataGrid.IsCurrentCellInEditMode)
                 {
-                    dlgResult = ApplicationMessage.ShowWarning(ve.Message, "Metadata validation", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
+                    dlgResult = ApplicationMessage.ShowWarning(ve.Message, Properties.Lang.Strings.TitleMetadataValidation, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK | ApplicationMessage.DialogButtons.MB_IGNORE);
                 }
 
                 if (ve.RemoveEntry && dlgResult != DialogResult.Ignore)
@@ -5183,14 +5183,14 @@ namespace Win_CBZ
             {
                 if (Win_CBZSettings.Default.WriteXmlPageIndex == false)
                 {
-                    DialogResult res = ApplicationMessage.ShowConfirmation("Currently writing XML- pageindex is disabled!\r\nCBZ needs to contain XML pageindex in order to define individual pagetypes. Please enable it in Application settings under 'CBZ -> Compatibility' first.", "XML pageindex required", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                    DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.InfoXmlPageIndexRequired, Properties.Lang.Strings.TitleXmlPageIndexRequired, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                     return;
                 }
 
                 if (Win_CBZSettings.Default.WriteXmlPageIndex && !Program.ProjectModel.MetaData.Exists())
                 {
-                    DialogResult res = ApplicationMessage.ShowConfirmation("Currently no metadata available!\r\nCBZ needs to contain XML metadata (" + Win_CBZSettings.Default.MetaDataFilename + ") in order to define individual pagetypes. Add a new set of Metadata now?", "Metadata required", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+                    DialogResult res = ApplicationMessage.ShowConfirmation(string.Format(Properties.Lang.Strings.ConfirmMetadataRequiredNow, Win_CBZSettings.Default.MetaDataFilename), Properties.Lang.Strings.TitleMetadataRequired, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
                     if (res == DialogResult.Yes)
                     {
                         BtnAddMetaData_Click(sender, null);
@@ -5341,24 +5341,10 @@ namespace Win_CBZ
                                         }
                                     }
 
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, new StringBuilder("Warning! Page ['")
-                                        .Append(pageName)
-                                        .Append("'] ")
-                                        .Append("already uses key ['")
-                                        .Append(pageToUpdate.Key)
-                                        .Append("'].")
-                                        .AppendLine("It is recommended for every page to use a unique key.")
-                                        .ToString());
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.WarningPageDuplicateKey, pageName, pageToUpdate.Key));
 
                                     ApplicationMessage.ShowWarning(
-                                        new StringBuilder("Warning! Page ['")
-                                        .Append(pageName)
-                                        .Append("'] ")
-                                        .Append("already uses key ['")
-                                        .Append(pageToUpdate.Key)
-                                        .Append("'].")
-                                        .AppendLine("It is recommended for every page to use a unique key.")
-                                        .ToString(), "Page duplicate key", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                        string.Format(Properties.Lang.Strings.WarningPageDuplicateKey, pageName, pageToUpdate.Key), Properties.Lang.Strings.TitlePageDuplicateKey, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
 
                                 }
                             }
@@ -5489,7 +5475,7 @@ namespace Win_CBZ
                                         MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, ae.Message);
                                         if (ae.ShowErrorDialog)
                                         {
-                                            ApplicationMessage.ShowWarning(ae.Message, "Error renaming page", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                            ApplicationMessage.ShowWarning(ae.Message, Properties.Lang.Strings.TitleErrorRenamingPage, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                                         }
 
                                         AppEventHandler.OnPageChanged(this, new PageChangedEvent(pageResult, pageProperties[i], PageChangedEvent.IMAGE_STATUS_CHANGED));
@@ -5512,7 +5498,7 @@ namespace Win_CBZ
                                         MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, pe.Message);
                                         if (pe.ShowErrorDialog)
                                         {
-                                            ApplicationMessage.ShowWarning(pe.Message, "Error renaming page", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                            ApplicationMessage.ShowWarning(pe.Message, Properties.Lang.Strings.TitleErrorRenamingPage, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                                         }
 
                                         AppEventHandler.OnPageChanged(this, new PageChangedEvent(pageResult, pageProperties[i], PageChangedEvent.IMAGE_STATUS_CHANGED));
@@ -5545,7 +5531,7 @@ namespace Win_CBZ
                                         }
                                         else
                                         {
-                                            ApplicationMessage.ShowWarning("Invalid Pageindex! The target index is out of bounds!", "Failed to move page", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                            ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningInvalidPageIndexBounds, Properties.Lang.Strings.TitleFailedToMovePage, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
 
                                             RestoreIndex(pageToUpdate, pageProperties[i]);
                                             RestoreIndex(originalPages[i], pageProperties[i]);
@@ -5617,7 +5603,7 @@ namespace Win_CBZ
                 {
                     if (CheckBoxDoRenamePages.CheckState == CheckState.Checked)
                     {
-                        DialogResult res = ApplicationMessage.Show("Remaming is not supported in compatibility mode!\r\nPages are renamed automatically according to their respective indices.", "Not supported", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                        DialogResult res = ApplicationMessage.Show(Properties.Lang.Strings.InfoRenamingNotSupportedCompat, Properties.Lang.Strings.TitleNotSupported, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
                         Program.ProjectModel.ApplyRenaming = false;
                         CheckBoxDoRenamePages.CheckState = CheckState.Unchecked;
                     }
@@ -5662,7 +5648,7 @@ namespace Win_CBZ
                             {
                                 if (c.ShowErrorDialog)
                                 {
-                                    ApplicationMessage.ShowWarning(c.Message, "ConcurrentOperationException", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                                    ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrentOperationException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                                 }
                             }
                         }
@@ -5685,7 +5671,7 @@ namespace Win_CBZ
 
         private void ClearTemporaryFolderToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            DialogResult result = ApplicationMessage.ShowConfirmation("This will clear the application cache folder. Continue?", "Confirm Delete", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+            DialogResult result = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmClearAppCache, Properties.Lang.Strings.TitleConfirmDelete, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
 
             if (result == DialogResult.Yes)
             {
@@ -5697,7 +5683,7 @@ namespace Win_CBZ
                 {
                     if (c.ShowErrorDialog)
                     {
-                        ApplicationMessage.ShowWarning(c.Message, "ConcurrentOperationException", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrentOperationException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -5743,7 +5729,7 @@ namespace Win_CBZ
         {
             if (Win_CBZSettings.Default.WriteXmlPageIndex && !Program.ProjectModel.MetaData.Exists())
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("Currently no metadata available!\r\nCBZ needs to contain XML metadata (" + Win_CBZSettings.Default.MetaDataFilename + ") in order to define individual pagetypes. Add a new set of Metadata now?", "Metadata required", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+                DialogResult res = ApplicationMessage.ShowConfirmation(string.Format(Properties.Lang.Strings.ConfirmMetadataRequiredNow, Win_CBZSettings.Default.MetaDataFilename), Properties.Lang.Strings.TitleMetadataRequired, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
                 if (res == DialogResult.Yes)
                 {
                     BtnAddMetaData_Click(sender, null);
@@ -5756,7 +5742,7 @@ namespace Win_CBZ
 
             if (Win_CBZSettings.Default.WriteXmlPageIndex == false)
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("Currently writing XML- pageindex is disabled!\r\nCBZ needs to contain XML pageindex in order to define individual pagetypes. Please enable it in Application settings under 'CBZ -> Compatibility' first.", "XML pageindex required", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.InfoXmlPageIndexRequired, Properties.Lang.Strings.TitleXmlPageIndexRequired, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                 return;
             }
@@ -6179,7 +6165,7 @@ namespace Win_CBZ
                 {
                     if (c.ShowErrorDialog)
                     {
-                        ApplicationMessage.ShowWarning(c.Message, "ConcurrentOperationException", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrentOperationException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -6193,7 +6179,7 @@ namespace Win_CBZ
                 {
                     if (c.ShowErrorDialog)
                     {
-                        ApplicationMessage.ShowWarning(c.Message, "ConcurrentOperationException", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrentOperationException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -6319,7 +6305,7 @@ namespace Win_CBZ
                 MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, c.Message);
                 if (c.ShowErrorDialog)
                 {
-                    ApplicationMessage.ShowWarning(c.Message, "Concurrency Exception", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrencyException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
         }
@@ -6480,7 +6466,7 @@ namespace Win_CBZ
 
                     if (c.ShowErrorDialog)
                     {
-                        ApplicationMessage.ShowWarning(c.Message, "ConcurrentOperationException", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowWarning(c.Message, Properties.Lang.Strings.TitleConcurrentOperationException, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }
             }
@@ -8231,7 +8217,7 @@ namespace Win_CBZ
                 }
                 else if (copiedPages.Contains("<?xml") && copiedPages.Contains("<ComicInfo>"))
                 {
-                    DialogResult r = ApplicationMessage.ShowConfirmation("Do you want to replace all ComicInfo attributes with pasted ComicInfo.xml attributes?", "Replace Metadata", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+                    DialogResult r = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmReplaceMetadata, Properties.Lang.Strings.TitleReplaceMetadata, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
                     if (r == DialogResult.Yes)
                     {
                         MemoryStream xmlStream = new MemoryStream();
@@ -8337,7 +8323,7 @@ namespace Win_CBZ
         {
             if (!Program.DebugMode)
             {
-                ApplicationMessage.ShowWarning("Not yet implemented", "Not implemented", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningNotYetImplemented, Properties.Lang.Strings.TitleNotImplemented, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
 
                 return;
             }
@@ -8515,7 +8501,7 @@ namespace Win_CBZ
         {
             if (Win_CBZSettings.Default.WriteXmlPageIndex && !Program.ProjectModel.MetaData.Exists())
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("Currently no metadata available!\r\nCBZ needs to contain XML metadata (" + Win_CBZSettings.Default.MetaDataFilename + ") in order to set Bookmarks. Add a new set of Metadata now?", "Metadata required", ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+                DialogResult res = ApplicationMessage.ShowConfirmation(string.Format(Properties.Lang.Strings.ConfirmMetadataRequiredBookmarks, Win_CBZSettings.Default.MetaDataFilename), Properties.Lang.Strings.TitleMetadataRequired, ApplicationMessage.DialogType.MT_CONFIRMATION, ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
                 if (res == DialogResult.Yes)
                 {
                     BtnAddMetaData_Click(sender, null);
@@ -8528,7 +8514,7 @@ namespace Win_CBZ
 
             if (Win_CBZSettings.Default.WriteXmlPageIndex == false)
             {
-                DialogResult res = ApplicationMessage.ShowConfirmation("Currently writing XML- pageindex is disabled!\r\nCBZ needs to contain XML pageindex in order to set Bookmarks. Please enable it in Application settings under 'CBZ -> Compatibility' first.", "XML pageindex required", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.InfoXmlPageIndexRequiredBookmarks, Properties.Lang.Strings.TitleXmlPageIndexRequired, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
 
                 return;
             }
@@ -9007,7 +8993,7 @@ namespace Win_CBZ
 
                     if (r.Result.Completed == 0)
                     {
-                        ApplicationMessage.Show("All pages already assigned to a task. No new tasks have been created!", "No Tasks Created", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.Show(Properties.Lang.Strings.InfoAllPagesAssignedTask, Properties.Lang.Strings.TitleNoTasksCreated, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
                     }
                 }));
             });
@@ -9095,7 +9081,7 @@ namespace Win_CBZ
 
                         if (ae.ShowErrorDialog)
                         {
-                            ApplicationMessage.ShowError("Error saving Page to disk.", "Error saving Page", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorSavingPageToDisk, Properties.Lang.Strings.TitleErrorSavingPage, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                         }
                     }
                 }

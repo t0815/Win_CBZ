@@ -104,7 +104,7 @@ namespace Win_CBZ.Forms
             if (TextBoxBookmarkName.Text.Trim().Length == 0)
             {
 
-                ApplicationMessage.ShowError("Please enter a bookmark name.", "Error");
+                ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorEnterBookmarkName, Properties.Lang.Strings.TitleError);
                 return;
             }
 
@@ -113,7 +113,7 @@ namespace Win_CBZ.Forms
                 if (BookmarksTree.Nodes[BookmarksTree.Nodes.IndexOfKey(TextBoxBookmarkName.Text.Trim())].Level == 0)
                 {
 
-                    ApplicationMessage.ShowError("A bookmark with this name already exists.", "Error");
+                    ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorBookmarkExists, Properties.Lang.Strings.TitleError);
                     TextBoxBookmarkName.Focus();
                     TextBoxBookmarkName.SelectAll();
                     return;
@@ -131,13 +131,13 @@ namespace Win_CBZ.Forms
 
             if (PagesList.SelectedItems.Count == 0)
             {
-                ApplicationMessage.ShowError("Please select a page to add the bookmark to.", "Error");
+                ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorSelectPageForBookmark, Properties.Lang.Strings.TitleError);
                 return;
             }
 
             if (BookmarksTree.SelectedNode == null)
             {
-                ApplicationMessage.ShowError("No Bookmark selected.", "Error");
+                ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorNoBookmarkSelected, Properties.Lang.Strings.TitleError);
                 return;
             }
 
@@ -265,7 +265,7 @@ namespace Win_CBZ.Forms
 
                 }
 
-                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, "Updating page metadata for bookmark changes...", index, PagesList.Items.Count, false));
+                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusUpdatingPageMetadataBookmarks, index, PagesList.Items.Count, false));
 
                 index++;
 
@@ -294,7 +294,7 @@ namespace Win_CBZ.Forms
                     }
                     else
                     {
-                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to update page index metadata: " + task.Exception?.Message));
+                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedUpdatePageIndexMetadata, task.Exception?.Message)));
                     }
 
 
@@ -311,7 +311,7 @@ namespace Win_CBZ.Forms
                     ));
             }
 
-            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "Ready.", 0, 0, false));
+            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, Properties.Lang.Strings.StatusReady, 0, 0, false));
             AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
 
         }
@@ -442,7 +442,7 @@ namespace Win_CBZ.Forms
 
                 if (TextBoxBookmarkName.Text.Trim().Length == 0)
                 {
-                    ApplicationMessage.ShowError("Please enter a bookmark name.", "Error");
+                    ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorEnterBookmarkName, Properties.Lang.Strings.TitleError);
                     TextBoxBookmarkName.Focus();
                     TextBoxBookmarkName.SelectAll();
                     return;
@@ -452,7 +452,7 @@ namespace Win_CBZ.Forms
 
                 if (index > -1 && selected.Index != index)
                 {
-                    ApplicationMessage.ShowError("A bookmark with this name already exists.", "Error");
+                    ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorBookmarkExists, Properties.Lang.Strings.TitleError);
                     TextBoxBookmarkName.Focus();
                     TextBoxBookmarkName.SelectAll();
                     return;
@@ -754,7 +754,7 @@ namespace Win_CBZ.Forms
             }
             else
             {
-                ApplicationMessage.ShowWarning("Clipboard does not contain any XML-Bookmark information", "Bookmarks", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningClipboardNoBookmarks, Properties.Lang.Strings.TitleBookmarks, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
             }
         }
 
@@ -766,7 +766,7 @@ namespace Win_CBZ.Forms
             {
                 if (PagesList.SelectedItems.Count == 0)
                 {
-                    ApplicationMessage.ShowError("Please select pages to create bookmarks for.", "Error");
+                    ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorSelectPagesForBookmarks, Properties.Lang.Strings.TitleError);
                     return;
                 }
 

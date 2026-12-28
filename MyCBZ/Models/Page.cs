@@ -235,7 +235,7 @@ namespace Win_CBZ
                 }
 
             } catch (Exception e) {
-                throw new PageException(this, "Error creating new page from local file! ['"+e.Message+"']", true, e);
+                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorCreatePageFromLocalFile, e.Message), true, e);
             }
           
             Filename = ImageFileInfo.FullName;
@@ -473,7 +473,7 @@ namespace Win_CBZ
                             IsMemoryCopy = true;
                         } else
                         {
-                            throw new PageException(this, "Failed to create new copy from page!\r\nUnable to read Memorystream!", true);
+                            throw new PageException(this, Properties.Lang.Strings.ErrorCreateCopyFromPageMemoryStream, true);
                         }                
                     }
                 }
@@ -515,7 +515,7 @@ namespace Win_CBZ
                             }
                             catch (Exception ex)
                             {
-                                throw new PageException(this, "Failed to create page from source ", true, ex);
+                                throw new PageException(this, Properties.Lang.Strings.ErrorCreatePageFromSource, true, ex);
                             }
                             finally
                             {
@@ -534,7 +534,7 @@ namespace Win_CBZ
                 ImageMetaDataLoaded = sourcePage.ImageMetaDataLoaded;
             } else
             {
-                throw new PageException(this, "Failed to create page from source! [NULL]");
+                throw new PageException(this, Properties.Lang.Strings.ErrorCreatePageFromSourceNull);
             }
         }
 
@@ -668,7 +668,7 @@ namespace Win_CBZ
                     ImageStreamMemoryCopy.Position = 0;
                 } else
                 {
-                    throw new PageException(this, "Failed to create MemoryCopy from Image.\nImageStream not readable!", true);
+                    throw new PageException(this, Properties.Lang.Strings.ErrorCreateMemoryCopyStreamNotReadable, true);
                 }
             }
         }
@@ -1215,7 +1215,7 @@ namespace Win_CBZ
 
             if (newTempFile == null)
             {
-                throw new PageException(this, "Error updating Page Temporaryfile! Destination File was NULL!", false);
+                throw new PageException(this, Properties.Lang.Strings.ErrorUpdatePageTempFileNull, false);
             }
 
             TemporaryFile = RequestTemporaryFile();
@@ -1264,10 +1264,10 @@ namespace Win_CBZ
 
                 } catch (FileNotFoundException fe)
                 {
-                    throw new PageException(this, "Failed to update page [" + Name + "] from source.", false, fe);
+                    throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorUpdatePageFromSource, Name), false, fe);
                 } catch (IOException ioe) 
                 {
-                    throw new PageException(this, "Failed to update page [" + Name + "] from source stream!", false, ioe);
+                    throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorUpdatePageFromSourceStream, Name), false, ioe);
                 } finally 
                 {
                     newImageFileStream?.Close();
@@ -1706,7 +1706,7 @@ namespace Win_CBZ
 
             if (TemporaryFileId == null)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Cant create new temporary file for page [" + Name + "]! No FileID available/set.");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogCannotCreateTempFileNoFileId, Name));
 
                 return null;
             }
@@ -1759,7 +1759,7 @@ namespace Win_CBZ
                 }
                 else
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Entry with name [" + EntryName + "] exists in archive!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogNoEntryInArchive, EntryName));
                 }
             } else
             {
@@ -1887,7 +1887,7 @@ namespace Win_CBZ
                     TemporaryFile.Refresh();
                 } catch (Exception e)
                 {
-                    throw new PageException(this, "Unable to delete temporary files [" + TemporaryFile.FullPath + "] from disk!", true, e);
+                    throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorDeleteTempFile, TemporaryFile.FullPath), true, e);
                 }
             }
         }
@@ -1900,7 +1900,7 @@ namespace Win_CBZ
                 LocalFile.Refresh();
             } else
             {
-               throw new PageException(this, "Unable to delete local file [" + LocalFile.FullPath + "] from disk! File is read-only!", true);
+               throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorDeleteLocalFileReadOnly, LocalFile.FullPath), true);
             }
         }
 
@@ -1925,7 +1925,7 @@ namespace Win_CBZ
             {
                 if ((ImageStream == null) || (!ImageStream.CanRead)) 
                 {
-                    throw new PageException(this, "Imagestream is not readable.", false);
+                    throw new PageException(this, Properties.Lang.Strings.ErrorImageStreamNotReadable, false);
                 }
 
                 return ImageStream;
@@ -1933,7 +1933,7 @@ namespace Win_CBZ
             {
                 if ((ImageStreamMemoryCopy == null) || (!ImageStreamMemoryCopy.CanRead))
                 {
-                    throw new PageException(this, "Image- memorystream is not readable.", false);
+                    throw new PageException(this, Properties.Lang.Strings.ErrorImageMemoryStreamNotReadable, false);
                 }
 
                 return ImageStreamMemoryCopy;
@@ -1998,7 +1998,7 @@ namespace Win_CBZ
                         ImageInfo?.Dispose();
                         ImageInfo = null;
                     } catch (Exception e) {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to read image [" + Filename + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogUnableToReadImage, Filename));
 
                         throw new PageException(this, e.Message, true, e);
                     }
@@ -2357,18 +2357,18 @@ namespace Win_CBZ
                                         Format.Update(imgMeta, FileExtension);
                                     } catch (Exception eim) 
                                     {
-                                        throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eim);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageProperties, Name), true, eim);
                                     } finally 
                                     {
                                         imgMeta?.Dispose();
                                     }                                  
                                 }
                             } catch (Exception ioe) {
-                                throw new PageException(this, "Error loading image [" + Name + "]! Invalid or corrupted image", true, ioe);
+                                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImage, Name), true, ioe);
                             }
                         } else
                         {
-                            throw new PageMemoryIOException(this, "Error loading image [" + Name + "] from System-Memory! Invalid or corrupted image", true, true);
+                            throw new PageMemoryIOException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageFromMemory, Name), true, true);
                         }
                     }
                     else
@@ -2393,7 +2393,7 @@ namespace Win_CBZ
                                     }
                                     catch (Exception eii)
                                     {
-                                        throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eii);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageProperties, Name), true, eii);
                                     }
                                     finally
                                     {
@@ -2403,7 +2403,7 @@ namespace Win_CBZ
                             }
                             catch (Exception ioi) 
                             {
-                                throw new PageException(this, "Error loading image [" + Name + "]! Invalid or corrupted image", true, ioi);
+                                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImage, Name), true, ioi);
                             }
                         }
                         else
@@ -2425,7 +2425,7 @@ namespace Win_CBZ
                                     }
                                     catch (Exception e)
                                     {
-                                        throw new PageException(this, "Failed to load image [" + Name + "] from local File [" + TemporaryFile.FileName + "]!", true, e);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageFromLocalFile, Name, TemporaryFile.FileName), true, e);
                                     }
                                 }
                                 else
@@ -2442,7 +2442,7 @@ namespace Win_CBZ
                                     }
                                     catch (Exception eim)
                                     {
-                                        throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eim);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageProperties, Name), true, eim);
                                     }
                                     finally
                                     {
@@ -2454,7 +2454,7 @@ namespace Win_CBZ
                             }
                             else
                             {
-                                throw new PageException(this, "Failed to extract image [" + Name + "] from Archive!");
+                                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorExtractingImageFromArchive, Name));
                             }
                         }
                     }
@@ -2490,7 +2490,7 @@ namespace Win_CBZ
                 {
                     if (!metaDataOnly)
                     {
-                        throw new PageException(this, "Failed to load/extract image!");
+                        throw new PageException(this, Properties.Lang.Strings.ErrorLoadingOrExtractingImage);
                     }                  
                 }
             }

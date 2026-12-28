@@ -52,7 +52,7 @@ namespace Win_CBZ.Forms
                 {
                     CellTemplate = new DataGridViewTextBoxCell(),
                     Width = 250,
-                    HeaderText = "Key Name",
+                    HeaderText = Properties.Lang.Strings.ColumnHeaderKeyName,
                 }
             );
 

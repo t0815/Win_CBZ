@@ -32,7 +32,7 @@ namespace Win_CBZ.Forms
             {
                 if (e.ShowErrorDialog)
                 {
-                    ApplicationMessage.ShowWarning("Failed to create new Page.\r\n" + e.Message, "Page Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(string.Format(Properties.Lang.Strings.WarningFailedCreatePage, e.Message), Properties.Lang.Strings.TitlePageError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
             }
             

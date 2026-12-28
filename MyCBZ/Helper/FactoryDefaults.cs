@@ -169,7 +169,7 @@ namespace Win_CBZ.Helper
                                     case "Messages":
                                         if (index > -1)
                                         {
-                                            ApplicationMessage.Show(Messages[index], "Updated User Settings", ApplicationMessage.DialogType.MT_INFORMATION);
+                                            ApplicationMessage.Show(Messages[index], Properties.Lang.Strings.TitleUpdatedUserSettings, ApplicationMessage.DialogType.MT_INFORMATION);
                                         }
                                         break;
                                     case "DefaultKeys":
