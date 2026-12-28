@@ -332,6 +332,8 @@ namespace Win_CBZ
             //PagesList.BackColor = Theme.GetInstance().ListBackgroundColor;
             ImageTaskListView.SelectionColor = Theme.GetInstance().AccentColor;
             //ImageTaskListView.BackColor = Theme.GetInstance().ListBackgroundColor;
+            MessageLogListView.SelectionColor = Theme.GetInstance().AccentColor;
+            MessageLogListView.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
             //MetaDataGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
 

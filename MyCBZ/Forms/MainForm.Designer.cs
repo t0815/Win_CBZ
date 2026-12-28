@@ -262,7 +262,7 @@ namespace Win_CBZ
             MetaDataTableActionsPanel = new System.Windows.Forms.FlowLayoutPanel();
             AddMetaDataRowBtn = new System.Windows.Forms.Button();
             RemoveMetadataRowBtn = new System.Windows.Forms.Button();
-            MessageLogListView = new System.Windows.Forms.ListView();
+            MessageLogListView = new ExtendetListView();
             MessageLogColumnIcon = new System.Windows.Forms.ColumnHeader();
             MessageLogColumnTime = new System.Windows.Forms.ColumnHeader();
             MessageLogColumnMessage = new System.Windows.Forms.ColumnHeader();
@@ -2944,14 +2944,20 @@ namespace Win_CBZ
             MessageLogListView.Dock = System.Windows.Forms.DockStyle.Fill;
             MessageLogListView.FullRowSelect = true;
             MessageLogListView.GridLines = true;
+            MessageLogListView.InsertionLineColor = System.Drawing.Color.DodgerBlue;
             MessageLogListView.Location = new System.Drawing.Point(0, 0);
             MessageLogListView.Margin = new System.Windows.Forms.Padding(2);
             MessageLogListView.Name = "MessageLogListView";
+            MessageLogListView.OwnerDraw = true;
+            MessageLogListView.SelectionColor = System.Drawing.Color.Gold;
+            MessageLogListView.SelectionInactiveColor = System.Drawing.SystemColors.Control;
+            MessageLogListView.SelectionTextColor = System.Drawing.Color.White;
             MessageLogListView.Size = new System.Drawing.Size(1294, 122);
             MessageLogListView.SmallImageList = LogMessageImageList;
             MessageLogListView.TabIndex = 0;
             MessageLogListView.UseCompatibleStateImageBehavior = false;
             MessageLogListView.View = System.Windows.Forms.View.Details;
+            MessageLogListView.DrawColumnHeader += ListView_DrawColumnHeader;
             // 
             // MessageLogColumnIcon
             // 
@@ -3417,7 +3423,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem ExtractSelectedPages;
         private System.Windows.Forms.ToolStripMenuItem ExtrasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ClearTemporaryFolderToolStripMenuItem;
-        private System.Windows.Forms.ListView MessageLogListView;
+        private ExtendetListView MessageLogListView;
         private System.Windows.Forms.ColumnHeader MessageLogColumnIcon;
         private System.Windows.Forms.ColumnHeader MessageLogColumnTime;
         private System.Windows.Forms.ColumnHeader MessageLogColumnMessage;
