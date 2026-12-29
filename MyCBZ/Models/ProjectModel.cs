@@ -192,7 +192,7 @@ namespace Win_CBZ
                 }
             } else
             {
-                ApplicationMessage.ShowWarning("System error! Failed to create new GUID", "System error");
+                ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningSystemErrorGuid, Properties.Lang.Strings.TitleSystemError);
             }
         }
 
@@ -237,7 +237,7 @@ namespace Win_CBZ
                     {
                         if (LoadArchiveThread.IsAlive)
                         {
-                            throw new ConcurrentOperationException("failed to open. thread already running!", true);
+                            throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOpenThreadRunning, true);
                         }
                     }
 
@@ -573,11 +573,11 @@ namespace Win_CBZ
                                     AppEventHandler.OnImageAdjustmentsChanged(null, new ImageAdjustmentsChangedEvent(page.ImageTask.ImageAdjustments, page));
 
 
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error updating result images! [" + e.Message + "]");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorUpdatingResultImages, e.Message));
 
                                 }
 
-                                AppEventHandler.OnGeneralTaskProgress(null, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_PROCESS_IMAGE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, "Updating processed pages...", index, r.Result.Pages.Count, false));
+                                AppEventHandler.OnGeneralTaskProgress(null, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_PROCESS_IMAGE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusUpdatingProcessedPages, index, r.Result.Pages.Count, false));
 
                                 index++;
                             }
@@ -661,7 +661,7 @@ namespace Win_CBZ
                             }
                         } else
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error processing images! [" + r.Exception.InnerException?.Message + "]");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorProcessingImages, r.Exception.InnerException?.Message));
 
                             AppEventHandler.OnApplicationStateChanged(null, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
                         }
@@ -700,7 +700,7 @@ namespace Win_CBZ
                     }
                     catch (Exception ee)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error in Renamer-Script  [" + ee.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorRenamerScript, ee.Message));
 
                     }
                     finally 
@@ -748,7 +748,7 @@ namespace Win_CBZ
         {
             if (ThreadRunning())
             {
-                throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
             }
 
             TokenStore.GetInstance().ResetCancellationTokens();
@@ -804,7 +804,7 @@ namespace Win_CBZ
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("failed to open. thread already running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOpenThreadRunning, true);
                 }
             }
 
@@ -860,7 +860,7 @@ namespace Win_CBZ
                         if (entry.FullName.Contains('/') || entry.FullName.Contains('\\'))
                         {
                             DirectoryFound = true;
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Directories ['" + entry.FullName + "'] found in Archive!");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogDirectoriesFoundInArchive, entry.FullName));
                             
                             return false;
                         }
@@ -869,7 +869,7 @@ namespace Win_CBZ
                     });
                 } catch (Exception e)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error checking Archive entries! [" + e.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorCheckingArchiveEntries, e.Message));
                 }
 
                 if (DirectoryFound)
@@ -885,7 +885,7 @@ namespace Win_CBZ
                     {
                         if (metaDataEntry.IsEncrypted)
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Metadata ['" + MetaData.MetaDataFileName + "'] is encrypted! Encryption is not supported.");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningMetadataEncrypted, MetaData.MetaDataFileName));
                         }
 
                         string metaDataFileName = metaDataEntry.FullName;
@@ -902,7 +902,7 @@ namespace Win_CBZ
 
                         AppEventHandler.OnMetaDataChanged(this, new MetaDataChangedEvent(MetaDataChangedEvent.METADATA_DELETED, MetaData));
 
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Metadata ['" + MetaData.MetaDataFileName + "'] found in Archive!");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningNoMetadataInArchive, MetaData.MetaDataFileName));
                     }
                 }
                 catch (Exception e)
@@ -911,7 +911,7 @@ namespace Win_CBZ
 
                     AppEventHandler.OnMetaDataChanged(this, new MetaDataChangedEvent(MetaDataChangedEvent.METADATA_DELETED, MetaData));
 
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error loading Metadata ['" + MetaData.MetaDataFileName + "'] from Archive! [" + e.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorLoadingMetadataFromArchive, MetaData.MetaDataFileName, e.Message));
                 }
 
                 if (MetaData != null && tParams.ApplyKeyUserFilter)
@@ -924,7 +924,7 @@ namespace Win_CBZ
                 {
                     if (entry.FullName.ToLower().EndsWith('/') || entry.FullName.ToLower().EndsWith('\\'))
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Skipping Folder entry ['" + entry.FullName + "'] !");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFolderEntry, entry.FullName));
 
                         continue;
                     }
@@ -933,7 +933,7 @@ namespace Win_CBZ
                     {
                         if (tParams.SkipFilesInSubDirectories)
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Skipping File ['" + entry.FullName + "'] in subdirectory! Use 'SkipFilesInSubDirectories' to change this behavior.");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFileSubdir, entry.FullName));
                             continue; // skip any files in subdirectories
                         }     
                     }
@@ -959,7 +959,7 @@ namespace Win_CBZ
                             {
                                 if (!MetaDataPageIndexDisabledInfoShown && !tParams.WriteIndex)
                                 {
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, "Archive page-index is disabled by user! No index is checked and no image-metadata is being read from index.");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, Properties.Lang.Strings.LogInfoArchivePageIndexDisabled);
                                     MetaDataPageIndexDisabledInfoShown = true;
                                 }
                             }
@@ -969,7 +969,7 @@ namespace Win_CBZ
                         {
                             IndexUpdateReasonMessage = "Pageindex has invalid/outdated format! Rebuild index to update to current specifications?";
                             MetaDataPageIndexFileMissing = true;
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page-index metadata has outdated/invalid format!");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogWarningArchivePageIndexInvalid);
                             MetaDataPageIndexFileMissingShown = true;
                         }
 
@@ -1002,7 +1002,7 @@ namespace Win_CBZ
 
                                 MetaDataPageIndexMissingData = true;
                                 IndexUpdateReasonMessage = "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?";
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page metadata does not have image dimensions for page [" + page.Name + "]!");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningArchivePageMissingDimensions, page.Name));
                             }
                         }
                         else
@@ -1015,7 +1015,7 @@ namespace Win_CBZ
                                 {
                                     IndexUpdateReasonMessage = "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?";
                                 }
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page metadata missing for page [" + page.Name + "]!");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningArchivePageMetadataMissing, page.Name));
                             }
                         }
 
@@ -1025,7 +1025,7 @@ namespace Win_CBZ
                         }
                         catch (Exception ex)
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to set interpolation mode ['" + tParams.Interpolation + "'] for page ['" + page.Name + "']! [" + ex.Message + "]");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedSetInterpolation, tParams.Interpolation, page.Name, ex.Message));
                         }
 
                         Pages.Add(page);
@@ -1090,7 +1090,7 @@ namespace Win_CBZ
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error opening Archive\n" + e.Message);
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorOpeningArchive, e.Message));
             }
 
 
@@ -1151,7 +1151,7 @@ namespace Win_CBZ
 
                 if (missingPages.Count > 0)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Page(s) missing from archive but are present in page-index!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogWarningPagesMissingFromArchive);
                 }
 
 
@@ -1170,7 +1170,7 @@ namespace Win_CBZ
         {
             if (ThreadRunning())
             {
-                throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
             }
             
             ArrayList invalidKeys = new ArrayList();
@@ -1214,9 +1214,9 @@ namespace Win_CBZ
                 string defaultKeys = String.Join("", Program.ProjectModel.MetaData.Values.Select(k => k.Key).ToArray());
                 if (!Regex.IsMatch(defaultKeys, @"^[a-z]+$", RegexOptions.IgnoreCase))
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Validateion Error! Metadata-Keys must contain only values between ['a-zA-Z']");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogValidationMetadataKeysAlpha);
 
-                    ApplicationMessage.ShowWarning("Validateion Error! Metadata-Keys must contain only values between ['a-zA-Z']!", "Invalid Metadata", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningValidationMetadataKeysAlpha, Properties.Lang.Strings.TitleInvalidMetadata, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
 
                     AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
 
@@ -1397,7 +1397,7 @@ namespace Win_CBZ
                                 page.CreateLocalWorkingCopy(NewTemporaryFileName.FullName);
                                 if (page.TemporaryFile == null || !page.TemporaryFile.Exists())
                                 {
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to extract or create temporary file for entry [" + page.Name + "]");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedExtractTempFile, page.Name));
                                 }
                             }
 
@@ -1454,7 +1454,7 @@ namespace Win_CBZ
                                 }
                                 catch (PageException pe)
                                 {
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error reloading image [" + fileToCompress.FileName + "] for page [" + pe.Message + "]");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorReloadingImage, fileToCompress.FileName, pe.Message));
                                 }
                             }
 
@@ -1474,7 +1474,7 @@ namespace Win_CBZ
                     }
                     catch (Exception efile)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error compressing File [" + fileToCompress.FileName + "] to Archive [" + efile.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorCompressingFile, fileToCompress.FileName, efile.Message));
 
                         if (!Win_CBZSettings.Default.IgnoreErrorsOnSave)
                         {
@@ -1512,13 +1512,13 @@ namespace Win_CBZ
                 }
                 catch (Exception me)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error creating metadata entry in archive! No meta-information will be available. [" + me.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorCreatingMetadataEntry, me.Message));
                 }               
             }
             catch (Exception ex)
             {
                 errorSavingArchive = true;
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error opening Archive for writing! [" + ex.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorOpeningArchiveForWriting, ex.Message));
             }
             finally
             {
@@ -1561,7 +1561,7 @@ namespace Win_CBZ
 
                                 } catch (Exception exd)
                                     {
-                                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error finalizing CBZ [" + exd.Message + "]");
+                                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFinalizingCbz, exd.Message));
                                     }
                                 }
 
@@ -1579,7 +1579,7 @@ namespace Win_CBZ
                     catch (Exception mvex)
                     {
                         errorSavingArchive = true;
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error finalizing CBZ [" + mvex.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFinalizingCbz, mvex.Message));
                     }
                     finally
                     {
@@ -1613,7 +1613,7 @@ namespace Win_CBZ
                                             }
                                         } else
                                         {
-                                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error updating compressed entry! Entry [" + entry.Name + "] not found!");
+                                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorUpdatingCompressedEntryNotFound, entry.Name));
                                         }
 
                                         AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_COMPRESSED));
@@ -1637,7 +1637,7 @@ namespace Win_CBZ
                             }
                             catch (Exception rex)
                             {
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error finalizing CBZ [" + rex.Message + "]");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFinalizingCbz, rex.Message));
                             }
                         }
                         else
@@ -1681,7 +1681,7 @@ namespace Win_CBZ
             }
             catch (Exception ex)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error updating PageIndex for page [" + newName + "]. " + ex.Message);
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorUpdatingPageIndex, newName, ex.Message));
             }
         }
 
@@ -1691,7 +1691,7 @@ namespace Win_CBZ
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Extract::Other threads are currently running", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorExtractThreadsRunning, true);
                 }
             }
 
@@ -1699,7 +1699,7 @@ namespace Win_CBZ
             {
                 if (SaveArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Extract::Other threads are currently running", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorExtractThreadsRunning, true);
                 }
             }
 
@@ -1707,7 +1707,7 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    throw new ApplicationException("Extract::Other threads are currently running", true);
+                    throw new ApplicationException(Properties.Lang.Strings.ErrorExtractThreadsRunning, true);
                 }
             }
 
@@ -1744,7 +1744,7 @@ namespace Win_CBZ
             {
                 if (ArchiveValidationThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Validation alrady running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorValidationAlreadyRunning, true);
                 }
             }
 
@@ -2155,7 +2155,7 @@ namespace Win_CBZ
             }
             else
             {
-                throw new PageException(page, "Page already exists!", true);
+                throw new PageException(page, Properties.Lang.Strings.ErrorPageAlreadyExists, true);
             }
 
             try
@@ -2166,7 +2166,7 @@ namespace Win_CBZ
             {
                 pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
 
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to load image metadata for page ['" + page.Name + "']! [" + pe.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
             }
             finally
             {
@@ -2211,7 +2211,7 @@ namespace Win_CBZ
                 {
                     pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
 
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to load image metadata for page ['" + page.Name + "']! [" + pe.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
                 }
                 finally
                 {
@@ -2235,7 +2235,7 @@ namespace Win_CBZ
             }
             else
             {
-                throw new PageException(page, "Page already exists!", true);
+                throw new PageException(page, Properties.Lang.Strings.ErrorPageAlreadyExists, true);
             }
 
             
@@ -2264,21 +2264,21 @@ namespace Win_CBZ
 
                     if (tParams.InvalidFileNames.Contains(localPath.Name.ToLower()))
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Skipping file ['" + localPath.Name + "'] because of non-allowed filename!");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingDisallowedFilename, localPath.Name));
 
                         continue;
                     }
 
                     if (tParams.FilterExtensions.Contains(localPath.Extension.ToLower()))
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Skipping file ['" + localPath.Name + "'] because of filtered file-extension ['" + localPath.Extension.ToLower() + "']!");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFilteredExt, localPath.Name, localPath.Extension.ToLower()));
 
                         continue;
                     }
 
                     if (tParams.FilterFileNames.Contains(localPath.Name.ToLower()))
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Skipping file ['" + localPath.Name + "'] because of filtered filenames ['" + localPath.Name.ToLower() + "']!");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFilteredFilename, localPath.Name, localPath.Name.ToLower()));
 
                         continue;
                     }
@@ -2330,7 +2330,7 @@ namespace Win_CBZ
                     {
                         pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
 
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed calculate crc32 for page ['" + page.Name + "']! [" + pe.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedCalculateCrc32, page.Name, pe.Message));
                     }
                     finally
                     {
@@ -2343,7 +2343,7 @@ namespace Win_CBZ
                     }
                     catch (Exception ex)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to set interpolation mode ['" + tParams.Interpolation + "'] for page ['" + page.Name + "']! [" + ex.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedSetInterpolation, tParams.Interpolation, page.Name, ex.Message));
                     }
 
                     try
@@ -2358,7 +2358,7 @@ namespace Win_CBZ
                     {
                         pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
 
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to load image metadata for page ['" + page.Name + "']! [" + pe.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
                     }
                     finally
                     {
@@ -2449,7 +2449,7 @@ namespace Win_CBZ
             {
                 if (ParseAddedFileNames.IsAlive)
                 {
-                    throw new ApplicationException("File Analyzer- Thread already running!", true);
+                    throw new ApplicationException(Properties.Lang.Strings.ErrorFileAnalyzerRunning, true);
                 }
             }
 
@@ -2481,7 +2481,7 @@ namespace Win_CBZ
 
             if (tParams?.FileNamesToAdd == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to parse files! [ProjectModel::ParseFilesProc(), parameter FileNamesToAdd was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableParseFilesNullList));
 
                 return; 
             }
@@ -2502,7 +2502,7 @@ namespace Win_CBZ
                     {
                         if (!tParams.AllowedExtensions.Contains(fileToAdd.FileExtension.Trim('.').ToLower()))
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, "Skipping file [" + fileToAdd.FileName + "] because of extension-filter! ");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, string.Format(Properties.Lang.Strings.LogInfoSkippingExtFilter, fileToAdd.FileName));
                             index++;
 
                             AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, index, tParams.FileNamesToAdd.Count));
@@ -2519,7 +2519,7 @@ namespace Win_CBZ
                             tParams.FilteredFilenames.Contains(fileToAdd.Name.ToLower())
                           )
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, "Skipping file [" + fileToAdd.FileName + "] because of filename-filter! ");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, string.Format(Properties.Lang.Strings.LogInfoSkippingFilenameFilter, fileToAdd.FileName));
                             index++;
 
                             AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, index, tParams.FileNamesToAdd.Count));
@@ -2657,7 +2657,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to update page indices! [ProjectModel::UpdatePageIndicesProc(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableUpdatePageIndicesNullPages));
 
                 return;
             }
@@ -2692,7 +2692,7 @@ namespace Win_CBZ
                     AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
                 }
 
-                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, "Rebuilding index...", updated, Pages.Count, true));
+                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusRebuildingIndex, updated, Pages.Count, true));
                 //AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
 
                 IsChanged = true;
@@ -2704,7 +2704,7 @@ namespace Win_CBZ
 
             MaxFileIndex = newIndex;
 
-            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "Ready", 0, Pages.Count, true));
+            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, Properties.Lang.Strings.StatusReadyShort, 0, Pages.Count, true));
             AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
 
             Thread.Sleep(50);
@@ -2870,7 +2870,7 @@ namespace Win_CBZ
                 if (LoadArchiveThread.IsAlive)
                 {
                     //LoadArchiveThread.Abort();
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2879,7 +2879,7 @@ namespace Win_CBZ
                 if (SaveArchiveThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2888,7 +2888,7 @@ namespace Win_CBZ
                 if (CloseArchiveThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2897,7 +2897,7 @@ namespace Win_CBZ
                 if (RestoreRenamingThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2905,7 +2905,7 @@ namespace Win_CBZ
             {
                 if (RenamingThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2940,7 +2940,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to apply renaming! [ProjectModel::AutoRenameAllPagesProc(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableApplyRenamingNullPages));
 
                 return;
             }
@@ -2957,7 +2957,7 @@ namespace Win_CBZ
                     }
                     catch (Exception)
                     {
-                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to rename page [" + page.Name + "]."));
+                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedRenamePage, page.Name)));
                     }
 
                     AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
@@ -2977,14 +2977,14 @@ namespace Win_CBZ
         {
             if (ThreadRunning())
             {
-                throw new ConcurrentOperationException("Please wait until other operations are finished!", true);
+                throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorWaitOtherOperations, true);
             }
 
             if (LoadArchiveThread != null)
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -2993,7 +2993,7 @@ namespace Win_CBZ
                 if (SaveArchiveThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -3001,7 +3001,7 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -3009,7 +3009,7 @@ namespace Win_CBZ
             {
                 if (RenamingThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -3037,7 +3037,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to restore renaming! [ProjectModel::RestoreOriginalNamesProc(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRestoreRenamingNullPages));
 
                 return;
             }
@@ -3081,12 +3081,12 @@ namespace Win_CBZ
 
             if (name == null || name == "")
             {
-                throw new PageException(page, "Failed to rename page ['" + page.Name + "'] with ID [" + page.Id + "]! The new name must not be NULL.", showErrors);
+                throw new PageException(page, string.Format(Properties.Lang.Strings.ErrorRenamePageNull, page.Name, page.Id), showErrors);
             }
 
             if (FilteredFileNames.Contains(name.ToLower()))
             {
-                throw new ApplicationException("Failed to rename page ['" + page.Name + "'] with ID [" + page.Id + "]! The new name [" + name + "] is not permitted.", showErrors);
+                throw new ApplicationException(string.Format(Properties.Lang.Strings.ErrorRenamePageNotPermitted, page.Name, page.Id, name), showErrors);
             }
 
             if (!ignoreDuplicates)
@@ -3097,7 +3097,7 @@ namespace Win_CBZ
                 {
                     if (existingPage.Id != page.Id)
                     {              
-                        throw new PageDuplicateNameException(page, "Failed to rename page ['" + page.Name + "'] with ID [" + page.Id + "]! A different page with the same name already exists at Index " + existingPage.Index + ".", showErrors);
+                        throw new PageDuplicateNameException(page, string.Format(Properties.Lang.Strings.ErrorRenamePageDuplicate, page.Name, page.Id, existingPage.Index), showErrors);
                     }
                 }
             }
@@ -3279,7 +3279,7 @@ namespace Win_CBZ
 
             if (tParams?.Pages == null)
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to run renaming-script! [ProjectModel::RunRenameScriptsForPages(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRunRenamingScriptNullPages));
 
                 return;
             }
@@ -3302,7 +3302,7 @@ namespace Win_CBZ
                         }
                         catch (Exception)
                         {
-                            AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Failed to rename page [" + page.Name + "]."));
+                            AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedRenamePage, page.Name)));
                         }
 
                         AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
@@ -3355,12 +3355,12 @@ namespace Win_CBZ
                     AppEventHandler.OnItemExtracted(this, new ItemExtractedEvent(1, 1, NewTemporaryFileName.FullName));
                 } else
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Entry with name [" + page.EntryName + "] exists in archive!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogNoEntryInArchive, page.EntryName));
                 }
             }
             catch (Exception efile)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error extracting File [" + page.EntryName + "] from Archive [" + efile.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorExtractingFileFromArchive, page.EntryName, efile.Message));
             }
         }
 
@@ -3495,11 +3495,11 @@ namespace Win_CBZ
                             
                         } else
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error extracting File from Archive [" + page.Name + "]. File no longer present in Archive!");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorExtractingFileNotPresent, page.Name));
                         }
                     } catch (Exception efile)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error extracting File from Archive [" + efile.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorExtractingFileGeneral, efile.Message));
                     } finally
                     {
                         AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, index, Pages.Count));
@@ -3525,7 +3525,7 @@ namespace Win_CBZ
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error opening Archive [" + e.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorOpeningArchiveWithMessage, e.Message));
             } finally
             {
                 OutputDirectory = null;
@@ -3629,7 +3629,7 @@ namespace Win_CBZ
                         }
                         catch (Exception e)
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error freeing page [" + page.Name + "] with message [" + e.Message + "]");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFreeingPage, page.Name, e.Message));
                         }
                         finally
                         {
@@ -3642,7 +3642,7 @@ namespace Win_CBZ
                 }
                 catch (Exception e)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error closing Archive [" + e.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorClosingArchive, e.Message));
                 }               
             }
 
@@ -3667,7 +3667,7 @@ namespace Win_CBZ
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
                     //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_LOAD_ARCHIVE).Cancel();
                 }
             }
@@ -3676,7 +3676,7 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
                     //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_CLOSE_ARCHIVE).Cancel();
                 }
             }
@@ -3685,7 +3685,7 @@ namespace Win_CBZ
             {
                 if (ExtractArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
                     //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_EXTRACT_ARCHIVE).Cancel();
                 }
             }
@@ -3694,7 +3694,7 @@ namespace Win_CBZ
             {
                 if (SaveArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
                     //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE).Cancel();
                 }
             }
@@ -3703,7 +3703,7 @@ namespace Win_CBZ
             {
                 if (DeleteFileThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
                     //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_DELETE_FILE).Cancel();
                 }
             }
@@ -3745,9 +3745,9 @@ namespace Win_CBZ
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error enumerating cache directory [" + e.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorEnumeratingCacheDir, e.Message));
 
-                ApplicationMessage.Show("Error clearing Applicaiton cache.\r\nFiles deleted: 0,\r\nFiles failed/skipped: ?\r\nDisk space reclaimed: 0 Bytes", "Application Cache cleared", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.Show(Properties.Lang.Strings.InfoErrorClearingAppCache, Properties.Lang.Strings.TitleAppCacheCleared, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
             
 
                 AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "", 0, 100, false));
@@ -3797,7 +3797,7 @@ namespace Win_CBZ
 
                             tParams.CancelToken.ThrowIfCancellationRequested();
 
-                            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, "Clearing Cache...", fileIndex, files.Count, false));
+                            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusClearingCache, fileIndex, files.Count, false));
                             Thread.Sleep(2);
                             fileIndex++;
                         }
@@ -3816,15 +3816,15 @@ namespace Win_CBZ
             }
             catch (OperationCanceledException oce)
             {                 
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Operation canceled [" + oce.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningOperationCanceled, oce.Message));
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error deleting cache file [" + e.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorDeletingCacheFile, e.Message));
             }
             finally
             {
-                ApplicationMessage.Show("Applicaiton cache cleared.\r\nFiles deleted: " + filesDeletedCount.ToString() + ",\r\nFiles failed/skipped: " + filesFailed.ToString() + "\r\nDisk space reclaimed: " + SizeFormat(totalSize), "Application Cache cleared", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.Show(string.Format(Properties.Lang.Strings.InfoAppCacheCleared, filesDeletedCount, filesFailed, SizeFormat(totalSize)), Properties.Lang.Strings.TitleAppCacheCleared, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
             }
 
             AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "", 0, 100, false));

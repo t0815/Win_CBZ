@@ -31,7 +31,7 @@ namespace Win_CBZ.Hash
 
             if (!page.LocalFile.Exists())
             {
-                throw new FileNotFoundException("File not found", page.LocalFile.FullPath);
+                throw new FileNotFoundException(Properties.Lang.Strings.ErrorFileNotFound, page.LocalFile.FullPath);
             }
 
             LocalFile localFile = page.LocalFile;

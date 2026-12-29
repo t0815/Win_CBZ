@@ -24,7 +24,7 @@ namespace Win_CBZ.Forms
             Theme.GetInstance().ApplyTheme(DialogButtonsPanel.Controls);
 
             AppNameLabel.Text = Assembly.GetExecutingAssembly().GetName().Name;
-            AppVersionLabel.Text = "v" + Assembly.GetExecutingAssembly().GetName().Version;
+            AppVersionLabel.Text = string.Format(Properties.Lang.Strings.LabelVersionFormat, Assembly.GetExecutingAssembly().GetName().Version);
             LicenseInfoRichtextBox.Rtf = global::Win_CBZ.Properties.Resources.CBZMageAboutMessage;
         }
 

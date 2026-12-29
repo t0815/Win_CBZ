@@ -34,7 +34,7 @@ namespace Win_CBZ.Forms
 
             if (updateCheckTaskResult.IsNewerVersion)
             {
-                this.Text = "Update Available";
+                this.Text = Properties.Lang.Strings.TitleUpdateAvailable;
                 LabelUpdateHeadline.Text = updateCheckTaskResult.Title;
                 TextBoxChanges.Text = messageBuilder.ToString();
                 LabelAppVersion.Text = Application.ProductVersion;
@@ -46,8 +46,8 @@ namespace Win_CBZ.Forms
             }
             else
             {
-                this.Text = "No Update Available";
-                LabelUpdateHeadline.Text = "You are using the latest version.";
+                this.Text = Properties.Lang.Strings.TitleNoUpdateAvailable;
+                LabelUpdateHeadline.Text = Properties.Lang.Strings.LabelLatestVersion;
                 LabelAppVersion.Text = Application.ProductVersion;
                 LabelNewVersion.Text = updateCheckTaskResult.LatestVersion;
                 TextBoxChanges.Visible = false;

@@ -258,5 +258,8 @@
     <Setting Name="RomajiEditorConfig" Type="System.Collections.Specialized.StringCollection" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="AlternatingCellColor" Type="System.String" Scope="User">
+      <Value Profile="(Default)">#F0F0F0</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

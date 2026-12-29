@@ -56,10 +56,10 @@ namespace Win_CBZ.Helper
                         {
                             if (!r.Result.Silent)
                             {
-                                ApplicationMessage.Show("An error occurred while checking for updates!\r\n" + ex.Message, "Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                                ApplicationMessage.Show(string.Format(Properties.Lang.Strings.ErrorCheckingUpdatesDialog, ex.Message), Properties.Lang.Strings.TitleError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                             }
 
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "An error occurred while checking for updates! [ " + ex.Message + "]");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorCheckingUpdates, ex.Message));
                         }
                         finally
                         {
@@ -70,10 +70,10 @@ namespace Win_CBZ.Helper
                     {
                         if (!r.Result.Silent)
                         {
-                            ApplicationMessage.Show("An error occurred while checking for updates!\r\n" + r.Exception?.Message, "Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.Show(string.Format(Properties.Lang.Strings.ErrorCheckingUpdatesDialog, r.Exception?.Message), Properties.Lang.Strings.TitleError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                         }
 
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "An error occurred while checking for updates! [ " + r.Exception?.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorCheckingUpdates, r.Exception?.Message));
                     }
 
                     AppEventHandler.OnApplicationStateChanged(sender, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));

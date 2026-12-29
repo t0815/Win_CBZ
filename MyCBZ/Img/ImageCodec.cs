@@ -59,10 +59,10 @@ namespace Win_CBZ.Img
                 readStream.Position = 0;
 
                 using SKBitmap webpBitmap = SKBitmap.Decode(readStream)
-                    ?? throw new InvalidDataException("Unable to decode WebP image.");
+                    ?? throw new InvalidDataException(Properties.Lang.Strings.ErrorWebpDecode);
                 using SKImage webpImage = SKImage.FromBitmap(webpBitmap);
                 using SKData pngData = webpImage.Encode(SKEncodedImageFormat.Png, 100)
-                    ?? throw new InvalidDataException("Unable to convert WebP image to PNG.");
+                    ?? throw new InvalidDataException(Properties.Lang.Strings.ErrorWebpToPng);
                 using var pngStream = new MemoryStream(pngData.ToArray());
 
                 using DrawingImage decodedImage = DrawingImage.FromStream(pngStream, useEmbeddedColorManagement, validateImageData);
@@ -82,10 +82,10 @@ namespace Win_CBZ.Img
                 pngStream.Position = 0;
 
                 using SKBitmap bitmap = SKBitmap.Decode(pngStream)
-                    ?? throw new InvalidDataException("Unable to convert image to WebP.");
+                    ?? throw new InvalidDataException(Properties.Lang.Strings.ErrorImageToWebp);
                 using SKImage skiaImage = SKImage.FromBitmap(bitmap);
                 using SKData webpData = skiaImage.Encode(SKEncodedImageFormat.Webp, 90)
-                    ?? throw new InvalidDataException("Unable to encode WebP image.");
+                    ?? throw new InvalidDataException(Properties.Lang.Strings.ErrorWebpEncode);
                 byte[] encodedBytes = webpData.ToArray();
                 outputStream.Position = 0;
                 outputStream.SetLength(0);
@@ -108,7 +108,7 @@ namespace Win_CBZ.Img
 
                 if (headerFormat == null)
                 {
-                    throw new ArgumentException($"Image Format '{format}' is not supported.");
+                    throw new ArgumentException(string.Format(Properties.Lang.Strings.ErrorImageFormatNotSupported, format));
                 }
 
                 if (headerFormat.HeaderSize > stream.Length)
@@ -151,7 +151,7 @@ namespace Win_CBZ.Img
             }
             catch (KeyNotFoundException)
             {
-                throw new ArgumentException($"Format '{format}' is not supported.");
+                throw new ArgumentException(string.Format(Properties.Lang.Strings.ErrorFormatNotSupported, format));
             }
             catch (Exception ex)
             {

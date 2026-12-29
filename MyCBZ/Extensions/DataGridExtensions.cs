@@ -31,7 +31,7 @@ namespace Win_CBZ.Extensions
             {
                 if (value != null && !value.GetType().IsAssignableFrom(typeof(CustomTextCell)))
                 {
-                    throw new InvalidCastException("Must be a CustomTextCell");
+                    throw new InvalidCastException(Properties.Lang.Strings.ErrorMustBeCustomTextCell);
                 }
                 base.CellTemplate = value;
             }

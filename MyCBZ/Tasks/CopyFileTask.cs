@@ -82,7 +82,7 @@ namespace Win_CBZ.Tasks
                             handler?.Invoke(null, new FileOperationEvent(
                                 FileOperationEvent.OPERATION_COPY,
                                 FileOperationEvent.STATUS_RUNNING,
-                                "Copying file...",
+                                Properties.Lang.Strings.StatusCopyingFile,
                                 byesWritten,
                                 sourceStream.Length,
                                 bytesPerSecond,
@@ -148,7 +148,7 @@ namespace Win_CBZ.Tasks
 
                 if (source == null || !source.CanRead || !source.CanSeek)
                 {
-                    throw new ApplicationException("Error reading source-stream!", inBackground);
+                    throw new ApplicationException(Properties.Lang.Strings.ErrorReadingSourceStream, inBackground);
                 }
 
                 using (FileStream targetStream = new FileStream(destination.FullPath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.ReadWrite))
@@ -185,7 +185,7 @@ namespace Win_CBZ.Tasks
                         handler?.Invoke(null, new FileOperationEvent(
                             FileOperationEvent.OPERATION_COPY,
                             FileOperationEvent.STATUS_RUNNING,
-                            "Copying file...",
+                            Properties.Lang.Strings.StatusCopyingFile,
                             byesWritten,
                             source.Length,
                             bytesPerSecond,

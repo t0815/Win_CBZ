@@ -50,7 +50,7 @@ namespace Win_CBZ.Img
             
             if (!IsWebP(source, false))
             {
-                throw new InvalidDataException("The provided stream is not a valid WebP image.");
+                throw new InvalidDataException(Properties.Lang.Strings.ErrorInvalidWebpStream);
             }
 
 

@@ -160,7 +160,7 @@ namespace Win_CBZ
         {
             if (CancellationTokenStore == null)
             {
-                throw new ApplicationException("Error! TokenStore- Provider not initialized. Call 'GetInstance()' first!", false);
+                throw new ApplicationException(Properties.Lang.Strings.ErrorTokenStoreNotInitialized, false);
             }
 
             string name = string.Empty;

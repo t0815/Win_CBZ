@@ -31,7 +31,7 @@ namespace Win_CBZ
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An unhandled exception occured:\n" + ex.Message + "\n\nat: " + ex.Source + "\r\nLine: " + ex.StackTrace + "\r\nApplication will terminate.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(string.Format(Properties.Lang.Strings.ErrorUnhandledException, ex.Message, ex.Source, ex.StackTrace), Properties.Lang.Strings.TitleError, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
