@@ -34,6 +34,7 @@ namespace Win_CBZ.Forms
         {
             components = new Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             ComponentResourceManager resources = new ComponentResourceManager(typeof(UserFilerKeysForm));
             ItemEditorTableLayout = new TableLayoutPanel();
             panel1 = new Panel();
@@ -123,7 +124,7 @@ namespace Win_CBZ.Forms
             TextBoxKey.Location = new Point(4, 3);
             TextBoxKey.Margin = new Padding(3, 2, 3, 2);
             TextBoxKey.Name = "TextBoxKey";
-            TextBoxKey.Size = new Size(197, 24);
+            TextBoxKey.Size = new Size(197, 20);
             TextBoxKey.TabIndex = 22;
             TextBoxKey.KeyDown += TextBoxKey_KeyDown;
             // 
@@ -159,7 +160,7 @@ namespace Win_CBZ.Forms
             HeaderLabel.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             HeaderLabel.Location = new Point(95, 18);
             HeaderLabel.Name = "HeaderLabel";
-            HeaderLabel.Size = new Size(217, 32);
+            HeaderLabel.Size = new Size(177, 28);
             HeaderLabel.TabIndex = 1;
             HeaderLabel.Text = "Manage Key Filters";
             // 
@@ -182,9 +183,9 @@ namespace Win_CBZ.Forms
             // 
             label1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label1.AutoSize = true;
-            label1.Location = new Point(15, 74);
+            label1.Location = new Point(15, 79);
             label1.Name = "label1";
-            label1.Size = new Size(79, 25);
+            label1.Size = new Size(65, 20);
             label1.TabIndex = 8;
             label1.Text = "Add Key";
             // 
@@ -209,7 +210,7 @@ namespace Win_CBZ.Forms
             ItemEditorToolBar.Margin = new Padding(8, 0, 8, 2);
             ItemEditorToolBar.Name = "ItemEditorToolBar";
             ItemEditorToolBar.RenderMode = ToolStripRenderMode.System;
-            ItemEditorToolBar.Size = new Size(106, 27);
+            ItemEditorToolBar.Size = new Size(96, 27);
             ItemEditorToolBar.Stretch = true;
             ItemEditorToolBar.TabIndex = 8;
             ItemEditorToolBar.Text = "toolStrip1";
@@ -220,7 +221,7 @@ namespace Win_CBZ.Forms
             ToolStripButtonRemoveSelectedKeys.Image = Properties.Resources.delete;
             ToolStripButtonRemoveSelectedKeys.ImageTransparentColor = Color.Magenta;
             ToolStripButtonRemoveSelectedKeys.Name = "ToolStripButtonRemoveSelectedKeys";
-            ToolStripButtonRemoveSelectedKeys.Size = new Size(34, 22);
+            ToolStripButtonRemoveSelectedKeys.Size = new Size(29, 24);
             ToolStripButtonRemoveSelectedKeys.Text = "Remove selected";
             ToolStripButtonRemoveSelectedKeys.Click += ToolStripButtonRemoveSelectedKeys_Click;
             // 
@@ -230,7 +231,7 @@ namespace Win_CBZ.Forms
             DeleteAllTagsToolButton.Image = Properties.Resources.garbage;
             DeleteAllTagsToolButton.ImageTransparentColor = Color.Magenta;
             DeleteAllTagsToolButton.Name = "DeleteAllTagsToolButton";
-            DeleteAllTagsToolButton.Size = new Size(34, 22);
+            DeleteAllTagsToolButton.Size = new Size(29, 24);
             DeleteAllTagsToolButton.Text = "Clear all";
             DeleteAllTagsToolButton.Click += DeleteAllTagsToolButton_Click;
             // 
@@ -246,7 +247,7 @@ namespace Win_CBZ.Forms
             ToolButtonSortAscending.Image = Properties.Resources.sort_az_ascending2;
             ToolButtonSortAscending.ImageTransparentColor = Color.Magenta;
             ToolButtonSortAscending.Name = "ToolButtonSortAscending";
-            ToolButtonSortAscending.Size = new Size(34, 24);
+            ToolButtonSortAscending.Size = new Size(29, 24);
             ToolButtonSortAscending.Text = "toolStripButton1";
             ToolButtonSortAscending.ToolTipText = "Sort items ascending";
             // 
@@ -254,17 +255,19 @@ namespace Win_CBZ.Forms
             // 
             DatagridUserKeyFilter.AllowUserToAddRows = false;
             DatagridUserKeyFilter.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            DatagridUserKeyFilter.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             DatagridUserKeyFilter.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             DatagridUserKeyFilter.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             ItemEditorTableLayout.SetColumnSpan(DatagridUserKeyFilter, 3);
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Window;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle1.SelectionBackColor = Color.Gold;
-            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            DatagridUserKeyFilter.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.Gold;
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            DatagridUserKeyFilter.DefaultCellStyle = dataGridViewCellStyle2;
             DatagridUserKeyFilter.EditMode = DataGridViewEditMode.EditOnKeystroke;
             DatagridUserKeyFilter.Location = new Point(15, 131);
             DatagridUserKeyFilter.Name = "DatagridUserKeyFilter";
@@ -273,6 +276,7 @@ namespace Win_CBZ.Forms
             DatagridUserKeyFilter.Size = new Size(449, 153);
             DatagridUserKeyFilter.TabIndex = 29;
             DatagridUserKeyFilter.CellValueChanged += DatagridUserKeyFilter_CellValueChanged;
+            DatagridUserKeyFilter.Sorted += DatagridUserKeyFilter_Sorted;
             // 
             // pictureBox2
             // 
@@ -295,7 +299,7 @@ namespace Win_CBZ.Forms
             ComboBoxCondition.Items.AddRange(new object[] { "Include All", "Exclude All" });
             ComboBoxCondition.Location = new Point(15, 336);
             ComboBoxCondition.Name = "ComboBoxCondition";
-            ComboBoxCondition.Size = new Size(226, 32);
+            ComboBoxCondition.Size = new Size(226, 28);
             ComboBoxCondition.TabIndex = 33;
             ComboBoxCondition.DrawItem += ComboBoxCondition_DrawItem;
             // 
@@ -303,9 +307,9 @@ namespace Win_CBZ.Forms
             // 
             label2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             label2.AutoSize = true;
-            label2.Location = new Point(15, 308);
+            label2.Location = new Point(15, 313);
             label2.Name = "label2";
-            label2.Size = new Size(90, 25);
+            label2.Size = new Size(74, 20);
             label2.TabIndex = 34;
             label2.Text = "Condition";
             // 

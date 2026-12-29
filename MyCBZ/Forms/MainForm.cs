@@ -302,6 +302,7 @@ namespace Win_CBZ
 
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, Win_CBZSettings.Default.AccentColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, Win_CBZSettings.Default.SelectionTextColor);
+            Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ALTERNATING_CELL_COLOR, Win_CBZSettings.Default.AlternatingCellColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TEXT, Win_CBZSettings.Default.TextColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_LIST_BACKGROUND, Win_CBZSettings.Default.ListBackgroundColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, Win_CBZSettings.Default.ButtonColor);
@@ -341,6 +342,8 @@ namespace Win_CBZ
             MessageLogListView.SelectionColor = Theme.GetInstance().AccentColor;
             MessageLogListView.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
+            MetaDataGrid.AlternatingRowsDefaultCellStyle.BackColor = Theme.GetInstance().DataGridCellAlternateColor;
+
             //MetaDataGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
 
             //PageThumbsListBox.SelectionColor = Theme.GetInstance().AccentColor;
@@ -4065,6 +4068,15 @@ namespace Win_CBZ
                                     DataGridViewTextBoxCell k = new DataGridViewTextBoxCell();
                                     k.Value = entry.Key;
                                     k.Tag = entry;
+                                    k.Style = new DataGridViewCellStyle()
+                                    {
+                                        Font = new Font("Verdana", 9f, FontStyle.Regular),
+                                        //Font = new Font("Tahoma", 10f, FontStyle.Regular),
+                                        SelectionBackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                        ForeColor = Color.Black,
+                                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                        //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                    };
 
                                     MetaDataGrid.Invoke(new Action(() => MetaDataGrid.Rows[i].Cells[0] = k));
 
@@ -4088,11 +4100,12 @@ namespace Win_CBZ
                                         c.Style = new DataGridViewCellStyle()
                                         {
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
+                                            //Font = new Font("Tahoma", 10f, FontStyle.Regular),
                                             SelectionBackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                             ForeColor = Color.Black,
                                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
-                                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
-                                            //Font = new Font("Tahoma", 10f, FontStyle.Regular),
+                                            //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                            
                                         };
 
                                         MetaDataGrid.Invoke(new Action(() => MetaDataGrid.Rows[i].Cells[1] = c));
@@ -4109,7 +4122,7 @@ namespace Win_CBZ
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
                                             SelectionBackColor = Theme.GetInstance().AccentColor,
                                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
-                                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                            //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                         };
                                         //c. = isAutoComplete;
                                         //c.DataSource = new List<String>(entry.Options.EditorOptions);
@@ -4142,7 +4155,7 @@ namespace Win_CBZ
                                             SelectionBackColor = Theme.GetInstance().AccentColor,
                                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             ForeColor = Color.Black,
-                                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                            //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                         };
 
                                         MetaDataGrid.Invoke(new Action(() => MetaDataGrid.Rows[i].Cells[1] = c));
@@ -4174,7 +4187,7 @@ namespace Win_CBZ
                                                 SelectionForeColor = Color.White,
                                                 SelectionBackColor = Color.White,
                                                 ForeColor = Color.Black,
-                                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                                //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                             },
                                             ToolTipText = entry.Type.EditorConfig.ToString(),
                                         };
@@ -4208,7 +4221,7 @@ namespace Win_CBZ
                                 SelectionBackColor = selectionColor,
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 ForeColor = Color.Black,
-                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                             };
                         }
                         //Task.Sleep(2);
@@ -4330,11 +4343,23 @@ namespace Win_CBZ
                             MetaDataGrid.Rows[newRowIndex].Cells[2].ReadOnly = true;
                             //---
 
+                            DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+                            tb.Tag = e.Entry;
+                            tb.Style = new DataGridViewCellStyle()
+                            {
+
+                                SelectionBackColor = Theme.GetInstance().AccentColor,
+                                SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                                ForeColor = Color.Black,
+                                //BackColor = ((newRowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                            };
+
+                            MetaDataGrid.Rows[newRowIndex].Cells[0] = tb;
+
                             if (e.Entry.Key == "" && e.Entry.Value == null)
                             {
 
                                 MetaDataGrid.CurrentCell = MetaDataGrid.Rows[newRowIndex].Cells[0];
-                                MetaDataGrid.CurrentCell.Tag = e.Entry;
                                 MetaDataGrid.BeginEdit(false);
                             }
                         }
@@ -4610,7 +4635,7 @@ namespace Win_CBZ
                         {
                             case MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX:
                                 {
-                                    selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                                    //selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
                                 }
                                 break;
                             default:
@@ -4631,7 +4656,7 @@ namespace Win_CBZ
                         SelectionBackColor = selectionColor,
                         SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                         ForeColor = Color.Black,
-                        BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                        //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                     };
 
                     // reset color
@@ -4830,7 +4855,7 @@ namespace Win_CBZ
                                         Font = new Font("Verdana", 9f, FontStyle.Regular),
                                         SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                         SelectionBackColor = Theme.GetInstance().AccentColor,
-                                        BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                        //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                     };
 
                                     //c.DisplayStyle = isAutoComplete ? DataGridViewComboBoxDisplayStyle.DropDownButton : DataGridViewComboBoxDisplayStyle.ComboBox;
@@ -4849,7 +4874,7 @@ namespace Win_CBZ
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
                                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             SelectionBackColor = Theme.GetInstance().AccentColor,
-                                            BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                            //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                         },
                                         Value = updatedEntry.Value,
                                         Tag = updatedEntry.Type,
@@ -4875,7 +4900,7 @@ namespace Win_CBZ
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
                                     SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
-                                    BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                    //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
 
                                 MetaDataGrid.Rows[e.RowIndex].Cells[1] = c;
@@ -4893,7 +4918,7 @@ namespace Win_CBZ
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
                                     SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
-                                    BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                    //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
 
                                 MetaDataGrid.Rows[e.RowIndex].Cells[1] = c;
@@ -4911,7 +4936,7 @@ namespace Win_CBZ
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
                                     SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
-                                    BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                    //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
 
                                 MetaDataGrid.Rows[e.RowIndex].Cells[1] = c;
@@ -4928,7 +4953,7 @@ namespace Win_CBZ
                                         SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                         SelectionBackColor = Theme.GetInstance().AccentColor,
                                         ForeColor = Theme.GetInstance().TextColor,
-                                        BackColor = Theme.GetInstance().ListBackgroundColor,
+                                        //BackColor = Theme.GetInstance().ListBackgroundColor,
                                     }
                                 };
 
@@ -4947,7 +4972,7 @@ namespace Win_CBZ
                                     Font = new Font("Verdana", 9f, FontStyle.Regular),
                                     SelectionForeColor = Theme.GetInstance().SelectionTextColor ,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
-                                    BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                    //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                                 };
 
                                 MetaDataGrid.Rows[e.RowIndex].Cells[2] = bc;
@@ -5860,6 +5885,7 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.AutoupdateType = settingsDialog.AutoUpdateCheckIntervalType;
 
                 Win_CBZSettings.Default.AccentColor = settingsDialog.AccentColor;
+                Win_CBZSettings.Default.AlternatingCellColor = settingsDialog.AlternatingCellColor;
                 Win_CBZSettings.Default.SelectionTextColor = settingsDialog.SelectionTextColor;
                 Win_CBZSettings.Default.ButtonColor = settingsDialog.ButtonColor;
                 Win_CBZSettings.Default.ButtonHighlightColor = settingsDialog.ButtonHighlightColor;
@@ -5883,6 +5909,7 @@ namespace Win_CBZ
 
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, settingsDialog.AccentColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, settingsDialog.SelectionTextColor);
+                Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ALTERNATING_CELL_COLOR, settingsDialog.AlternatingCellColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, settingsDialog.ButtonColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_HIGHLIGHT, settingsDialog.ButtonHighlightColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_BORDER, settingsDialog.ButtonBorderColor);

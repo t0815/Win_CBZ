@@ -114,7 +114,30 @@ namespace Win_CBZ.Forms
         {
             for (int i = 0; i < LanguageListDatagrid.RowCount; i++)
             {
-                var key = LanguageListDatagrid.Rows[i].Cells[1].Value;
+                var key = LanguageListDatagrid.Rows[i].Cells[0].Value;
+
+                DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+                tb.Value = key;
+                tb.Style = new DataGridViewCellStyle()
+                {
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                    SelectionBackColor = Theme.GetInstance().AccentColor,
+                };
+
+                LanguageListDatagrid.Rows[i].Cells[0] = tb;
+
+                key = LanguageListDatagrid.Rows[i].Cells[0].Value;
+
+                tb = new DataGridViewTextBoxCell();
+                tb.Value = key;
+                tb.Style = new DataGridViewCellStyle()
+                {
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                    SelectionBackColor = Theme.GetInstance().AccentColor,
+                };
+
+                LanguageListDatagrid.Rows[i].Cells[1] = tb;
+
                 if (selectedRow != null)
                 {
                     if (selectedRow.Cells[1].Value == key)

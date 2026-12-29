@@ -128,6 +128,8 @@ namespace Win_CBZ.Forms
 
         public string SelectionTextColor = HTMLColor.ToHexColor(SystemColors.ControlText);
 
+        public string AlternatingCellColor = HTMLColor.ToHexColor(SystemColors.Control);
+
         public RomajiEditorConfig RomajiEditorConfig;
 
         // --------------------
@@ -171,6 +173,16 @@ namespace Win_CBZ.Forms
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Window),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.ControlText), Colors.COLOR_WHITE }
+            },
+            new ThemeColorMapping()
+            {
+                ColorName = Theme.COLOR_NAME_ALTERNATING_CELL_COLOR,
+                Label = Properties.Lang.Strings.ThemeLabelAlternatingCellColor,
+                ColorValue = HTMLColor.ToHexColor(SystemColors.Control),
+                Description = Properties.Lang.Strings.ThemeDescAlternatingCellColor,
+                DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
+                Category = "Main",
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_BABY_BLUE, Colors.COLOR_BABY_PINK }
             },
             /*
             new ThemeColorMapping()
@@ -404,6 +416,7 @@ namespace Win_CBZ.Forms
             ButtonColor = Win_CBZSettings.Default.ButtonColor;
             ButtonTextColor = Win_CBZSettings.Default.ButtonTextColor;
             ButtonPressedColor = Win_CBZSettings.Default.ButtonPressedColor;
+            AlternatingCellColor = Win_CBZSettings.Default.AlternatingCellColor;
 
             string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
                 ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
@@ -467,6 +480,10 @@ namespace Win_CBZ.Forms
 
                     case Theme.COLOR_NAME_SELECTION_TEXT:
                         mapping.ColorValue = Win_CBZSettings.Default.SelectionTextColor;
+                        break;
+
+                    case Theme.COLOR_NAME_ALTERNATING_CELL_COLOR:
+                        mapping.ColorValue = Win_CBZSettings.Default.AlternatingCellColor;
                         break;
 
                     case Theme.COLOR_NAME_BUTTON:
@@ -755,7 +772,7 @@ namespace Win_CBZ.Forms
 
                             CustomFieldsDataGrid.Rows[i].Cells[1] = cc;
 
-                            selectedIndex = Array.IndexOf(EditorTypeConfig.Editors, type.EditorType);
+                            // Editor type
                             cc = new DataGridViewComboBoxCell();
                             cc.Items.AddRange(EditorTypeConfig.Editors);
                             cc.Value = type.EditorType; // selectedIndex > -1 ? selectedIndex : 0;
@@ -771,13 +788,14 @@ namespace Win_CBZ.Forms
 
                             CustomFieldsDataGrid.Rows[i].Cells[2] = cc;
 
+                            // AutoComplete Options
                             tb = new DataGridViewTextBoxCell();
                             tb.Value = type.Options;
                             tb.Style = new DataGridViewCellStyle()
                             {
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                                BackColor = Color.White,
+                                //BackColor = Color.White,
                                 Font = CustomFieldsDataGrid.DefaultCellStyle.Font
                             };
 
@@ -802,7 +820,7 @@ namespace Win_CBZ.Forms
                                 {
                                     SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                     SelectionBackColor = Theme.GetInstance().AccentColor,
-                                    BackColor = Color.White,
+                                    //BackColor = Color.White,
                                 };
                                 ci.Tag = MetaDataFieldType.MakeComboBoxField("", "");
 
@@ -828,7 +846,7 @@ namespace Win_CBZ.Forms
                             {
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                                BackColor = Color.White,
+                                //BackColor = Color.White,
                             };
 
                             CustomFieldsDataGrid.Rows[i].Cells[5] = cb;
@@ -856,7 +874,7 @@ namespace Win_CBZ.Forms
                             {
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                                BackColor = Color.White,
+                                //BackColor = Color.White,
                                 Font = CustomFieldsDataGrid.DefaultCellStyle.Font
                             };
 
@@ -869,7 +887,7 @@ namespace Win_CBZ.Forms
                             {
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                                BackColor = Color.White,
+                                //BackColor = Color.White,
                                 Font = CustomFieldsDataGrid.DefaultCellStyle.Font
                             };
 
@@ -1175,6 +1193,9 @@ namespace Win_CBZ.Forms
                                 SelectionTextColor = mapping.ColorValue;
                                 break;
 
+                            case Theme.COLOR_NAME_ALTERNATING_CELL_COLOR:
+                                AlternatingCellColor = mapping.ColorValue;
+                                break;
                         }
 
                     }
@@ -1804,6 +1825,19 @@ namespace Win_CBZ.Forms
                     updatedEntry.MultiValueSeparator = MultivalueSeparator;
 
                     int selectedIndex = Array.IndexOf(MetaDataFieldType.FieldTypes, FieldType);
+
+                    DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+                    tb.Value = Key;
+                    tb.Style = new DataGridViewCellStyle()
+                    {
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                        SelectionBackColor = Theme.GetInstance().AccentColor,
+                        BackColor = Color.White,
+                        Font = CustomFieldsDataGrid.DefaultCellStyle.Font
+                    };
+
+                    CustomFieldsDataGrid.Rows[e.RowIndex].Cells[0] = tb;
+
                     DataGridViewComboBoxCell cc = new DataGridViewComboBoxCell();
                     cc.Items.AddRange(MetaDataFieldType.FieldTypes);
                     cc.Value = FieldType; // selectedIndex > -1 ? selectedIndex : 0;
@@ -1814,12 +1848,12 @@ namespace Win_CBZ.Forms
                     {
                         SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                         SelectionBackColor = Theme.GetInstance().AccentColor,
-                        BackColor = Color.White,
+                        //BackColor = Color.White,
                     };
 
                     CustomFieldsDataGrid.Rows[e.RowIndex].Cells[1] = cc;
 
-                    selectedIndex = Array.IndexOf(EditorTypeConfig.Editors, EditorType);
+                    //selectedIndex = Array.IndexOf(EditorTypeConfig.Editors, EditorType);
                     cc = new DataGridViewComboBoxCell();
                     cc.Items.AddRange(EditorTypeConfig.Editors);
                     cc.Value = EditorType; // selectedIndex > -1 ? selectedIndex : 0;
@@ -1830,10 +1864,22 @@ namespace Win_CBZ.Forms
                     {
                         SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                         SelectionBackColor = Theme.GetInstance().AccentColor,
-                        BackColor = Color.White,
+                        //BackColor = Color.White,
                     };
 
                     CustomFieldsDataGrid.Rows[e.RowIndex].Cells[2] = cc;
+
+                    tb = new DataGridViewTextBoxCell();
+                    tb.Value = Val;
+                    tb.Style = new DataGridViewCellStyle()
+                    {
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                        SelectionBackColor = Theme.GetInstance().AccentColor,
+                        //BackColor = Color.White,
+                        Font = CustomFieldsDataGrid.DefaultCellStyle.Font
+                    };
+
+                    CustomFieldsDataGrid.Rows[e.RowIndex].Cells[3] = tb;
 
                     if (updatedEntry.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_AUTO_COMPLETE ||
                         updatedEntry.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX
@@ -1854,7 +1900,7 @@ namespace Win_CBZ.Forms
                         {
                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                             SelectionBackColor = Theme.GetInstance().AccentColor,
-                            BackColor = Color.White,
+                            //BackColor = Color.White,
                         };
 
                         CustomFieldsDataGrid.Rows[e.RowIndex].Cells[4].ReadOnly = false;
@@ -2000,7 +2046,7 @@ namespace Win_CBZ.Forms
             {
                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                BackColor = Color.White,
+                //BackColor = Color.White,
             };
 
             CustomFieldsDataGrid.Rows[newIndex].Cells[1] = cc;
@@ -2015,7 +2061,7 @@ namespace Win_CBZ.Forms
             {
                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                BackColor = Color.White,
+                //BackColor = Color.White,
             };
 
             CustomFieldsDataGrid.Rows[newIndex].Cells[2] = cc;
@@ -2037,7 +2083,7 @@ namespace Win_CBZ.Forms
                 {
                     SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                     SelectionBackColor = Theme.GetInstance().AccentColor,
-                    BackColor = Color.White,
+                    //BackColor = Color.White,
                 };
 
                 CustomFieldsDataGrid.Rows[newIndex].Cells[4].ReadOnly = false;
@@ -2055,7 +2101,7 @@ namespace Win_CBZ.Forms
             {
                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                BackColor = Color.White,
+                //BackColor = Color.White,
             };
 
             CustomFieldsDataGrid.Rows[newIndex].Cells[5] = cb;
@@ -2082,7 +2128,7 @@ namespace Win_CBZ.Forms
             {
                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                BackColor = Color.White,
+                //BackColor = Color.White,
             };
 
             CustomFieldsDataGrid.Rows[newIndex].Cells[7] = cb;

@@ -963,5 +963,17 @@ namespace Win_CBZ {
                 this["RomajiEditorConfig"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#F0F0F0")]
+        public string AlternatingCellColor {
+            get {
+                return ((string)(this["AlternatingCellColor"]));
+            }
+            set {
+                this["AlternatingCellColor"] = value;
+            }
+        }
     }
 }

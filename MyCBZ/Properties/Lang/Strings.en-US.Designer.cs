@@ -372,5 +372,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string WarningValidationMetadataKeysAlpha => ResourceManager.GetString("WarningValidationMetadataKeysAlpha", resourceCulture);
         internal static string WarningWaitCurrentOperation => ResourceManager.GetString("WarningWaitCurrentOperation", resourceCulture);
         internal static string Yes => ResourceManager.GetString("Yes", resourceCulture);
+        internal static string ThemeLabelAlternatingCellColor => ResourceManager.GetString("ThemeLabelAlternatingCellColor", resourceCulture);
+        internal static string ThemeDescAlternatingCellColor => ResourceManager.GetString("ThemeDescAlternatingCellColor", resourceCulture);
     }
 }

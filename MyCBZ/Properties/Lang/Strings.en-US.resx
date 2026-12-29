@@ -1143,4 +1143,10 @@ The following keys are not valid:
   <data name="LogUnableRunRenamingScriptNullPages" xml:space="preserve">
     <value>Unable to run renaming-script! [ProjectModel::RunRenameScriptsForPages(), parameter PAGES was NULL] </value>
   </data>
+  <data name="ThemeLabelAlternatingCellColor" xml:space="preserve">
+    <value>Alternating Cell Background</value>
+  </data>
+  <data name="ThemeDescAlternatingCellColor" xml:space="preserve">
+    <value>Background color for alternating cells in tables.</value>
+  </data>
 </root>
