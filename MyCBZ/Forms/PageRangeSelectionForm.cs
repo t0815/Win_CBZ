@@ -68,7 +68,7 @@ namespace Win_CBZ.Forms
                 {
                     if (!int.TryParse(TextBoxOffset.Text, out int offsetValue))
                     {
-                        throw new ValidationException(TextBoxOffset.Text, "TextBoxOffset", "Validation Error! Offset must be nummeric ['0-9']!", true, false);
+                        throw new ValidationException(TextBoxOffset.Text, "TextBoxOffset", Properties.Lang.Strings.ValidationOffsetNumeric, true, false);
                     }
                     Offset = offsetValue;
                 }
@@ -101,17 +101,17 @@ namespace Win_CBZ.Forms
 
                             if (indices.Length != 2)
                             {
-                                throw new ValidationException(part, "TextBoxSelections", "Validation Error! Each selection must be in the format 'start-end'!", true, false);
+                                throw new ValidationException(part, "TextBoxSelections", Properties.Lang.Strings.ValidationSelectionFormat, true, false);
                             }
 
                             if (!int.TryParse(indices[0], out int startIndex) || startIndex + Offset < 1)
                             {
-                                throw new ValidationException(indices[0], "TextBoxSelections", "Validation Error! Start Index must be nummeric ['0-9'] and greater than 0!", true, false);
+                                throw new ValidationException(indices[0], "TextBoxSelections", Properties.Lang.Strings.ValidationStartIndexNumeric, true, false);
                             }
 
                             if (!int.TryParse(indices[1], out int endIndex) || endIndex + Offset < 1 || startIndex + Offset > endIndex + Offset)
                             {
-                                throw new ValidationException(indices[1], "TextBoxSelections", "Validation Error! End Index must be nummeric ['0-9'], greater than 0 and greater than or equal to Start Index!", true, false);
+                                throw new ValidationException(indices[1], "TextBoxSelections", Properties.Lang.Strings.ValidationEndIndexNumeric, true, false);
                             }
 
                             Selections.Add(new PageSelectionRange(startIndex + Offset, endIndex + Offset));
@@ -126,7 +126,7 @@ namespace Win_CBZ.Forms
                             {
                                 if (!int.TryParse(indexStr, out int index) || index + Offset < 1)
                                 {
-                                    throw new ValidationException(indexStr, "TextBoxSelections", "Validation Error! Index must be nummeric ['0-9'] and greater than 0!", true, false);
+                                    throw new ValidationException(indexStr, "TextBoxSelections", Properties.Lang.Strings.ValidationIndexNumeric, true, false);
                                 }
 
                                 Selections.Add(new PageSelectionRange(index + Offset, index + Offset));
@@ -137,7 +137,7 @@ namespace Win_CBZ.Forms
                     {
                         if (!int.TryParse(part, out int index) || index + Offset < 1)
                         {
-                            throw new ValidationException(part, "TextBoxSelections", "Validation Error! Index must be nummeric ['0-9'] and greater than 0!", true, false);
+                            throw new ValidationException(part, "TextBoxSelections", Properties.Lang.Strings.ValidationIndexNumeric, true, false);
                         }
 
                         Selections.Add(new PageSelectionRange(index + Offset, index + Offset));
@@ -164,7 +164,7 @@ namespace Win_CBZ.Forms
                 }
                 catch
                 {
-                    ApplicationMessage.ShowError("Failed to assign error to control! Control '${controlName}' not found!", "Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                    ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorAssignErrorToControl, controlName), Properties.Lang.Strings.TitleError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                 }
 
@@ -176,7 +176,7 @@ namespace Win_CBZ.Forms
                 //    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, mv.Message);
                 //}
 
-                ApplicationMessage.ShowWarning(ve.Message, "Validation Error", ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.ShowWarning(ve.Message, Properties.Lang.Strings.TitleValidationError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
 
             }
         }

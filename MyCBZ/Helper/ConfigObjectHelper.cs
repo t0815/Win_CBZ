@@ -37,7 +37,7 @@ namespace Win_CBZ.Helper
                     Url = "https://www.romajidesu.com/romaji_kana",
                     Method = RomajiEditorConfig.MethodGet,
                     Parameter = "text={0}",
-                    Description = "Default romaji conversion service.",
+                    Description = Properties.Lang.Strings.RomajiServiceDefaultDescription,
                     ContentType = "text/html",
                     HtmlElementSelector = "#main-content .page-read dl div:nth-child(3) dd span",
                 },
@@ -47,7 +47,7 @@ namespace Win_CBZ.Helper
                     Url = "",
                     Method = RomajiEditorConfig.MethodPost,
                     Parameter = "q={0}",
-                    Description = "Custom romaji conversion service.",
+                    Description = Properties.Lang.Strings.RomajiServiceCustomDescription,
                     ContentType = "application/json",
                     HtmlElementSelector = "romaji",
                 }
@@ -62,7 +62,7 @@ namespace Win_CBZ.Helper
                 Url = "https://www.romajidesu.com/romaji_kana",
                 Method = RomajiEditorConfig.MethodGet,
                 Parameter = "text={0}",
-                Description = "Default romaji conversion service.",
+                Description = Properties.Lang.Strings.RomajiServiceDefaultDescription,
                 ContentType = "text/html",
                 HtmlElementSelector = "#main-content .page-read dl div:nth-child(3) dd span",
             };
@@ -90,7 +90,7 @@ namespace Win_CBZ.Helper
             }
             catch (Exception ex)
             {
-                throw new ApplicationException($"Error! ConfigObjectHelper.GetEditorConfig() - Failed to deserialize type '{typeof(T).Name}': {ex.Message}", false);
+                throw new ApplicationException(string.Format(Properties.Lang.Strings.ErrorConfigDeserialize, typeof(T).Name, ex.Message), false);
             }
         }
 
@@ -126,7 +126,7 @@ namespace Win_CBZ.Helper
                     return (T)(object)GetDefaultRomajiEditorConfig<RomajiEditorConfig>();
 
                 default:
-                    throw new ApplicationException($"Error! ConfigObjectHelper.GetEditorConfig() - Type '{typeof(T).Name}' not supported!", false);
+                    throw new ApplicationException(string.Format(Properties.Lang.Strings.ErrorConfigTypeNotSupported, typeof(T).Name), false);
             }
         }
     }

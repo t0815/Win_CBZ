@@ -218,7 +218,7 @@ namespace Win_CBZ
         {
             if (ProtectedKeys.IndexOf(key.ToLower()) != -1)
             {
-                throw new MetaDataValidationException(new MetaDataEntry(key, value, null, readOnly), null, "Metadata Value Error! Value with key ['" + key + "'] is not allowed!", true, true);
+                throw new MetaDataValidationException(new MetaDataEntry(key, value, null, readOnly), null, string.Format(Properties.Lang.Strings.ValidationMetaValueKeyNotAllowed, key), true, true);
             }
 
             if (MetaDataFieldConfig.GetInstance().GetFieldConfigFor(key).Name.ToLower() == key.ToLower())
@@ -267,7 +267,7 @@ namespace Win_CBZ
             }
             catch (Exception ex)
             {
-                throw new MetaDataException(this, "Error saving MataData [" + path + "] to disk! [" + ex.Message + "]", true);
+                throw new MetaDataException(this, string.Format(Properties.Lang.Strings.ErrorSavingMetaData, path, ex.Message), true);
             }
         }
 
@@ -315,7 +315,7 @@ namespace Win_CBZ
                 xmlWriter.WriteEndElement();
             } else
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Page-Index written, because it has been disabled in settings. [WriteXMLPageIndex = False]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogNoPageIndexWrittenDisabled);
             }
 
             //if (!withoutXMLHeaderTag)
@@ -339,7 +339,7 @@ namespace Win_CBZ
             
             if (pages == null) 
             {
-                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to rebuild Index! [MetaData::RebuildPageMetaData(), parameter PAGES was NULL] "));
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRebuildIndexNullPages));
 
                 return; 
             }
@@ -376,7 +376,7 @@ namespace Win_CBZ
                 }
                 catch (Exception ex)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error rebuilding <pages> metadata for pagee->" + page.Name + "! [" + ex.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogErrorRebuildingPageMetadata, page.Name, ex.Message));
                     //throw new MetaDataPageEntryException(newPageEntry, "Error rebuilding <pages> metadata for page->" + page.Name + "! [" + ex.Message + "]");
                 }
             }
@@ -390,9 +390,9 @@ namespace Win_CBZ
             {
                 if (!entry.Attributes.ContainsKey(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY))
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, new StringBuilder("Error getting page metadata entry for key [").Append(key).Append("]! [Attribute 'key' not found!]").ToString());
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.ErrorGettingPageMetaEntry, key));
 
-                    throw new MetaDataPageEntryException(entry, new StringBuilder("Error getting page metadata entry for key [").Append(key).Append("]! [Attribute 'key' not found!]").ToString());
+                    throw new MetaDataPageEntryException(entry, string.Format(Properties.Lang.Strings.ErrorGettingPageMetaEntry, key));
                 }
 
                 try
@@ -438,7 +438,7 @@ namespace Win_CBZ
                     }
                 } catch (Exception ex)
                 {
-                    throw new MetaDataPageEntryException(entry, "Error updating <pages> metadata for page with key " + key + "! [" + ex.Message + "]");
+                    throw new MetaDataPageEntryException(entry, string.Format(Properties.Lang.Strings.ErrorUpdatingPageMetaEntry, key, ex.Message));
                 }
                 
             }
@@ -886,7 +886,7 @@ namespace Win_CBZ
                 existing.Key = entry.Key;
                 if (ProtectedKeys.IndexOf(entry.Key.ToLower()) != -1)
                 {
-                    throw new MetaDataValidationException(entry, null, "Metadata Value Error! Value with key ['" + entry.Key + "'] is not allowed!", true, true);
+                    throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationMetaValueKeyNotAllowed, entry.Key), true, true);
                 }
                 
                 existing.Value = entry.Value;
@@ -941,7 +941,7 @@ namespace Win_CBZ
                             {
                                 pageMeta.SetAttribute(attrib.Name, attrib.Value);
                             } catch (Exception) {
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to read value from index for Pages->" + attrib.Name + " from ComicInfo.xml");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogFailedReadPagesIndexAttrib, attrib.Name));
                             }
                         }
 
@@ -1087,14 +1087,14 @@ namespace Win_CBZ
 
             if (ProtectedKeys.IndexOf(newKey?.ToLower()) != -1)
             {
-                throw new MetaDataValidationException(entry, null, "Metadata Value Error! Key with name ['" + newKey + "'] is not allowed!", !silent, true);
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationMetaKeyNotAllowed, newKey), !silent, true);
             }
 
             //Regex re = Regex.("/[a-z]+$/gi");
        
             if (newKey != null && !Regex.IsMatch(newKey, @"^[a-z]+$", RegexOptions.IgnoreCase))
             {
-                throw new MetaDataValidationException(entry, null, "Metadata Value Error! Key with name ['" + newKey + "'] must contain only values between ['a-zA-Z']!", !silent, true);
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationMetaKeyAlphaOnly, newKey), !silent, true);
             }
             
             string[] duplicates = validation.ValidateDuplicateStrings(Values.ToArray().Select(s => s.Key).ToArray());
@@ -1107,12 +1107,12 @@ namespace Win_CBZ
 
             if (validation.ValidateItemOccurence(newKey, checkValues) > 1)
             {
-                throw new MetaDataValidationException(entry, null, "Duplicate keys ['" + newKey + "'] not allowed!", !silent, true);
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, newKey), !silent, true);
             }
 
             if (duplicates.Length > 0 && Array.IndexOf(duplicates, newKey) > -1)
             {
-                throw new MetaDataValidationException(entry, null, "Duplicate keys ['" + String.Join(",", duplicates) + "'] not allowed!", !silent, true);
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, String.Join(",", duplicates)), !silent, true);
             }
         }
 
@@ -1132,7 +1132,7 @@ namespace Win_CBZ
 
                 if (occurence > 1)
                 {
-                    throw new MetaDataValidationException(entryA, null, "Duplicate keys ['" + entryA.Key + "'] not allowed!");
+                    throw new MetaDataValidationException(entryA, null, string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, entryA.Key));
                 }              
             }  
         }

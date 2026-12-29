@@ -37,19 +37,34 @@ namespace Win_CBZ.Forms
             Theme.GetInstance().ApplyThemeDataGid(DatagridUserKeyFilter);
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
 
+            AutoCompleteDefaultKeys.Colors.HighlightingColor = Theme.GetInstance().AccentColor;
+            AutoCompleteDefaultKeys.Colors.SelectedForeColor = Theme.GetInstance().SelectionTextColor;
+            AutoCompleteDefaultKeys.Colors.SelectedBackColor = Theme.GetInstance().AccentColor;
+            AutoCompleteDefaultKeys.Colors.SelectedBackColor2 = Theme.GetInstance().AccentColor;
+
             FilterKeys = Win_CBZSettings.Default.KeyFilter?.OfType<string>().ToArray();
             BaseContitionType = Win_CBZSettings.Default.KeyFilterBaseContitionType;
 
             _defaultKeys = Win_CBZSettings.Default.CustomDefaultProperties?.OfType<string>().ToArray();
 
+            DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+            tb.Style = new DataGridViewCellStyle()
+            {
+                Font = new Font("Courier New", 9f, FontStyle.Regular),
+            };
+
             DatagridUserKeyFilter.Columns.Add(
                 new DataGridViewTextBoxColumn
                 {
-                    CellTemplate = new DataGridViewTextBoxCell(),
+                    CellTemplate = tb,
                     Width = 250,
-                    HeaderText = "Key Name",
+                    HeaderText = Properties.Lang.Strings.ColumnHeaderKeyName,
                 }
             );
+
+            DatagridUserKeyFilter.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
+                ? Theme.GetInstance().DataGridCellAlternateColor
+                : DatagridUserKeyFilter.DefaultCellStyle.BackColor;
 
             DatagridUserKeyFilter.Rows.Clear();
 
@@ -65,7 +80,18 @@ namespace Win_CBZ.Forms
         {
             if (TextBoxKey.Text.Length > 0)
             {
-                DatagridUserKeyFilter.Rows.Add(TextBoxKey.Text);
+                int newRowIndex = DatagridUserKeyFilter.Rows.Add(TextBoxKey.Text);
+
+                DataGridViewTextBoxCell c = new DataGridViewTextBoxCell();
+                c.Value = TextBoxKey.Text;
+                c.Style = new DataGridViewCellStyle()
+                {
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                    SelectionBackColor = Theme.GetInstance().AccentColor,
+                    //BackColor = ((newRowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                };
+
+                DatagridUserKeyFilter.Rows[newRowIndex].Cells[0] = c;
 
                 TextBoxKey.Text = string.Empty;
 
@@ -78,7 +104,18 @@ namespace Win_CBZ.Forms
             {
                 if (TextBoxKey.Text.Length > 0)
                 {
-                    DatagridUserKeyFilter.Rows.Add(TextBoxKey.Text);
+                    int newRowIndex = DatagridUserKeyFilter.Rows.Add(TextBoxKey.Text);
+
+                    DataGridViewTextBoxCell c = new DataGridViewTextBoxCell();
+                    c.Value = TextBoxKey.Text;
+                    c.Style = new DataGridViewCellStyle()
+                    {
+                        SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                        SelectionBackColor = Theme.GetInstance().AccentColor,
+                        //BackColor = ((newRowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                    };
+
+                    DatagridUserKeyFilter.Rows[newRowIndex].Cells[0] = c;
 
                     TextBoxKey.Text = string.Empty;
 
@@ -132,22 +169,22 @@ namespace Win_CBZ.Forms
                         }));
                     }
 
-                    for (int i=0; i< DatagridUserKeyFilter.Rows.Count; i++)
+                    for (int i = 0; i < DatagridUserKeyFilter.Rows.Count; i++)
                     {
                         Color selectionColor = Theme.GetInstance().AccentColor;
 
                         if (DatagridUserKeyFilter.Rows[i].Cells[0] is DataGridViewButtonCell)
                         {
-                            selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                            selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                         }
 
                         DatagridUserKeyFilter.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
                         {
-                            Font = new Font("Verdana", 9f, FontStyle.Regular),
+                            //Font = new Font("Verdana", 9f, FontStyle.Regular),
                             SelectionBackColor = selectionColor,
                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                             ForeColor = Color.Black,
-                            BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                            //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
                         };
                     }
                 }
@@ -238,13 +275,33 @@ namespace Win_CBZ.Forms
 
             c.Style = new DataGridViewCellStyle()
             {
-                Font = new Font("Verdana", 9f, FontStyle.Regular),
+                //Font = new Font("Verdana", 9f, FontStyle.Regular),
                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                 SelectionBackColor = Theme.GetInstance().AccentColor,
-                BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                //BackColor = ((e.RowIndex + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
             };
 
             DatagridUserKeyFilter.Rows[e.RowIndex].Cells[e.ColumnIndex] = c;
+        }
+
+        private void DatagridUserKeyFilter_Sorted(object sender, EventArgs e)
+        {
+            for (int i = 0; i < DatagridUserKeyFilter.Rows.Count; i++)
+            {
+                Color selectionColor = Theme.GetInstance().AccentColor;
+                if (DatagridUserKeyFilter.Rows[i].Cells[0] is DataGridViewButtonCell)
+                {
+                    selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
+                }
+                DatagridUserKeyFilter.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
+                {
+                    //Font = new Font("Verdana", 9f, FontStyle.Regular),
+                    SelectionBackColor = selectionColor,
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                    ForeColor = Color.Black,
+                    //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                };
+            }
         }
     }
 }

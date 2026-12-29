@@ -37,7 +37,7 @@ namespace Win_CBZ {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1.0.1")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1.0.2")]
         public string InstalledVersion {
             get {
                 return ((string)(this["InstalledVersion"]));
@@ -961,6 +961,30 @@ namespace Win_CBZ {
             }
             set {
                 this["RomajiEditorConfig"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#F0F0F0")]
+        public string AlternatingCellColor {
+            get {
+                return ((string)(this["AlternatingCellColor"]));
+            }
+            set {
+                this["AlternatingCellColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool UseAlternatingRowColor {
+            get {
+                return ((bool)(this["UseAlternatingRowColor"]));
+            }
+            set {
+                this["UseAlternatingRowColor"] = value;
             }
         }
     }

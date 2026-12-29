@@ -352,7 +352,7 @@ namespace Win_CBZ.Models
                             {
                                 if (targetFormat.W == 0 || targetFormat.H == 0)
                                 {
-                                    throw new PageException(SourcePage, "Error resizing page! Width and/or Height must not be <= 0!");
+                                    throw new PageException(SourcePage, Properties.Lang.Strings.ErrorResizePageDimensions);
                                 } 
                             }
 
@@ -445,7 +445,7 @@ namespace Win_CBZ.Models
                 {
                     if (inputStream.Length == 0)
                     {
-                        throw new PageException(SourcePage, "Error processing image! Image is empty!");
+                        throw new PageException(SourcePage, Properties.Lang.Strings.ErrorProcessImageEmpty);
                     }
 
                     if (inputStream.CanRead)
@@ -454,7 +454,7 @@ namespace Win_CBZ.Models
                     }
                     else
                     {
-                        throw new PageException(SourcePage, "Error processing image! Image stream is not readable!");
+                        throw new PageException(SourcePage, Properties.Lang.Strings.ErrorProcessImageStreamNotReadable);
                     }
 
                     outputStream = File.Open(inProgressFile.FullPath, FileMode.OpenOrCreate, FileAccess.ReadWrite);

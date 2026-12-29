@@ -503,13 +503,6 @@ namespace Win_CBZ
                     {
                         rectangle.X += this.SmallImageList.ImageSize.Width + 8;
                         rectangle.Width -= this.SmallImageList.ImageSize.Width + 8;
-
-                        if (this.SmallImageList.Images.ContainsKey(e.Item.ImageKey))
-                        {
-                            Image img = this.SmallImageList.Images[e.Item.ImageKey];
-
-                            e.Graphics.DrawImage(img, new Point(e.Bounds.X + 4, e.Bounds.Y + 2));
-                        }
                     }
                 }
 
@@ -639,6 +632,26 @@ namespace Win_CBZ
             */
             //}
 
+
+            // Draw item icon for column 0 after background so selection highlight does not clip it
+            if (e.ColumnIndex == 0 && this.SmallImageList != null)
+            {
+                Image img = null;
+                if (!string.IsNullOrEmpty(e.Item.ImageKey) && this.SmallImageList.Images.ContainsKey(e.Item.ImageKey))
+                {
+                    img = this.SmallImageList.Images[e.Item.ImageKey];
+                }
+                else if (e.Item.ImageIndex >= 0 && e.Item.ImageIndex < this.SmallImageList.Images.Count)
+                {
+                    img = this.SmallImageList.Images[e.Item.ImageIndex];
+                }
+
+                if (img != null)
+                {
+                    int iconY = e.Bounds.Y + Math.Max(0, (e.Bounds.Height - img.Height) / 2);
+                    e.Graphics.DrawImage(img, new Point(e.Bounds.X + 4, iconY));
+                }
+            }
 
             // Draw item text for each subitem, use Textrenderer to allow for ellipsis-text...
             TextRenderer.DrawText(e.Graphics, e.SubItem.Text, this.Font, new Rectangle(e.SubItem.Bounds.X + indent, e.SubItem.Bounds.Y + 2, itemWidth, e.SubItem.Bounds.Height), textColor, flags);

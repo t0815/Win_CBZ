@@ -39,7 +39,7 @@ namespace Win_CBZ
             Name = Path.GetFileNameWithoutExtension(fileName);
             if (LocalFileInfo.Directory == null)
             {
-                throw new ApplicationException("LocalFile: Invalid Directory ('" + fileName + "')", true);
+                throw new ApplicationException(string.Format(Properties.Lang.Strings.ErrorLocalFileInvalidDirectory, fileName), true);
             }
 
             FilePath = LocalFileInfo.Directory.FullName + Path.DirectorySeparatorChar;

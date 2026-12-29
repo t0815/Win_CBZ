@@ -30,7 +30,7 @@ namespace Win_CBZ.Forms
             cdg.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "Key",
-                HeaderText = "Key",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderKey,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 150,
                 SortMode = DataGridViewColumnSortMode.Automatic,

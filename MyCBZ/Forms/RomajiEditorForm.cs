@@ -118,14 +118,14 @@ namespace Win_CBZ.Forms
                 if (romajiConfig == null)
                 {
 
-                    throw new Exception("Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.");
+                    throw new Exception(Properties.Lang.Strings.ErrorInvalidRomajiCustomData);
 
                 }
 
                 DataGridResults.Columns.Add(new DataGridViewColumn()
                 {
                     DataPropertyName = "Romaji",
-                    HeaderText = "Romaji",
+                    HeaderText = Properties.Lang.Strings.ColumnHeaderRomaji,
                     CellTemplate = new DataGridViewTextBoxCell(),
                     Width = 250,
                     Frozen = true,
@@ -189,7 +189,7 @@ namespace Win_CBZ.Forms
 
                         if (duplicates.Count > 0)
                         {
-                            ApplicationMessage.ShowError("Invalid Value! Duplicate entry detected.\r\n\r\n" + String.Join("\r\n", duplicates), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDuplicateEntryDetected, String.Join("\r\n", duplicates)), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                             DialogResult = DialogResult.None;
 
@@ -204,7 +204,7 @@ namespace Win_CBZ.Forms
 
                     if (ResultText == null)
                     {
-                        ApplicationMessage.ShowError("Invalid Value! NULL is not allowed. Select at least 1 value.", "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorNullValueNotAllowed, Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
 
@@ -213,7 +213,7 @@ namespace Win_CBZ.Forms
 
                     if (ResultText.Contains('|') || ResultText.Contains(','))
                     {
-                        ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\",\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDisallowedCharacters, String.Join("\r\n", new string[] { "\",\"", "\"|\"" })), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
                     }
@@ -282,7 +282,7 @@ namespace Win_CBZ.Forms
         {
             if (ToolStripTextBoxSearch.Text.Length == 0)
             {
-                ApplicationMessage.ShowError("Please enter a search term.", "Invalid Search Term", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                ApplicationMessage.ShowError(Properties.Lang.Strings.ErrorEnterSearchTerm, Properties.Lang.Strings.TitleInvalidSearchTerm, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                 return;
             }
 
@@ -426,7 +426,7 @@ namespace Win_CBZ.Forms
                                     else
                                     {
                                         result.Results = null;
-                                        result.StatusMessage = $"Error occurred while fetching romaji results: {response.ReasonPhrase}";
+                                        result.StatusMessage = string.Format(Properties.Lang.Strings.ErrorFetchingRomaji, response.ReasonPhrase);
 
                                     }
 
@@ -439,7 +439,7 @@ namespace Win_CBZ.Forms
                     catch (Exception ex)
                     {
                         result.StatusCode = 500;
-                        result.StatusMessage = $"Error occurred while fetching romaji results: {ex.Message}";                      
+                        result.StatusMessage = string.Format(Properties.Lang.Strings.ErrorFetchingRomaji, ex.Message);                      
 
                         /*
                         handler?.Invoke(null, new GeneralTaskProgressEvent
@@ -491,7 +491,7 @@ namespace Win_CBZ.Forms
 
                             if (DataGridResults.Rows[i].Cells[0] is DataGridViewButtonCell)
                             {
-                                selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                                selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                             }
 
                             DataGridResults.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
@@ -500,7 +500,7 @@ namespace Win_CBZ.Forms
                                 SelectionBackColor = selectionColor,
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 ForeColor = Color.Black,
-                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                BackColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White,
                             };
                         }
                     }
@@ -509,7 +509,7 @@ namespace Win_CBZ.Forms
                 {
                     Invoke(new Action(() =>
                     {
-                        ApplicationMessage.ShowError(t.Result.StatusMessage, "Romaji Fetch Error", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(t.Result.StatusMessage, Properties.Lang.Strings.TitleRomajiFetchError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
                     }));
                 }
             });

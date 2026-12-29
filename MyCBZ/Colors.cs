@@ -169,7 +169,7 @@ namespace Win_CBZ
             }
             if (hexColor.Length != 6)
             {
-                throw new ArgumentException("Invalid hex color format. Expected format: RRGGBB");
+                throw new ArgumentException(Properties.Lang.Strings.ErrorInvalidHexColorFormat);
             }
             // Parse the hex color components
             int r = Convert.ToInt32(hexColor.Substring(0, 2), 16);

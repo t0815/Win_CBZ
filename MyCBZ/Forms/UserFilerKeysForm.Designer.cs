@@ -34,6 +34,7 @@ namespace Win_CBZ.Forms
         {
             components = new Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             ComponentResourceManager resources = new ComponentResourceManager(typeof(UserFilerKeysForm));
             ItemEditorTableLayout = new TableLayoutPanel();
             panel1 = new Panel();
@@ -254,17 +255,19 @@ namespace Win_CBZ.Forms
             // 
             DatagridUserKeyFilter.AllowUserToAddRows = false;
             DatagridUserKeyFilter.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            DatagridUserKeyFilter.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             DatagridUserKeyFilter.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             DatagridUserKeyFilter.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             ItemEditorTableLayout.SetColumnSpan(DatagridUserKeyFilter, 3);
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Window;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle1.SelectionBackColor = Color.Gold;
-            dataGridViewCellStyle1.SelectionForeColor = Color.Black;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            DatagridUserKeyFilter.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.Gold;
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            DatagridUserKeyFilter.DefaultCellStyle = dataGridViewCellStyle2;
             DatagridUserKeyFilter.EditMode = DataGridViewEditMode.EditOnKeystroke;
             DatagridUserKeyFilter.Location = new Point(15, 131);
             DatagridUserKeyFilter.Name = "DatagridUserKeyFilter";
@@ -273,6 +276,7 @@ namespace Win_CBZ.Forms
             DatagridUserKeyFilter.Size = new Size(449, 153);
             DatagridUserKeyFilter.TabIndex = 29;
             DatagridUserKeyFilter.CellValueChanged += DatagridUserKeyFilter_CellValueChanged;
+            DatagridUserKeyFilter.Sorted += DatagridUserKeyFilter_Sorted;
             // 
             // pictureBox2
             // 

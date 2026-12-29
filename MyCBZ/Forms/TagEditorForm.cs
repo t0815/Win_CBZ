@@ -46,6 +46,11 @@ namespace Win_CBZ.Forms
             InitializeComponent();
 
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
+            
+            Autocomplete.Colors.HighlightingColor = Theme.GetInstance().AccentColor;
+            Autocomplete.Colors.SelectedForeColor = Theme.GetInstance().SelectionTextColor;
+            Autocomplete.Colors.SelectedBackColor = Theme.GetInstance().AccentColor;
+            Autocomplete.Colors.SelectedBackColor2 = Theme.GetInstance().AccentColor;
 
             Validation = new DataValidation();
             SelectedTags = new List<FlowLayoutPanel>();
@@ -249,7 +254,7 @@ namespace Win_CBZ.Forms
 
                         if (duplicates.Count > 0)
                         {
-                            ApplicationMessage.ShowError("Invalid Value! Duplicate entry detected.\r\n\r\n" + String.Join("\r\n", duplicates), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                            ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDuplicateEntryDetected, String.Join("\r\n", duplicates)), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                             DialogResult = DialogResult.None;
 
@@ -264,7 +269,7 @@ namespace Win_CBZ.Forms
                     var check = String.Join("", Lines);
                     if (check.Contains("|") || check.Contains(Config.Separator))
                     {
-                        ApplicationMessage.ShowError("Invalid Value! The following characters are not allowed:\r\n\r\n" + String.Join("\r\n", new string[] { "\"" + Config.Separator == " " ? "<SPACE>" : Config.Separator + "\"", "\"|\"" }), "Invalid Value", ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+                        ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorDisallowedCharacters, String.Join("\r\n", new string[] { "\"" + Config.Separator == " " ? "<SPACE>" : Config.Separator + "\"", "\"|\"" })), Properties.Lang.Strings.TitleInvalidValue, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
 
                         e.Cancel = true;
                     }

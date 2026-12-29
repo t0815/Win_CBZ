@@ -36,6 +36,7 @@ namespace Win_CBZ
         public const String COLOR_NAME_BUTTON_HIGHLIGHT = "ButtonHighlightColor";
         public const String COLOR_NAME_BUTTON_PRESSED = "ButtonPressedColor";
         public const String COLOR_NAME_BUTTON_BORDER = "ButtonBorderColor";
+        public const String COLOR_NAME_ALTERNATING_CELL_COLOR = "AlternatingCellColor";
 
 
         public Dictionary<string, string> ThemeLightColors = new Dictionary<string, string>()
@@ -93,7 +94,11 @@ namespace Win_CBZ
 
                 case COLOR_NAME_SELECTION_TEXT:
                     SelectionTextColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
-                    break;  
+                    break;
+
+                case COLOR_NAME_ALTERNATING_CELL_COLOR:
+                    DataGridCellAlternateColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
+                    break;
 
                 case COLOR_NAME_BUTTON:
                     ButtonColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
@@ -155,6 +160,9 @@ namespace Win_CBZ
                 case COLOR_NAME_SELECTION_TEXT:
                     return HTMLColor.ToHexColor(SelectionTextColor);
 
+                case COLOR_NAME_ALTERNATING_CELL_COLOR:
+                    return HTMLColor.ToHexColor(DataGridCellAlternateColor);
+
                 case COLOR_NAME_BUTTON:
                     return HTMLColor.ToHexColor(ButtonColor);
 
@@ -203,6 +211,9 @@ namespace Win_CBZ
                     break;
                 case COLOR_NAME_SELECTION_TEXT:
                     SelectionTextColor = colorValue;
+                    break;
+                case COLOR_NAME_ALTERNATING_CELL_COLOR:
+                    DataGridCellAlternateColor = colorValue;
                     break;
                 case COLOR_NAME_BUTTON:
                     ButtonColor = colorValue;
@@ -348,6 +359,10 @@ namespace Win_CBZ
                         SelectionTextColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
                         break;
 
+                    case COLOR_NAME_ALTERNATING_CELL_COLOR:
+                        DataGridCellAlternateColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
+                        break;
+
                     case COLOR_NAME_LIST_BACKGROUND:
                         ListBackgroundColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
                         break;
@@ -409,6 +424,7 @@ namespace Win_CBZ
             Theme theme = new Theme();
             theme.AccentColor = this.AccentColor;
             theme.SelectionTextColor = this.SelectionTextColor;
+            theme.DataGridCellAlternateColor = this.DataGridCellAlternateColor;
             theme.TextColor = this.TextColor;
             theme.BackgroundColorApp = this.BackgroundColorApp;
             theme.ListBackgroundColor = this.ListBackgroundColor;

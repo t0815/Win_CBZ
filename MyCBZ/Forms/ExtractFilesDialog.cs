@@ -65,7 +65,7 @@ namespace Win_CBZ.Forms
             if (SelectedPages != null && SelectedPages.Count > 0)
             {
                 RadioButtonExtractSelected.Enabled = true;
-                RadioButtonExtractSelected.Text = "Selected Pages (" + SelectedPages.Count.ToString() + ")";
+                RadioButtonExtractSelected.Text = string.Format(Properties.Lang.Strings.RadioSelectedPages, SelectedPages.Count);
                 RadioButtonExtractSelected.Checked = true;
                 ExtractType = 1;
             }           
@@ -80,7 +80,7 @@ namespace Win_CBZ.Forms
                 if (!di.Exists)
                 {
                     CanClose = false;
-                    ApplicationMessage.ShowWarning("Selected Path does not exist! Please choose an other one!", "Extract Files");
+                    ApplicationMessage.ShowWarning(Properties.Lang.Strings.ExtractFilesPathNotFound, Properties.Lang.Strings.ExtractFiles);
                     return;
                 }
                 TargetFolder = TextBoxOutputFolder.Text;
