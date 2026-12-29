@@ -129,6 +129,19 @@
   <metadata name="ThemeConfigToolbar.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>349, 61</value>
   </metadata>
+  <metadata name="SettingsTooltip.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>755, 15</value>
+  </metadata>
+  <data name="pictureBox13.ToolTip" xml:space="preserve">
+    <value>List of filenames, that will be ignored/skipped when adding new files or folders.
+Only enter filenames without path. To filter for an exact name you can include
+the file-extension i.e. image.JPG.
+
+To filter specific filename with ANY extension, omit it completely.</value>
+  </data>
+  <metadata name="ItemEditorToolBar.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="toolStripDropDownButton1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -188,13 +201,6 @@ Please lookup the required authentication scheme in the services API- documentat
 where {0} is the placeholder for the query/search itself. If the service uses
 the POST request-method, this querystring will be converted to form-data.</value>
   </data>
-  <data name="pictureBox13.ToolTip" xml:space="preserve">
-    <value>List of filenames, that will be ignored/skipped when adding new files or folders.
-Only enter filenames without path. To filter for an exact name you can include
-the file-extension i.e. image.JPG.
-
-To filter specific filename with ANY extension, omit it completely.</value>
-  </data>
   <metadata name="DialogImages.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>842, 61</value>
   </metadata>
@@ -203,7 +209,7 @@ To filter specific filename with ANY extension, omit it completely.</value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAoAIAAAJNU0Z0AUkBTAIBAQIB
-        AAGgAR0BoAEdARABAAEQAQAE/wEZAQAI/wFCAU0BNgcAATYDAAEoAwABQAMAARADAAEBAQABGAYAAQz/
+        AAGoAR0BqAEdARABAAEQAQAE/wEZAQAI/wFCAU0BNgcAATYDAAEoAwABQAMAARADAAEBAQABGAYAAQz/
         AAwAA+cBUgFUAVUD+g8AA7gBtgK4ewAD9gO+A70D4BgAA+YDUAMlA30D+gYAA/0DtAMrAyUDungAAdEC
         0gYlAYoCixUAA+cMJQNGA/oDAAO0DCUBtgK4dQAB0QLSBiUBigKLFQAD6AM1DCUDfQO0AysJJQMrA7h1
         AAHRAtIGJQGKAosYAAPzAzUbJQO0bwADlAGKAosBigKLAWYCZwYlA0cBigKLAYoCiwGKAosD4A8AA+AD
@@ -222,9 +228,6 @@ ComicInfo.xml -Pageindex is verified with actual image data.
 By enabling this, opening archives will be significatly faster.
 (Default = False)</value>
   </data>
-  <metadata name="ItemEditorToolBar.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>17, 17</value>
-  </metadata>
   <data name="pictureBox2.ToolTip" xml:space="preserve">
     <value>Specifies the MetaData -Format that is written to the archive.
 Where:
@@ -257,7 +260,7 @@ of Archive again!
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAIicAAAJNU0Z0AUkBTAIBAQ8B
-        AAEQARwBEAEcARABAAEQAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABQAMAAUADAAEBAQABIAYAAUD/
+        AAEYARwBGAEcARABAAEQAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABQAMAAUADAAEBAQABIAYAAUD/
         ABsAA0wBkAMlAf8DYgHhCAADJAE0AyUB/wMlAf8DKgE/YAABVQJXAbEBXAJlAecBKwJ+AfwBKwJ+AfwB
         XAJlAecBVQJXAbFkAAMyAU8DJQH/AyUB/wMaASQEAAQCA1kB7wMlAf8DRgGAJAADBgEIA0EBcgNbAc0D
         XAH4A1wB+ANbAc0DQQFyAwYBCBwAAUACQQFxAQAB0gH6Af8BAAHSAfoB/wEAAdIB+gH/AQAB0gH6Af8B
@@ -437,7 +440,7 @@ of Archive again!
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAkjAAAAJNU0Z0AUkBTAIBAQgB
-        AAE4ARYBOAEWARgBAAEYAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABYAMAAUgDAAEBAQABIAYAAWz/
+        AAFAARYBQAEWARgBAAEYAQAE/wEhAQAI/wFCAU0BNgcAATYDAAEoAwABYAMAAUgDAAEBAQABIAYAAWz/
         AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/
         AP8A/wD/AP8A/wD/AP8AMAADkgH/AyUB/wMlAf8DJQH/AyUB/wMlAf8DJQH/AyUB/wMlAf8DJQH/AyUB
         /wOSAf9EAAFBAd0B+wH/AUEB3QH7Af9AAAGAAekB/QH/AX8B6AH8Af8BfwHoAfwB/wF/AegB/AH/AX8B
@@ -654,28 +657,28 @@ of Archive again!
     <value>
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
-        SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA6gQAAAJNU0Z0AUkBTAMBAQAB
-        +AEVAfgBFQEQAQABEAEABP8BIQEACP8BQgFNATYHAAE2AwABKAMAAUADAAEQAwABAQEAASAGAAEQ/wAj
-        AAMTARoDSQGIAV0CYQHUAUUBaAFqAfkBRQFoAWoB+QFdAmEB1ANJAYgDEwEa3AADNwFaAmABbwHzAUQB
-        YwHYAf8BRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AmABbwHzAzcBWtQAAzcB
-        WgOAAf4BRAFjAdgB/wJgAW8B8wFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AmABbwHzAUQB
-        YwHYAf8DgAH+AzcBWswAAxMBGgJgAW8B8wFEAWMB2AH/AVoCXAHEAwwBDwFbAl0BygFEAWMB2AH/AUQB
-        YwHYAf8BWQJcAcYDBwEJAVkCXAHDAUQBYwHYAf8CYAFvAfMDEwEayAADSQGIAUQBYwHYAf8BRAFjAdgB
-        /wMpAT4EAAMNAREBXAJlAecBXwJjAdoDBQEGBAADPAFkAUQBYwHYAf8BRAFjAdgB/wNJAYjIAAFdAmEB
-        1AFEAWMB2AH/AUQBYwHYAf8BWQFjAWcB7wMjATMEAAMOARIDBgEHBAADMgFPAk0BfQH6AUQBYwHYAf8B
-        RAFjAdgB/wFdAmEB1MgAAUUBaAFqAfkBRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BXgFjAWoB7QMdASkI
-        AAMsAUMCTQF9AfoBRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BRQFoAWoB+cgAAUUBaAFqAfkBRAFjAdgB
-        /wFEAWMB2AH/AUQBYwHYAf8BWwJfAdMDCQELCAADEwEZAVsCYwHkAUQBYwHYAf8BRAFjAdgB/wFEAWMB
-        2AH/AUUBaAFqAfnIAAFdAmEB1AFEAWMB2AH/AUQBYwHYAf8BWQJcAcYDCgENBAADKQE+Ax0BKAQAAxUB
-        HAFeAWMBZQHdAUQBYwHYAf8BRAFjAdgB/wFdAmEB1MgAA0kBiAFEAWMB2AH/AUQBYwHYAf8DGwEmBAAD
-        KAE7AmABbwHzAV4BYwFqAe0DGgEkBAADMQFMAUQBYwHYAf8BRAFjAdgB/wNJAYjIAAMTARoCYAFvAfMB
-        RAFjAdgB/wFdAl8ByQM1AVUCZQFwAfEBRAFjAdgB/wFEAWMB2AH/AWEBZAFsAesDMgFPAV0CYwHfAUQB
-        YwHYAf8CYAFvAfMDEwEazAADNwFaA4AB/gFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AUQB
-        YwHYAf8BRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8DgAH+AzcBWtQAAzcBWgJgAW8B8wFEAWMB2AH/AUQB
-        YwHYAf8BRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wJgAW8B8wM3AVrcAAMTARoDSQGIAV0C
-        YQHUAUUBaAFqAfkBRQFoAWoB+QFdAmEB1ANJAYgDEwEa/wDRAAFCAU0BPgcAAT4DAAEoAwABQAMAARAD
-        AAEBAQABAQUAAYAXAAP/AQAC/wYAAfABDwYAAeABBwYAAcABAwYAAYABAQYAAYQBIQYAAYIBQQYAAoEG
-        AAKBBgABggFBBgABhAEhBgABgAEBBgABwAEDBgAB4AEHBgAB8AEPBgAC/wYACw==
+        SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA6AQAAAJNU0Z0AUkBTAMBAgAB
+        FgEAARYBEAEAARABAAT/ASEBAAj/AUIBTQE2BwABNgMAASgDAAFAAwABEAMAAQEBAAEgBgABEP8AIwAD
+        EwEaA0kBiAFdAmEB1AFFAWgBagH5AUUBaAFqAfkBXQJhAdQDSQGIAxMBGtwAAzcBWgJgAW8B8wFEAWMB
+        2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wJgAW8B8wM3AVrUAAM3AVoD
+        gAH+AUQBYwHYAf8CYAFvAfMBRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wJgAW8B8wFEAWMB
+        2AH/A4AB/gM3AVrMAAMTARoCYAFvAfMBRAFjAdgB/wFaAlwBxAMMAQ8BWwJdAcoBRAFjAdgB/wFEAWMB
+        2AH/AVkCXAHGAwcBCQFZAlwBwwFEAWMB2AH/AmABbwHzAxMBGsgAA0kBiAFEAWMB2AH/AUQBYwHYAf8D
+        KQE+BAADDQERAVwCZQHnAV8CYwHaAwUBBgQAAzwBZAFEAWMB2AH/AUQBYwHYAf8DSQGIyAABXQJhAdQB
+        RAFjAdgB/wFEAWMB2AH/AVkBYwFnAe8DIwEzBAADDgESAwYBBwQAAzIBTwJNAX0B+gFEAWMB2AH/AUQB
+        YwHYAf8BXQJhAdTIAAFFAWgBagH5AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AV4BYwFqAe0DHQEpCAAD
+        LAFDAk0BfQH6AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AUUBaAFqAfnIAAFFAWgBagH5AUQBYwHYAf8B
+        RAFjAdgB/wFEAWMB2AH/AVsCXwHTAwkBCwgAAxMBGQFbAmMB5AFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB
+        /wFFAWgBagH5yAABXQJhAdQBRAFjAdgB/wFEAWMB2AH/AVkCXAHGAwoBDQQAAykBPgMdASgEAAMVARwB
+        XgFjAWUB3QFEAWMB2AH/AUQBYwHYAf8BXQJhAdTIAANJAYgBRAFjAdgB/wFEAWMB2AH/AxsBJgQAAygB
+        OwJgAW8B8wFeAWMBagHtAxoBJAQAAzEBTAFEAWMB2AH/AUQBYwHYAf8DSQGIyAADEwEaAmABbwHzAUQB
+        YwHYAf8BXQJfAckDNQFVAmUBcAHxAUQBYwHYAf8BRAFjAdgB/wFhAWQBbAHrAzIBTwFdAmMB3wFEAWMB
+        2AH/AmABbwHzAxMBGswAAzcBWgOAAf4BRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB
+        2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/A4AB/gM3AVrUAAM3AVoCYAFvAfMBRAFjAdgB/wFEAWMB
+        2AH/AUQBYwHYAf8BRAFjAdgB/wFEAWMB2AH/AUQBYwHYAf8CYAFvAfMDNwFa3AADEwEaA0kBiAFdAmEB
+        1AFFAWgBagH5AUUBaAFqAfkBXQJhAdQDSQGIAxMBGv8A0QABQgFNAT4HAAE+AwABKAMAAUADAAEQAwAB
+        AQEAAQEFAAGAFwAD/wEAAv8GAAHwAQ8GAAHgAQcGAAHAAQMGAAGAAQEGAAGEASEGAAGCAUEGAAKBBgAC
+        gQYAAYIBQQYAAYQBIQYAAYABAQYAAcABAwYAAeABBwYAAfABDwYAAv8GAAs=
 </value>
   </data>
   <metadata name="ComboIcons.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
@@ -686,7 +689,7 @@ of Archive again!
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAhAMAAAJNU0Z0AUkBTAMBAQAB
-        CAERAQgBEQEQAQABEAEABP8BIQEACP8BQgFNATYHAAE2AwABKAMAAUADAAEQAwABAQEAASAGAAEQ/wAb
+        EAERARABEQEQAQABEAEABP8BIQEACP8BQgFNATYHAAE2AwABKAMAAUADAAEQAwABAQEAASAGAAEQ/wAb
         AAMlAf8DJQH/AyUB/wMlAf8DJQH/AyUB/wMlAf8DJQH/AyUB/wMlAf8DJQH/AyUB/9AAAyUB/wMdASkD
         PAFmAzwBZgM8AWYDPAFmAzwBZgM8AWYDPAFmAzwBZgMdASkDJQH/0AADJQH/AzwBZgMRARYYAAMRARYD
         PAFmAyUB/9AAAyUB/wM8AWYDUwGnGAADUwGnAzwBZgMlAf/QAAMlAf8DPAFmASECXwH7AUECQgFzAzUB

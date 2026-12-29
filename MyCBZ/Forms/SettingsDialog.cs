@@ -92,6 +92,8 @@ namespace Win_CBZ.Forms
 
         public bool JumpToSelectedPage;
 
+        public bool UseAlternatingRowColor;
+
         public bool LogValidationErrors;
 
         public int MinSplitPercentageMatch;
@@ -405,6 +407,7 @@ namespace Win_CBZ.Forms
             SkipArchiveSubfolders = Win_CBZSettings.Default.SkipFilesInSubDirectories;
 
             JumpToSelectedPage = Win_CBZSettings.Default.JumpToPage;
+            UseAlternatingRowColor = Win_CBZSettings.Default.UseAlternatingRowColor;
 
             RestoreWindowPosition = Win_CBZSettings.Default.RestoreWindowLayout;
             LogValidationErrors = Win_CBZSettings.Default.LogValidationErrors;
@@ -579,6 +582,7 @@ namespace Win_CBZ.Forms
             CheckBoxSkipIndexCheck.Checked = SkipIndexCheck;
             CheckBoxCalculateCrc.Checked = CalculateCrc32;
             CheckBoxJumpToPage.Checked = JumpToSelectedPage;
+            CheckBoxUseAlternatingRowColor.Checked = UseAlternatingRowColor;
 
             CheckboxDetectDoublePages.Checked = DetectDoublePages;
 
@@ -1104,6 +1108,7 @@ namespace Win_CBZ.Forms
                     SkipIndexCheck = CheckBoxSkipIndexCheck.Checked;
                     CalculateCrc32 = CheckBoxCalculateCrc.Checked;
                     JumpToSelectedPage = CheckBoxJumpToPage.Checked;
+                    UseAlternatingRowColor = CheckBoxUseAlternatingRowColor.Checked;
 
                     InterpolationMode = ComboBoxInterpolationModes.SelectedItem.ToString();// ComboBoxInterpolationModes.SelectedIndex;
                     TempPath = TextBoxTempPath.Text;

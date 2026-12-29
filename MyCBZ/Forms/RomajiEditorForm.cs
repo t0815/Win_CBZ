@@ -491,7 +491,7 @@ namespace Win_CBZ.Forms
 
                             if (DataGridResults.Rows[i].Cells[0] is DataGridViewButtonCell)
                             {
-                                selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                                selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                             }
 
                             DataGridResults.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
@@ -500,7 +500,7 @@ namespace Win_CBZ.Forms
                                 SelectionBackColor = selectionColor,
                                 SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                 ForeColor = Color.Black,
-                                BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                BackColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White,
                             };
                         }
                     }

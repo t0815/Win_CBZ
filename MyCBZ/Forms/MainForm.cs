@@ -342,7 +342,9 @@ namespace Win_CBZ
             MessageLogListView.SelectionColor = Theme.GetInstance().AccentColor;
             MessageLogListView.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
-            MetaDataGrid.AlternatingRowsDefaultCellStyle.BackColor = Theme.GetInstance().DataGridCellAlternateColor;
+            MetaDataGrid.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
+                ? Theme.GetInstance().DataGridCellAlternateColor
+                : MetaDataGrid.DefaultCellStyle.BackColor;
 
             //MetaDataGrid.ColumnHeadersDefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
 
@@ -4072,7 +4074,7 @@ namespace Win_CBZ
                                     {
                                         Font = new Font("Verdana", 9f, FontStyle.Regular),
                                         //Font = new Font("Tahoma", 10f, FontStyle.Regular),
-                                        SelectionBackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                        SelectionBackColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White,
                                         ForeColor = Color.Black,
                                         SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                         //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
@@ -4101,7 +4103,7 @@ namespace Win_CBZ
                                         {
                                             Font = new Font("Verdana", 9f, FontStyle.Regular),
                                             //Font = new Font("Tahoma", 10f, FontStyle.Regular),
-                                            SelectionBackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
+                                            SelectionBackColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White,
                                             ForeColor = Color.Black,
                                             SelectionForeColor = Theme.GetInstance().SelectionTextColor,
                                             //BackColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight),
@@ -4212,7 +4214,7 @@ namespace Win_CBZ
 
                             if (MetaDataGrid.Rows[i].Cells[colIndex] is DataGridViewButtonCell)
                             {
-                                selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                                selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                             }
 
                             MetaDataGrid.Rows[i].Cells[colIndex].Style = new DataGridViewCellStyle()
@@ -4635,7 +4637,7 @@ namespace Win_CBZ
                         {
                             case MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX:
                                 {
-                                    //selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                                    //selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                                 }
                                 break;
                             default:
@@ -4648,7 +4650,7 @@ namespace Win_CBZ
 
                     if (MetaDataGrid.Rows[i].Cells[j] is DataGridViewButtonCell)
                     {
-                        selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                        selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                     }
 
                     MetaDataGrid.Rows[i].Cells[j].Style = new DataGridViewCellStyle()
@@ -5879,6 +5881,7 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.LogValidationErrors = settingsDialog.LogValidationErrors;
                 Win_CBZSettings.Default.RestoreWindowLayout = settingsDialog.RestoreWindowPosition;
                 Win_CBZSettings.Default.JumpToPage = settingsDialog.JumpToSelectedPage;
+                Win_CBZSettings.Default.UseAlternatingRowColor = settingsDialog.UseAlternatingRowColor;
                 Win_CBZSettings.Default.DetectDoublePages = settingsDialog.DetectDoublePages;
 
                 Win_CBZSettings.Default.AutoUpdate = settingsDialog.AutoUpdateCheck;

@@ -62,7 +62,9 @@ namespace Win_CBZ.Forms
                 }
             );
 
-            DatagridUserKeyFilter.AlternatingRowsDefaultCellStyle.BackColor = Theme.GetInstance().DataGridCellAlternateColor;
+            DatagridUserKeyFilter.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
+                ? Theme.GetInstance().DataGridCellAlternateColor
+                : DatagridUserKeyFilter.DefaultCellStyle.BackColor;
 
             DatagridUserKeyFilter.Rows.Clear();
 
@@ -173,7 +175,7 @@ namespace Win_CBZ.Forms
 
                         if (DatagridUserKeyFilter.Rows[i].Cells[0] is DataGridViewButtonCell)
                         {
-                            selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                            selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                         }
 
                         DatagridUserKeyFilter.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
@@ -289,7 +291,7 @@ namespace Win_CBZ.Forms
                 Color selectionColor = Theme.GetInstance().AccentColor;
                 if (DatagridUserKeyFilter.Rows[i].Cells[0] is DataGridViewButtonCell)
                 {
-                    selectionColor = ((i + 1) % 2 != 0) ? Color.White : Color.FromKnownColor(KnownColor.ControlLight);
+                    selectionColor = (Win_CBZSettings.Default.UseAlternatingRowColor && (i + 1) % 2 == 0) ? Color.FromKnownColor(KnownColor.ControlLight) : Color.White;
                 }
                 DatagridUserKeyFilter.Rows[i].Cells[0].Style = new DataGridViewCellStyle()
                 {
