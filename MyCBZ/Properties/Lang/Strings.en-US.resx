@@ -1158,4 +1158,10 @@ The following keys are not valid:
   <data name="ValidationParameterPlaceholderMissing" xml:space="preserve">
     <value>The parameter must contain the placeholder '{0}', to replace the search with.</value>
   </data>
+  <data name="ValidationColorValueInvalid" xml:space="preserve">
+    <value>The value for element '{0}' is not a valid html-color value!
+(values should be in the format #[0-9ABCDEF])
+
+{1}</value>
+  </data>
 </root>

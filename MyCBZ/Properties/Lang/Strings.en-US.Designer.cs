@@ -377,5 +377,6 @@ namespace Win_CBZ.Properties.Lang
         internal static string ValidationUrlEmpty => ResourceManager.GetString("ValidationUrlEmpty", resourceCulture);
         internal static string ValidationUrlInvalid => ResourceManager.GetString("ValidationUrlInvalid", resourceCulture);
         internal static string ValidationParameterPlaceholderMissing => ResourceManager.GetString("ValidationParameterPlaceholderMissing", resourceCulture);
+        internal static string ValidationColorValueInvalid => ResourceManager.GetString("ValidationColorValueInvalid", resourceCulture);
     }
 }

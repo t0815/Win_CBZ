@@ -19,6 +19,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Media;
+using System.Xml.Linq;
 using Win_CBZ.Data;
 using Win_CBZ.Events;
 using Win_CBZ.Extensions;
@@ -148,6 +149,10 @@ namespace Win_CBZ.Forms
         private int nextOccurence = 0;
 
         private int LastSelectedThemeColorIndex = 0;
+
+        private string colorNameErrorKey = "";
+
+        private string colorNameErrorMessage = "";
 
         private List<string> errorCategories = new List<string>();
 
@@ -955,6 +960,7 @@ namespace Win_CBZ.Forms
             if (DialogResult == DialogResult.OK)
             {
                 //errorCategories.Clear();
+                colorNameErrorKey = "";
 
                 Program.ProjectModel.MetaData.CustomDefaultProperties = new List<String>(CustomDefaultKeys.Lines.ToArray<String>());
                 try
@@ -1089,6 +1095,15 @@ namespace Win_CBZ.Forms
                     {
                         throw new MetaDataValidationException("", TextBoxRomajiServiceParameter.Text, "TextBoxRomajiServiceParameter", string.Format(Properties.Lang.Strings.ValidationParameterPlaceholderMissing, "{0}", TextBoxRomajiServiceParameter.Text), true, false);
 
+                    }
+
+                    foreach (ThemeColorMapping mapping in ThemeColorMappings)
+                    {
+                        if (!Regex.IsMatch(mapping.ColorValue, @"^(\#{1}[0-9ABCDEF]{6})$"))
+                        {
+                            throw new MetaDataValidationException(mapping.ColorName, mapping.ColorValue, "TextboxSelectedThemeColorValue", string.Format(Properties.Lang.Strings.ValidationColorValueInvalid, mapping.ColorName, mapping.ColorValue), true, false);
+
+                        }
                     }
 
                     // -------------- DANGER!  All validation goes above this line --------------------
@@ -1242,29 +1257,23 @@ namespace Win_CBZ.Forms
                         row = parts[1];
                     }
 
+                    Dictionary<string, List<string>> sectionControlMap = new Dictionary<string, List<string>>() {
+                        { "metadata", new List<string>() { "CustomDefaultKeys", "ValidTags", "ComboBoxFileName" } },
+                        { "application", new List<string>() { "CustomFieldsDataGrid", "TextBoxTempPath", "FilterNewPagesByExtCheckBox",
+                            "CheckboxFilterFilenames", "ExtensionList", "FilenameList" }  },
+                        { "editors", new List<string>() { "TextBoxRomajiServiceUrl", "TextBoxRomajiServiceParameter" } },
+                        { "appearance", new List<string>() { "TextboxSelectedThemeColorValue" } },
+                    };
+
                     string errorSection = "";
 
-                    if (controlName == "CustomDefaultKeys" ||
-                        controlName == "ValidTags" ||
-                        controlName == "ComboBoxFileName")
+                    foreach (string key in sectionControlMap.Keys) 
                     {
-                        errorSection = "metadata";
-                    }
-                    else if (controlName == "CustomFieldsDataGrid" ||
-                        controlName == "TextBoxTempPath" ||
-                        controlName == "FilterNewPagesByExtCheckBox" ||
-                        controlName == "CheckboxFilterFilenames" ||
-                        controlName == "ExtensionList" ||
-                        controlName == "FilenameList"
-                        )
-                    {
-                        errorSection = "application";
-                    }
-                    else if ( controlName == "TextBoxRomajiServiceUrl" ||
-                        controlName == "TextBoxRomajiServiceParameter"
-                        )
-                    {
-                        errorSection = "editors";
+                        if (sectionControlMap[key].Contains(controlName))
+                        {
+                            errorSection = key;
+                            break;
+                        }
                     }
 
                     if (errorSection.Length > 0)
@@ -1291,6 +1300,15 @@ namespace Win_CBZ.Forms
                     if (row != null && row.Length > 0)
                     {
                         CustomFieldsDataGrid.Rows[int.Parse(row)].ErrorText = mv.Message;
+                    }
+
+                    if (mv.Item.Key != null)
+                    {
+                        if (controlName == "TextboxSelectedThemeColorValue")
+                        {
+                            colorNameErrorKey = mv.Item.Key;
+                            colorNameErrorMessage = mv.Message;
+                        }
                     }
 
                     DialogResult = DialogResult.Cancel;
@@ -2457,6 +2475,10 @@ namespace Win_CBZ.Forms
             e.Graphics.DrawRectangle(pen, new Rectangle(e.Bounds.X + 2, e.Bounds.Y + 2, 17, 17));
             e.Graphics.FillRectangle(new SolidBrush(HTMLColor.ToColor(colorConfig.ColorValue)), new Rectangle(e.Bounds.X + 3, e.Bounds.Y + 3, 16, 16));
 
+            if (colorNameErrorKey == colorConfig.ColorName)
+            {
+                e.Graphics.DrawImage(ErrorImages.Images["error"], e.Bounds.Right - 20, e.Bounds.Y + 4);
+            }
         }
 
         private void Button2_Click(object sender, EventArgs e)
