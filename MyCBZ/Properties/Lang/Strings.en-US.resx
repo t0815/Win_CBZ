@@ -1149,4 +1149,13 @@ The following keys are not valid:
   <data name="ThemeDescAlternatingCellColor" xml:space="preserve">
     <value>Background color for alternating cells in tables.</value>
   </data>
+  <data name="ValidationUrlEmpty" xml:space="preserve">
+    <value>URL must not be empty!</value>
+  </data>
+  <data name="ValidationUrlInvalid" xml:space="preserve">
+    <value>The URL [{0}] is not a valid url.</value>
+  </data>
+  <data name="ValidationParameterPlaceholderMissing" xml:space="preserve">
+    <value>The parameter must contain the placeholder '{0}', to replace the search with.</value>
+  </data>
 </root>

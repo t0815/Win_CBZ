@@ -374,5 +374,8 @@ namespace Win_CBZ.Properties.Lang
         internal static string Yes => ResourceManager.GetString("Yes", resourceCulture);
         internal static string ThemeLabelAlternatingCellColor => ResourceManager.GetString("ThemeLabelAlternatingCellColor", resourceCulture);
         internal static string ThemeDescAlternatingCellColor => ResourceManager.GetString("ThemeDescAlternatingCellColor", resourceCulture);
+        internal static string ValidationUrlEmpty => ResourceManager.GetString("ValidationUrlEmpty", resourceCulture);
+        internal static string ValidationUrlInvalid => ResourceManager.GetString("ValidationUrlInvalid", resourceCulture);
+        internal static string ValidationParameterPlaceholderMissing => ResourceManager.GetString("ValidationParameterPlaceholderMissing", resourceCulture);
     }
 }

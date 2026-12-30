@@ -24,7 +24,10 @@ using Win_CBZ.Events;
 using Win_CBZ.Extensions;
 using Win_CBZ.Helper;
 using Win_CBZ.Models;
+using static System.Net.Mime.MediaTypeNames;
 using Color = System.Drawing.Color;
+using Font = System.Drawing.Font;
+using Image = System.Drawing.Image;
 using Pen = System.Drawing.Pen;
 
 namespace Win_CBZ.Forms
@@ -951,7 +954,7 @@ namespace Win_CBZ.Forms
         {
             if (DialogResult == DialogResult.OK)
             {
-                errorCategories.Clear();
+                //errorCategories.Clear();
 
                 Program.ProjectModel.MetaData.CustomDefaultProperties = new List<String>(CustomDefaultKeys.Lines.ToArray<String>());
                 try
@@ -1070,6 +1073,23 @@ namespace Win_CBZ.Forms
                             throw new MetaDataValidationException("", name, "FilenameList", Properties.Lang.Strings.ValidationFilteredFilenameChars, true, false);
                         }
                     });
+
+                    if (TextBoxRomajiServiceUrl.Text.Length == 0)
+                    {
+                        throw new MetaDataValidationException("", TextBoxRomajiServiceUrl.Text, "TextBoxRomajiServiceUrl", string.Format(Properties.Lang.Strings.ValidationUrlEmpty, TextBoxRomajiServiceUrl.Text));
+
+                    }
+
+                    if (!Regex.IsMatch(TextBoxRomajiServiceUrl.Text, @"^(http|https){1}(\:\/\/){1}(.*)+$", RegexOptions.IgnoreCase))
+                    {
+                        throw new MetaDataValidationException("", TextBoxRomajiServiceUrl.Text, "TextBoxRomajiServiceUrl", string.Format(Properties.Lang.Strings.ValidationUrlInvalid, TextBoxRomajiServiceUrl.Text), true, false);
+                    }
+
+                    if (TextBoxRomajiServiceParameter.Text.IndexOf("{0}") < 0)
+                    {
+                        throw new MetaDataValidationException("", TextBoxRomajiServiceParameter.Text, "TextBoxRomajiServiceParameter", string.Format(Properties.Lang.Strings.ValidationParameterPlaceholderMissing, "{0}", TextBoxRomajiServiceParameter.Text), true, false);
+
+                    }
 
                     // -------------- DANGER!  All validation goes above this line --------------------
 
@@ -1240,6 +1260,12 @@ namespace Win_CBZ.Forms
                     {
                         errorSection = "application";
                     }
+                    else if ( controlName == "TextBoxRomajiServiceUrl" ||
+                        controlName == "TextBoxRomajiServiceParameter"
+                        )
+                    {
+                        errorSection = "editors";
+                    }
 
                     if (errorSection.Length > 0)
                     {
@@ -1277,6 +1303,19 @@ namespace Win_CBZ.Forms
 
                     ApplicationMessage.ShowWarning(mv.Message, Properties.Lang.Strings.TitleValidationError, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
                 }
+            }
+        }
+
+        private void ClearError(string controlName)
+        {
+            try
+            {
+                SettingsValidationErrorProvider.SetError(this.Controls.Find(controlName, true)[0], null);
+            }
+            catch
+            {
+                //ApplicationMessage.ShowError(string.Format(Properties.Lang.Strings.ErrorAssignErrorToControl, controlName), Properties.Lang.Strings.TitleError, ApplicationMessage.DialogType.MT_ERROR, ApplicationMessage.DialogButtons.MB_OK);
+
             }
         }
 

@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Net.Http;
@@ -302,11 +303,11 @@ namespace Win_CBZ.Forms
                     var encoder = UrlEncoder.Default;
 
                     client.Timeout = TimeSpan.FromSeconds(15); // 15 seconds timeout
-                    client.DefaultRequestHeaders.Add("User-Agent", "WIN_CBZ");
-                    client.DefaultRequestHeaders.Add("Referer", "Win_CBZ");
+                    client.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0");
+                    //client.DefaultRequestHeaders.Add("Referer", "Win_CBZ");
                     client.DefaultRequestHeaders.Add("Accept", romajiConfig.ContentType);
                     client.DefaultRequestHeaders.Add("Cache-Control", "no-cache");
-
+                    
                     String url = romajiConfig.Url;
                     String search = ToolStripTextBoxSearch.Text;
 
