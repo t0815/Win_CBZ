@@ -45,9 +45,10 @@
             button2 = new System.Windows.Forms.Button();
             button3 = new System.Windows.Forms.Button();
             autocompleteMenu1 = new AutocompleteMenuNS.AutocompleteMenu();
-            cdg = new Components.CustomDataGridView.CustomDataGridView();
+            cdg = new Win_CBZ.Components.CustomDataGridView.CustomDataGridView();
             scintilla1 = new ScintillaNET.Scintilla();
             progressBar1 = new System.Windows.Forms.ProgressBar();
+            button4 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)cdg).BeginInit();
             SuspendLayout();
             // 
@@ -191,11 +192,22 @@
             progressBar1.TabIndex = 8;
             progressBar1.Value = 50;
             // 
+            // button4
+            // 
+            button4.Location = new System.Drawing.Point(615, 609);
+            button4.Name = "button4";
+            button4.Size = new System.Drawing.Size(94, 29);
+            button4.TabIndex = 9;
+            button4.Text = "button4";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
+            // 
             // DebugForm
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(1040, 692);
+            Controls.Add(button4);
             Controls.Add(progressBar1);
             Controls.Add(scintilla1);
             Controls.Add(button3);
@@ -232,5 +244,6 @@
         private AutocompleteMenuNS.AutocompleteMenu autocompleteMenu1;
         private ScintillaNET.Scintilla scintilla1;
         private System.Windows.Forms.ProgressBar progressBar1;
+        private System.Windows.Forms.Button button4;
     }
 }

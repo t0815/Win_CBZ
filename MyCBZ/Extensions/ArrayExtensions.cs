@@ -12,23 +12,11 @@ namespace Win_CBZ.Extensions
     {
         public delegate void EachCallbackArray<T>(T item);
 
-        public delegate T MapCallbackEnumerable<T>(T item);
-
         public static void Each<T>(this T[] source, EachCallbackArray<T> callback)
         {
             foreach (T item in source)
             {
                 callback(item);
-            }
-        }
-
-        /// <summary>
-        /// 
-        public static IEnumerable<T> Map<T>(this T[] source, MapCallbackEnumerable<T> callback)
-        {
-            foreach (T item in source)
-            {
-                yield return callback(item);
             }
         }
     }

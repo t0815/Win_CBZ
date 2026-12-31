@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static Win_CBZ.Extensions.ArrayExtensions;
 using static Win_CBZ.Extensions.EnumerableExtensions;
 
 namespace Win_CBZ.Extensions
@@ -13,7 +14,7 @@ namespace Win_CBZ.Extensions
 
         public delegate void EachCallbackEnumerable<T>(T item);
 
-        public delegate T MapCallbackEnumerable<T>(T item);
+        public delegate K MapCallbackEnumerable<T,K>(T item);
 
 
         /// <summary>
@@ -46,8 +47,9 @@ namespace Win_CBZ.Extensions
 
 
         /// <summary>
-        /// 
-        public static IEnumerable<T> Map<T>(this IEnumerable<T> source, MapCallbackEnumerable<T> callback)
+        /// Maps an array of type <b>T</b> to a new array transforming each element to type <b>K</b>
+        /// </summary>
+        public static IEnumerable<K> Map<T, K>(this T[] source, MapCallbackEnumerable<T, K> callback)
         {
             foreach (T item in source)
             {

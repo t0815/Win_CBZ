@@ -14,6 +14,7 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Win_CBZ.Extensions;
 
 namespace Win_CBZ.Forms
 {
@@ -86,15 +87,15 @@ namespace Win_CBZ.Forms
             {
                 string t = entry.Crc.ToString();
 
-                it = listView1.Items.Add(entry.Key); 
+                it = listView1.Items.Add(entry.Key);
                 it.SubItems.Add(t);
                 it.SubItems.Add(entry.Size.ToString());
 
-                 //j.DeflateCompressionLevel = SharpCompress.Compressors.Deflate.CompressionLevel.BestCompression;
+                //j.DeflateCompressionLevel = SharpCompress.Compressors.Deflate.CompressionLevel.BestCompression;
                 //using (Stream es = entry.OpenEntryStream())
-               // {
-               //     
-               // }
+                // {
+                //     
+                // }
             }
         }
 
@@ -132,7 +133,7 @@ namespace Win_CBZ.Forms
 
         private void button3_Click(object sender, EventArgs e)
         {
-            
+
 
             cdg.Rows.Add("");
         }
@@ -149,6 +150,18 @@ namespace Win_CBZ.Forms
         private void autocompleteMenu1_Selected(object sender, SelectedEventArgs e)
         {
             e.Control.Text = e.Item.Text;
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            string[] test = new string[] { "test" };
+
+            object[] x = test.Map<string,object>((s) =>
+            {
+                return new{ k = s };
+            }).ToArray();
+
+            var v = x[0];
         }
     }
 }
