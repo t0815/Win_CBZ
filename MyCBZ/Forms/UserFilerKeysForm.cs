@@ -11,9 +11,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Input;
+using System.Windows.Media;
 using Win_CBZ.Models;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using ComboBox = System.Windows.Forms.ComboBox;
+using Color = System.Drawing.Color;
+using Pen = System.Drawing.Pen;
 
 namespace Win_CBZ.Forms
 {
@@ -50,7 +53,7 @@ namespace Win_CBZ.Forms
             DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
             tb.Style = new DataGridViewCellStyle()
             {
-                Font = new Font("Courier New", 9f, FontStyle.Regular),
+                Font = new Font("Courier", 9f, FontStyle.Regular),
             };
 
             DatagridUserKeyFilter.Columns.Add(
