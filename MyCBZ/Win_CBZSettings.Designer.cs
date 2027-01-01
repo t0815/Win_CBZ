@@ -987,5 +987,28 @@ namespace Win_CBZ {
                 this["UseAlternatingRowColor"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection MruFiles {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["MruFiles"]));
+            }
+            set {
+                this["MruFiles"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DisableMru {
+            get {
+                return ((bool)(this["DisableMru"]));
+            }
+            set {
+                this["DisableMru"] = value;
+            }
+        }
     }
 }

@@ -1164,4 +1164,12 @@ The following keys are not valid:
 
 {1}</value>
   </data>
+  <data name="WarningDisableMruConfirm" xml:space="preserve">
+    <value>Disabling recent files (MRU) history will clear all currently saved MRU items. These changes will only take effect after restarting the application.
+
+Do you want to continue?</value>
+  </data>
+  <data name="TitleDisableMruWarning" xml:space="preserve">
+    <value>Disable MRU History</value>
+  </data>
 </root>
