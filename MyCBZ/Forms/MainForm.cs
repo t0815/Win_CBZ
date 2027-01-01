@@ -7747,7 +7747,39 @@ namespace Win_CBZ
         /// <param name="e"></param>
         private void PagesList_DragDrop(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                if (e.Data.GetData(DataFormats.FileDrop) is string[] droppedPaths && droppedPaths.Length > 0)
+                {
+                    List<string> filesToAdd = new List<string>();
+
+                    foreach (string path in droppedPaths)
+                    {
+                        if (Directory.Exists(path))
+                        {
+                            filesToAdd.AddRange(Program.ProjectModel.LoadDirectory(path));
+                        }
+                        else if (File.Exists(path))
+                        {
+                            filesToAdd.Add(path);
+                        }
+                    }
+
+                    if (filesToAdd.Count > 0)
+                    {
+                        Program.ProjectModel.ParseFiles(filesToAdd,
+                            Win_CBZSettings.Default.CalculateHash,
+                            Win_CBZSettings.Default.InterpolationMode,
+                            Win_CBZSettings.Default.FilterByExtension,
+                            Win_CBZSettings.Default.ImageExtenstionList,
+                            Win_CBZSettings.Default.FilterSpecificFilenames,
+                            Win_CBZSettings.Default.FilteredFilenamesList,
+                            Win_CBZSettings.Default.DetectDoublePages
+                        );
+                    }
+                }
+            }
+            else if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
             {
                 var movedItems = e.Data.GetData(typeof(List<ListViewItem>)) as List<ListViewItem>;
 
@@ -7760,7 +7792,11 @@ namespace Win_CBZ
 
         private void PagesList_DragOver(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                e.Effect = DragDropEffects.Copy;
+            }
+            else if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
             {
                 e.Effect = DragDropEffects.Move;
             }
