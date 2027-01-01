@@ -317,6 +317,7 @@ namespace Win_CBZ
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TAB_BACKGROUND, Win_CBZSettings.Default.TabBackgroundColor);
 
             ApplyTheme();
+            UpdateMruMenu();
 
             
             SetControlsEnabledState("adjustments", false);
@@ -661,46 +662,172 @@ namespace Win_CBZ
 
             if (openCBFResult == DialogResult.OK)
             {
-                recentPath = new LocalFile(OpenCBFDialog.FileName);
-                Win_CBZSettings.Default.RecentOpenArchivePath = recentPath.FilePath;
-
-                Task followTask = new Task(() =>
-                {
-
-
-                    if (!WindowClosed)
-                    {
-                        Invoke(new Action(() =>
-                        {
-
-                            TextBoxExcludePagesImageProcessing.Text = "";
-                            RenamerExcludePages.Text = "";
-                            PageCountStatusLabel.Text = string.Format(Properties.Lang.Strings.LabelPagesCountFormat, 0);
-                            ImageTaskListView.Items.Clear();
-                            Program.ProjectModel.IsChanged = false;
-                            Program.ProjectModel.Pages.Clear();
-                        }));
-                        ClearLog();
-                    }
-                });
-
-                Task finalTask = new Task(() =>
-                {
-                    Program.ProjectModel.Open(OpenCBFDialog.FileName,
-                        ZipArchiveMode.Read,
-                        MetaDataVersionFlavorHandler.GetInstance().TargetVersion(),
-                        Win_CBZSettings.Default.SkipIndexCheck,
-                        Win_CBZSettings.Default.InterpolationMode,
-                        Win_CBZSettings.Default.WriteXmlPageIndex,
-                        Win_CBZSettings.Default.KeyFilterActive,
-                        Win_CBZSettings.Default.KeyFilter?.OfType<string>().ToArray(),
-                        Win_CBZSettings.Default.KeyFilterBaseContitionType,
-                        Win_CBZSettings.Default.SkipFilesInSubDirectories
-                        );
-                });
-
-                Program.ProjectModel.Close(followTask, finalTask);
+                OpenArchiveFile(OpenCBFDialog.FileName);
             }
+        }
+
+        private const int MaxMruItems = 8;
+
+        private void OpenArchiveFile(string filePath)
+        {
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                return;
+            }
+
+            LocalFile recentPath = new LocalFile(filePath);
+            Win_CBZSettings.Default.RecentOpenArchivePath = recentPath.FilePath;
+            AddMruItem(filePath);
+
+            Task followTask = new Task(() =>
+            {
+                if (!WindowClosed)
+                {
+                    Invoke(new Action(() =>
+                    {
+                        TextBoxExcludePagesImageProcessing.Text = "";
+                        RenamerExcludePages.Text = "";
+                        PageCountStatusLabel.Text = string.Format(Properties.Lang.Strings.LabelPagesCountFormat, 0);
+                        ImageTaskListView.Items.Clear();
+                        Program.ProjectModel.IsChanged = false;
+                        Program.ProjectModel.Pages.Clear();
+                    }));
+                    ClearLog();
+                }
+            });
+
+            Task finalTask = new Task(() =>
+            {
+                Program.ProjectModel.Open(filePath,
+                    ZipArchiveMode.Read,
+                    MetaDataVersionFlavorHandler.GetInstance().TargetVersion(),
+                    Win_CBZSettings.Default.SkipIndexCheck,
+                    Win_CBZSettings.Default.InterpolationMode,
+                    Win_CBZSettings.Default.WriteXmlPageIndex,
+                    Win_CBZSettings.Default.KeyFilterActive,
+                    Win_CBZSettings.Default.KeyFilter?.OfType<string>().ToArray(),
+                    Win_CBZSettings.Default.KeyFilterBaseContitionType,
+                    Win_CBZSettings.Default.SkipFilesInSubDirectories
+                    );
+            });
+
+            Program.ProjectModel.Close(followTask, finalTask);
+        }
+
+        private void AddMruItem(string filePath)
+        {
+            if (Win_CBZSettings.Default.DisableMru || string.IsNullOrWhiteSpace(filePath))
+            {
+                return;
+            }
+
+            Win_CBZSettings.Default.MruFiles ??= new System.Collections.Specialized.StringCollection();
+
+            for (int i = Win_CBZSettings.Default.MruFiles.Count - 1; i >= 0; i--)
+            {
+                if (string.Equals(Win_CBZSettings.Default.MruFiles[i], filePath, StringComparison.OrdinalIgnoreCase))
+                {
+                    Win_CBZSettings.Default.MruFiles.RemoveAt(i);
+                }
+            }
+
+            Win_CBZSettings.Default.MruFiles.Insert(0, filePath);
+
+            while (Win_CBZSettings.Default.MruFiles.Count > MaxMruItems)
+            {
+                Win_CBZSettings.Default.MruFiles.RemoveAt(Win_CBZSettings.Default.MruFiles.Count - 1);
+            }
+
+            Win_CBZSettings.Default.Save();
+            UpdateMruMenu();
+        }
+
+        private void UpdateMruMenu()
+        {
+            RecentFilesToolStripMenuItem.DropDownItems.Clear();
+
+            var mruFiles = Win_CBZSettings.Default.MruFiles;
+            if (mruFiles == null || mruFiles.Count == 0)
+            {
+                RecentFilesToolStripMenuItem.Enabled = false;
+                return;
+            }
+
+            RecentFilesToolStripMenuItem.Enabled = true;
+
+            int count = Math.Min(mruFiles.Count, MaxMruItems);
+            for (int i = 0; i < count; i++)
+            {
+                string path = mruFiles[i];
+                if (string.IsNullOrWhiteSpace(path))
+                {
+                    continue;
+                }
+
+                ToolStripMenuItem item = new ToolStripMenuItem(path)
+                {
+                    Tag = path
+                };
+                item.Click += MruMenuItem_Click;
+                RecentFilesToolStripMenuItem.DropDownItems.Add(item);
+            }
+
+            if (RecentFilesToolStripMenuItem.DropDownItems.Count == 0)
+            {
+                RecentFilesToolStripMenuItem.Enabled = false;
+                return;
+            }
+
+            RecentFilesToolStripMenuItem.DropDownItems.Add(new ToolStripSeparator());
+
+            ToolStripMenuItem clearItem = new ToolStripMenuItem("Clear");
+            clearItem.Click += ClearMruMenuItem_Click;
+            RecentFilesToolStripMenuItem.DropDownItems.Add(clearItem);
+        }
+
+        private void MruMenuItem_Click(object sender, EventArgs e)
+        {
+            if (sender is not ToolStripMenuItem item || item.Tag is not string filePath)
+            {
+                return;
+            }
+
+            if (!File.Exists(filePath))
+            {
+                ApplicationMessage.ShowWarning(
+                    string.Format(Properties.Lang.Strings.LogWarningWrongAppStateFileNotExist, filePath),
+                    Properties.Lang.Strings.TitleError,
+                    ApplicationMessage.DialogType.MT_WARNING,
+                    ApplicationMessage.DialogButtons.MB_OK);
+
+                if (Win_CBZSettings.Default.MruFiles != null)
+                {
+                    Win_CBZSettings.Default.MruFiles.Remove(filePath);
+                    Win_CBZSettings.Default.Save();
+                    UpdateMruMenu();
+                }
+
+                return;
+            }
+
+            if (Program.ProjectModel.IsChanged && !Program.ProjectModel.IsSaved)
+            {
+                DialogResult res = ApplicationMessage.ShowConfirmation(Properties.Lang.Strings.ConfirmDiscardChangesOpenNew, Properties.Lang.Strings.TitleUnsavedChanges);
+                if (res != DialogResult.Yes)
+                {
+                    return;
+                }
+            }
+
+            OpenArchiveFile(filePath);
+        }
+
+        private void ClearMruMenuItem_Click(object sender, EventArgs e)
+        {
+            Win_CBZSettings.Default.MruFiles ??= new System.Collections.Specialized.StringCollection();
+            Win_CBZSettings.Default.MruFiles.Clear();
+            Win_CBZSettings.Default.Save();
+            UpdateMruMenu();
         }
 
         private void SaveAsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -739,6 +866,7 @@ namespace Win_CBZ
                     {
                         recentPath = new LocalFile(SaveArchiveDialog.FileName);
                         Win_CBZSettings.Default.RecentSavedArchivePath = recentPath.FilePath;
+                        AddMruItem(SaveArchiveDialog.FileName);
                     }
                     catch (ApplicationException ae)
                     {
@@ -5900,6 +6028,7 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.RestoreWindowLayout = settingsDialog.RestoreWindowPosition;
                 Win_CBZSettings.Default.JumpToPage = settingsDialog.JumpToSelectedPage;
                 Win_CBZSettings.Default.UseAlternatingRowColor = settingsDialog.UseAlternatingRowColor;
+                Win_CBZSettings.Default.DisableMru = settingsDialog.DisableMru;
                 Win_CBZSettings.Default.DetectDoublePages = settingsDialog.DetectDoublePages;
 
                 Win_CBZSettings.Default.AutoUpdate = settingsDialog.AutoUpdateCheck;
@@ -5944,6 +6073,7 @@ namespace Win_CBZ
 
 
                 ApplyTheme();
+            UpdateMruMenu();
 
                 switch (settingsDialog.AutoUpdateCheckIntervalType)
                 {

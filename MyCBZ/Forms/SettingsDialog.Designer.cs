@@ -63,6 +63,11 @@
             toolStripButton1 = new System.Windows.Forms.ToolStripButton();
             toolStripButton2 = new System.Windows.Forms.ToolStripButton();
             EditorSettingsTabControl = new System.Windows.Forms.TabControl();
+            PrivacyTabControl = new System.Windows.Forms.TabControl();
+            TabPagePrivacy = new System.Windows.Forms.TabPage();
+            tableLayoutPanelPrivacy = new System.Windows.Forms.TableLayoutPanel();
+            labelPrivacyMru = new System.Windows.Forms.Label();
+            CheckBoxDisableMru = new System.Windows.Forms.CheckBox();
             tabPage7 = new System.Windows.Forms.TabPage();
             tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
             pictureBox19 = new System.Windows.Forms.PictureBox();
@@ -249,6 +254,9 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox17).BeginInit();
             ThemeConfigToolbar.SuspendLayout();
             EditorSettingsTabControl.SuspendLayout();
+            PrivacyTabControl.SuspendLayout();
+            TabPagePrivacy.SuspendLayout();
+            tableLayoutPanelPrivacy.SuspendLayout();
             tabPage7.SuspendLayout();
             tableLayoutPanel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox19).BeginInit();
@@ -398,7 +406,7 @@
             SettingsSectionList.FormattingEnabled = true;
             SettingsSectionList.IntegralHeight = false;
             SettingsSectionList.ItemHeight = 32;
-            SettingsSectionList.Items.AddRange(new object[] { "Application", "Metadata", "Editors", "Appearance", "CBZ", "Image Processing", "Updates" });
+            SettingsSectionList.Items.AddRange(new object[] { "Application", "Metadata", "Editors", "Appearance", "CBZ", "Image Processing", "Privacy", "Updates" });
             SettingsSectionList.Location = new System.Drawing.Point(3, 83);
             SettingsSectionList.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             SettingsSectionList.Name = "SettingsSectionList";
@@ -427,6 +435,7 @@
             SettingsTablePanel.SetColumnSpan(SettingsContentPanel, 2);
             SettingsContentPanel.Controls.Add(AppearanceTabControl);
             SettingsContentPanel.Controls.Add(EditorSettingsTabControl);
+            SettingsContentPanel.Controls.Add(PrivacyTabControl);
             SettingsContentPanel.Controls.Add(AppSettingsTabControl);
             SettingsContentPanel.Controls.Add(MetaDataConfigTabControl);
             SettingsContentPanel.Controls.Add(ImageProcessingTabControl);
@@ -703,6 +712,66 @@
             EditorSettingsTabControl.SelectedIndex = 0;
             EditorSettingsTabControl.Size = new System.Drawing.Size(308, 209);
             EditorSettingsTabControl.TabIndex = 7;
+            // 
+            // PrivacyTabControl
+            // 
+            PrivacyTabControl.Controls.Add(TabPagePrivacy);
+            PrivacyTabControl.Location = new System.Drawing.Point(171, 6);
+            PrivacyTabControl.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
+            PrivacyTabControl.Name = "PrivacyTabControl";
+            PrivacyTabControl.SelectedIndex = 0;
+            PrivacyTabControl.Size = new System.Drawing.Size(409, 197);
+            PrivacyTabControl.TabIndex = 8;
+            // 
+            // TabPagePrivacy
+            // 
+            TabPagePrivacy.Controls.Add(tableLayoutPanelPrivacy);
+            TabPagePrivacy.Location = new System.Drawing.Point(4, 29);
+            TabPagePrivacy.Name = "TabPagePrivacy";
+            TabPagePrivacy.Size = new System.Drawing.Size(401, 164);
+            TabPagePrivacy.TabIndex = 0;
+            TabPagePrivacy.Text = "Privacy";
+            TabPagePrivacy.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanelPrivacy
+            // 
+            tableLayoutPanelPrivacy.ColumnCount = 3;
+            tableLayoutPanelPrivacy.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 42F));
+            tableLayoutPanelPrivacy.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 58F));
+            tableLayoutPanelPrivacy.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 70F));
+            tableLayoutPanelPrivacy.Controls.Add(labelPrivacyMru, 0, 0);
+            tableLayoutPanelPrivacy.Controls.Add(CheckBoxDisableMru, 1, 0);
+            tableLayoutPanelPrivacy.Dock = System.Windows.Forms.DockStyle.Fill;
+            tableLayoutPanelPrivacy.Location = new System.Drawing.Point(0, 0);
+            tableLayoutPanelPrivacy.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            tableLayoutPanelPrivacy.Name = "tableLayoutPanelPrivacy";
+            tableLayoutPanelPrivacy.RowCount = 3;
+            tableLayoutPanelPrivacy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
+            tableLayoutPanelPrivacy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
+            tableLayoutPanelPrivacy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            tableLayoutPanelPrivacy.Size = new System.Drawing.Size(401, 164);
+            tableLayoutPanelPrivacy.TabIndex = 0;
+            // 
+            // labelPrivacyMru
+            // 
+            labelPrivacyMru.AutoSize = true;
+            labelPrivacyMru.Location = new System.Drawing.Point(18, 20);
+            labelPrivacyMru.Margin = new System.Windows.Forms.Padding(18, 20, 3, 0);
+            labelPrivacyMru.Name = "labelPrivacyMru";
+            labelPrivacyMru.Size = new System.Drawing.Size(89, 20);
+            labelPrivacyMru.TabIndex = 0;
+            labelPrivacyMru.Text = "Recent Files";
+            // 
+            // CheckBoxDisableMru
+            // 
+            CheckBoxDisableMru.AutoSize = true;
+            CheckBoxDisableMru.Location = new System.Drawing.Point(176, 20);
+            CheckBoxDisableMru.Margin = new System.Windows.Forms.Padding(8, 20, 3, 3);
+            CheckBoxDisableMru.Name = "CheckBoxDisableMru";
+            CheckBoxDisableMru.Size = new System.Drawing.Size(210, 24);
+            CheckBoxDisableMru.TabIndex = 1;
+            CheckBoxDisableMru.Text = "Disable recent files (MRU) history";
+            CheckBoxDisableMru.UseVisualStyleBackColor = true;
             // 
             // tabPage7
             // 
@@ -3070,6 +3139,10 @@
             ThemeConfigToolbar.ResumeLayout(false);
             ThemeConfigToolbar.PerformLayout();
             EditorSettingsTabControl.ResumeLayout(false);
+            PrivacyTabControl.ResumeLayout(false);
+            TabPagePrivacy.ResumeLayout(false);
+            tableLayoutPanelPrivacy.ResumeLayout(false);
+            tableLayoutPanelPrivacy.PerformLayout();
             tabPage7.ResumeLayout(false);
             tableLayoutPanel5.ResumeLayout(false);
             tableLayoutPanel5.PerformLayout();
@@ -3331,6 +3404,11 @@
         private System.Windows.Forms.PictureBox pictureBox18;
         private System.Windows.Forms.TextBox TextBoxSplitMinPercentage;
         private System.Windows.Forms.TabControl EditorSettingsTabControl;
+        private System.Windows.Forms.TabControl PrivacyTabControl;
+        private System.Windows.Forms.TabPage TabPagePrivacy;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanelPrivacy;
+        private System.Windows.Forms.Label labelPrivacyMru;
+        private System.Windows.Forms.CheckBox CheckBoxDisableMru;
         private System.Windows.Forms.TabPage tabPage7;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
         private System.Windows.Forms.Label label26;

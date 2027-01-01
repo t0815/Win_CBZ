@@ -98,6 +98,8 @@ namespace Win_CBZ.Forms
 
         public bool UseAlternatingRowColor;
 
+        public bool DisableMru;
+
         public bool LogValidationErrors;
 
         public int MinSplitPercentageMatch;
@@ -337,6 +339,7 @@ namespace Win_CBZ.Forms
             UpdatesTabControl.Dock = DockStyle.Fill;
             AppearanceTabControl.Dock = DockStyle.Fill;
             EditorSettingsTabControl.Dock = DockStyle.Fill;
+            PrivacyTabControl.Dock = DockStyle.Fill;
 
             MetaDataConfigTabControl.Visible = true;
             ImageProcessingTabControl.Visible = false;
@@ -345,6 +348,7 @@ namespace Win_CBZ.Forms
             UpdatesTabControl.Visible = false;
             AppearanceTabControl.Visible = false;
             EditorSettingsTabControl.Visible = false;
+            PrivacyTabControl.Visible = false;
 
 
 
@@ -416,6 +420,7 @@ namespace Win_CBZ.Forms
 
             JumpToSelectedPage = Win_CBZSettings.Default.JumpToPage;
             UseAlternatingRowColor = Win_CBZSettings.Default.UseAlternatingRowColor;
+            DisableMru = Win_CBZSettings.Default.DisableMru;
 
             RestoreWindowPosition = Win_CBZSettings.Default.RestoreWindowLayout;
             LogValidationErrors = Win_CBZSettings.Default.LogValidationErrors;
@@ -551,6 +556,7 @@ namespace Win_CBZ.Forms
                 .ApplyThemeTab(CBZSettingsTabControl)
                 .ApplyThemeTab(UpdatesTabControl)
                 .ApplyThemeTab(AppearanceTabControl)
+                .ApplyThemeTab(PrivacyTabControl)
                 .ApplyTheme(SettingsTablePanel.Controls)
                 .ApplyTheme(MetadataDefaultsTable.Controls)
                 .ApplyTheme(TableLayoutColorSettings.Controls)
@@ -591,6 +597,7 @@ namespace Win_CBZ.Forms
             CheckBoxCalculateCrc.Checked = CalculateCrc32;
             CheckBoxJumpToPage.Checked = JumpToSelectedPage;
             CheckBoxUseAlternatingRowColor.Checked = UseAlternatingRowColor;
+            CheckBoxDisableMru.Checked = DisableMru;
 
             CheckboxDetectDoublePages.Checked = DetectDoublePages;
 
@@ -1144,6 +1151,7 @@ namespace Win_CBZ.Forms
                     CalculateCrc32 = CheckBoxCalculateCrc.Checked;
                     JumpToSelectedPage = CheckBoxJumpToPage.Checked;
                     UseAlternatingRowColor = CheckBoxUseAlternatingRowColor.Checked;
+                    DisableMru = CheckBoxDisableMru.Checked;
 
                     InterpolationMode = ComboBoxInterpolationModes.SelectedItem.ToString();// ComboBoxInterpolationModes.SelectedIndex;
                     TempPath = TextBoxTempPath.Text;
@@ -1381,6 +1389,7 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
                 EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = false;
             }
 
             if (section == "metadata")
@@ -1392,6 +1401,7 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
                 EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = false;
             }
 
             if (section == "editors")
@@ -1403,6 +1413,7 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
                 EditorSettingsTabControl.Visible = true;
+                PrivacyTabControl.Visible = false;
             }
 
             if (section == "appearance")
@@ -1414,6 +1425,7 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = true;
                 EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = false;
 
                 ThemeColorsListbox.SelectedIndex = -1;
                 ThemeColorsListbox.SelectedIndex = LastSelectedThemeColorIndex;
@@ -1429,6 +1441,7 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
                 EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = false;
             }
 
             if (section == "image processing")
@@ -1440,6 +1453,19 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = false;
                 AppearanceTabControl.Visible = false;
                 EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = false;
+            }
+
+            if (section == "privacy")
+            {
+                MetaDataConfigTabControl.Visible = false;
+                ImageProcessingTabControl.Visible = false;
+                AppSettingsTabControl.Visible = false;
+                CBZSettingsTabControl.Visible = false;
+                UpdatesTabControl.Visible = false;
+                AppearanceTabControl.Visible = false;
+                EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = true;
             }
 
             if (section == "updates")
@@ -1451,6 +1477,7 @@ namespace Win_CBZ.Forms
                 UpdatesTabControl.Visible = true;
                 AppearanceTabControl.Visible = false;
                 EditorSettingsTabControl.Visible = false;
+                PrivacyTabControl.Visible = false;
             }
         }
 
