@@ -1113,6 +1113,22 @@ namespace Win_CBZ.Forms
                         }
                     }
 
+                    if (CheckBoxDisableMru.Checked && !Win_CBZSettings.Default.DisableMru)
+                    {
+                        DialogResult mruWarningResult = ApplicationMessage.ShowConfirmation(
+                            Properties.Lang.Strings.WarningDisableMruConfirm,
+                            Properties.Lang.Strings.TitleDisableMruWarning,
+                            ApplicationMessage.DialogType.MT_WARNING,
+                            ApplicationMessage.DialogButtons.MB_YES | ApplicationMessage.DialogButtons.MB_NO);
+
+                        if (mruWarningResult != DialogResult.Yes)
+                        {
+                            DialogResult = DialogResult.Cancel;
+                            e.Cancel = true;
+                            return;
+                        }
+                    }
+
                     // -------------- DANGER!  All validation goes above this line --------------------
 
 

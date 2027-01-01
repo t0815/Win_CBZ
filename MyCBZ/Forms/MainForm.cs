@@ -6029,6 +6029,12 @@ namespace Win_CBZ
                 Win_CBZSettings.Default.JumpToPage = settingsDialog.JumpToSelectedPage;
                 Win_CBZSettings.Default.UseAlternatingRowColor = settingsDialog.UseAlternatingRowColor;
                 Win_CBZSettings.Default.DisableMru = settingsDialog.DisableMru;
+                if (settingsDialog.DisableMru)
+                {
+                    Win_CBZSettings.Default.MruFiles ??= new System.Collections.Specialized.StringCollection();
+                    Win_CBZSettings.Default.MruFiles.Clear();
+                    UpdateMruMenu();
+                }
                 Win_CBZSettings.Default.DetectDoublePages = settingsDialog.DetectDoublePages;
 
                 Win_CBZSettings.Default.AutoUpdate = settingsDialog.AutoUpdateCheck;
