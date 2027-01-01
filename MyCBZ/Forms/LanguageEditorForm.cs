@@ -33,6 +33,10 @@ namespace Win_CBZ.Forms
 
             LanguageListDatagrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
 
+            LanguageListDatagrid.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
+                ? Theme.GetInstance().DataGridCellAlternateColor
+                : LanguageListDatagrid.DefaultCellStyle.BackColor;
+
             config = editorTypeConfig;
 
             LanguageListDatagrid.DataSource = LanguageList.Languages;

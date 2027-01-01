@@ -14,69 +14,58 @@ namespace Win_CBZ.Components.CustomDataGridView
     [SupportedOSPlatform("windows")]
     public partial class CustomDataGridView : System.Windows.Forms.DataGridView
     {
-  
-        protected override void WndProc(ref Message m)
+
+        public bool DisableArrowNavigationMode { get; set; }
+   
+        public CustomDataGridView()
         {
-            //the enter key is sent by edit control
-            if (m.Msg == Native.WM_KEYDOWN)
+            DisableArrowNavigationMode = false;
+        }
+   
+        protected override bool ProcessDialogKey(Keys keyData)
+        {
+            if (DisableArrowNavigationMode)
             {
-                if ((ModifierKeys & Keys.Shift) == 0)
+                Keys keyCode = keyData & Keys.KeyCode;
+                if (keyCode == Keys.Down || keyCode == Keys.Up || keyCode == Keys.Left || keyCode == Keys.Right || keyCode == Keys.Enter)
                 {
-                    Keys key = (Keys)m.WParam;
-                    if (key == Keys.Enter)
+                    if (EditingControl != null)
                     {
-                        if (!IsCurrentCellInEditMode)
-                        {
-                            //MoveToNextCell();
-                        }
-                        m.Result = IntPtr.Zero;
-                        return;
+                        return false;
+                    }
+
+                    if (keyCode != Keys.Enter)
+                    {
+                        return true;
                     }
                 }
             }
 
-            base.WndProc(ref m);
-        }
-
-        //move the focus to the next cell in same row or to the first cell in next row then begin editing
-        public void MoveToNextCell()
-        {
-            int CurrentColumn, CurrentRow;
-            CurrentColumn = this.CurrentCell.ColumnIndex;
-            CurrentRow = this.CurrentCell.RowIndex;
-            if (CurrentColumn == this.Columns.Count - 1 && CurrentRow != this.Rows.Count - 1)
-            {
-                this.CurrentCell = Rows[CurrentRow + 1].Cells[CurrentColumn];//0 index is for No and readonly
-                this.BeginEdit(false);
-            }
-            else if (CurrentRow != this.Rows.Count - 1)
-            {
-                base.ProcessDataGridViewKey(new KeyEventArgs(Keys.Tab));
-                this.BeginEdit(false);
-            }
+            return base.ProcessDialogKey(keyData);
         }
 
         protected override bool ProcessDataGridViewKey(KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Left || e.KeyCode == Keys.Right)
+            if (DisableArrowNavigationMode)
             {
-                //return false;
-                if (IsCurrentCellInEditMode)   // disable the keys only in EditMode
+                if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Left || e.KeyCode == Keys.Right)
+                {
+                    if (EditingControl != null)
+                    {
+                        return false;
+                    }
+
+                    e.Handled = true;
+                    return true;
+                }
+
+                if (e.KeyCode == Keys.Enter && EditingControl != null)
                 {
                     return false;
                 }
             }
-            return base.ProcessDataGridViewKey(e);
-        }
 
-        protected override bool ProcessDialogKey(Keys keyData)
-        {
-            if (keyData == Keys.Enter)
-            {
-                //EndEdit();
-                return true;
-            }
-            return base.ProcessDialogKey(keyData);
+            return base.ProcessDataGridViewKey(e);
         }
     }
 }

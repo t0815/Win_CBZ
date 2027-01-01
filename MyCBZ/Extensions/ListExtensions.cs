@@ -9,6 +9,8 @@ namespace Win_CBZ.Extensions
     public static class ListExtensions
     {
         public delegate void EachCallbackList<T>(T item, int? index);
+        
+        
         /// <summary>
         /// just like the forEach in JavaScript
         /// </summary>

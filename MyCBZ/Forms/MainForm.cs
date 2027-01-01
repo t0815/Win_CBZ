@@ -60,6 +60,8 @@ namespace Win_CBZ
 
         private bool WindowShown = false;
 
+        private Control _metaDataEditingControl;
+
         private String LastOutputDirectory = "";
 
         private Thread ThumbnailThread;
@@ -3743,6 +3745,15 @@ namespace Win_CBZ
             Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
 
             e.CellStyle = dataGridViewCellStyle;
+
+            if (e.Control is TextBox editingTextBox)
+            {
+                editingTextBox.KeyDown -= DataGridTextBoxKeyDown;
+                AutoCompleteItems.TargetControlWrapper = null;
+                AutoCompleteItems.SetAutocompleteMenu(editingTextBox, null);
+                _metaDataEditingControl = null;
+            }
+
             if (MetaDataGrid.SelectedCells.Count == 1)
             {
 
@@ -3796,6 +3807,7 @@ namespace Win_CBZ
 
                             AutoCompleteItems.SetAutocompleteItems(items);
                             AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
+                            _metaDataEditingControl = textBox;
                         }
                     }
                     else
@@ -3806,7 +3818,6 @@ namespace Win_CBZ
                             textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                             textBox.BackColor = dataGridViewCellStyle.BackColor;
                             AutoCompleteItems.Items = new string[0];
-                            AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                         }
                     }
                 }
@@ -3818,7 +3829,6 @@ namespace Win_CBZ
                         textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                         textBox.BackColor = dataGridViewCellStyle.BackColor;
                         AutoCompleteItems.Items = new string[0];
-                        AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                     }
                 }
             }
@@ -4689,6 +4699,14 @@ namespace Win_CBZ
 
         private void MetaDataGrid_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
+            MetaDataGrid.DisableArrowNavigationMode = false;
+            if (_metaDataEditingControl != null)
+            {
+                _metaDataEditingControl.KeyDown -= DataGridTextBoxKeyDown;
+                AutoCompleteItems.TargetControlWrapper = null;
+                AutoCompleteItems.SetAutocompleteMenu(_metaDataEditingControl, null);
+                _metaDataEditingControl = null;
+            }
             try
             {
                 string Key = "";
@@ -7729,7 +7747,39 @@ namespace Win_CBZ
         /// <param name="e"></param>
         private void PagesList_DragDrop(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                if (e.Data.GetData(DataFormats.FileDrop) is string[] droppedPaths && droppedPaths.Length > 0)
+                {
+                    List<string> filesToAdd = new List<string>();
+
+                    foreach (string path in droppedPaths)
+                    {
+                        if (Directory.Exists(path))
+                        {
+                            filesToAdd.AddRange(Program.ProjectModel.LoadDirectory(path));
+                        }
+                        else if (File.Exists(path))
+                        {
+                            filesToAdd.Add(path);
+                        }
+                    }
+
+                    if (filesToAdd.Count > 0)
+                    {
+                        Program.ProjectModel.ParseFiles(filesToAdd,
+                            Win_CBZSettings.Default.CalculateHash,
+                            Win_CBZSettings.Default.InterpolationMode,
+                            Win_CBZSettings.Default.FilterByExtension,
+                            Win_CBZSettings.Default.ImageExtenstionList,
+                            Win_CBZSettings.Default.FilterSpecificFilenames,
+                            Win_CBZSettings.Default.FilteredFilenamesList,
+                            Win_CBZSettings.Default.DetectDoublePages
+                        );
+                    }
+                }
+            }
+            else if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
             {
                 var movedItems = e.Data.GetData(typeof(List<ListViewItem>)) as List<ListViewItem>;
 
@@ -7742,7 +7792,11 @@ namespace Win_CBZ
 
         private void PagesList_DragOver(object sender, DragEventArgs e)
         {
-            if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                e.Effect = DragDropEffects.Copy;
+            }
+            else if (e.Data.GetDataPresent(typeof(List<ListViewItem>)))
             {
                 e.Effect = DragDropEffects.Move;
             }
@@ -8375,9 +8429,14 @@ namespace Win_CBZ
 
         }
 
+        private void AutoCompleteItems_Opening(object sender, CancelEventArgs e)
+        {
+            MetaDataGrid.DisableArrowNavigationMode = true;
+        }
+
         private void AutoCompleteItems_Selected(object sender, AutocompleteMenuNS.SelectedEventArgs e)
         {
-            e.Control.Text = e.Item.Text;
+            MetaDataGrid.DisableArrowNavigationMode = false;
         }
 
         private void MetaDataGrid_KeyDown(object sender, System.Windows.Forms.KeyEventArgs e)
