@@ -249,7 +249,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Win_CBZ"
         "ProductCode" = "8:{D32BBC40-13C8-4E94-9B7B-CCFD6D38A620}"
-        "PackageCode" = "8:{15F4FD6A-C05F-45F1-8186-880505176D8A}"
+        "PackageCode" = "8:{AD65C34F-A2FF-46AB-B5AE-E5E000446EB0}"
         "UpgradeCode" = "8:{66FAEF81-1CAE-4971-9E0F-796310EFEA5E}"
         "AspNetVersion" = "8:4.0.30319.0"
         "RestartWWWService" = "11:FALSE"
