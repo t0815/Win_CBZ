@@ -1,12 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <version>
-  <latest>1.0.4</latest>
+  <latest>1.0.5</latest>
   <notes>
-    <title>Version 1.0.4 now available!</title>
+    <title>Version 1.0.5 now available!</title>
     <changes>
-      <change>Add: MRU-List for recently opened files</change>
-      <change>Add: Privacy options section, allowing to disable MRU functionality</change>
+      <change>Hotfix: Dont show disabled warning, if list is empty</change>
     </changes>
   </notes>
-  <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.4</url>
+  <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.5</url>
 </version>
