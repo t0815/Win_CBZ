@@ -113,6 +113,13 @@
             TagWrapperTextBox.Size = new System.Drawing.Size(230, 27);
             TagWrapperTextBox.TabIndex = 35;
             // 
+            // TagIcons
+            // 
+            this.TagIcons.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("TagIcons.ImageStream")));
+            this.TagIcons.TransparentColor = System.Drawing.Color.Transparent;
+            this.TagIcons.Images.SetKeyName(0, "tag.png");
+            this.TagIcons.Images.SetKeyName(1, "navigate_plus.png");
+            // 
             // TagTextBox
             // 
             TagTextBox.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
