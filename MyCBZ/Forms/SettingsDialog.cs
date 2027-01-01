@@ -1113,7 +1113,7 @@ namespace Win_CBZ.Forms
                         }
                     }
 
-                    if (CheckBoxDisableMru.Checked && !Win_CBZSettings.Default.DisableMru)
+                    if (CheckBoxDisableMru.Checked && !Win_CBZSettings.Default.DisableMru && Win_CBZSettings.Default.MruFiles.Count > 0)
                     {
                         DialogResult mruWarningResult = ApplicationMessage.ShowConfirmation(
                             Properties.Lang.Strings.WarningDisableMruConfirm,
