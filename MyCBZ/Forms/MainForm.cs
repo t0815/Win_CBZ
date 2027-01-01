@@ -60,6 +60,8 @@ namespace Win_CBZ
 
         private bool WindowShown = false;
 
+        private Control _metaDataEditingControl;
+
         private String LastOutputDirectory = "";
 
         private Thread ThumbnailThread;
@@ -3743,6 +3745,15 @@ namespace Win_CBZ
             Font dgFont = MetaDataGrid.DefaultCellStyle.Font;
 
             e.CellStyle = dataGridViewCellStyle;
+
+            if (e.Control is TextBox editingTextBox)
+            {
+                editingTextBox.KeyDown -= DataGridTextBoxKeyDown;
+                AutoCompleteItems.TargetControlWrapper = null;
+                AutoCompleteItems.SetAutocompleteMenu(editingTextBox, null);
+                _metaDataEditingControl = null;
+            }
+
             if (MetaDataGrid.SelectedCells.Count == 1)
             {
 
@@ -3796,6 +3807,7 @@ namespace Win_CBZ
 
                             AutoCompleteItems.SetAutocompleteItems(items);
                             AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
+                            _metaDataEditingControl = textBox;
                         }
                     }
                     else
@@ -3806,7 +3818,6 @@ namespace Win_CBZ
                             textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                             textBox.BackColor = dataGridViewCellStyle.BackColor;
                             AutoCompleteItems.Items = new string[0];
-                            AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                         }
                     }
                 }
@@ -3818,7 +3829,6 @@ namespace Win_CBZ
                         textBox.Font = dgFont; //new Font("Verdana", 9f, FontStyle.Regular);
                         textBox.BackColor = dataGridViewCellStyle.BackColor;
                         AutoCompleteItems.Items = new string[0];
-                        AutoCompleteItems.SetAutocompleteMenu(textBox, AutoCompleteItems);
                     }
                 }
             }
@@ -4690,6 +4700,13 @@ namespace Win_CBZ
         private void MetaDataGrid_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
             MetaDataGrid.DisableArrowNavigationMode = false;
+            if (_metaDataEditingControl != null)
+            {
+                _metaDataEditingControl.KeyDown -= DataGridTextBoxKeyDown;
+                AutoCompleteItems.TargetControlWrapper = null;
+                AutoCompleteItems.SetAutocompleteMenu(_metaDataEditingControl, null);
+                _metaDataEditingControl = null;
+            }
             try
             {
                 string Key = "";
@@ -8384,7 +8401,6 @@ namespace Win_CBZ
         private void AutoCompleteItems_Selected(object sender, AutocompleteMenuNS.SelectedEventArgs e)
         {
             MetaDataGrid.DisableArrowNavigationMode = false;
-            e.Control.Text = e.Item.Text;
         }
 
         private void MetaDataGrid_KeyDown(object sender, System.Windows.Forms.KeyEventArgs e)

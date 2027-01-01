@@ -3031,8 +3031,8 @@ namespace Win_CBZ
             AutoCompleteItems.MinFragmentLength = 1;
             AutoCompleteItems.SearchPattern = "[\\w+( +\\w+)*$]";
             AutoCompleteItems.TargetControlWrapper = null;
-            AutoCompleteItems.Opening += AutoCompleteItems_Opening;
             AutoCompleteItems.Selected += AutoCompleteItems_Selected;
+            AutoCompleteItems.Opening += AutoCompleteItems_Opening;
             // 
             // AutocompleteIcons
             // 
