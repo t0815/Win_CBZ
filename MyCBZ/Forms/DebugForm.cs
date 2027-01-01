@@ -14,7 +14,9 @@ using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Win_CBZ.Debug;
 using Win_CBZ.Extensions;
+using Win_CBZ.Helper;
 
 namespace Win_CBZ.Forms
 {
@@ -154,12 +156,12 @@ namespace Win_CBZ.Forms
 
         private void button4_Click(object sender, EventArgs e)
         {
-            string[] test = new string[] { "test" };
+            string[] test = new string[] { "a", "bb", "ccc" };
 
-            object[] x = test.Map<string,object>((s) =>
-            {
-                return new{ k = s };
-            }).ToArray();
+            DebugMapObj[] x = [.. test.Map<string, DebugMapObj>(s => new DebugMapObj { Key = "test", Value = s })];
+            List<DebugMapObj> y = [.. test.Map<string, DebugMapObj>(s => new DebugMapObj { Key = RandomId.GetInstance().Make(), Value = s })];
+
+            double averageLength = test.Average(s => s.Length);
 
             var v = x[0];
         }
