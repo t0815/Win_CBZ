@@ -1,6 +1,10 @@
 # Win_CBZ
 
-![Screenshot](/meta/Screenshot.png)
+![Screenshot](/meta/Screenshot.jpg)
+
+
+>[!TIP]
+> The Windows installer has been fixed. Didnt notice for quite a while, since i use IDE to run the app most of the time
 
 ## Author
 
@@ -21,19 +25,15 @@ standard described here: https://github.com/anansi-project/comicinfo
 - Reorder pages
 - Extract pages
 - Rename pages using placeholders
+- Filter Metadata by Key/Value
+- Manage Bookmarks
 - Validate if cbz has minimum required metadata as well as if certain required data is valid
 - Configure MetaData -Editor with various fieldtypes and editors
-
-## Features to 1.0
-
-- Image processing
-- ~~add missing metadata handling from ComicInfo spec~~
-- Frontend functional complete (i.e. drag&drop page reordering)
-- Entry Value validation according to definitions in standard
+- Apply various imageadjustments to pages, i.e. Resizing, Rotation, Format Conversion
 
 ## Planned > 1.0
 
-- CBR support (meed to replace default system.io zip compression lib)
+- CBR support (need to replace default system.io zip compression lib)
 - Various UI Improvements
 - Image Editor
 
@@ -47,7 +47,14 @@ Microsoft Visual Studio [Community] 2022 (64-Bit)
 
 ## Latest Release
 
-v0.18.119b released!
+v1.0.2 released!
+
+>[!TIP]
+> After many years of development, the first stable release is finally here.
+
+>[!IMPORTANT]
+> This Software is still in development and may contain bugs and non-working features.
+
 
 ## Third party components
 

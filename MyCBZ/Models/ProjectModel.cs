@@ -1,44 +1,51 @@
-﻿using Win_CBZ;
+﻿using SharpCompress.Common;
+using SharpCompress.Compressors.Xz;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Speech.Synthesis.TtsEngine;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Net.WebRequestMethods;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using File = System.IO.File;
-using Zip = System.IO.Compression.ZipArchive;
-using System.Drawing;
-using System.Windows.Forms.DataVisualization.Charting;
 using System.Windows.Forms.VisualStyles;
-using System.Collections;
-using Win_CBZ.Data;
-using Win_CBZ.Tasks;
-using System.Security.Principal;
-using System.Windows.Controls;
-using Win_CBZ.Models;
 using System.Windows.Input;
-using System.Drawing.Imaging;
-using Path = System.IO.Path;
-using Win_CBZ.Result;
-using Win_CBZ.Exceptions;
-using Win_CBZ.Helper;
 using System.Xml.Linq;
-using System.Runtime.InteropServices.ComTypes;
+using Win_CBZ;
+using Win_CBZ.Data;
+using Win_CBZ.Events;
+using Win_CBZ.Exceptions;
+using Win_CBZ.Extensions;
+using Win_CBZ.Handler;
+using Win_CBZ.Hash;
+using Win_CBZ.Helper;
+using Win_CBZ.Models;
+using Win_CBZ.Result;
+using Win_CBZ.Tasks;
 using static Win_CBZ.MetaData;
+using File = System.IO.File;
+using Path = System.IO.Path;
+using Zip = System.IO.Compression.ZipArchive;
 
 namespace Win_CBZ
 {
+    [SupportedOSPlatform("windows")]
     internal class ProjectModel
     {
         public String Name { get; set; }
@@ -89,17 +96,19 @@ namespace Win_CBZ
 
         public ArrayList RenamerExcludes { get; set; }
 
+        public ArrayList ConversionExcludes { get; set; }
+
+        public List<string> FilteredFileNames { get; set; }
+
         public bool PreloadPageImages { get; set; }
 
         public List<Page> Pages { get; set; }
 
+        public List<String> TemporaryBookmarks { get; set; } = new List<string>();
+
         private int MaxFileIndex = 0;
 
-        private bool InitialPageIndexRebuild = false;
-
         public MetaData MetaData { get; set; }
-
-        public ImageTask GlobalImageTask { get; set; }
 
         protected Task<TaskResult> imageInfoUpdater;
 
@@ -116,38 +125,6 @@ namespace Win_CBZ
         private MetaData.PageIndexVersion PageIndexVersionWriter { get; set; } = MetaData.PageIndexVersion.VERSION_1;
 
         DataValidation Validation;
-
-        public event EventHandler<TaskProgressEvent> TaskProgress;
-
-        public event EventHandler<PageChangedEvent> PageChanged;
-
-        public event EventHandler<ApplicationStatusEvent> ApplicationStateChanged;
-
-        public event EventHandler<CBZArchiveStatusEvent> ArchiveStatusChanged;
-
-        public event EventHandler<MetaDataLoadEvent> MetaDataLoaded;
-
-        public event EventHandler<MetaDataChangedEvent> MetaDataChanged;
-
-        public event EventHandler<MetaDataEntryChangedEvent> MetaDataEntryChanged;
-
-        public event EventHandler<OperationFinishedEvent> OperationFinished;
-
-        public event EventHandler<ItemExtractedEvent> ItemExtracted;
-
-        public event EventHandler<FileOperationEvent> FileOperation;
-
-        public event EventHandler<ArchiveOperationEvent> ArchiveOperation;
-
-        public event EventHandler<GlobalActionRequiredEvent> GlobalActionRequired;
-
-        public event EventHandler<GeneralTaskProgressEvent> GeneralTaskProgress;
-
-        public event EventHandler<PipelineEvent> PipelineEventHandler;
-
-        public event EventHandler<ValidationFinishedEvent> CBZValidationEventHandler;
-
-
 
         private Thread LoadArchiveThread;
 
@@ -171,19 +148,21 @@ namespace Win_CBZ
 
         private Thread RestoreRenamingThread;
 
-        private Thread ArchiveValidationThread;
-
+        private Thread ArchiveValidationThread;      
 
         public ProjectModel(String workingDir, String metaDataFilename)
         {
             WorkingDir = workingDir;
             Pages = new List<Page>();
+            TemporaryBookmarks = new List<string>();
             RenamerExcludes = new ArrayList();
-            GlobalImageTask = new ImageTask();
+            FilteredFileNames = new List<string>();
+            ConversionExcludes = new ArrayList();
+
             CompressionLevel = CompressionLevel.Optimal;
             FileEncoding = Encoding.UTF8;
             Validation = new DataValidation();
-            Validation.TaskProgress += TaskProgress;
+            Validation.OnTaskProgress += AppEventHandler.OnTaskProgress;          
 
             MaxFileIndex = 0;
             Name = "";
@@ -195,7 +174,7 @@ namespace Win_CBZ
 
             NewMetaData(false, metaDataFilename);
 
-            PipelineEventHandler += HandlePipeline;
+            AppEventHandler.PipelineEventHandler += HandlePipeline;
 
             ProjectGUID = Guid.NewGuid().ToString();
             if (ProjectGUID.Length > 0)
@@ -213,16 +192,16 @@ namespace Win_CBZ
                 }
             } else
             {
-                ApplicationMessage.ShowWarning("System error! Failed to create new GUID", "System error");
+                ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningSystemErrorGuid, Properties.Lang.Strings.TitleSystemError);
             }
         }
 
         public MetaData NewMetaData(bool createDefaultValues = false, String metaDataFilename = "ComicInfo.xml")
         {
             MetaData = new MetaData(createDefaultValues, metaDataFilename);
-            MetaData.MetaDataEntryChanged += MetaDataEntryChanged;
+            MetaData.MetaDataEntryChanged += AppEventHandler.OnMetaDataEntryChanged;
 
-            OnMetaDataChanged(new MetaDataChangedEvent(MetaDataChangedEvent.METADATA_NEW, MetaData));
+            AppEventHandler.OnMetaDataChanged(this, new MetaDataChangedEvent(MetaDataChangedEvent.METADATA_NEW, MetaData));
 
             return MetaData;
         }
@@ -230,24 +209,25 @@ namespace Win_CBZ
         public MetaData NewMetaData(Stream fileInputStream, String metaDataFilename)
         {
             MetaData = new MetaData(fileInputStream, metaDataFilename);
-            MetaData.MetaDataEntryChanged += MetaDataEntryChanged;
+            MetaData.MetaDataEntryChanged += AppEventHandler.OnMetaDataEntryChanged;
 
-            OnMetaDataLoaded(new MetaDataLoadEvent(MetaData.Values));
+            AppEventHandler.OnMetaDataLoaded(this, new MetaDataLoadEvent(MetaData.Values.ToList()));
 
             return MetaData;
         }
-
+        
+        // Main Application Pipeline
         private void HandlePipeline(object sender, PipelineEvent e)
         {
             StackItem nextTask = null;
-            int currentPerformed = 0;
+          
             List<StackItem> remainingStack = e.Stack;
             if (remainingStack.Count > 0)
             {
                 nextTask = remainingStack[0];
                 remainingStack.RemoveAt(0);
             }  
-                     
+            
             if (nextTask?.TaskId == PipelineEvent.PIPELINE_MAKE_PAGES)
             {
                 Task.Factory.StartNew(() =>
@@ -257,7 +237,7 @@ namespace Win_CBZ
                     {
                         if (LoadArchiveThread.IsAlive)
                         {
-                            throw new ApplicationException("failed to open. thread already running!", true);
+                            throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOpenThreadRunning, true);
                         }
                     }
 
@@ -265,7 +245,7 @@ namespace Win_CBZ
                     {
                         if (ExtractArchiveThread.IsAlive)
                         {
-                            ExtractArchiveThread.Abort();
+                            TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_EXTRACT_ARCHIVE).Cancel();
                         }
                     }
 
@@ -273,7 +253,7 @@ namespace Win_CBZ
                     {
                         if (PageUpdateThread.IsAlive)
                         {
-                            PageUpdateThread.Abort();
+                            TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_UPDATE_PAGE).Cancel();
                         }
                     }
 
@@ -285,83 +265,414 @@ namespace Win_CBZ
                         }
                     }
 
-                    ProcessAddedFiles = new Thread(AddImagesProc);
-                    ProcessAddedFiles.Start(new AddImagesThreadParams() 
-                    { 
-                        LocalFiles = new List<LocalFile>((IEnumerable<LocalFile>)e.Data), 
-                        Stack = remainingStack
-                    });
+                    TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_PROCESS_FILES);
 
-                    currentPerformed = e.Task;
+                    AddImagesThreadParams p = nextTask.ThreadParams as AddImagesThreadParams;
+
+                    ProcessAddedFiles = new Thread(AddImagesProc);
+                    ProcessAddedFiles.Start(new AddImagesThreadParams()
+                    {
+                        LocalFiles = new List<LocalFile>((IEnumerable<LocalFile>)e.Data),
+                        Stack = remainingStack,
+                        InvalidFileNames = FilteredFileNames.ToArray(),
+                        CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_PROCESS_FILES).Token,
+                        MaxCountPages = p.MaxCountPages,
+                        Interpolation = p.Interpolation,
+                        HashFiles = p.HashFiles,
+                        DetectDoublePages = p.DetectDoublePages,
+                        ContinuePipeline = true,
+                    });
                 });
 
             }
 
             if (nextTask?.TaskId == PipelineEvent.PIPELINE_UPDATE_INDICES)
             {
-           
-                Task.Factory.StartNew(() =>
+                UpdatePageIndicesThreadParams p = nextTask.ThreadParams as UpdatePageIndicesThreadParams;
+
+                Task<TaskResult> indexUpdater = UpdatePageIndexTask.UpdatePageIndex(p.Pages, AppEventHandler.OnGeneralTaskProgress, AppEventHandler.OnPageChanged, p.CancelToken, false, true, remainingStack);
+
+                indexUpdater.ContinueWith((t) =>
                 {
-                    if (MetaData.Exists())
+                    AppEventHandler.OnGeneralTaskProgress(sender, new GeneralTaskProgressEvent(
+                        GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX,
+                        GeneralTaskProgressEvent.TASK_STATUS_COMPLETED,
+                        "Ready", 0, 0, true));
+
+                    if (MetaData.Exists() && p.UpdateIndexMetadata)
                     {
-                        MetaData.RebuildPageMetaData(Pages);
+                        TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_UPDATE_IMAGE_METADATA);
+
+                        Task<TaskResult> imageMetaDataUpdater = UpdateMetadataTask.UpdatePageMetadata(new List<Page>(p.Pages.ToArray()), Program.ProjectModel.MetaData, p.PageIndexVerToWrite, AppEventHandler.OnGeneralTaskProgress, null, TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_UPDATE_IMAGE_METADATA).Token, false, true, Guid.NewGuid().ToString(), remainingStack);
+
+                        imageMetaDataUpdater.ContinueWith((t) =>
+                        {
+                            if (t.IsCompletedSuccessfully)
+                            {
+                                AppEventHandler.OnGeneralTaskProgress(sender, new GeneralTaskProgressEvent(
+                                    GeneralTaskProgressEvent.TASK_RELOAD_IMAGE_METADATA,
+                                    GeneralTaskProgressEvent.TASK_STATUS_COMPLETED,
+                                    "Ready", 0, 0, true));
+
+                                if (p.ContinuePipeline)
+                                {                                   
+                                    int nextTaskId = p.GetNextTaskId();
+
+                                    if (nextTaskId > 0)
+                                    {
+                                        AppEventHandler.OnPipelineNextTask(sender, new PipelineEvent(Program.ProjectModel, e.Task, null, remainingStack));
+                                    }
+                                    else
+                                    {
+                                        if (t.Result.Stack != null && t.Result.Stack.Count > 0)
+                                        {
+                                            nextTask = t.Result.Stack[0];
+                                            //t.Result.Stack.RemoveAt(0);
+
+                                            if (nextTask.TaskId != e.Task)
+                                            {
+                                                AppEventHandler.OnPipelineNextTask(sender, new PipelineEvent(Program.ProjectModel, e.Task, null, t.Result.Stack));
+
+                                            }
+                                        } else
+                                        {
+                                            AppEventHandler.OnApplicationStateChanged(sender, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+
+                                        }
+                                    }                                   
+                                } else
+                                {
+                                    AppEventHandler.OnArchiveStatusChanged(sender, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
+                                    AppEventHandler.OnApplicationStateChanged(sender, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+                                }
+                            } else
+                            {
+                                AppEventHandler.OnArchiveStatusChanged(sender, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
+                                AppEventHandler.OnApplicationStateChanged(sender, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+                            }
+                        }, p.CancelToken);
+
+                        imageMetaDataUpdater.Start();
+                    } else
+                    {
+                        if (p.ContinuePipeline)
+                        {
+                            int nextTaskId = p.GetNextTaskId();
+
+                            if (nextTaskId > 0)
+                            {
+                                AppEventHandler.OnPipelineNextTask(sender, new PipelineEvent(Program.ProjectModel, nextTaskId, null, remainingStack));
+                            }
+                            else
+                            {
+                                if (t.Result.Stack.Count > 0)
+                                {
+                                    nextTask = t.Result.Stack[0];
+
+                                    if (nextTask.TaskId != e.Task)
+                                    {
+                                        AppEventHandler.OnPipelineNextTask(sender, new PipelineEvent(Program.ProjectModel, e.Task, null, t.Result.Stack));
+
+                                    }
+                                }
+                                else
+                                {
+                                    AppEventHandler.OnApplicationStateChanged(sender, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+
+                                }
+                            }
+                        }
+                        else
+                        {
+                            AppEventHandler.OnArchiveStatusChanged(sender, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
+                            AppEventHandler.OnApplicationStateChanged(sender, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+                        }
                     }
-                    UpdatePageIndices(true, true, remainingStack);
                 });
 
-                currentPerformed = e.Task;
+                indexUpdater.Start();
+
+                //Task.Factory.StartNew(() =>
+                //{
+                //    if (MetaData.Exists())
+                //    {
+                //        MetaData.RebuildPageMetaData(p.Pages, p.PageIndexVerToWrite);
+                //    }
+                //    UpdatePageIndices(p.Pages, true, true, remainingStack);
+                //}, (nextTask.ThreadParams as UpdatePageIndicesThreadParams).CancelToken);
+
             }
 
             if (nextTask?.TaskId == PipelineEvent.PIPELINE_UPDATE_IMAGE_METADATA)
             {
-                if (imageInfoUpdater == null)
-                {
-                    imageInfoUpdater = ReadImageMetaDataTask.UpdateImageMetadata(Pages, GeneralTaskProgress);
-                    imageInfoUpdater.Start();
+                UpdatePageMetadataThreadParams p = nextTask.ThreadParams as UpdatePageMetadataThreadParams;
 
-                    currentPerformed = e.Task;
-                }
-                else
+                if (p.UpdateImageMetadata)
                 {
-                    if (imageInfoUpdater.IsCompleted || imageInfoUpdater.IsCanceled)
+                    if (imageInfoUpdater == null)
                     {
-                        imageInfoUpdater = ReadImageMetaDataTask.UpdateImageMetadata(Pages, GeneralTaskProgress);
-                        imageInfoUpdater.Start();
+                        imageInfoUpdater = ReadImageMetaDataTask.UpdateImageMetadata(p.Pages, AppEventHandler.OnGeneralTaskProgress, p.CancelToken, false, true, remainingStack);
+                        imageInfoUpdater.ContinueWith(t =>
+                        {
+                            if (t.IsCompletedSuccessfully)
+                            {
+                                if (t.Result.Stack.Count > 0)
+                                {
+                                    nextTask = t.Result.Stack[0];
 
-                        currentPerformed = e.Task;
+                                    AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, e.Task, nextTask, t.Result.Stack));
+                                }
+                            }
+                        });
+
+
+                        imageInfoUpdater.Start();
                     }
+                    else
+                    {
+                        if (imageInfoUpdater.IsCompleted || imageInfoUpdater.IsCanceled)
+                        {
+                            imageInfoUpdater = ReadImageMetaDataTask.UpdateImageMetadata(p.Pages, AppEventHandler.OnGeneralTaskProgress, p.CancelToken, false, true, remainingStack);
+                            imageInfoUpdater.ContinueWith(t =>
+                            {
+                                if (t.IsCompletedSuccessfully)
+                                {
+                                    if (t.Result.Stack.Count > 0)
+                                    {
+                                        nextTask = t.Result.Stack[0];
+
+                                        AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, e.Task, nextTask, t.Result.Stack));
+                                    }
+                                }
+                            });
+                            imageInfoUpdater.Start();
+                        }
+                    }
+                } else
+                {
+
                 }
             }
 
             if (nextTask?.TaskId == PipelineEvent.PIPELINE_PROCESS_IMAGES)
             {
-                //RenamePagesThreadParams p = nextTask.ThreadParams as RenamePagesThreadParams;
+                ProcessImagesThreadParams p = nextTask.ThreadParams as ProcessImagesThreadParams;
 
-                if (imageProcessingTask == null)
+                if (p.ApplyImageProcessing)
                 {
-                    imageProcessingTask = ProcessImagesTask.ProcessImages(Pages, GeneralTaskProgress);
-                    imageProcessingTask.Start();
-
-                    currentPerformed = e.Task;
-                }
-                else
-                {
-                    if (imageProcessingTask.IsCompleted || imageProcessingTask.IsCanceled)
+                   
+                    imageProcessingTask = ProcessImagesTask.ProcessImages(p.Pages, p.SkipPages, AppEventHandler.OnGeneralTaskProgress, p.CancelToken, remainingStack);
+                    Task<ImageTaskResult> imageProcessingFinalTask = imageProcessingTask.ContinueWith(r =>
                     {
-                        imageProcessingTask = ProcessImagesTask.ProcessImages(Pages, GeneralTaskProgress);
-                        imageProcessingTask.Start();
+                        AppEventHandler.OnApplicationStateChanged(null, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_PROCESSING));
 
-                        currentPerformed = e.Task;
-                    }
-                }
+                        ImageTaskResult imageTaskResult = r.Result;
+                        
 
-                if (currentPerformed != e.Task)
-                {
-                    if (remainingStack.Count > 0)
+                        if (r.IsCompletedSuccessfully)
+                        {
+                            
+                            // update pages with results
+                            Page page = null;
+                            Page previousPage = null;
+                            int index = 0;
+                            List<Page> thumbUpdates = new List<Page>();
+
+                            foreach (Page resultPage in r.Result.Pages)
+                            {
+                                try
+                                {
+                                    page = GetPageById(resultPage.Id);
+                                    
+                                    //page?.UpdatePage(resultPage);
+                                    //page?.UpdateStreams(resultPage);
+                                    
+                                    //page?.LoadImageInfo(true);
+
+
+                                    if (page != null)
+                                    {
+                                        bool wasCompressed = page.Compressed;
+
+                                        page.UpdatePageAttributes(resultPage);
+                                        page.Compressed = wasCompressed;
+
+                                        if (page.LocalFile == null || !page.LocalFile.Equals(resultPage.LocalFile))
+                                        {
+                                            if (!wasCompressed)
+                                            {
+                                                page.LocalFile = new LocalFile(resultPage.LocalFile.FullPath);
+                                                page?.UpdateLocalFileWith(resultPage.LocalFile);  // dont overwrite original file!
+                                            }
+
+                                        }
+
+                                        if (resultPage.TemporaryFile != null && !resultPage.TemporaryFile.Equals(page.TemporaryFile))
+                                        {
+                                            page.UpdateTemporaryFile(resultPage.TemporaryFile);
+                                        }
+
+                                        //page.Name = resultPage.Name;
+                                        //page.Format = resultPage.Format;
+
+                                        // update page first, to reflect changes in the UI
+                                        //    AppEventHandler.OnPageChanged(this, new PageChangedEvent(resultPage, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
+                                        // AppEventHandler.OnRedrawThumb(null, new RedrawThumbEvent(page));
+                                        //
+                                        //      page.Size = resultPage.Size;
+                                        page.ImageTask.ImageAdjustments.SplitPage = false;
+                                        page.ImageTask.ImageAdjustments.ResizeMode = -1;
+                                        page.ImageTask.ImageAdjustments.ConvertType = 0;
+                                        page.ImageTask.ImageAdjustments.RotateMode = 0;
+                                        page.ThumbnailInvalidated = true;
+
+                                        resultPage.FreeImage();
+
+                                        
+
+                                        // update image adjustments
+                                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
+                                        //AppEventHandler.OnRedrawThumb(null, new RedrawThumbEvent(page));
+                                        AppEventHandler.OnImageAdjustmentsChanged(null, new ImageAdjustmentsChangedEvent(page.ImageTask.ImageAdjustments, page, true));
+
+                                        thumbUpdates.Add(page);
+                                        previousPage = page;
+                                    }
+                                    else
+                                    {
+                                        // todo: check insert position.....
+                                        Page newPage = AddPage(resultPage, previousPage.Index, true);
+                                        
+                                        newPage.ImageTask.ImageAdjustments.SplitPage = false;
+                                        newPage.ImageTask.ImageAdjustments.ResizeMode = -1;
+                                        newPage.ImageTask.ImageAdjustments.ConvertType = 0;
+                                        newPage.ImageTask.ImageAdjustments.RotateMode = 0;
+
+                                        AppEventHandler.OnRedrawThumb(null, new RedrawThumbEvent(newPage));
+                                        AppEventHandler.OnImageAdjustmentsChanged(null, new ImageAdjustmentsChangedEvent(resultPage.ImageTask.ImageAdjustments, resultPage));
+                                        // AppEventHandler.OnPageChanged(this, new PageChangedEvent(newPage, null, PageChangedEvent.IMAGE_STATUS_NEW));
+                                        //
+
+                                        previousPage = newPage;
+                                    }
+
+                                    resultPage.FreeStreams();
+
+                                    resultPage.ImageTask.ImageAdjustments.SplitPage = false;
+                                    resultPage.ImageTask.ImageAdjustments.ResizeMode = -1;
+                                    resultPage.ImageTask.ImageAdjustments.ConvertType = 0;
+                                    resultPage.ImageTask.ImageAdjustments.RotateMode = 0;
+                                    resultPage.ImageTask.FreeResults();
+
+                                    AppEventHandler.OnImageAdjustmentsChanged(null, new ImageAdjustmentsChangedEvent(resultPage.ImageTask.ImageAdjustments, resultPage, true));
+
+
+                                }
+                                catch (Exception e)
+                                {
+                                    AppEventHandler.OnImageAdjustmentsChanged(null, new ImageAdjustmentsChangedEvent(page.ImageTask.ImageAdjustments, page));
+
+
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorUpdatingResultImages, e.Message));
+
+                                }
+
+                                AppEventHandler.OnGeneralTaskProgress(null, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_PROCESS_IMAGE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusUpdatingProcessedPages, index, r.Result.Pages.Count, false));
+
+                                index++;
+                            }
+
+                            AppEventHandler.OnUpdateThumbnails(this, new UpdateThumbnailsEvent(thumbUpdates));
+                            AppEventHandler.OnUpdateListViewSorting(this, new UpdatePageListViewSortingEvent(1, SortOrder.Ascending));
+
+                                                                                   
+                        } else
+                        {
+
+                            // todo: continue on error?
+                            throw new Exception("");
+                        }
+
+                        return imageTaskResult;
+                    });
+
+                    imageProcessingFinalTask.ContinueWith(r =>
                     {
-                        nextTask = remainingStack[0];
+                        List<Page> updatePages = new List<Page>();
 
-                        OnPipelineNextTask(new PipelineEvent(this, e.Task, nextTask, remainingStack));
+                        if (r.IsCompletedSuccessfully)
+                        {
+                            if (r.Result.Stack.Count > 0)
+                            {
+                                nextTask = r.Result.Stack[0];
+
+                                if (r.Result.Pages.Count > 0)
+                                {
+                                    r.Result.Pages.Sort((x, y) => x.Index.CompareTo(y.Index));
+
+                                    if (nextTask.ThreadParams is UpdatePageIndicesThreadParams)
+                                    {
+                                        //UpdatePageIndicesThreadParams np = nextTask.ThreadParams as UpdatePageIndicesThreadParams;
+
+                                        (nextTask.ThreadParams as UpdatePageIndicesThreadParams).Pages = r.Result.Pages;
+                                        //updatePages = (nextTask.ThreadParams as UpdatePageIndicesThreadParams).Pages;
+                                    }
+
+                                    if (nextTask.ThreadParams is RenamePagesThreadParams)
+                                    {
+
+                                        (nextTask.ThreadParams as RenamePagesThreadParams).Pages = r.Result.Pages;
+                                        //updatePages = (nextTask.ThreadParams as RenamePagesThreadParams).Pages;
+
+                                    }
+
+                                    foreach (StackItem si in r.Result.Stack)
+                                    {
+                                        if (si.ThreadParams is UpdatePageIndicesThreadParams)
+                                        {
+                                            (si.ThreadParams as UpdatePageIndicesThreadParams).Pages = r.Result.Pages;
+                                        }
+
+                                        if (si.ThreadParams is RenamePagesThreadParams)
+                                        {
+                                            (si.ThreadParams as RenamePagesThreadParams).Pages = r.Result.Pages;
+                                        }
+                                    }
+
+
+
+                                    /*
+                                    if (updatePages.Count <= r.Result.Pages.Count)
+                                    {
+                                        for (int i = 0; i < r.Result.Pages.Count; i++)
+                                        {
+                                            updatePages[i].UpdatePage(r.Result.Pages[i]);
+                                        }
+                                    }
+                                    */
+                                    
+                                }
+
+                                AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, e.Task, null, r.Result.Stack));
+                            }
+                            else
+                            {
+                                AppEventHandler.OnApplicationStateChanged(null, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+                            }
+                        } else
+                        {
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorProcessingImages, r.Exception.InnerException?.Message));
+
+                            AppEventHandler.OnApplicationStateChanged(null, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
+                        }
+                    });
+
+                    imageProcessingTask.Start();                   
+                } else
+                {
+                    if (p.ContinuePipeline)
+                    {
+                        AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, nextTask.TaskId, null, remainingStack));
                     }
                 }
             }
@@ -369,147 +680,90 @@ namespace Win_CBZ
             if (nextTask?.TaskId == PipelineEvent.PIPELINE_RUN_RENAMING)
             {
                 RenamePagesThreadParams p = nextTask.ThreadParams as RenamePagesThreadParams;
-                p.Stack = remainingStack;
+                p.Stack = remainingStack;   // update stack with current remaining tasks
+
                 // Apply renaming rules
-                if (p.ApplyRenaming && !p.CompatibilityMode)
+                if (p.ApplyRenaming || p.CompatibilityMode)
                 {
-                    try
+                    if (p.CompatibilityMode)
                     {
-                        RenamingThread = new Thread(RunRenameScriptsForPages);
-                        RenamingThread.Start(p);
-                        currentPerformed = e.Task;
+                        // Force renaming every page to its index in compatibility mode
+                        p.RenameStoryPagePattern = "{page}.{ext}";
+                        p.RenameSpecialPagePattern = "{page}.{ext}";
+                        p.SkipIndexUpdate = true;
                     }
-                    catch (Exception ee)
-                    {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error in Renamer-Script  [" + ee.Message + "]");
-
-                    }
-                }
-
-                // Force renaming every page to its index in compatibility mode
-                if (p.CompatibilityMode)
-                {
-                    String restoreOriginalPatternPage = RenameSpecialPagePattern;
-                    String restoreOriginalPatternSpecialPage = RenameSpecialPagePattern;
-
-                    p.RenameStoryPagePattern = "{page}.{ext}";
-                    p.RenameSpecialPagePattern = "{page}.{ext}";
 
                     try
                     {
                         RenamingThread = new Thread(RunRenameScriptsForPages);
                         RenamingThread.Start(p);
-                        currentPerformed = e.Task;
                     }
                     catch (Exception ee)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error in Renamer-Script  [" + ee.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorRenamerScript, ee.Message));
 
                     }
-                    finally
+                    finally 
                     {
-                        RenameStoryPagePattern = restoreOriginalPatternPage;
-                        RenameSpecialPagePattern = restoreOriginalPatternSpecialPage;
+                       
                     }
-                }
-
-                if (currentPerformed != e.Task)
+                } else
                 {
-                    if (remainingStack.Count > 0)
+                    if (p.Stack != null && p.Stack.Count > 0 && p.ContinuePipeline)
                     {
-                        nextTask = remainingStack[0];
-
-                        OnPipelineNextTask(new PipelineEvent(this, e.Task, nextTask, remainingStack));
+                        AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, e.Task, null, p.Stack));
+                    } else
+                    {
+                        AppEventHandler.OnApplicationStateChanged(null, new ApplicationStatusEvent(Program.ProjectModel, ApplicationStatusEvent.STATE_READY));
                     }
                 }
             }
 
             if (nextTask?.TaskId == PipelineEvent.PIPELINE_SAVE_ARCHIVE)
             {
-                SaveArchiveThread = new Thread(SaveArchiveProc);
-                SaveArchiveThread.Start(nextTask.ThreadParams);
-
-                if (e.Payload != null)
+                if (e.Attributes != null)
                 {
-                    Task task = e.Payload.GetAttribute(PipelinePayload.PAYLOAD_EXECUTE_RENAME_SCRIPT);
-                    task?.Start();
 
-                    task = e.Payload.GetAttribute(PipelinePayload.PAYLOAD_EXECUTE_IMAGE_PROCESSING);
-                    task?.Start();
                 }
-            }
 
-            if (nextTask?.TaskId == PipelineEvent.PIPELINE_RUN_RENAMING)
-            {
-                /*
-                Task.Factory.StartNew(() =>
+                SaveArchiveThreadParams p = nextTask.ThreadParams as SaveArchiveThreadParams;
+
+                if (p.Stack != null && p.Stack.Count > 0)
                 {
 
-                    if (LoadArchiveThread != null)
-                    {
-                        if (LoadArchiveThread.IsAlive)
-                        {
-                            LoadArchiveThread.Abort();
-                        }
-                    }
+                }
+                else
+                {
+                   p.Stack = remainingStack;
+                }
 
-                    if (ExtractArchiveThread != null)
-                    {
-                        if (ExtractArchiveThread.IsAlive)
-                        {
-                            ExtractArchiveThread.Abort();
-                        }
-                    }
-
-                    if (PageUpdateThread != null)
-                    {
-                        if (PageUpdateThread.IsAlive)
-                        {
-                            PageUpdateThread.Abort();
-                        }
-                    }
-
-                    if (RenamingThread != null)
-                    {
-                        if (RenamingThread.IsAlive)
-                        {
-                            RenamingThread.Join();
-                        }
-                    }
-
-                    RenamingThread = new Thread(AutoRenameAllPagesProc);
-                    RenamingThread.Start();
-
-                });
-                */
+                SaveArchiveThread = new Thread(SaveArchiveProc);
+                SaveArchiveThread.Start(p);
             }
 
-            //if (remainingStack.Count == 0)
-            //{
-            //    OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
-            //}
+            // end of pipeline
         }
 
-        public Task New()
+        public void New()
         {
             if (ThreadRunning())
             {
-                throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
             }
 
-            CloseArchiveThread = Close();
+            TokenStore.GetInstance().ResetCancellationTokens();
 
-            return Task.Factory.StartNew(() =>
+            Task<string> newFollowTask = new Task<string>(() =>
             {
-                CloseArchiveThread?.Join();
-
-                //Pages.Clear();
+                Pages.Clear();
                 MetaData.Free();
+                TemporaryBookmarks.Clear();
                 MaxFileIndex = 0;
                 IsNew = true;
                 IsChanged = false;
-                ArchiveState = CBZArchiveStatusEvent.ARCHIVE_NEW;
-                ApplicationState = ApplicationStatusEvent.STATE_READY;
+                
+                AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_NEW));
 
                 ProjectGUID = Guid.NewGuid().ToString();
 
@@ -524,10 +778,24 @@ namespace Win_CBZ
                         MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, e.Message);
                     }
                 }
+
+                return ProjectGUID;
             });
+
+            Close(newFollowTask);           
         }
 
-        public Thread Open(String path, ZipArchiveMode mode, MetaData.PageIndexVersion currentMetaDataVersionWriting)
+        public Thread Open(String path, 
+            ZipArchiveMode mode, 
+            MetaData.PageIndexVersion currentMetaDataVersionWriting, 
+            bool skipIndexCheck = false, 
+            string interpolationMode = "Default", 
+            bool writeIndexSetting = true,
+            bool applyKeyUserFilter = false,
+            string[] filterKeys = null,
+            int filterBaseCondition = 0,
+            bool skipFilesInSubDirectories = true
+            )
         {
             FileName = path;
             Mode = mode;
@@ -536,18 +804,26 @@ namespace Win_CBZ
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("failed to open. thread already running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOpenThreadRunning, true);
                 }
             }
 
-            CloseArchiveThread?.Join();
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_LOAD_ARCHIVE);
 
             LoadArchiveThread = new Thread(OpenArchiveProc);
             LoadArchiveThread.Start(new OpenArchiveThreadParams()
             {
                 FileName = path,
                 Mode = mode,
-                CurrentPageIndexVer = currentMetaDataVersionWriting
+                CurrentPageIndexVer = currentMetaDataVersionWriting,
+                SkipIndexCheck = skipIndexCheck,
+                WriteIndex = writeIndexSetting,
+                Interpolation = interpolationMode,
+                ApplyKeyUserFilter = applyKeyUserFilter,
+                FilterKeys = filterKeys,
+                FilterBaseCondition = filterBaseCondition,
+                SkipFilesInSubDirectories = skipFilesInSubDirectories,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_LOAD_ARCHIVE).Token
             });
 
             return LoadArchiveThread;
@@ -558,16 +834,18 @@ namespace Win_CBZ
             OpenArchiveThreadParams tParams = threadParams as OpenArchiveThreadParams;
 
             ArrayList missingPages = new ArrayList();
-            long itemSize = 0;
+
             int index = 0;
             long totalSize = 0;
             MetaDataPageIndexMissingData = false;
             MetaDataPageIndexFileMissing = false;
             String IndexUpdateReasonMessage = "";
             bool MetaDataPageIndexFileMissingShown = false;
+            bool MetaDataPageIndexDisabledInfoShown = false;
+            bool DirectoryFound = false;
 
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_OPENING));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_OPENING));
+            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_OPENING));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_OPENING));
 
             int countEntries = 0;
             try
@@ -577,32 +855,96 @@ namespace Win_CBZ
 
                 try
                 {
+                    Archive.Entries.EachUntil(entry =>
+                    {
+                        if (entry.FullName.Contains('/') || entry.FullName.Contains('\\'))
+                        {
+                            DirectoryFound = true;
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogDirectoriesFoundInArchive, entry.FullName));
+                            
+                            return false;
+                        }
+
+                        return true;
+                    });
+                } catch (Exception e)
+                {
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorCheckingArchiveEntries, e.Message));
+                }
+
+                if (DirectoryFound)
+                {
+                    
+                }
+
+                try
+                {
                     ZipArchiveEntry metaDataEntry = Archive.GetEntry(MetaData.MetaDataFileName);
 
                     if (metaDataEntry != null)
                     {
-                        MetaData = NewMetaData(metaDataEntry.Open(), metaDataEntry.FullName);
+                        if (metaDataEntry.IsEncrypted)
+                        {
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningMetadataEncrypted, MetaData.MetaDataFileName));
+                        }
+
+                        string metaDataFileName = metaDataEntry.FullName;
+                        if (metaDataEntry.FullName.Contains('/') || metaDataEntry.FullName.Contains('\\'))
+                        {
+                            metaDataFileName = Path.GetFileName(metaDataEntry.FullName);
+                        }
+                        
+                        MetaData = NewMetaData(metaDataEntry.Open(), metaDataFileName);
                     }
                     else
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Metadata ['" + MetaData.MetaDataFileName + "'] found in Archive!");
+                        MetaData = new MetaData();
+
+                        AppEventHandler.OnMetaDataChanged(this, new MetaDataChangedEvent(MetaDataChangedEvent.METADATA_DELETED, MetaData));
+
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningNoMetadataInArchive, MetaData.MetaDataFileName));
                     }
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error loading Metadata ['" + MetaData.MetaDataFileName + "'] from Archive!");
+                    MetaData = new MetaData();
+
+                    AppEventHandler.OnMetaDataChanged(this, new MetaDataChangedEvent(MetaDataChangedEvent.METADATA_DELETED, MetaData));
+
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorLoadingMetadataFromArchive, MetaData.MetaDataFileName, e.Message));
+                }
+
+                if (MetaData != null && tParams.ApplyKeyUserFilter)
+                {
+                    MetaData.UserFilterMetaData(tParams.FilterKeys, tParams.FilterBaseCondition);
                 }
 
                 MetaDataEntryPage pageIndexEntry;
                 foreach (ZipArchiveEntry entry in Archive.Entries)
                 {
+                    if (entry.FullName.ToLower().EndsWith('/') || entry.FullName.ToLower().EndsWith('\\'))
+                    {
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFolderEntry, entry.FullName));
+
+                        continue;
+                    }
+
+                    if (entry.FullName.ToLower().Contains('/') || entry.FullName.ToLower().Contains('\\'))
+                    {
+                        if (tParams.SkipFilesInSubDirectories)
+                        {
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFileSubdir, entry.FullName));
+                            continue; // skip any files in subdirectories
+                        }     
+                    }
+
                     if (!entry.FullName.ToLower().Contains(MetaData.MetaDataFileName.ToLower()))
                     {
-                        Page page = new Page(entry, Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID), RandomId.getInstance().make())
+                        Page page = new Page(entry, Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID), RandomId.GetInstance().Make())
                         {
                             Number = index + 1,
                             Index = index,
-                            OriginalIndex = index
+                            OriginalIndex = index,
                         };
                         // too slow
                         //page.LoadImageInfo();
@@ -615,35 +957,39 @@ namespace Win_CBZ
 
                             if (pageIndexEntry == null)
                             {
-
+                                if (!MetaDataPageIndexDisabledInfoShown && !tParams.WriteIndex)
+                                {
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, Properties.Lang.Strings.LogInfoArchivePageIndexDisabled);
+                                    MetaDataPageIndexDisabledInfoShown = true;
+                                }
                             }
                         }
 
-                        if (MetaData.IndexVersionSpecification != tParams.CurrentPageIndexVer && !MetaDataPageIndexFileMissingShown)
+                        if ((pageIndexEntry == null || MetaData.IndexVersionSpecification != tParams.CurrentPageIndexVer) && !MetaDataPageIndexFileMissingShown && tParams.WriteIndex)
                         {
                             IndexUpdateReasonMessage = "Pageindex has invalid/outdated format! Rebuild index to update to current specifications?";
                             MetaDataPageIndexFileMissing = true;
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page-index metadata has outdated/invalid format!");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogWarningArchivePageIndexInvalid);
                             MetaDataPageIndexFileMissingShown = true;
                         }
 
                         if (pageIndexEntry != null)
-                        { 
+                        {
                             try
                             {
                                 page.ImageType = pageIndexEntry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_TYPE);
                                 page.Key = pageIndexEntry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY);
                                 if (page.Key == null && tParams.CurrentPageIndexVer.HasFlag(PageIndexVersion.VERSION_2))
                                 {
-                                    page.Key = RandomId.getInstance().make();
+                                    page.Key = RandomId.GetInstance().Make();
                                     MetaDataPageIndexMissingData = true;
                                 }
-                                page.DoublePage = Boolean.Parse(pageIndexEntry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_DOUBLE_PAGE));
+                                page.DoublePage = Boolean.Parse(pageIndexEntry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_DOUBLE_PAGE) ?? "False");
+                                page.Bookmark = pageIndexEntry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_BOOKMARK) ?? string.Empty;
                             }
                             catch
                             {
-                                //MetaDataPageIndexMissingData = true;
-                                //MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page metadata does not have image dimensions for page [" + page.Name + "]!");
+                                
                             }
 
                             try
@@ -656,89 +1002,163 @@ namespace Win_CBZ
 
                                 MetaDataPageIndexMissingData = true;
                                 IndexUpdateReasonMessage = "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?";
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page metadata does not have image dimensions for page [" + page.Name + "]!");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningArchivePageMissingDimensions, page.Name));
                             }
                         }
                         else
                         {
-                            MetaDataPageIndexFileMissing = true;
-                            IndexUpdateReasonMessage = "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?";
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Warning! Archive page metadata missing for page [" + page.Name + "]!");
+                            if (tParams.WriteIndex)
+                            {
+                                MetaDataPageIndexFileMissing = true;
+                                MetaDataPageIndexMissingData = true;
+                                if (!MetaDataPageIndexFileMissingShown)
+                                {
+                                    IndexUpdateReasonMessage = "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?";
+                                }
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningArchivePageMetadataMissing, page.Name));
+                            }
+                        }
+
+                        try
+                        {
+                            page.ImageTask.ImageAdjustments.Interpolation = Enum.Parse<InterpolationMode>(tParams.Interpolation);
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedSetInterpolation, tParams.Interpolation, page.Name, ex.Message));
                         }
 
                         Pages.Add(page);
 
-                        OnPageChanged(new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_NEW));
-                        OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_OPENING));
-                        OnTaskProgress(new TaskProgressEvent(page, index, countEntries));
+                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_NEW));
+                        
+                        AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, index, countEntries));
 
-                        totalSize += itemSize;
+                        totalSize += page.Size;
                         index++;
                     }
 
                     Thread.Sleep(5);
+                 
+                    tParams.CancelToken.ThrowIfCancellationRequested();
                 }
-
-
-                // check index and compare with files
-                OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_CHECKING_INDEX));
-                OnTaskProgress(new TaskProgressEvent(null, 0, 100));
                
                 String pageIndexName = "";
                 Page pageCheck = null;
                 index = 0;
-                foreach (MetaDataEntryPage entry in MetaData.PageIndex)
+
+                if (!tParams.SkipIndexCheck && tParams.WriteIndex)
                 {
-                    if (MetaData.IndexVersionSpecification == PageIndexVersion.VERSION_2)
+
+                    // check index and compare with files
+                    AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_CHECKING_INDEX));
+                    AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, 0, 100));
+
+                    foreach (MetaDataEntryPage entry in MetaData.PageIndex)
                     {
-                        pageIndexName = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE);
-                    } else if (MetaData.IndexVersionSpecification == PageIndexVersion.VERSION_1)
-                    {
-                        pageIndexName = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY);
+                        if (MetaData.IndexVersionSpecification == PageIndexVersion.VERSION_2)
+                        {
+                            pageIndexName = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE);
+                        }
+                        else if (MetaData.IndexVersionSpecification == PageIndexVersion.VERSION_1)
+                        {
+                            pageIndexName = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY);
+                        }
+
+                        pageCheck = GetPageByName(pageIndexName);
+
+                        if (pageCheck == null)
+                        {
+                            missingPages.Add(pageIndexName);
+                        }
+
+                        pageCheck = null;
+                        AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, index, MetaData.PageIndex.Count));
+                        Thread.Sleep(5);
+                        index++;
+
+                        tParams.CancelToken.ThrowIfCancellationRequested();
                     }
-
-                    pageCheck = GetPageByName(pageIndexName);
-
-                    if (pageCheck == null)
-                    {
-                        missingPages.Add(pageIndexName);
-                    }
-
-                    pageCheck = null;
-                    OnTaskProgress(new TaskProgressEvent(null, index, MetaData.PageIndex.Count));
-                    Thread.Sleep(5);
-                    index++;
                 }
 
                 IsChanged = false;
                 IsNew = false;
             }
+            catch (OperationCanceledException)
+            {
+                
+            }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error opening Archive\n" + e.Message);
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorOpeningArchive, e.Message));
             }
 
-            FileSize = totalSize;
-            MaxFileIndex = index;
 
-            if (MetaDataPageIndexMissingData)
+            if (!tParams.CancelToken.IsCancellationRequested)
             {
-                OnGlobalActionRequired(new GlobalActionRequiredEvent(this, 0, "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?", "Rebuild", GlobalActionRequiredEvent.TASK_TYPE_UPDATE_IMAGE_METADATA, ReadImageMetaDataTask.UpdateImageMetadata(Pages, GeneralTaskProgress)));
+                FileSize = totalSize;
+                MaxFileIndex = index;
+
+                if (MetaDataPageIndexMissingData && tParams.WriteIndex)
+                {
+                    String gid = Guid.NewGuid().ToString();
+                    //TokenStore.GetInstance().ResetCancellationToken(TokenStore.TASK_TYPE_UPDATE_IMAGE_METADATA);
+
+                    AppEventHandler.OnGlobalActionRequired(this, 
+                        new GlobalActionRequiredEvent(this, 
+                            0, 
+                            "Image metadata missing from pageindex! Reload image metadata and rebuild pageindex now?", 
+                            "Rebuild", 
+                            GlobalActionRequiredEvent.TASK_TYPE_UPDATE_IMAGE_METADATA, 
+                            ReadImageMetaDataTask.UpdateImageMetadata(Pages, 
+                                AppEventHandler.OnGeneralTaskProgress,
+                                tParams.CancelToken,
+                                false,
+                                true,
+                                tParams.Stack
+                            ),
+                            gid
+                        )
+                    );
+                }
+
+                if (MetaDataPageIndexFileMissing && tParams.WriteIndex)
+                {
+                    String gid = Guid.NewGuid().ToString();
+
+                    //TokenStore.GetInstance().ResetCancellationToken(TokenStore.TASK_TYPE_UPDATE_IMAGE_METADATA);
+
+                    AppEventHandler.OnGlobalActionRequired(this, 
+                        new GlobalActionRequiredEvent(this, 
+                            0, 
+                            IndexUpdateReasonMessage, 
+                            "Rebuild", 
+                            GlobalActionRequiredEvent.TASK_TYPE_INDEX_REBUILD, 
+                            UpdateMetadataTask.UpdatePageMetadata(Pages, 
+                                MetaData, 
+                                PageIndexVersionWriter, 
+                                AppEventHandler.OnGeneralTaskProgress, 
+                                AppEventHandler.OnPageChanged,
+                                tParams.CancelToken, 
+                                false, 
+                                true,
+                                gid,
+                                tParams.Stack
+                            ),
+                            gid
+                        ));
+                }
+
+                if (missingPages.Count > 0)
+                {
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogWarningPagesMissingFromArchive);
+                }
+
+
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_OPENED));
             }
 
-            if (MetaDataPageIndexFileMissing)
-            {
-                OnGlobalActionRequired(new GlobalActionRequiredEvent(this, 0, IndexUpdateReasonMessage, "Rebuild", GlobalActionRequiredEvent.TASK_TYPE_INDEX_REBUILD, RebuildPageIndexMetaDataTask.UpdatePageIndexMetadata(Pages, MetaData, MetaData.IndexVersionSpecification, GeneralTaskProgress, PageChanged)));
-            }
-
-            if (missingPages.Count > 0)
-            {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Page(s) missing from archive but are present in page-index!");
-            }
-
-
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_OPENED));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
         }
 
         public bool Save(bool continueOnError = false)
@@ -750,92 +1170,191 @@ namespace Win_CBZ
         {
             if (ThreadRunning())
             {
-                throw new ConcurrentOperationException("There are still operations running in the Background.\r\nPlease wait until those have completed and try again!", true);
+                throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
             }
             
             ArrayList invalidKeys = new ArrayList();
 
-            bool tagValidationFailed;
-            bool metaDataValidationFailed;
+            bool tagValidationFailed = false;
+            bool applyImageProcessing = false;
+            bool metaDataValidationFailed = false;
             if (Win_CBZSettings.Default.ValidateTags)
             {
                 tagValidationFailed = Validation.ValidateTags();
 
                 if (tagValidationFailed)
                 {
-                    OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+                    AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
 
                     return false;
                 }
             }
 
+            /*
             metaDataValidationFailed = Validation.ValidateMetaDataDuplicateKeys(ref invalidKeys);
             if (metaDataValidationFailed)
             {
-                OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+                AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
 
                 return false;
             }
+            */
 
             metaDataValidationFailed = Validation.ValidateMetaDataInvalidKeys(ref invalidKeys);
             if (metaDataValidationFailed)
             {
-                OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+                AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
 
                 return false;
             }
 
-            foreach (MetaDataEntry entry in MetaData.Values)
-            {          
-                MetaDataFieldConfig.GetInstance().UpdateAutoCompleteOptions(entry.Key, entry.ValueAsList());                
+            if (Program.ProjectModel.MetaData.Exists())
+            {
+                /*
+                string defaultKeys = String.Join("", Program.ProjectModel.MetaData.Values.Select(k => k.Key).ToArray());
+                if (!Regex.IsMatch(defaultKeys, @"^[a-z]+$", RegexOptions.IgnoreCase))
+                {
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogValidationMetadataKeysAlpha);
+
+                    ApplicationMessage.ShowWarning(Properties.Lang.Strings.WarningValidationMetadataKeysAlpha, Properties.Lang.Strings.TitleInvalidMetadata, ApplicationMessage.DialogType.MT_WARNING, ApplicationMessage.DialogButtons.MB_OK);
+
+                    AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+
+                    return false;
+                }
+                */
+
+                foreach (MetaDataEntry entry in MetaData.Values)
+                {
+                    MetaDataFieldConfig.GetInstance().UpdateAutoCompleteOptions(entry.Key, entry.ValueAsList());
+                }
             }
 
-            PageIndexVersionWriter = metaDataVersionWriting;
+            Task<SaveArchivePreChecksResult> checkImageProcessing = new Task<SaveArchivePreChecksResult>(() =>
+            {
+                SaveArchivePreChecksResult result = new SaveArchivePreChecksResult();
+                bool applyImageProcessing = false;
+                bool updateIndexMetadata = false;
+                bool writeMetadataOnly = false;
+                int checkIndex = 0;
 
-            OnPipelineNextTask(new PipelineEvent(
-                this,
-                PipelineEvent.PIPELINE_RUN_RENAMING,
-                null,
-                new List<StackItem>()
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_SAVING));
+
+                if (!applyImageProcessing)
                 {
-                    new StackItem()
+                    foreach (Page page in Pages)
                     {
-                        TaskId = PipelineEvent.PIPELINE_RUN_RENAMING,
-                        ThreadParams = new RenamePagesThreadParams()
+                        if (page.ImageTask != null &&
+                            (page.ImageTask.ImageAdjustments.ConvertType > 0 ||
+                             page.ImageTask.ImageAdjustments.SplitPage ||
+                             page.ImageTask.ImageAdjustments.RotateMode > 0 ||
+                             page.ImageTask.ImageAdjustments.ResizeMode > 0
+                             ))
                         {
-                            ApplyRenaming = ApplyRenaming,
-                            CompatibilityMode = CompatibilityMode,
-                            IgnorePageNameDuplicates = CompatibilityMode,
-                            RenameStoryPagePattern = CompatibilityMode ? "" : RenameStoryPagePattern,
-                            RenameSpecialPagePattern = CompatibilityMode ? "" : RenameSpecialPagePattern,
-                            ContinuePipeline = true
+                            applyImageProcessing = true;
                         }
-                    },
-                    new StackItem()
-                    {
-                        TaskId = PipelineEvent.PIPELINE_UPDATE_INDICES,
-                        ThreadParams = new UpdatePageIndicesThreadParams() 
+
+                        if (MetaData.FindIndexEntryForPage(page)?.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE_WIDTH) != page.Format.W.ToString() ||
+                            MetaData.FindIndexEntryForPage(page)?.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE_HEIGHT) != page.Format.H.ToString() ||
+                            MetaData.FindIndexEntryForPage(page)?.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE_SIZE) != page.Size.ToString())
                         {
-                            ContinuePipeline = true,
-                            InitialIndexRebuild = false,
-                            Stack = new List<StackItem>()
+                            updateIndexMetadata = true;
                         }
-                    },
-                    new StackItem()
-                    {
-                        TaskId = PipelineEvent.PIPELINE_SAVE_ARCHIVE,
-                        ThreadParams = new SaveArchiveThreadParams()
-                        {
-                            FileName = path,
-                            Mode = mode,
-                            ContinueOnError = continueOnError,
-                            CompressionLevel = CompressionLevel,
-                            PageIndexVerToWrite = metaDataVersionWriting
-                        }
+
+                        AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, checkIndex, Pages.Count, "Initializing..."));
+
+                        checkIndex++;
+
+                        Thread.Sleep(1);
                     }
                 }
-            ));
 
+                result.ApplyImageProcessing = applyImageProcessing;
+                result.UpdatePageIndexMetadata = updateIndexMetadata;
+
+                return result;
+            });
+
+            checkImageProcessing.ContinueWith((t) =>
+            {
+                if (t.IsCompletedSuccessfully)
+                {
+                    
+                    PageIndexVersionWriter = metaDataVersionWriting;
+
+                    TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE);
+
+                    AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(
+                        this,
+                        PipelineEvent.PIPELINE_PROCESS_IMAGES,
+                        null,
+                        new List<StackItem>()
+                        {
+                            new StackItem()
+                            {
+                                TaskId = PipelineEvent.PIPELINE_PROCESS_IMAGES,
+                                ThreadParams = new ProcessImagesThreadParams()
+                                {
+                                    ApplyImageProcessing = t.Result.ApplyImageProcessing,
+                                    ContinuePipeline = true,
+                                    CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE).Token,
+                                    Pages = Pages,
+                                    SkipPages = ConversionExcludes.Cast<String>().ToArray(),
+                                }
+                            },
+                            new StackItem()
+                            {
+                                TaskId = PipelineEvent.PIPELINE_RUN_RENAMING,
+                                ThreadParams = new RenamePagesThreadParams()
+                                {
+                                    Pages = Pages,
+                                    ApplyRenaming = ApplyRenaming,
+                                    CompatibilityMode = CompatibilityMode,
+                                    IgnorePageNameDuplicates = CompatibilityMode,
+                                    RenameStoryPagePattern = CompatibilityMode ? "" : RenameStoryPagePattern,
+                                    RenameSpecialPagePattern = CompatibilityMode ? "" : RenameSpecialPagePattern,
+                                    ContinuePipeline = true,
+                                    CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE).Token
+                                }
+                            },
+                            new StackItem()
+                            {
+                                TaskId = PipelineEvent.PIPELINE_UPDATE_INDICES,
+                                ThreadParams = new UpdatePageIndicesThreadParams()
+                                {
+                                    Pages = Pages,
+                                    ContinuePipeline = true,
+                                    InitialIndexRebuild = false,
+                                    UpdateIndexMetadata = t.Result.UpdatePageIndexMetadata || CompatibilityMode,
+                                    Stack = new List<StackItem>(),
+                                    PageIndexVerToWrite = metaDataVersionWriting,
+                                    CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE).Token
+                                }
+                            },
+                            new StackItem()
+                            {
+                                TaskId = PipelineEvent.PIPELINE_SAVE_ARCHIVE, //999, //   PipelineEvent.PIPELINE_SAVE_ARCHIVE
+                                ThreadParams = new SaveArchiveThreadParams()
+                                {
+                                    Pages = Pages,
+                                    FileName = path,
+                                    Mode = mode,
+                                    ContinuePipeline = true,
+                                    ContinueOnError = continueOnError,
+                                    CompressionLevel = CompressionLevel,
+                                    PageIndexVerToWrite = metaDataVersionWriting,
+                                    WriteMetadataOnly = t.Result.WriteMetadataOnly,
+                                    WriteIndex = Win_CBZSettings.Default.WriteXmlPageIndex,
+                                    CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE).Token
+                                }
+                            }
+                        }
+                    ));
+                }
+            });
+
+            checkImageProcessing.Start();
+         
             return true;
         }
 
@@ -854,10 +1373,10 @@ namespace Win_CBZ
             ZipArchive BuildingArchive = null;
             ZipArchiveEntry updatedEntry;
 
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_SAVING));
+            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_SAVING));
 
-            // Rebuild ComicInfo.xml's PageIndex
-            MetaData.RebuildPageMetaData(Pages.ToList<Page>(), tParams.PageIndexVerToWrite);
+            // Rebuild ComicInfo.xml's PageIndex... dont do that here. needs to happen beforehand
+            //MetaData.RebuildPageMetaData(tParams?.Pages?.ToList<Page>(), tParams.PageIndexVerToWrite);
 
             try
             {
@@ -865,43 +1384,50 @@ namespace Win_CBZ
 
                 // Write files to new temporary archive
                 Thread.BeginCriticalRegion();
-                foreach (Page page in Pages)
+                foreach (Page page in tParams?.Pages)
                 {
                     String sourceFileName = "";
                     try
                     {
                         if (!page.Deleted)
                         {
-                            if (page.Compressed)
+                            if (page.Compressed && (page.TemporaryFile == null || !page.TemporaryFile.Exists()))
                             {
                                 FileInfo NewTemporaryFileName = MakeNewTempFileName();
                                 page.CreateLocalWorkingCopy(NewTemporaryFileName.FullName);
                                 if (page.TemporaryFile == null || !page.TemporaryFile.Exists())
                                 {
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to extract to or create temporary file for entry [" + page.Name + "]");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedExtractTempFile, page.Name));
                                 }
                             }
 
                             page.FreeImage();  // Dont delete any temporary files here! Free resource
+                            page.FreeStreams();
 
                             if (page.Changed || page.Compressed)
                             {
-                                sourceFileName = page.TemporaryFile.FullPath;
-                                try
+                                if (page.TemporaryFile != null)
                                 {
-                                    if (!page.TemporaryFile.Exists())
-                                    {
-                                        page.CreateLocalWorkingCopy();
-
-
-                                    }
-                                }
-                                catch (Exception)
-                                {
-
                                     sourceFileName = page.TemporaryFile.FullPath;
+                                    try
+                                    {
+                                        if (!page.TemporaryFile.Exists())
+                                        {
+                                            page.CreateLocalWorkingCopy();
 
-                                    //MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to open temporary file! ["+ex.Message+"] Compressing original file [" + page.LocalFile.FullPath + "] instead of [" + page.TempPath + "]");
+
+                                        }
+                                    }
+                                    catch (Exception)
+                                    {
+
+                                        sourceFileName = page.TemporaryFile.FullPath;
+
+                                        //MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to open temporary file! ["+ex.Message+"] Compressing original file [" + page.LocalFile.FullPath + "] instead of [" + page.TempPath + "]");
+                                    }
+                            } else
+                                {
+                                    sourceFileName = page.LocalFile.FullPath;
                                 }
                             }
                             else
@@ -914,10 +1440,12 @@ namespace Win_CBZ
                             updatedEntry = BuildingArchive.CreateEntryFromFile(fileToCompress.FullPath, page.Name, CompressionLevel);
                             if (IsNew)
                             {
-                                page.UpdateImageEntry(updatedEntry, RandomId.getInstance().make());
+                                page.UpdateImageEntry(updatedEntry, RandomId.GetInstance().Make());
                                 page.Compressed = true;
                             }
+
                             page.Changed = false;
+                            page.ImageChanged = false;
                             if (page.ImageLoaded)
                             {
                                 try
@@ -926,26 +1454,32 @@ namespace Win_CBZ
                                 }
                                 catch (PageException pe)
                                 {
-                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error reloading image [" + fileToCompress.FileName + "] for page [" + pe.Message + "]");
+                                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorReloadingImage, fileToCompress.FileName, pe.Message));
                                 }
                             }
 
-                            OnPageChanged(new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_COMPRESSED));
+                            AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_COMPRESSED));
                         }
                         else
                         {
-                            // collect all deleted items
+                            // collect all deleted Items
                             deletedPages.Add(page);
                         }
+
+                        tParams.CancelToken.ThrowIfCancellationRequested();
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        errorSavingArchive = true;
                     }
                     catch (Exception efile)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error compressing File [" + fileToCompress.FileName + "] to Archive [" + efile.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorCompressingFile, fileToCompress.FileName, efile.Message));
 
                         if (!Win_CBZSettings.Default.IgnoreErrorsOnSave)
                         {
-                            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
-                            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+                            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
+                            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
                             errorSavingArchive = true;
                             return;
                         }
@@ -955,29 +1489,36 @@ namespace Win_CBZ
                         Thread.Sleep(5);
                     }
 
-                    OnArchiveOperation(new ArchiveOperationEvent(ArchiveOperationEvent.OPERATION_COMPRESS, ArchiveOperationEvent.STATUS_SUCCESS, index, Pages.Count + 1, page));
+                    AppEventHandler.OnArchiveOperation(this, new ArchiveOperationEvent(ArchiveOperationEvent.OPERATION_COMPRESS, ArchiveOperationEvent.STATUS_SUCCESS, index, Pages.Count + 1, page));
 
                     index++;
                 }
-                Thread.EndCriticalRegion();
-
+                
+                
                 // Create Metadata
-                if (MetaData.Values.Count > 0 || MetaData.PageIndex.Count > 0)
+                try
                 {
-                    MemoryStream ms = MetaData.BuildComicInfoXMLStream();
-                    ZipArchiveEntry metaDataEntry = BuildingArchive.CreateEntry(MetaData.MetaDataFileName);
-                    using (Stream entryStream = metaDataEntry.Open())
+                    if (MetaData.Values.Count > 0 || MetaData.PageIndex.Count > 0)
                     {
-                        ms.CopyTo(entryStream);
-                        entryStream.Close();
-                        ms.Close();
+                        MemoryStream ms = MetaData.BuildComicInfoXMLStream(false, tParams.WriteIndex);
+                        ZipArchiveEntry metaDataEntry = BuildingArchive.CreateEntry(MetaData.MetaDataFileName);
+                        using (Stream entryStream = metaDataEntry.Open())
+                        {
+                            ms.CopyTo(entryStream);
+                            entryStream.Close();
+                            ms.Close();
+                        }
                     }
                 }
+                catch (Exception me)
+                {
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorCreatingMetadataEntry, me.Message));
+                }               
             }
             catch (Exception ex)
             {
                 errorSavingArchive = true;
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error opening Archive for writing! [" + ex.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorOpeningArchiveForWriting, ex.Message));
             }
             finally
             {
@@ -985,26 +1526,60 @@ namespace Win_CBZ
                 {
                     try
                     {
-                        BuildingArchive?.Dispose();
+                        BuildingArchive?.Dispose();                
                         Archive?.Dispose();
 
-                        CopyFile(TemporaryFileName, tParams.FileName, true);
+                        Task<TaskResult> copyFile = CopyFileTask.CopyFile(new LocalFile(TemporaryFileName), new LocalFile(tParams.FileName), AppEventHandler.OnFileOperation, tParams.CancelToken);
 
+                        copyFile.Start();
+                        // Warning! only works, because already in a Thread!!!!
+                        copyFile.Wait(tParams.CancelToken); // run synchronously and wait for completion
+                        
                         int deletedIndex = 0;
                         foreach (Page deletedPage in deletedPages)
                         {
                             Pages.Remove(deletedPage);
 
-                            OnPageChanged(new PageChangedEvent(deletedPage, null, PageChangedEvent.IMAGE_STATUS_CLOSED));
-                            OnTaskProgress(new TaskProgressEvent(deletedPage, deletedIndex, deletedPages.Count));
+                            AppEventHandler.OnPageChanged(this, new PageChangedEvent(deletedPage, null, PageChangedEvent.IMAGE_STATUS_CLOSED));
+                            AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(deletedPage, deletedIndex, deletedPages.Count));
+
+                            tParams.CancelToken.ThrowIfCancellationRequested();
+
                             deletedIndex++;
                         }
 
+                        deletedIndex = 0;
+                        if (Win_CBZ.Win_CBZSettings.Default.AutoDeleteTempFiles)
+                        {
+                            foreach (Page page in Pages)
+                            {
+                                if (page.TemporaryFile.Exists())
+                                {
+                                    try
+                                    {
+                                        page.DeleteTemporaryFile();
+
+                                } catch (Exception exd)
+                                    {
+                                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFinalizingCbz, exd.Message));
+                                    }
+                                }
+
+                                AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, deletedIndex, Pages.Count));
+                                deletedIndex++;
+                            }
+
+                        }
+
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        errorSavingArchive = true;
                     }
                     catch (Exception mvex)
                     {
                         errorSavingArchive = true;
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error finalizing CBZ [" + mvex.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFinalizingCbz, mvex.Message));
                     }
                     finally
                     {
@@ -1012,54 +1587,93 @@ namespace Win_CBZ
                         {
                             try
                             {
-                                File.Delete(TemporaryFileName);
+                                if (Win_CBZ.Win_CBZSettings.Default.AutoDeleteTempFiles)
+                                {
+                                    File.Delete(TemporaryFileName);
+                                }
                                 // Reopen source file and update image entries
                                 Archive = ZipFile.Open(tParams.FileName, ZipArchiveMode.Read);
                                 foreach (ZipArchiveEntry entry in Archive.Entries)
                                 {
-                                    Page page = GetPageByName(entry.Name);
-                                    page?.UpdateImageEntry(entry, RandomId.getInstance().make());
+                                    if (entry.Name.ToLower() != MetaData.MetaDataFileName.ToLower())
+                                    {
+                                        Page page = GetPageByName(entry.Name, tParams.Pages);
+                                        page?.UpdateImageEntry(entry, RandomId.GetInstance().Make());
+
+                                        if (page != null)
+                                        {
+                                            Page page2 = GetPageById(page.Id);
+
+                                            if (page2 != null)
+                                            {
+                                                page2.Changed = false;
+                                                page2.Compressed = true;
+                                                page2.ImageChanged = false;
+                                                page2?.UpdateImageEntry(entry, RandomId.GetInstance().Make());
+                                            }
+                                        } else
+                                        {
+                                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorUpdatingCompressedEntryNotFound, entry.Name));
+                                        }
+
+                                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_COMPRESSED));
+                                    }
                                 }
+
+                                if (Win_CBZ.Win_CBZSettings.Default.AutoDeleteTempFiles)
+                                {
+                                    foreach (Page page in tParams.Pages)
+                                    {
+                                        if (!page.TemporaryFile.Exists())
+                                        {
+                                            page.ThumbnailInvalidated = true;
+                                        }
+                                    }
+                                }
+
                                 IsChanged = false;
                                 IsNew = false;
                                 FileName = tParams.FileName;
                             }
                             catch (Exception rex)
                             {
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error finalizing CBZ [" + rex.Message + "]");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFinalizingCbz, rex.Message));
                             }
                         }
                         else
                         {
-                            foreach (Page page in Pages)
-                            {
-                                page.FreeCompressedEntry();
-                            }
+                            
                         }
                     }
                 }
+
+                Thread.EndCriticalRegion();
             }
 
             if (!errorSavingArchive) 
             {
-                OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_SAVED));
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_SAVED));
             } else
             {
-                OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_ERROR_SAVING));
             }
-                
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public void RenamePageScript(Page page, bool ignoreDuplicates = false, String storyPagePattern = "", String specialPagePattern = "")
+        public void RenamePageScript(Page page, bool ignoreDuplicates = false, bool skipIndex = false, String storyPagePattern = "", String specialPagePattern = "")
         {
             String oldName = page.Name;
             String newName = PageScriptRename(page, ignoreDuplicates, storyPagePattern, specialPagePattern);
 
             try
             {
-                MetaData.UpdatePageIndexMetaDataEntry(page, oldName, newName);
+                if (!skipIndex)
+                {
+                    MetaData.UpdatePageIndexMetaDataEntry(page, oldName, newName);
+                }
+                
                 if (MetaDataVersionFlavorHandler.GetInstance().HandlePageIndexVersion() == PageIndexVersion.VERSION_1)
                 {
                     page.Key = newName;
@@ -1067,7 +1681,7 @@ namespace Win_CBZ
             }
             catch (Exception ex)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error updating PageIndex for page [" + newName + "]. " + ex.Message);
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningErrorUpdatingPageIndex, newName, ex.Message));
             }
         }
 
@@ -1077,7 +1691,7 @@ namespace Win_CBZ
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Extract::Other threads are currently running", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorExtractThreadsRunning, true);
                 }
             }
 
@@ -1085,7 +1699,7 @@ namespace Win_CBZ
             {
                 if (SaveArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Extract::Other threads are currently running", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorExtractThreadsRunning, true);
                 }
             }
 
@@ -1093,7 +1707,7 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    throw new ApplicationException("Extract::Other threads are currently running", true);
+                    throw new ApplicationException(Properties.Lang.Strings.ErrorExtractThreadsRunning, true);
                 }
             }
 
@@ -1102,11 +1716,14 @@ namespace Win_CBZ
                 pagesToExtract = Pages;
             } else {}
 
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_EXTRACT_ARCHIVE);
+
             ExtractArchiveThread = new Thread(ExtractArchiveProc);
             ExtractArchiveThread.Start(new ExtractArchiveThreadParams() 
             { 
                 OutputPath = outputPath,
                 Pages = Pages,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_EXTRACT_ARCHIVE).Token,
             });
         }
 
@@ -1127,15 +1744,19 @@ namespace Win_CBZ
             {
                 if (ArchiveValidationThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Validation alrady running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorValidationAlreadyRunning, true);
                 }
             }
+
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_CBZ_VALIDATION);
 
             ArchiveValidationThread = new Thread(ValidateProc);
             ArchiveValidationThread.Start(new CBZValidationThreadParams() 
             { 
                 ShowDialog = showErrorsDialog, 
-                PageIndexVersion = pageIndexVersion 
+                PageIndexVersion = pageIndexVersion,
+                Pages = Pages,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_CBZ_VALIDATION).Token,
             });
 
         }
@@ -1162,9 +1783,9 @@ namespace Win_CBZ
             bool frontPageHeightErrorLogged = false;
 
             CBZValidationThreadParams tParams = threadParams as CBZValidationThreadParams;
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_PROCESSING));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_PROCESSING));
 
-            totalItemsToProcess = Pages.Count;
+            totalItemsToProcess = tParams.Pages.Count;
             if (hasMetaData)
             {
                 tags = Program.ProjectModel.MetaData.ValueForKey("Tags");
@@ -1177,7 +1798,7 @@ namespace Win_CBZ
 
             if (hasFiles)
             {
-                foreach (Page page in Pages)
+                foreach (Page page in tParams?.Pages)
                 {
                     if (page.Deleted)
                     {
@@ -1207,7 +1828,6 @@ namespace Win_CBZ
                         {
                             problems.Add("Pages->Page: Local image file not found for page [" + page.Name + "] @(" + page.LocalFile.FullPath + ")");
                         }
-                        //fileInfo.
                     }
                     else
                     {
@@ -1243,19 +1863,39 @@ namespace Win_CBZ
                                 problems.Add("Metadata->PageIndex->Image: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
                             }
 
-                            if (metaSize == null || long.Parse(metaSize) != page.Size)
+                            try
                             {
-                                problems.Add("Metadata->PageIndex->ImageSize: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                if (metaSize == null || long.Parse(metaSize) != page.Size)
+                                {
+                                    problems.Add("Metadata->PageIndex->ImageSize: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                }
+                            } catch (Exception)
+                            {
+                                problems.Add("Metadata->PageIndex->ImageSize: invalid value for page [" + page.Name + "]. Number expected.");
                             }
 
-                            if (metaWidth == null || int.Parse(metaWidth) != page.Format.W)
+                            try
                             {
-                                problems.Add("Metadata->PageIndex->ImageWidth: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                if (metaWidth == null || int.Parse(metaWidth) != page.Format.W)
+                                {
+                                    problems.Add("Metadata->PageIndex->ImageWidth: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                problems.Add("Metadata->PageIndex->ImageWidth: invalid value for page [" + page.Name + "]. Number expected.");
                             }
 
-                            if (metaHeight == null || int.Parse(metaHeight) != page.Format.H)
+                            try
                             {
-                                problems.Add("Metadata->PageIndex->ImageHeight: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                if (metaHeight == null || int.Parse(metaHeight) != page.Format.H)
+                                {
+                                    problems.Add("Metadata->PageIndex->ImageHeight: value mismatch for page [" + page.Name + "]. Rebuild index to fix.");
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                problems.Add("Metadata->PageIndex->ImageHeight: invalid value for page [" + page.Name + "]. Number expected.");
                             }
 
                             if (metaType == null) 
@@ -1293,7 +1933,7 @@ namespace Win_CBZ
                                     {
                                         if (frontCover != null && !frontPageHeightErrorLogged && frontCover.Format.H < maxStoryPageHeight)
                                         {
-                                            problems.Add("Pages->Page: Height for page [" + frontCover.Id + "] of type 'FrontCover' is less than max height of page with type 'Story' [" + frontCover.Format.H + " < " + maxStoryPageHeight + "], which may cause in distorted covers being generated!");
+                                            problems.Add("Pages->Page: Height for page [" + frontCover.Id + "] of type 'FrontCover' is less than max height of page with type 'Story' [" + frontCover.Format.H + " < " + maxStoryPageHeight + "], which may result in distorted covers being generated!");
                                             frontPageHeightErrorLogged = true;
                                         }
                                     }
@@ -1313,7 +1953,13 @@ namespace Win_CBZ
 
                     }
 
-                    OnTaskProgress(new TaskProgressEvent(page, progressIndex, totalItemsToProcess));
+                    AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, progressIndex, totalItemsToProcess));
+                    
+                    if (tParams.CancelToken.IsCancellationRequested)
+                    {
+                        break;
+                    }
+                    
                     Thread.Sleep(5);
                     progressIndex++;
                 }
@@ -1357,7 +2003,7 @@ namespace Win_CBZ
                 {
                     foreach (String key in invalidKeys)
                     {
-                        problems.Add("Metadata->Values: invalid Key '" + key + "'");
+                        problems.Add("Metadata->Values: " + key + "'");
                     }
                 }
 
@@ -1372,6 +2018,19 @@ namespace Win_CBZ
                 else
                 {
                     problems.Add("Metadata->Values->Title: Value missing!");
+                }
+
+                String series = Program.ProjectModel.MetaData.ValueForKey("Series");
+                if (series != null)
+                {
+                    if (series.Length == 0)
+                    {
+                        problems.Add("Metadata->Values->Series: Value missing! Some Comic-Viewers require this field to be filled (i.e. Komga)");
+                    }
+                }
+                else
+                {
+                    problems.Add("Metadata->Values->Series: Value missing! Some Comic-Viewers require this field to be filled (i.e. Komga)");
                 }
 
                 String writer = Program.ProjectModel.MetaData.ValueForKey("Writer");
@@ -1405,7 +2064,7 @@ namespace Win_CBZ
                 {
                     if (Win_CBZSettings.Default.ValidateTags)
                     {
-                        tagValidationFailed = Validation.ValidateTags(ref unknownTags, false, true, progressIndex, totalItemsToProcess);
+                        tagValidationFailed = Validation.ValidateTags(ref unknownTags, false, true, progressIndex, totalItemsToProcess, tParams.CancelToken);
                         if (tagValidationFailed)
                         {
                             foreach (String tag in unknownTags)
@@ -1416,7 +2075,7 @@ namespace Win_CBZ
                     }
 
                     string[] tagList = tags.Split(',');
-                    duplicateTags = Validation.ValidateDuplicateStrings(tagList);
+                    duplicateTags = Validation.ValidateDuplicateStrings(tagList, tParams.CancelToken);
 
                     if (duplicateTags != null)
                     {
@@ -1432,293 +2091,323 @@ namespace Win_CBZ
                 problems.Add("Metadata->Values: Metadata missing! Manually add new set of Metadata.");
             }
 
-            OnTaskProgress(new TaskProgressEvent(null, 0, 0));
+            AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, 0, 0));
 
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
-            OnArchiveValidationFinished(new ValidationFinishedEvent(problems.ToArray(), tParams.ShowDialog));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+            AppEventHandler.OnArchiveValidationFinished(this, new ValidationFinishedEvent(problems.ToArray(), tParams.ShowDialog));
         }
 
         public bool ThreadRunning()
         {
-            if (LoadArchiveThread != null)
-            {
-                if (LoadArchiveThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (ExtractArchiveThread != null)
-            {
-                if (ExtractArchiveThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (PageUpdateThread != null)
-            {
-                if (PageUpdateThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (RenamingThread != null)
-            {
-                if (RenamingThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (CloseArchiveThread != null)
-            {
-                if (CloseArchiveThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (SaveArchiveThread != null)
-            {
-                if (SaveArchiveThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (PageUpdateThread != null)
-            {
-                if (PageUpdateThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (ProcessAddedFiles != null)
-            {
-                if (ProcessAddedFiles.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (ParseAddedFileNames != null)
-            {
-                if (ParseAddedFileNames.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (RestoreRenamingThread != null)
-            {
-                if (RestoreRenamingThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (AutoRenameThread != null)
-            {
-                if (AutoRenameThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            if (ArchiveValidationThread != null)
-            {
-                if (ArchiveValidationThread.IsAlive)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            var a = PageUpdateThread?.IsAlive ?? false;
+            var b = LoadArchiveThread?.IsAlive ?? false;
+            var c = ExtractArchiveThread?.IsAlive ?? false;
+            var d = RenamingThread?.IsAlive ?? false;
+            var e = CloseArchiveThread?.IsAlive ?? false;
+            var f = SaveArchiveThread?.IsAlive ?? false;
+            var g = PageUpdateThread?.IsAlive ?? false;
+            var h = ProcessAddedFiles?.IsAlive ?? false;
+            var i = ParseAddedFileNames?.IsAlive ?? false;
+            var j = RestoreRenamingThread?.IsAlive ?? false;
+            var k = AutoRenameThread?.IsAlive ?? false;
+            var l = ArchiveValidationThread?.IsAlive ?? false;
+            
+            return a || b || c || d || e || f || g || h || i || j || k || l;
         }
 
         public void CancelAllThreads()
         {
-            Task.Factory.StartNew(() =>
+            TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_GLOBAL).Cancel();
+
+        }
+
+
+        public Page AddPageFromFile(LocalFile localFile, PageIndexVersion version, int insertAt = -1)
+        {
+            int pageStatus = 0;
+
+            FileInfo targetPath;
+
+            int realNewIndex = Pages.Count;
+            Page page;
+            Page insertPage = null;
+
+            if (insertAt >= 0 && insertAt < Pages.Count)
             {
+                realNewIndex = insertAt;
+                insertPage = GetPageByIndex(realNewIndex);
+            }
 
-                if (LoadArchiveThread != null)
+            targetPath = MakeNewTempFileName();
+
+            page = GetPageByName(localFile.Name);
+
+            if (page == null)
+            {
+                page = new Page(localFile, targetPath.Directory.FullName, FileAccess.ReadWrite)
                 {
-                    if (LoadArchiveThread.IsAlive)
-                    {
-                        LoadArchiveThread.Abort();
-                    }
+                    Number = realNewIndex + 1,
+                    Index = realNewIndex,
+                    OriginalIndex = realNewIndex,
+                    Key = version == PageIndexVersion.VERSION_1 ? localFile.Name : RandomId.GetInstance().Make(),
+                };
+                pageStatus = PageChangedEvent.IMAGE_STATUS_NEW;
+            }
+            else
+            {
+                throw new PageException(page, Properties.Lang.Strings.ErrorPageAlreadyExists, true);
+            }
+
+            try
+            {
+                page.LoadImage(true);    // dont load full image here!
+            }
+            catch (PageException pe)
+            {
+                pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
+
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
+            }
+            finally
+            {
+                page.FreeImage();
+            }
+
+            if (insertAt > -1 && insertAt < Pages.Count)
+            {
+                Pages.Insert(realNewIndex, page);
+                
+            } else
+            {
+                Pages.Add(page);
+            }
+
+            AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, insertPage, pageStatus));
+            
+            return page;
+        }
+
+        public Page AddPage(Page page, int insertAt = -1, bool insertAfterIndex = false)
+        {
+            int pageStatus = 0;
+            int realNewIndex = Pages.Count;
+            Page insertPage = null;
+
+            if (insertAt >= 0 && insertAt < Pages.Count)
+            {
+                realNewIndex = insertAt;
+                insertPage = GetPageByIndex(realNewIndex);
+            }
+
+            if (page != null)
+            {
+                pageStatus = PageChangedEvent.IMAGE_STATUS_NEW;
+
+                try
+                {
+                    page.LoadImage(true);    // dont load full image here!
+                }
+                catch (PageException pe)
+                {
+                    pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
+
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
+                }
+                finally
+                {
+                    page.FreeImage();
                 }
 
-                if (ExtractArchiveThread != null)
+                page.Index = insertAfterIndex ? realNewIndex + 1 : realNewIndex;
+                page.Number = insertAfterIndex ?  realNewIndex + 2 : realNewIndex + 1;
+
+                if (insertAt > -1 && insertAt < Pages.Count)
                 {
-                    if (ExtractArchiveThread.IsAlive)
-                    {
-                        ExtractArchiveThread.Abort();
-                    }
+                    Pages.Insert(insertAfterIndex ? realNewIndex + 1 : realNewIndex, page);
+
+                }
+                else
+                {
+                    Pages.Add(page);
                 }
 
-                if (PageUpdateThread != null)
-                {
-                    if (PageUpdateThread.IsAlive)
-                    {
-                        PageUpdateThread.Abort();
-                    }
-                }
+                AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, insertPage, pageStatus));
+            }
+            else
+            {
+                throw new PageException(page, Properties.Lang.Strings.ErrorPageAlreadyExists, true);
+            }
 
-                if (RenamingThread != null)
-                {
-                    if (RenamingThread.IsAlive)
-                    {
-                        RenamingThread.Abort();
-                    }
-                }
-
-                if (CloseArchiveThread != null)
-                {
-                    if (CloseArchiveThread.IsAlive)
-                    {
-                        CloseArchiveThread.Abort();
-                    }
-                }
-
-                if (SaveArchiveThread != null)
-                {
-                    if (SaveArchiveThread.IsAlive)
-                    {
-                        SaveArchiveThread.Abort();
-                    }
-                }
-
-                if (PageUpdateThread != null)
-                {
-                    if (PageUpdateThread.IsAlive)
-                    {
-                        PageUpdateThread.Abort();
-                    }
-                }
-
-                if (ProcessAddedFiles != null)
-                {
-                    if (ProcessAddedFiles.IsAlive)
-                    {
-                        ProcessAddedFiles.Abort();
-                    }
-                }
-
-                if (ParseAddedFileNames != null)
-                {
-                    if (ParseAddedFileNames.IsAlive)
-                    {
-                        ParseAddedFileNames.Abort();
-                    }
-                }
-
-                if (RestoreRenamingThread != null)
-                {
-                    if (RestoreRenamingThread.IsAlive)
-                    {
-                        RestoreRenamingThread.Abort();
-                    }
-                }
-
-                if (ArchiveValidationThread != null)
-                {
-                    if (ArchiveValidationThread.IsAlive)
-                    {
-                        ArchiveValidationThread.Abort();
-                    }
-                }               
-            });
+            
+            return page;
         }
 
         public void AddImagesProc(object threadParams)
         {
             AddImagesThreadParams tParams = threadParams as AddImagesThreadParams;
 
-            int index = MaxFileIndex;
-            int realNewIndex = MaxFileIndex;
+            int index = tParams.MaxCountPages;
+            int realNewIndex = tParams.MaxCountPages;
             int total = tParams?.LocalFiles.Count ?? 0;
             int progressIndex = 0;
+            int pageStatus = 0;
+            bool pageError = false;
             FileInfo targetPath;
             FileInfo localPath;
             Page page;
 
-            if (tParams.LocalFiles != null)
+            foreach (LocalFile fileObject in tParams?.LocalFiles)
             {
-                foreach (LocalFile fileObject in tParams?.LocalFiles)
+                try
                 {
+                    localPath = new FileInfo(fileObject.FileName);
+
+                    if (tParams.InvalidFileNames.Contains(localPath.Name.ToLower()))
+                    {
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingDisallowedFilename, localPath.Name));
+
+                        continue;
+                    }
+
+                    if (tParams.FilterExtensions.Contains(localPath.Extension.ToLower()))
+                    {
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFilteredExt, localPath.Name, localPath.Extension.ToLower()));
+
+                        continue;
+                    }
+
+                    if (tParams.FilterFileNames.Contains(localPath.Name.ToLower()))
+                    {
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningSkippingFilteredFilename, localPath.Name, localPath.Name.ToLower()));
+
+                        continue;
+                    }
+
+                    targetPath = MakeNewTempFileName();
+
+                    //CopyFile(fileObject.FullPath, targetPath.FullName);
+
+                    page = GetPageByName(fileObject.FileName);
+
+                    if (page == null)
+                    {
+                        page = new Page(fileObject, targetPath.Directory.FullName, FileAccess.ReadWrite)
+                        {
+                            Number = realNewIndex + 1,
+                            Index = realNewIndex,
+                            OriginalIndex = realNewIndex,
+                            Key = tParams.PageIndexVerToWrite == PageIndexVersion.VERSION_1 ? fileObject.FileName : RandomId.GetInstance().Make(),
+                        };
+                        pageStatus = PageChangedEvent.IMAGE_STATUS_NEW;
+
+                        realNewIndex++;
+                    }
+                    else
+                    {
+                        if (page.LastModified != fileObject.LastModified || page.Size != fileObject.FileSize)
+                        {
+                            pageStatus = PageChangedEvent.IMAGE_STATUS_CHANGED;
+                            page.Deleted = false;
+                            page.FreeImage();
+                            page.Invalidated = true;
+                            page.Index = page.OriginalIndex;
+                            page.ThumbnailInvalidated = true;
+                        }
+                        page.UpdateLocalWorkingCopy(fileObject, targetPath);
+                        page.Key = tParams.PageIndexVerToWrite == PageIndexVersion.VERSION_1 ? fileObject.Name : RandomId.GetInstance().Make();
+                        page.Changed = true;
+                        page.ImageChanged = true;
+                    }
+
                     try
                     {
-                        localPath = new FileInfo(fileObject.FileName);
-                        targetPath = MakeNewTempFileName();
-
-                        //CopyFile(fileObject.FullPath, targetPath.FullName);
-
-                        page = GetPageByName(fileObject.FileName);
-
-                        if (page == null)
+                        if (tParams.HashFiles)
                         {
-                            page = new Page(fileObject, targetPath.Directory.FullName, FileAccess.ReadWrite)
-                            {
-                                Number = realNewIndex + 1,
-                                Index = realNewIndex,
-                                OriginalIndex = realNewIndex,
-                                Key = RandomId.getInstance().make(),
-                            };
-                            realNewIndex++;
-                        } else
-                        {
-                            page.UpdateLocalWorkingCopy(fileObject, targetPath);
-                            page.Key = RandomId.getInstance().make();
-                            page.Changed = true;
+                            HashCrc32.Calculate(ref page);
                         }
-
-                        try
-                        {
-                            page.LoadImage(true);    // dont load full image here!
-                        } catch (PageException pe)
-                        {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to load image metadata for page ['" + page.Name + "']! [" + pe.Message + "]");
-                        } finally
-                        {
-                            page.FreeImage();  
-                        }
-
-                        if (!page.Changed)
-                        {
-                            Pages.Add(page);
-                        }
-
-                        OnPageChanged(new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_NEW));
-                        OnTaskProgress(new TaskProgressEvent(page, progressIndex, total));
-
-                        index++;
-                        progressIndex++;
-                        Thread.Sleep(5);
                     }
-                    catch (Exception ef)
+                    catch (Exception pe)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, ef.Message);
+                        pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
+
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedCalculateCrc32, page.Name, pe.Message));
                     }
                     finally
                     {
-                        if (realNewIndex > MaxFileIndex)
-                        {
-                            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_FILE_ADDED));
+                        //
+                    }
 
-                            IsChanged = true;
-                            MaxFileIndex = realNewIndex;
+                    try
+                    {
+                        page.ImageTask.ImageAdjustments.Interpolation = Enum.Parse<InterpolationMode>(tParams.Interpolation);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedSetInterpolation, tParams.Interpolation, page.Name, ex.Message));
+                    }
+
+                    try
+                    {
+                        page.LoadImage(true);    // dont load full image here!
+                        if (tParams.DetectDoublePages)
+                        {
+                            page.DoublePage = page.Format.W > 0 && page.Format.H > 0 && page.Format.W > page.Format.H;
                         }
+                    }
+                    catch (PageException pe)
+                    {
+                        pageStatus = PageChangedEvent.IMAGE_STATUS_ERROR;
+
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningFailedLoadImageMetadata, page.Name, pe.Message));
+                    }
+                    finally
+                    {
+                        page.FreeImage();
+                    }
+
+                    if (!page.Changed)
+                    {
+                        Pages.Add(page);
+                    }
+
+                    tParams.CancelToken.ThrowIfCancellationRequested();
+
+                    AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, pageStatus));
+                    AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, progressIndex, total, "Adding image..."));
+
+                    index++;
+                    progressIndex++;
+                    pageError = false;
+                    Thread.Sleep(5);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+                catch (Exception ef)
+                {
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, ef.Message);
+                }
+                finally
+                {
+                    if (realNewIndex > MaxFileIndex)
+                    {
+                        AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_FILE_ADDED));
+
+                        IsChanged = true;
+                        MaxFileIndex = realNewIndex;
                     }
                 }
             }
 
-            OnOperationFinished(new OperationFinishedEvent(progressIndex, Pages.Count));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
-            OnPipelineNextTask(new PipelineEvent(this, PipelineEvent.PIPELINE_MAKE_PAGES, null, tParams.Stack));            
+            AppEventHandler.OnOperationFinished(this, new OperationFinishedEvent(progressIndex, Pages.Count));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+
+            if (tParams.ContinuePipeline && !tParams.CancelToken.IsCancellationRequested)
+            {
+                AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, tParams.GetNextTaskId(), null, tParams.Stack));
+
+            }
         }
 
         public List<String> LoadDirectory(String path)
@@ -1745,22 +2434,44 @@ namespace Win_CBZ
             return files;
         }
 
-        public void ParseFiles(List<String> files)
+        public void ParseFiles(List<String> files, 
+            bool hashFiles = false, 
+            string interpolationMode = "Default",
+            bool filterExtensions = false,
+            string filterExtensionList = "",
+            bool filterFilenames = false,
+            string filterFilenamesList = "",
+            bool detectDoublePages = false
+            )
         {
 
             if (ParseAddedFileNames != null)
             {
                 if (ParseAddedFileNames.IsAlive)
                 {
-                    throw new ApplicationException("File Analyzer- Thread already running!", true);
+                    throw new ApplicationException(Properties.Lang.Strings.ErrorFileAnalyzerRunning, true);
                 }
             }
+
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_PARSE_FILES);
 
             ParseAddedFileNames = new Thread(ParseFilesProc);
             ParseAddedFileNames.Start(new ParseFilesThreadParams() 
             { 
                 FileNamesToAdd = files,
-                Stack = null,
+                HasMetaData = MetaData.Exists(),
+                PageIndexVerToWrite = PageIndexVersionWriter,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_PARSE_FILES).Token,
+                Pages = Pages,
+                ContinuePipeline = true,
+                MaxCountPages = Pages.Count,
+                HashFiles = hashFiles,
+                DetectDoublePages = detectDoublePages,
+                Interpolation = interpolationMode,
+                FilterExtensions = filterExtensions,
+                AllowedExtensions = filterExtensionList.Split('|').ToArray<String>(),
+                FilterFileNames = filterFilenames,
+                FilteredFilenames = filterFilenamesList.Split('|').ToArray<String>(),               
             });
         }
 
@@ -1768,27 +2479,84 @@ namespace Win_CBZ
         {
             ParseFilesThreadParams tParams = threadParams as ParseFilesThreadParams;
 
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_ANALYZING));
+            if (tParams?.FileNamesToAdd == null)
+            {
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableParseFilesNullList));
+
+                return; 
+            }
+                      
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_ANALYZING));
 
             List<LocalFile> files = new List<LocalFile>();
+            LocalFile fileToAdd = null;
             int index = 0;
-            foreach (String fname in tParams.FileNamesToAdd)
+            foreach (String fname in tParams?.FileNamesToAdd)
             {
 
                 try
                 {
-                    files.Add(new LocalFile(fname));
+                    fileToAdd = new LocalFile(fname);
+
+                    if (tParams.FilterExtensions)
+                    {
+                        if (!tParams.AllowedExtensions.Contains(fileToAdd.FileExtension.Trim('.').ToLower()))
+                        {
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, string.Format(Properties.Lang.Strings.LogInfoSkippingExtFilter, fileToAdd.FileName));
+                            index++;
+
+                            AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, index, tParams.FileNamesToAdd.Count));
+
+                            Thread.Sleep(5);
+
+                            continue;
+                        }
+                    }
+
+                    if (tParams.FilterFileNames)
+                    {
+                        if (tParams.FilteredFilenames.Contains(fileToAdd.FileName.ToLower()) ||
+                            tParams.FilteredFilenames.Contains(fileToAdd.Name.ToLower())
+                          )
+                        {
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_INFO, string.Format(Properties.Lang.Strings.LogInfoSkippingFilenameFilter, fileToAdd.FileName));
+                            index++;
+
+                            AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, index, tParams.FileNamesToAdd.Count));
+
+                            Thread.Sleep(5);
+
+                            continue;
+                        }
+                    }
+
+                    files.Add(fileToAdd);
                     index++;
 
-                    OnTaskProgress(new TaskProgressEvent(null, index, tParams.FileNamesToAdd.Count));
+                    tParams.CancelToken.ThrowIfCancellationRequested();
 
-                    Thread.Sleep(5);
+                    AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, index, tParams.FileNamesToAdd.Count));
+
+                    Thread.Sleep(1);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
                 }
                 catch (Exception ex)
                 {
                     MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, ex.Message);
                 }
                 finally
+                {
+                    
+                }
+            }
+
+            if (!tParams.CancelToken.IsCancellationRequested && tParams.ContinuePipeline)
+            {
+                // if no stack is provided, create the default one
+                if (tParams.Stack == null)
                 {
                     tParams.Stack = new List<StackItem>()
                     {
@@ -1798,26 +2566,40 @@ namespace Win_CBZ
                             ThreadParams = new AddImagesThreadParams
                             {
                                 LocalFiles = files.ToList(),
+                                PageIndexVerToWrite = tParams.PageIndexVerToWrite,
+                                MaxCountPages = tParams.MaxCountPages,
+                                CancelToken = tParams.CancelToken,
+                                ContinuePipeline = true,
+                                HashFiles = tParams.HashFiles,
+                                DetectDoublePages = tParams.DetectDoublePages,
+                                Interpolation = tParams.Interpolation,
                             }
                         },
                         new StackItem
                         {
-                            TaskId = MetaData.Exists() ? PipelineEvent.PIPELINE_UPDATE_INDICES : -1,
+                            TaskId = tParams.HasMetaData ? PipelineEvent.PIPELINE_UPDATE_INDICES : -1,
                             ThreadParams = new UpdatePageIndicesThreadParams()
                             {
-                                ContinuePipeline = true,
+                                ContinuePipeline = false,
                                 InitialIndexRebuild = false,
+                                Pages = tParams.Pages,
+                                CancelToken = tParams.CancelToken,
                             }
                         }
                     };
                 }
             }
 
-            OnTaskProgress(new TaskProgressEvent(null, 0, tParams.FileNamesToAdd.Count));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
-            OnPipelineNextTask(new PipelineEvent(this, PipelineEvent.PIPELINE_PARSE_FILES, files, tParams.Stack));          
+            AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(null, 0, tParams.FileNamesToAdd.Count));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+
+            if (!tParams.CancelToken.IsCancellationRequested && tParams.ContinuePipeline)
+            {
+                AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, tParams.GetNextTaskId(), files, tParams.Stack));
+            }                     
         }
 
+        // <deprecated></deprecated>
         public int RemoveDeletedPages()
         {
             int deletedPagesCount = 0;
@@ -1839,7 +2621,8 @@ namespace Win_CBZ
             return deletedPagesCount;
         }
 
-        public void UpdatePageIndices(bool initialIndexBulid, bool continuePipeline = false, List<StackItem> stack = null)
+        // <deprecated></deprecated>
+        public void UpdatePageIndices(List<Page> pages, bool initialIndexBulid, bool continuePipeline = false, List<StackItem> stack = null)
         {
             if (LoadArchiveThread != null)
             {
@@ -1860,23 +2643,32 @@ namespace Win_CBZ
             PageUpdateThread = new Thread(UpdatePageIndicesProc);
             PageUpdateThread.Start(new UpdatePageIndicesThreadParams() 
             { 
+                Pages = pages,
                 ContinuePipeline = continuePipeline,
                 InitialIndexRebuild = initialIndexBulid,
                 Stack = stack ?? new List<StackItem> { new StackItem() { TaskId = 0, ThreadParams = null } }
             });
         }
 
+        // <deprecated></deprecated>
         protected void UpdatePageIndicesProc(object threadParams)
         {
-            UpdatePageIndicesThreadParams tparams = threadParams as UpdatePageIndicesThreadParams;
+            UpdatePageIndicesThreadParams tParams = threadParams as UpdatePageIndicesThreadParams;
+
+            if (tParams?.Pages == null)
+            {
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableUpdatePageIndicesNullPages));
+
+                return;
+            }
 
             int newIndex = 0;
             int updated = 1;
             bool isUpdated = false;
 
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_UPDATING_INDEX));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_UPDATING_INDEX));
 
-            foreach (Page page in Pages)
+            foreach (Page page in tParams?.Pages)
             {
                 if (page.Deleted)
                 {
@@ -1895,13 +2687,13 @@ namespace Win_CBZ
                     newIndex++;
                 }
 
-                if (!tparams.InitialIndexRebuild && isUpdated)
+                if (!tParams.InitialIndexRebuild && isUpdated)
                 {
-                    OnPageChanged(new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
+                    AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CHANGED));
                 }
 
-                OnGeneralTaskProgress(new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, "Rebuilding index...", updated, Pages.Count, true));
-                //OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
+                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusRebuildingIndex, updated, Pages.Count, true));
+                //AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_FILE_UPDATED));
 
                 IsChanged = true;
                 isUpdated = false;
@@ -1912,25 +2704,36 @@ namespace Win_CBZ
 
             MaxFileIndex = newIndex;
 
-            OnOperationFinished(new OperationFinishedEvent(0, Pages.Count));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_UPDATE_PAGE_INDEX, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, Properties.Lang.Strings.StatusReadyShort, 0, Pages.Count, true));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
 
             Thread.Sleep(50);
 
-            if (tparams.ContinuePipeline || tparams.Stack.Count == 0)
+            if (tParams.ContinuePipeline || tParams.Stack.Count == 0)
             {
-                OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_READY));
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_READY));
             }
 
-            if (tparams.ContinuePipeline)
+            if (tParams.ContinuePipeline)
             {
-                OnPipelineNextTask(new PipelineEvent(this, PipelineEvent.PIPELINE_UPDATE_INDICES, null, tparams.Stack));
+                AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, PipelineEvent.PIPELINE_UPDATE_INDICES, null, tParams.Stack));
             }         
         }
 
-        public Page GetPageById(String id)
+        public int GetPageCount(List<Page> source = null)
         {
-            foreach (Page page1 in Pages)
+            List<Page> list = source ?? Pages;
+
+            var res = list?.Where(p => !p.Deleted).ToList();
+
+            return res.Count;
+        }
+
+        public Page GetPageById(String id, List<Page> source = null)
+        {
+            List<Page> list = source ?? Pages;
+
+            foreach (Page page1 in list)
             {
                 if (page1.Id == id)
                 {
@@ -1941,9 +2744,11 @@ namespace Win_CBZ
             return null;
         }
 
-        public Page GetPageByIndex(int index)
+        public Page GetPageByIndex(int index, List<Page> source = null)
         {
-            foreach (Page page1 in Pages)
+            List<Page> list = source ?? Pages;
+
+            foreach (Page page1 in list)
             {
                 if (page1.Index == index)
                 {
@@ -1954,9 +2759,11 @@ namespace Win_CBZ
             return null;
         }
 
-        public Page GetPageByName(String name)
+        public Page GetPageByName(String name, List<Page> source = null)
         {
-            foreach (Page page1 in Pages)
+            List<Page> list = source ?? Pages;
+
+            foreach (Page page1 in list)
             {
                 if (page1.Name == name)
                 {
@@ -1967,9 +2774,11 @@ namespace Win_CBZ
             return null;
         }
 
-        public Page GetPageByKey(String key)
+        public Page GetPageByKey(String key, List<Page> source = null)
         {
-            foreach (Page page1 in Pages)
+            List<Page> list = source ?? Pages;
+
+            foreach (Page page1 in list)
             {
                 if (page1.Key == key)
                 {
@@ -1980,13 +2789,45 @@ namespace Win_CBZ
             return null;
         }
 
-        public List<Page> GetPagesByKey(String key)
+        public List<Page> GetPagesByKey(String key, List<Page> source = null)
         {
+            List<Page> list = source ?? Pages;
             List<Page> pages = new List<Page>();
 
-            foreach (Page page1 in Pages)
+            foreach (Page page1 in list)
             {
                 if (page1.Key == key)
+                {
+                    pages.Add(page1);
+                }
+            }
+
+            return pages;
+        }
+
+        public Page GetPageByHash(String hash, List<Page> source = null)
+        {
+            List<Page> list = source ?? Pages;
+
+            foreach (Page page1 in list)
+            {
+                if (page1.Hash == hash)
+                {
+                    return page1;
+                }
+            }
+
+            return null;
+        }
+
+        public List<Page> GetPagesByHash(String hash, List<Page> source = null)
+        {
+            List<Page> list = source ?? Pages;
+            List<Page> pages = new List<Page>();
+
+            foreach (Page page1 in list)
+            {
+                if (page1.Hash == hash)
                 {
                     pages.Add(page1);
                 }
@@ -2029,7 +2870,7 @@ namespace Win_CBZ
                 if (LoadArchiveThread.IsAlive)
                 {
                     //LoadArchiveThread.Abort();
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2038,7 +2879,7 @@ namespace Win_CBZ
                 if (SaveArchiveThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2047,7 +2888,7 @@ namespace Win_CBZ
                 if (CloseArchiveThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2056,7 +2897,7 @@ namespace Win_CBZ
                 if (RestoreRenamingThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2064,7 +2905,7 @@ namespace Win_CBZ
             {
                 if (RenamingThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Other operations still running!", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorOtherOperationsRunning, true);
                 }
             }
 
@@ -2076,51 +2917,74 @@ namespace Win_CBZ
                 }
             }
 
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_AUTO_RENAME);
+
             AutoRenameThread = new Thread(AutoRenameAllPagesProc);
             AutoRenameThread.Start(new RenamePagesThreadParams()
             {
+                Pages = Pages,
                 ApplyRenaming = true,
                 CompatibilityMode = false,
                 IgnorePageNameDuplicates = false,
                 RenameStoryPagePattern = RenameStoryPagePattern,
                 RenameSpecialPagePattern = RenameSpecialPagePattern,
                 ContinuePipeline = false,
-                Stack = new List<StackItem> { new StackItem() }
+                Stack = null,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_AUTO_RENAME).Token
             });
         }
 
         public void AutoRenameAllPagesProc(object threadParams)
         {
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_RENAMING));
-
             RenamePagesThreadParams tParams = threadParams as RenamePagesThreadParams;
 
-            foreach (Page page in Pages)
+            if (tParams?.Pages == null)
+            {
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableApplyRenamingNullPages));
+
+                return;
+            }
+
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_RENAMING));
+
+            foreach (Page page in tParams?.Pages)
             {
                 if (RenamerExcludes.IndexOf(page.Name) == -1 && !page.Deleted)
                 {
-                    PageScriptRename(page, tParams.IgnorePageNameDuplicates, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                    try
+                    {
+                        PageScriptRename(page, tParams.IgnorePageNameDuplicates, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                    }
+                    catch (Exception)
+                    {
+                        AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedRenamePage, page.Name)));
+                    }
 
-                    OnTaskProgress(new TaskProgressEvent(page, page.Index + 1, Pages.Count));
+                    AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
                 }
             }
 
-            OnOperationFinished(new OperationFinishedEvent(0, Pages.Count));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+            AppEventHandler.OnOperationFinished(this, new OperationFinishedEvent(0, Pages.Count));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+        
+            if (tParams.ContinuePipeline && tParams.Stack != null)
+            {
+                AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, PipelineEvent.PIPELINE_RUN_RENAMING, null, tParams.Stack));
+            }
         }
 
         public void RestoreOriginalNames()
         {
             if (ThreadRunning())
             {
-                throw new ConcurrentOperationException("Please wait until other operations are finished!", true);
+                throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorWaitOtherOperations, true);
             }
 
             if (LoadArchiveThread != null)
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -2129,7 +2993,7 @@ namespace Win_CBZ
                 if (SaveArchiveThread.IsAlive)
                 {
 
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -2137,7 +3001,7 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -2145,7 +3009,7 @@ namespace Win_CBZ
             {
                 if (RenamingThread.IsAlive)
                 {
-                    throw new ConcurrentOperationException("Invalid operation", true);
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorInvalidOperation, true);
                 }
             }
 
@@ -2157,15 +3021,30 @@ namespace Win_CBZ
                 }
             }
 
-            RestoreRenamingThread = new Thread(new ThreadStart(RestoreOriginalNamesProc));
-            RestoreRenamingThread.Start();
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_RESTORE_RENAMING);
+
+            RestoreRenamingThread = new Thread(RestoreOriginalNamesProc);
+            RestoreRenamingThread.Start(new RestoreRenamedThreadParams()
+            {
+                Pages = Pages,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_RESTORE_RENAMING).Token
+            });
         }
 
-        public void RestoreOriginalNamesProc()
+        public void RestoreOriginalNamesProc(object threadParams)
         {
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_RENAMING));
+            RestoreRenamedThreadParams tParams = threadParams as RestoreRenamedThreadParams;
 
-            foreach (Page page in Pages)
+            if (tParams?.Pages == null)
+            {
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRestoreRenamingNullPages));
+
+                return;
+            }
+
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_RENAMING));
+
+            foreach (Page page in tParams.Pages)
             {
                 if (RenamerExcludes.IndexOf(page.Name) == -1)
                 {
@@ -2177,51 +3056,67 @@ namespace Win_CBZ
                             page.Renamed = false;
                         }
                         catch (PageDuplicateNameException) { }
+                        catch (PageException) { }
+                        catch (Exception) { }
 
-                        OnTaskProgress(new TaskProgressEvent(page, page.Index + 1, Pages.Count));
+                        AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
                     }
                 }
             }
 
-            OnOperationFinished(new OperationFinishedEvent(0, Pages.Count));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+            AppEventHandler.OnOperationFinished(this, new OperationFinishedEvent(0, Pages.Count));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
         }
-
         
-        public void RenamePage(Page page, String name, bool ignoreDuplicates = false)
+        public void RenamePage(Page page, String name, bool ignoreDuplicates = false, bool showErrors = false)
         {
+            Page originalPage = new Page();
+
+            //if (page == null)
+            // {
+            //    throw new PageException(page, "Failed to rename page [NULL] with ID [?]! Page was NULL.", showErrors);
+            //}
+
+            originalPage.UpdatePageAttributes(page);
+
             if (name == null || name == "")
             {
-                throw new PageException(page, "Failed to rename page ['" + page.Name + "'] with ID [" + page.Id + "]! The new name must not be NULL.");
+                throw new PageException(page, string.Format(Properties.Lang.Strings.ErrorRenamePageNull, page.Name, page.Id), showErrors);
+            }
+
+            if (FilteredFileNames.Contains(name.ToLower()))
+            {
+                throw new ApplicationException(string.Format(Properties.Lang.Strings.ErrorRenamePageNotPermitted, page.Name, page.Id, name), showErrors);
             }
 
             if (!ignoreDuplicates)
             {
-                foreach (Page existingPage in Pages)
+                List<Page> existing = Pages.FindAll(p => p.Name.ToLower() == name.ToLower());
+
+                foreach (Page existingPage in existing)
                 {
                     if (existingPage.Id != page.Id)
-                    {
-                        if (existingPage.Name.ToLower().Equals(name.ToLower()))
-                        {
-                            throw new PageDuplicateNameException(page, "Failed to rename page ['" + page.Name + "'] with ID [" + page.Id + "]! A different page with the same name already exists at Index " + existingPage.Index + ".", true);
-                        }
+                    {              
+                        throw new PageDuplicateNameException(page, string.Format(Properties.Lang.Strings.ErrorRenamePageDuplicate, page.Name, page.Id, existingPage.Index), showErrors);
                     }
                 }
             }
 
-            //Page oldPage = new Page(page);
+            //Page oldPage = new Page(page);  // dont create new page obj - file will get locked
 
             if (!page.Name.Equals(name))
             {
+                page.OriginalName = page.Name;
                 page.Name = name;
                 if (MetaDataVersionFlavorHandler.GetInstance().HandlePageIndexVersion() == PageIndexVersion.VERSION_2)
                 {
                     page.Key = name;
                 }
+
                 IsChanged = true;
 
-                OnPageChanged(new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_RENAMED));
-                OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_FILE_RENAMED));
+                AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, originalPage, PageChangedEvent.IMAGE_STATUS_RENAMED));
+                AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_FILE_RENAMED));
             }          
         }
 
@@ -2262,7 +3157,9 @@ namespace Win_CBZ
                         try
                         {
                             RenamePage(page, newName, ignoreDuplicates);
-                        } catch (PageDuplicateNameException) {
+                        }
+                        catch (PageDuplicateNameException)
+                        {
                             return oldName;
                         }
                     }
@@ -2279,11 +3176,17 @@ namespace Win_CBZ
                 case "{name}":
                     return page.EntryName;
 
+                case "{title}":
+                    return MetaData.ValueForKey("Title");
+
                 case "{ext}":
                     return page.FileExtension.TrimStart('.');
 
                 case "{index}":
                     return page.Index.ToString();
+
+                case "{number}":
+                    return page.Number.ToString();
 
                 case "{page}":
                     return FormatLeadingZeros(page.Index + 1, Pages.Count).ToString();
@@ -2292,10 +3195,22 @@ namespace Win_CBZ
                     return Pages.Count.ToString();
 
                 case "{size}":
-                    return page.Size.ToString();
+                    return page.SizeFormat().Replace(" ", "_");
 
                 case "{type}":
                     return TransformImageType(page.ImageType.ToString());
+
+                case "{year}":
+                    return MetaData.ValueForKey("Year");
+
+                case "{month}":
+                    return MetaData.ValueForKey("Month");
+
+                case "{day}":
+                    return MetaData.ValueForKey("Day");
+
+                case "{hash}":
+                    return page.Hash;
 
                 default:
                     return MetaData.ValueForKey(placeholder.ToLower().Trim('{', '}'));
@@ -2336,11 +3251,13 @@ namespace Win_CBZ
             return String.Format("{0,-" + maxDigits + ":D" + maxDigits + "}", value);
         }
 
+        /// <deprecated></deprecated>
         /// <summary>
         /// 
         /// </summary>
         /// <remarks>DEPRECATED</remarks>
         /// <param name="page"></param>
+        /// 
         /// <returns></returns>
         public String RequestTemporaryFile(Page page)
         {
@@ -2360,44 +3277,64 @@ namespace Win_CBZ
         {
             RenamePagesThreadParams tParams = threadParams as RenamePagesThreadParams;
 
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_RENAMING));
+            if (tParams?.Pages == null)
+            {
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRunRenamingScriptNullPages));
 
-            foreach (Page page in Pages)
+                return;
+            }
+
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_RENAMING));
+
+            foreach (Page page in tParams?.Pages)
             {
                 if (!page.Deleted)
                 {
-                    if (tParams.CompatibilityMode && !PageNameEqualsIndex(page) && RenamerExcludes.IndexOf(page.Name) == -1)
+                    // todo: evaluate if renaming should exclude files for compat-mode
+                    if (
+                        ((tParams.CompatibilityMode && !Page.NameEqualsIndex(page)) ||
+                        (tParams.ApplyRenaming && RenamerExcludes.IndexOf(page.Name) == -1))
+                       )
                     {
-                        RenamePageScript(page, tParams.IgnorePageNameDuplicates, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                        try
+                        {
+                            RenamePageScript(page, tParams.IgnorePageNameDuplicates, tParams.SkipIndexUpdate, tParams.RenameStoryPagePattern, tParams.RenameSpecialPagePattern);
+                        }
+                        catch (Exception)
+                        {
+                            AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogFailedRenamePage, page.Name)));
+                        }
 
-                        OnTaskProgress(new TaskProgressEvent(page, page.Index + 1, Pages.Count));
-                        OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_FILE_RENAMED));
+                        AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index + 1, Pages.Count));
+                        AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_FILE_RENAMED));
 
                         Thread.Sleep(5);
                     }
                 }
             }
 
-            if (tParams.ContinuePipeline)
+            if (tParams.ContinuePipeline && !tParams.CancelToken.IsCancellationRequested)
             {
-                OnPipelineNextTask(new PipelineEvent(this, PipelineEvent.PIPELINE_RUN_RENAMING, null, tParams.Stack, null));
+                foreach (StackItem si in tParams.Stack)
+                {
+                    if (si.ThreadParams is UpdatePageIndicesThreadParams)
+                    {
+                        (si.ThreadParams as UpdatePageIndicesThreadParams).Pages = tParams.Pages;
+                    }
+
+                    if (si.ThreadParams is SaveArchiveThreadParams)
+                    {
+                        (si.ThreadParams as SaveArchiveThreadParams).Pages = tParams.Pages;
+                    }
+                }
+
+                AppEventHandler.OnPipelineNextTask(this, new PipelineEvent(this, tParams.GetNextTaskId(), null, tParams.Stack, null));
             }
 
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
         }
 
-        public bool PageNameEqualsIndex(Page page)
-        {
-            try
-            {
-                var name = int.Parse(page.Name.Replace(page.FileExtension, ""));
-                return name.Equals(page.Number);
-            } catch (Exception ex)
-            {
-                return false;
-            }
-        }
-
+        /// <deprecated></deprecated>
         /// <summary>
         /// 
         /// </summary>
@@ -2415,26 +3352,26 @@ namespace Win_CBZ
                     FileInfo NewTemporaryFileName = MakeNewTempFileName();
                     fileEntry.ExtractToFile(NewTemporaryFileName.FullName);
                     //page.TempPath = NewTemporaryFileName.FullName;
-                    OnItemExtracted(new ItemExtractedEvent(1, 1, NewTemporaryFileName.FullName));
+                    AppEventHandler.OnItemExtracted(this, new ItemExtractedEvent(1, 1, NewTemporaryFileName.FullName));
                 } else
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Entry with name [" + page.Name + "] exists in archive!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogNoEntryInArchive, page.EntryName));
                 }
             }
             catch (Exception efile)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error extracting File from Archive [" + efile.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorExtractingFileFromArchive, page.EntryName, efile.Message));
             }
         }
 
         public FileInfo MakeNewTempFileName(String extension = "")
         {
-            return new FileInfo(Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, RandomId.getInstance().make() + extension + ".tmp"));
+            return new FileInfo(Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, RandomId.GetInstance().Make() + extension + ".tmp"));
         }
 
         protected DirectoryInfo MakeTempDirectory(String name = "_tmp")
         {
-            return Directory.CreateDirectory(Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, name, RandomId.getInstance().make()));
+            return Directory.CreateDirectory(Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, name, RandomId.GetInstance().Make()));
 
             //return new FileInfo(PathHelper.ResolvePath(WorkingDir) + ProjectGUID + "\\" + MakeNewRandomId() + extension + ".tmp");
         }
@@ -2457,6 +3394,14 @@ namespace Win_CBZ
             directoryInfo.SetAccessControl(dSecurity);
         }
 
+
+        /// <deprecated>use copyfile task</deprecated>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="inputFilePath"></param>
+        /// <param name="outputFilePath"></param>
+        /// <param name="propagateEvents"></param>
         [MethodImpl(MethodImplOptions.Synchronized)]
         public void CopyFile(string inputFilePath, string outputFilePath, bool propagateEvents = false)
         {
@@ -2467,7 +3412,7 @@ namespace Win_CBZ
                 FileStream fs = new FileStream(inputFilePath, FileMode.Open, FileAccess.Read);
                 fileStream.SetLength(fs.Length);
                 int bytesRead = -1;
-                int byesTotal = 0;
+                long byesTotal = 0;
                 byte[] bytes = new byte[bufferSize];
 
                 while ((bytesRead = fs.Read(bytes, 0, bufferSize)) > 0)
@@ -2477,8 +3422,9 @@ namespace Win_CBZ
                     // no progres tracking here atm, since this will fuckup the overall progressbar
                     if (propagateEvents)
                     {
-                        OnFileOperation(new FileOperationEvent(FileOperationEvent.OPERATION_COPY, FileOperationEvent.STATUS_RUNNING, byesTotal, fs.Length));
+                        AppEventHandler.OnFileOperation(this, new FileOperationEvent(FileOperationEvent.OPERATION_COPY, FileOperationEvent.STATUS_RUNNING, byesTotal, fs.Length));
                     }
+                    Thread.Sleep(1);
                 }
 
                 fs.Close();
@@ -2486,7 +3432,7 @@ namespace Win_CBZ
 
             if (propagateEvents)
             {
-                OnFileOperation(new FileOperationEvent(FileOperationEvent.OPERATION_COPY, FileOperationEvent.STATUS_SUCCESS, 0, 100));
+                AppEventHandler.OnFileOperation(this, new FileOperationEvent(FileOperationEvent.OPERATION_COPY, FileOperationEvent.STATUS_SUCCESS, 0, 100));
             }
         }
 
@@ -2495,7 +3441,7 @@ namespace Win_CBZ
         {
             ExtractArchiveThreadParams tparams = threadParams as ExtractArchiveThreadParams;
 
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_EXTRACTING));
+            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_EXTRACTING));
 
             int count;
             int index = 0;
@@ -2537,26 +3483,26 @@ namespace Win_CBZ
                             if (di != null)
                             {
                                 fileEntry.ExtractToFile(Path.Combine(PathHelper.ResolvePath(di.FullName), fileEntry.Name), true);
-                                OnItemExtracted(new ItemExtractedEvent(index, Pages.Count, Path.Combine(PathHelper.ResolvePath(di.FullName), fileEntry.Name)));
+                                AppEventHandler.OnItemExtracted(this, new ItemExtractedEvent(index, Pages.Count, Path.Combine(PathHelper.ResolvePath(di.FullName), fileEntry.Name)));
                             }
                             else
                             {
                                 fileEntry.ExtractToFile(Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, fileEntry.Name), true);
                                 page.TemporaryFile = new LocalFile(Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, fileEntry.Name));
-                                OnItemExtracted(new ItemExtractedEvent(index, Pages.Count, Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, fileEntry.Name)));
+                                AppEventHandler.OnItemExtracted(this, new ItemExtractedEvent(index, Pages.Count, Path.Combine(PathHelper.ResolvePath(WorkingDir), ProjectGUID, fileEntry.Name)));
                             } 
                             
                             
                         } else
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error extracting File from Archive [" + page.Name + "]. File no longer present in Archive!");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorExtractingFileNotPresent, page.Name));
                         }
                     } catch (Exception efile)
                     {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error extracting File from Archive [" + efile.Message + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorExtractingFileGeneral, efile.Message));
                     } finally
                     {
-                        OnTaskProgress(new TaskProgressEvent(page, index, Pages.Count));
+                        AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, index, Pages.Count));
                         index++;
                         Thread.Sleep(5);
                     }
@@ -2579,22 +3525,24 @@ namespace Win_CBZ
             }
             catch (Exception e)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error opening Archive [" + e.Message + "]");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorOpeningArchiveWithMessage, e.Message));
             } finally
             {
                 OutputDirectory = null;
             }
 
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_EXTRACTED));
+            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_EXTRACTED));
         }
-
-        public Thread Close()
+        
+        public void Close(Task followUpTask = null, Task finalTask = null)
         {
+            List<Thread> threads = new List<Thread>();
+
             if (LoadArchiveThread != null)
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    LoadArchiveThread.Join();
+                    threads.Add(LoadArchiveThread); 
                 }
             }
 
@@ -2602,7 +3550,7 @@ namespace Win_CBZ
             {
                 if (SaveArchiveThread.IsAlive)
                 {
-                    SaveArchiveThread.Join();
+                    threads.Add(SaveArchiveThread);
                 }
             }
 
@@ -2610,19 +3558,57 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    return CloseArchiveThread;
+                    threads.Add(CloseArchiveThread);
                 }
             }
 
-            CloseArchiveThread = new Thread(new ThreadStart(CloseArchiveProc));
-            CloseArchiveThread.Start();
+            TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_THUMBNAIL_SLICE).Cancel();
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_AWAIT_THREADS);
 
-            return CloseArchiveThread;
+            Task<TaskResult> awaitClosingArchive = AwaitOperationsTask.AwaitOperations(threads, 
+                AppEventHandler.OnGeneralTaskProgress,
+                TokenStore.GetInstance().RequestCancellationToken(TokenStore.TOKEN_SOURCE_AWAIT_THREADS),
+                true
+                );
+
+            awaitClosingArchive.ContinueWith(t => {
+                if (t.IsCompleted && t.Result.Status == 0)
+                {
+                    CloseArchiveThread = new Thread(new ThreadStart(CloseArchiveProc));
+                    CloseArchiveThread.Start();
+
+                    if (followUpTask != null)
+                    {
+                        Task<TaskResult> follow = AwaitOperationsTask.AwaitOperations(new List<Thread>() { CloseArchiveThread },
+                            AppEventHandler.OnGeneralTaskProgress,
+                            TokenStore.GetInstance().RequestCancellationToken(TokenStore.TOKEN_SOURCE_AWAIT_THREADS),
+                            true
+                            );
+
+                        follow.ContinueWith(t => {
+
+                            if (t.IsCompletedSuccessfully)
+                            {
+                                followUpTask.ContinueWith(t =>
+                                {
+                                    finalTask?.Start();
+                                });
+
+                                followUpTask.Start();
+                            }
+                        });
+
+                        follow.Start();
+                    }
+                }
+            });
+
+            awaitClosingArchive.Start();
         }
 
         protected void CloseArchiveProc()
         {
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_CLOSING));
+            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_CLOSING));
 
             MetaData.Free();
 
@@ -2639,24 +3625,24 @@ namespace Win_CBZ
                     {
                         try
                         {
-                            page.Close();
+                            page.Close(!Win_CBZSettings.Default.AutoDeleteTempFiles);
                         }
                         catch (Exception e)
                         {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error freeing page [" + page.Name + "] with message [" + e.Message + "]");
+                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorFreeingPage, page.Name, e.Message));
                         }
                         finally
                         {
-                            OnPageChanged(new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CLOSED));
-                            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_CLOSING));
-                            OnTaskProgress(new TaskProgressEvent(page, page.Index, Pages.Count));
+                            AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_CLOSED));
+                            AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_CLOSING));
+                            AppEventHandler.OnTaskProgress(this, new TaskProgressEvent(page, page.Index, Pages.Count));
                             Thread.Sleep(5);
                         }
                     }
                 }
                 catch (Exception e)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error closing Archive [" + e.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorClosingArchive, e.Message));
                 }               
             }
 
@@ -2671,17 +3657,18 @@ namespace Win_CBZ
 
             Archive?.Dispose();
 
-            OnArchiveStatusChanged(new CBZArchiveStatusEvent(this, CBZArchiveStatusEvent.ARCHIVE_CLOSED));
+            //AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(this, ArchiveStatusEvent.ARCHIVE_CLOSED));
         }
 
-        public Thread ClearTempFolder()
+        public void ClearTempFolder(String path)
         {
 
             if (LoadArchiveThread != null)
             {
                 if (LoadArchiveThread.IsAlive)
                 {
-                    LoadArchiveThread.Abort();
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
+                    //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_LOAD_ARCHIVE).Cancel();
                 }
             }
 
@@ -2689,7 +3676,8 @@ namespace Win_CBZ
             {
                 if (CloseArchiveThread.IsAlive)
                 {
-                    CloseArchiveThread.Abort();
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
+                    //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_CLOSE_ARCHIVE).Cancel();
                 }
             }
 
@@ -2697,14 +3685,150 @@ namespace Win_CBZ
             {
                 if (ExtractArchiveThread.IsAlive)
                 {
-                    ExtractArchiveThread.Abort();
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
+                    //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_EXTRACT_ARCHIVE).Cancel();
                 }
             }
 
-            DeleteFileThread = new Thread(new ThreadStart(DeleteTempFolderItems));
-            DeleteFileThread.Start();
+            if (SaveArchiveThread != null)
+            {
+                if (SaveArchiveThread.IsAlive)
+                {
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
+                    //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_SAVE_ARCHIVE).Cancel();
+                }
+            }
 
-            return DeleteFileThread;
+            if (DeleteFileThread != null)
+            {
+                if (DeleteFileThread.IsAlive)
+                {
+                    throw new ConcurrentOperationException(Properties.Lang.Strings.ErrorBackgroundOperationsRunning, true);
+                    //TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_DELETE_FILE).Cancel();
+                }
+            }
+
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_DELETE_FILE);
+
+            DeleteFileThread = new Thread(DeleteTempFolderItems);
+            DeleteFileThread.Start(new DeleteTemporaryFilesThreadParams() 
+            { 
+                Path = path,
+                CancelToken = TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_DELETE_FILE).Token
+            });
+        }      
+
+        public void DeleteTempFolderItems(object threadParams)
+        {
+            DeleteTemporaryFilesThreadParams tParams = threadParams as DeleteTemporaryFilesThreadParams;
+
+            List<string> filesToDelete = new List<string>();
+            List<string> foldersToDelete = new List<string>();
+            String path = PathHelper.ResolvePath(tParams.Path);
+            int fileIndex = 0;
+            int filesDeletedCount = 0;
+            int filesFailed = 0;
+            long totalSize = 0;
+
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_PROCESSING));
+
+            List<FileInfo> files = new List<FileInfo>();
+
+            DirectoryInfo dir = null;
+            List<DirectoryInfo> folders = new List<DirectoryInfo>();
+
+            try
+            {
+                dir = new DirectoryInfo(path);
+
+                folders = new List<DirectoryInfo>(dir.EnumerateDirectories());
+            }
+            catch (Exception e)
+            {
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorEnumeratingCacheDir, e.Message));
+
+                ApplicationMessage.Show(Properties.Lang.Strings.InfoErrorClearingAppCache, Properties.Lang.Strings.TitleAppCacheCleared, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+            
+
+                AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "", 0, 100, false));
+                AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
+
+                return;
+            }
+
+            try
+            {
+                if (dir.Exists && ProjectGUID != null && ProjectGUID.Length > 0)
+                {
+                    // fail safe! are we in the right directory? if not we would delete random directories and files!
+                    if (dir.Parent.Name.ToString().ToLower().Equals(Assembly.GetExecutingAssembly().GetName().Name.ToLower()) &&
+                        dir.Parent.Parent.Name.ToString().ToLower().Equals("roaming"))
+                    {
+
+                        foreach (DirectoryInfo folder in folders)
+                        {
+                            if (folder.Name != ProjectGUID)
+                            {
+                                files.AddRange(folder.GetFiles());
+                                foldersToDelete.Add(folder.FullName);
+
+                                tParams.CancelToken.ThrowIfCancellationRequested();
+                            }
+                        }
+
+                        long fileLen = 0;
+
+                        foreach (FileInfo file in files)
+                        {
+                            if (file.Exists)
+                            {
+                                try
+                                {
+                                    fileLen = file.Length;
+                                    file.Delete();
+                                    totalSize += fileLen;
+                                    filesDeletedCount++;
+                                }
+                                catch
+                                {
+                                    filesFailed++;
+                                }
+                            }
+
+                            tParams.CancelToken.ThrowIfCancellationRequested();
+
+                            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, Properties.Lang.Strings.StatusClearingCache, fileIndex, files.Count, false));
+                            Thread.Sleep(2);
+                            fileIndex++;
+                        }
+
+                        foreach (DirectoryInfo folder in folders)
+                        {
+                            if (folder.Name != ProjectGUID)
+                            {
+                                folder.Delete(false);
+
+                                tParams.CancelToken.ThrowIfCancellationRequested();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (OperationCanceledException oce)
+            {                 
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogWarningOperationCanceled, oce.Message));
+            }
+            catch (Exception e)
+            {
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, string.Format(Properties.Lang.Strings.LogErrorDeletingCacheFile, e.Message));
+            }
+            finally
+            {
+                ApplicationMessage.Show(string.Format(Properties.Lang.Strings.InfoAppCacheCleared, filesDeletedCount, filesFailed, SizeFormat(totalSize)), Properties.Lang.Strings.TitleAppCacheCleared, ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
+            }
+
+            AppEventHandler.OnGeneralTaskProgress(this, new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "", 0, 100, false));
+            AppEventHandler.OnApplicationStateChanged(this, new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
         }
 
         public string SizeFormat(long value)
@@ -2725,89 +3849,6 @@ namespace Win_CBZ
             }
 
             return size.ToString("n2") + " " + selectedUnit;
-        }
-
-        public void DeleteTempFolderItems()
-        {
-            List<string> filesToDelete = new List<string>();
-            List<string> foldersToDelete = new List<string>();
-            String path = PathHelper.ResolvePath(WorkingDir);
-            int fileIndex = 0;
-            int filesDeletedCount = 0;
-            int filesFailed = 0;
-            long totalSize = 0;
-
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_PROCESSING));
-
-            List<FileInfo> files = new List<FileInfo>();
-
-            DirectoryInfo dir = new DirectoryInfo(path);
-
-            List<DirectoryInfo> folders = new List<DirectoryInfo>(dir.EnumerateDirectories());
-
-
-            try
-            {
-                if (dir.Exists && ProjectGUID != null && ProjectGUID.Length > 0)
-                {
-                    // fail safe! are we in the right directory? if not we would delete random directories and files!
-                    if (dir.Parent.Name.ToString().ToLower().Equals(Win_CBZSettings.Default.AppName.ToLower()) &&
-                        dir.Parent.Parent.Name.ToString().ToLower().Equals("roaming"))
-                    {
-
-                        foreach (DirectoryInfo folder in folders)
-                        {
-                            if (folder.Name != ProjectGUID)
-                            {
-                                files.AddRange(folder.GetFiles());
-                                foldersToDelete.Add(folder.FullName);
-                            }
-                        }
-
-                        
-
-                        foreach (FileInfo file in files)
-                        {
-                            if (file.Exists)
-                            {
-                                try
-                                {
-                                    file.Delete();
-                                    totalSize += file.Length;
-                                    filesDeletedCount++;
-                                }
-                                catch
-                                {
-                                    filesFailed++;
-                                }
-                            }
-
-                            OnGeneralTaskProgress(new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_RUNNING, "Clearing Cache...", fileIndex, files.Count, false));
-                            Thread.Sleep(5);
-                            fileIndex++;
-                        }
-
-                        foreach (DirectoryInfo folder in folders)
-                        {
-                            if (folder.Name != ProjectGUID)
-                            {
-                                folder.Delete(false);
-                            }
-                        }
-                    }
-                }
-            }
-            catch (Exception e)
-            {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, "Error deleting cache file [" + e.Message + "]");
-            }
-            finally
-            {
-                ApplicationMessage.Show("Applicaiton cache cleared.\r\nFiles deleted: " + filesDeletedCount.ToString() + ",\r\nFiles failed/skipped: " + filesFailed.ToString() + "\r\nDisk space reclaimed: " + SizeFormat(totalSize), "Application Cache cleared", ApplicationMessage.DialogType.MT_INFORMATION, ApplicationMessage.DialogButtons.MB_OK);
-            }
-
-            OnGeneralTaskProgress(new GeneralTaskProgressEvent(GeneralTaskProgressEvent.TASK_DELETE_FILE, GeneralTaskProgressEvent.TASK_STATUS_COMPLETED, "", 0, 100, false));
-            OnApplicationStateChanged(new ApplicationStatusEvent(this, ApplicationStatusEvent.STATE_READY));
         }
 
         public void CopyTo(ProjectModel destination)
@@ -2832,76 +3873,6 @@ namespace Win_CBZ
                 destination.TemporaryFileName = this.TemporaryFileName;
                 destination.TotalSize = this.TotalSize;
             }
-        }
-
-        protected virtual void OnArchiveValidationFinished(ValidationFinishedEvent e)
-        {
-            CBZValidationEventHandler?.Invoke(this, e);
-        }
-
-        protected virtual void OnPipelineNextTask(PipelineEvent e)
-        {
-            PipelineEventHandler?.Invoke(this, e);
-        }
-
-        protected virtual void OnGlobalActionRequired(GlobalActionRequiredEvent e)
-        {
-            GlobalActionRequired?.Invoke(this, e);
-        }
-
-        protected virtual void OnPageChanged(PageChangedEvent e)
-        {
-            PageChanged?.Invoke(this, e);
-        }
-
-        protected virtual void OnTaskProgress(TaskProgressEvent e)
-        {
-            TaskProgress?.Invoke(this, e);
-        }
-
-        protected virtual void OnArchiveStatusChanged(CBZArchiveStatusEvent e)
-        {
-            ArchiveStatusChanged?.Invoke(this, e);
-        }
-
-        protected virtual void OnApplicationStateChanged(ApplicationStatusEvent e)
-        {
-            ApplicationStateChanged?.Invoke(this, e);
-        }
-
-        protected virtual void OnMetaDataLoaded(MetaDataLoadEvent e)
-        {
-            MetaDataLoaded?.Invoke(this, e);
-        }
-
-        protected virtual void OnMetaDataChanged(MetaDataChangedEvent e)
-        {
-            MetaDataChanged?.Invoke(this, e);
-        }
-
-        protected virtual void OnOperationFinished(OperationFinishedEvent e)
-        {
-            OperationFinished?.Invoke(this, e);
-        }
-
-        protected virtual void OnItemExtracted(ItemExtractedEvent e)
-        {
-            ItemExtracted?.Invoke(this, e);
-        }
-
-        protected virtual void OnFileOperation(FileOperationEvent e)
-        {
-            FileOperation?.Invoke(this, e);
-        }
-
-        protected virtual void OnArchiveOperation(ArchiveOperationEvent e)
-        {
-            ArchiveOperation?.Invoke(this, e);
-        }
-
-        protected virtual void OnGeneralTaskProgress(GeneralTaskProgressEvent e)
-        {
-            GeneralTaskProgress?.Invoke(this, e);
         }
     }
 }

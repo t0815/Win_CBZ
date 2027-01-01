@@ -28,195 +28,213 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.ItemEditorTableLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.HeaderPanel = new System.Windows.Forms.Panel();
-            this.HeaderLabel = new System.Windows.Forms.Label();
-            this.HeaderPicture = new System.Windows.Forms.PictureBox();
-            this.OkButton = new System.Windows.Forms.Button();
-            this.CancelBtn = new System.Windows.Forms.Button();
-            this.ItemEditorToolBar = new System.Windows.Forms.ToolStrip();
-            this.ToolStripTextBoxSearchLang = new System.Windows.Forms.ToolStripTextBox();
-            this.ToolButtonSortAscending = new System.Windows.Forms.ToolStripButton();
-            this.LanguageListDatagrid = new System.Windows.Forms.DataGridView();
-            this.languageListBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.ItemEditorTableLayout.SuspendLayout();
-            this.HeaderPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.HeaderPicture)).BeginInit();
-            this.ItemEditorToolBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.LanguageListDatagrid)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.languageListBindingSource)).BeginInit();
-            this.SuspendLayout();
+            components = new System.ComponentModel.Container();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            ItemEditorTableLayout = new System.Windows.Forms.TableLayoutPanel();
+            HeaderPanel = new System.Windows.Forms.Panel();
+            HeaderLabel = new System.Windows.Forms.Label();
+            HeaderPicture = new System.Windows.Forms.PictureBox();
+            OkButton = new System.Windows.Forms.Button();
+            CancelBtn = new System.Windows.Forms.Button();
+            ItemEditorToolBar = new System.Windows.Forms.ToolStrip();
+            ToolStripTextBoxSearchLang = new System.Windows.Forms.ToolStripTextBox();
+            ToolButtonSortAscending = new System.Windows.Forms.ToolStripButton();
+            LanguageListDatagrid = new System.Windows.Forms.DataGridView();
+            languageListBindingSource = new System.Windows.Forms.BindingSource(components);
+            ItemEditorTableLayout.SuspendLayout();
+            HeaderPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)HeaderPicture).BeginInit();
+            ItemEditorToolBar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)LanguageListDatagrid).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)languageListBindingSource).BeginInit();
+            SuspendLayout();
             // 
             // ItemEditorTableLayout
             // 
-            this.ItemEditorTableLayout.ColumnCount = 2;
-            this.ItemEditorTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.ItemEditorTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 107F));
-            this.ItemEditorTableLayout.Controls.Add(this.HeaderPanel, 0, 0);
-            this.ItemEditorTableLayout.Controls.Add(this.OkButton, 0, 4);
-            this.ItemEditorTableLayout.Controls.Add(this.CancelBtn, 1, 4);
-            this.ItemEditorTableLayout.Controls.Add(this.ItemEditorToolBar, 1, 0);
-            this.ItemEditorTableLayout.Controls.Add(this.LanguageListDatagrid, 0, 2);
-            this.ItemEditorTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ItemEditorTableLayout.Location = new System.Drawing.Point(0, 0);
-            this.ItemEditorTableLayout.Margin = new System.Windows.Forms.Padding(4);
-            this.ItemEditorTableLayout.Name = "ItemEditorTableLayout";
-            this.ItemEditorTableLayout.RowCount = 5;
-            this.ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 49F));
-            this.ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 37F));
-            this.ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 43F));
-            this.ItemEditorTableLayout.Size = new System.Drawing.Size(463, 337);
-            this.ItemEditorTableLayout.TabIndex = 0;
+            ItemEditorTableLayout.ColumnCount = 2;
+            ItemEditorTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            ItemEditorTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 107F));
+            ItemEditorTableLayout.Controls.Add(HeaderPanel, 0, 0);
+            ItemEditorTableLayout.Controls.Add(OkButton, 0, 4);
+            ItemEditorTableLayout.Controls.Add(CancelBtn, 1, 4);
+            ItemEditorTableLayout.Controls.Add(ItemEditorToolBar, 1, 0);
+            ItemEditorTableLayout.Controls.Add(LanguageListDatagrid, 0, 2);
+            ItemEditorTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            ItemEditorTableLayout.Location = new System.Drawing.Point(0, 0);
+            ItemEditorTableLayout.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            ItemEditorTableLayout.Name = "ItemEditorTableLayout";
+            ItemEditorTableLayout.RowCount = 5;
+            ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 69F));
+            ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 67F));
+            ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 46F));
+            ItemEditorTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 54F));
+            ItemEditorTableLayout.Size = new System.Drawing.Size(463, 421);
+            ItemEditorTableLayout.TabIndex = 0;
             // 
             // HeaderPanel
             // 
-            this.HeaderPanel.BackColor = System.Drawing.Color.White;
-            this.ItemEditorTableLayout.SetColumnSpan(this.HeaderPanel, 2);
-            this.HeaderPanel.Controls.Add(this.HeaderLabel);
-            this.HeaderPanel.Controls.Add(this.HeaderPicture);
-            this.HeaderPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.HeaderPanel.Location = new System.Drawing.Point(3, 2);
-            this.HeaderPanel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.HeaderPanel.Name = "HeaderPanel";
-            this.HeaderPanel.Size = new System.Drawing.Size(457, 56);
-            this.HeaderPanel.TabIndex = 2;
+            HeaderPanel.BackColor = System.Drawing.Color.White;
+            ItemEditorTableLayout.SetColumnSpan(HeaderPanel, 2);
+            HeaderPanel.Controls.Add(HeaderLabel);
+            HeaderPanel.Controls.Add(HeaderPicture);
+            HeaderPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            HeaderPanel.Location = new System.Drawing.Point(3, 0);
+            HeaderPanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 2);
+            HeaderPanel.Name = "HeaderPanel";
+            HeaderPanel.Size = new System.Drawing.Size(457, 67);
+            HeaderPanel.TabIndex = 2;
             // 
             // HeaderLabel
             // 
-            this.HeaderLabel.AutoSize = true;
-            this.HeaderLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HeaderLabel.Location = new System.Drawing.Point(95, 7);
-            this.HeaderLabel.Name = "HeaderLabel";
-            this.HeaderLabel.Size = new System.Drawing.Size(155, 28);
-            this.HeaderLabel.TabIndex = 1;
-            this.HeaderLabel.Text = "Language Editor";
+            HeaderLabel.AutoSize = true;
+            HeaderLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            HeaderLabel.Location = new System.Drawing.Point(95, 19);
+            HeaderLabel.Name = "HeaderLabel";
+            HeaderLabel.Size = new System.Drawing.Size(155, 28);
+            HeaderLabel.TabIndex = 1;
+            HeaderLabel.Text = "Language Editor";
             // 
             // HeaderPicture
             // 
-            this.HeaderPicture.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left)));
-            this.HeaderPicture.Image = global::Win_CBZ.Properties.Resources.user_earth;
-            this.HeaderPicture.Location = new System.Drawing.Point(24, 0);
-            this.HeaderPicture.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.HeaderPicture.Name = "HeaderPicture";
-            this.HeaderPicture.Size = new System.Drawing.Size(65, 54);
-            this.HeaderPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            this.HeaderPicture.TabIndex = 0;
-            this.HeaderPicture.TabStop = false;
+            HeaderPicture.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            HeaderPicture.Image = Properties.Resources.user_earth;
+            HeaderPicture.Location = new System.Drawing.Point(24, 0);
+            HeaderPicture.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            HeaderPicture.Name = "HeaderPicture";
+            HeaderPicture.Size = new System.Drawing.Size(65, 65);
+            HeaderPicture.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            HeaderPicture.TabIndex = 0;
+            HeaderPicture.TabStop = false;
             // 
             // OkButton
             // 
-            this.OkButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.OkButton.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.OkButton.Location = new System.Drawing.Point(252, 298);
-            this.OkButton.Margin = new System.Windows.Forms.Padding(4);
-            this.OkButton.Name = "OkButton";
-            this.OkButton.Size = new System.Drawing.Size(100, 28);
-            this.OkButton.TabIndex = 3;
-            this.OkButton.Text = "Ok";
-            this.OkButton.UseVisualStyleBackColor = true;
-            this.OkButton.Click += new System.EventHandler(this.OkButton_Click);
+            OkButton.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            OkButton.DialogResult = System.Windows.Forms.DialogResult.OK;
+            OkButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            OkButton.Location = new System.Drawing.Point(252, 372);
+            OkButton.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            OkButton.Name = "OkButton";
+            OkButton.Size = new System.Drawing.Size(100, 35);
+            OkButton.TabIndex = 3;
+            OkButton.Text = "Ok";
+            OkButton.UseVisualStyleBackColor = true;
+            OkButton.Click += OkButton_Click;
             // 
             // CancelBtn
             // 
-            this.CancelBtn.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.CancelBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.CancelBtn.Location = new System.Drawing.Point(360, 298);
-            this.CancelBtn.Margin = new System.Windows.Forms.Padding(4);
-            this.CancelBtn.Name = "CancelBtn";
-            this.CancelBtn.Size = new System.Drawing.Size(99, 28);
-            this.CancelBtn.TabIndex = 4;
-            this.CancelBtn.Text = "Cancel";
-            this.CancelBtn.UseVisualStyleBackColor = true;
-            this.CancelBtn.Click += new System.EventHandler(this.CancelButton_Click);
+            CancelBtn.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            CancelBtn.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            CancelBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            CancelBtn.Location = new System.Drawing.Point(360, 372);
+            CancelBtn.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            CancelBtn.Name = "CancelBtn";
+            CancelBtn.Size = new System.Drawing.Size(99, 35);
+            CancelBtn.TabIndex = 4;
+            CancelBtn.Text = "Cancel";
+            CancelBtn.UseVisualStyleBackColor = true;
+            CancelBtn.Click += CancelButton_Click;
             // 
             // ItemEditorToolBar
             // 
-            this.ItemEditorToolBar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.ItemEditorTableLayout.SetColumnSpan(this.ItemEditorToolBar, 2);
-            this.ItemEditorToolBar.Dock = System.Windows.Forms.DockStyle.None;
-            this.ItemEditorToolBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
-            this.ItemEditorToolBar.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.ItemEditorToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ToolStripTextBoxSearchLang,
-            this.ToolButtonSortAscending});
-            this.ItemEditorToolBar.Location = new System.Drawing.Point(229, 76);
-            this.ItemEditorToolBar.Margin = new System.Windows.Forms.Padding(8, 0, 0, 2);
-            this.ItemEditorToolBar.Name = "ItemEditorToolBar";
-            this.ItemEditorToolBar.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
-            this.ItemEditorToolBar.Size = new System.Drawing.Size(234, 31);
-            this.ItemEditorToolBar.Stretch = true;
-            this.ItemEditorToolBar.TabIndex = 7;
-            this.ItemEditorToolBar.Text = "toolStrip1";
+            ItemEditorToolBar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            ItemEditorTableLayout.SetColumnSpan(ItemEditorToolBar, 2);
+            ItemEditorToolBar.Dock = System.Windows.Forms.DockStyle.None;
+            ItemEditorToolBar.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            ItemEditorToolBar.ImageScalingSize = new System.Drawing.Size(20, 20);
+            ItemEditorToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolStripTextBoxSearchLang, ToolButtonSortAscending });
+            ItemEditorToolBar.Location = new System.Drawing.Point(229, 107);
+            ItemEditorToolBar.Margin = new System.Windows.Forms.Padding(8, 0, 0, 2);
+            ItemEditorToolBar.Name = "ItemEditorToolBar";
+            ItemEditorToolBar.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
+            ItemEditorToolBar.Size = new System.Drawing.Size(234, 27);
+            ItemEditorToolBar.Stretch = true;
+            ItemEditorToolBar.TabIndex = 7;
+            ItemEditorToolBar.Text = "toolStrip1";
             // 
             // ToolStripTextBoxSearchLang
             // 
-            this.ToolStripTextBoxSearchLang.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.ToolStripTextBoxSearchLang.Name = "ToolStripTextBoxSearchLang";
-            this.ToolStripTextBoxSearchLang.Size = new System.Drawing.Size(200, 27);
-            this.ToolStripTextBoxSearchLang.TextChanged += new System.EventHandler(this.ToolStripTextBoxSearchLang_TextChanged);
+            ToolStripTextBoxSearchLang.Name = "ToolStripTextBoxSearchLang";
+            ToolStripTextBoxSearchLang.Size = new System.Drawing.Size(200, 27);
+            ToolStripTextBoxSearchLang.TextChanged += ToolStripTextBoxSearchLang_TextChanged;
             // 
             // ToolButtonSortAscending
             // 
-            this.ToolButtonSortAscending.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonSortAscending.Image = global::Win_CBZ.Properties.Resources.sort_az_ascending2;
-            this.ToolButtonSortAscending.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonSortAscending.Name = "ToolButtonSortAscending";
-            this.ToolButtonSortAscending.Size = new System.Drawing.Size(29, 24);
-            this.ToolButtonSortAscending.Text = "toolStripButton1";
-            this.ToolButtonSortAscending.ToolTipText = "Sort items ascending";
-            this.ToolButtonSortAscending.Click += new System.EventHandler(this.toolStripButton1_Click);
+            ToolButtonSortAscending.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonSortAscending.Image = Properties.Resources.sort_az_ascending2;
+            ToolButtonSortAscending.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonSortAscending.Name = "ToolButtonSortAscending";
+            ToolButtonSortAscending.Size = new System.Drawing.Size(29, 24);
+            ToolButtonSortAscending.Text = "toolStripButton1";
+            ToolButtonSortAscending.ToolTipText = "Sort items ascending";
+            ToolButtonSortAscending.Click += toolStripButton1_Click;
             // 
             // LanguageListDatagrid
             // 
-            this.LanguageListDatagrid.AllowUserToAddRows = false;
-            this.LanguageListDatagrid.AllowUserToDeleteRows = false;
-            this.LanguageListDatagrid.AllowUserToResizeRows = false;
-            this.LanguageListDatagrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.ItemEditorTableLayout.SetColumnSpan(this.LanguageListDatagrid, 2);
-            this.LanguageListDatagrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LanguageListDatagrid.Location = new System.Drawing.Point(3, 112);
-            this.LanguageListDatagrid.MultiSelect = false;
-            this.LanguageListDatagrid.Name = "LanguageListDatagrid";
-            this.LanguageListDatagrid.ReadOnly = true;
-            this.LanguageListDatagrid.RowHeadersVisible = false;
-            this.LanguageListDatagrid.RowHeadersWidth = 51;
-            this.LanguageListDatagrid.RowTemplate.Height = 24;
-            this.LanguageListDatagrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.LanguageListDatagrid.Size = new System.Drawing.Size(457, 142);
-            this.LanguageListDatagrid.TabIndex = 8;
-            this.LanguageListDatagrid.SelectionChanged += new System.EventHandler(this.LanguageListDatagrid_SelectionChanged);
+            LanguageListDatagrid.AllowUserToAddRows = false;
+            LanguageListDatagrid.AllowUserToDeleteRows = false;
+            LanguageListDatagrid.AllowUserToResizeRows = false;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            LanguageListDatagrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            LanguageListDatagrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ItemEditorTableLayout.SetColumnSpan(LanguageListDatagrid, 2);
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            LanguageListDatagrid.DefaultCellStyle = dataGridViewCellStyle4;
+            LanguageListDatagrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            LanguageListDatagrid.Location = new System.Drawing.Point(3, 140);
+            LanguageListDatagrid.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            LanguageListDatagrid.MultiSelect = false;
+            LanguageListDatagrid.Name = "LanguageListDatagrid";
+            LanguageListDatagrid.ReadOnly = true;
+            LanguageListDatagrid.RowHeadersVisible = false;
+            LanguageListDatagrid.RowHeadersWidth = 51;
+            LanguageListDatagrid.RowTemplate.Height = 24;
+            LanguageListDatagrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            LanguageListDatagrid.Size = new System.Drawing.Size(457, 177);
+            LanguageListDatagrid.TabIndex = 8;
+            LanguageListDatagrid.SelectionChanged += LanguageListDatagrid_SelectionChanged;
             // 
             // LanguageEditorForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(463, 337);
-            this.Controls.Add(this.ItemEditorTableLayout);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
-            this.Margin = new System.Windows.Forms.Padding(4);
-            this.MinimizeBox = false;
-            this.Name = "LanguageEditorForm";
-            this.ShowIcon = false;
-            this.ShowInTaskbar = false;
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Language Editor";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.LanguageEditorForm_FormClosing);
-            this.Shown += new System.EventHandler(this.LanguageEditorForm_Shown);
-            this.ItemEditorTableLayout.ResumeLayout(false);
-            this.ItemEditorTableLayout.PerformLayout();
-            this.HeaderPanel.ResumeLayout(false);
-            this.HeaderPanel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.HeaderPicture)).EndInit();
-            this.ItemEditorToolBar.ResumeLayout(false);
-            this.ItemEditorToolBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.LanguageListDatagrid)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.languageListBindingSource)).EndInit();
-            this.ResumeLayout(false);
-
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(463, 421);
+            Controls.Add(ItemEditorTableLayout);
+            FormBorderStyle = System.Windows.Forms.FormBorderStyle.SizableToolWindow;
+            KeyPreview = true;
+            Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            MinimizeBox = false;
+            Name = "LanguageEditorForm";
+            ShowIcon = false;
+            ShowInTaskbar = false;
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            Text = "Language Editor";
+            FormClosing += LanguageEditorForm_FormClosing;
+            Shown += LanguageEditorForm_Shown;
+            KeyUp += LanguageEditorForm_KeyUp;
+            ItemEditorTableLayout.ResumeLayout(false);
+            ItemEditorTableLayout.PerformLayout();
+            HeaderPanel.ResumeLayout(false);
+            HeaderPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)HeaderPicture).EndInit();
+            ItemEditorToolBar.ResumeLayout(false);
+            ItemEditorToolBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)LanguageListDatagrid).EndInit();
+            ((System.ComponentModel.ISupportInitialize)languageListBindingSource).EndInit();
+            ResumeLayout(false);
         }
 
         #endregion
@@ -232,7 +250,5 @@
         private System.Windows.Forms.ToolStripTextBox ToolStripTextBoxSearchLang;
         private System.Windows.Forms.DataGridView LanguageListDatagrid;
         private System.Windows.Forms.BindingSource languageListBindingSource;
-        private System.Windows.Forms.DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn isoDataGridViewTextBoxColumn;
     }
 }

@@ -1,6 +1,8 @@
 ﻿using AutocompleteMenuNS;
+using SharpCompress.Archives;
 using SharpCompress.Archives.Zip;
 using SharpCompress.Readers;
+using SharpCompress.Writers.Zip;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,14 +10,17 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Interop;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using Win_CBZ.Debug;
+using Win_CBZ.Extensions;
+using Win_CBZ.Helper;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     public partial class DebugForm : Form
     {
 
@@ -29,7 +34,7 @@ namespace Win_CBZ.Forms
             cdg.Columns.Add(new DataGridViewColumn()
             {
                 DataPropertyName = "Key",
-                HeaderText = "Key",
+                HeaderText = Properties.Lang.Strings.ColumnHeaderKey,
                 CellTemplate = new DataGridViewTextBoxCell(),
                 Width = 150,
                 SortMode = DataGridViewColumnSortMode.Automatic,
@@ -46,8 +51,8 @@ namespace Win_CBZ.Forms
             string filename = ofd.FileName;
 
             LocalFile input = new LocalFile(filename);
-            
-            ZipArchive j = ZipArchive.Open(input.LocalFileInfo);
+
+            IWritableArchive<ZipWriterOptions> j = ZipArchive.OpenArchive(input.LocalFileInfo);
             /*
             using (IReader reader = ReaderFactory.Open(stream))
             {
@@ -77,23 +82,23 @@ namespace Win_CBZ.Forms
             }
             */
 
-            List<ZipArchiveEntry> resultComicInfo = j.Entries.Where(s => s.Key.ToLower() == "comicinfo.xml").ToList();
-            List<ZipArchiveEntry> resultFiles = j.Entries.Where(s => s.Key.ToLower() != "comicinfo.xml").ToList();
+            List<IArchiveEntry> resultComicInfo = j.Entries.Where(s => s.Key.ToLower() == "comicinfo.xml").ToList();
+            List<IArchiveEntry> resultFiles = j.Entries.Where(s => s.Key.ToLower() != "comicinfo.xml").ToList();
             ListViewItem it;
 
-            foreach (ZipArchiveEntry entry in resultFiles)
+            foreach (IArchiveEntry entry in resultFiles)
             {
                 string t = entry.Crc.ToString();
 
-                it = listView1.Items.Add(entry.Key); 
+                it = listView1.Items.Add(entry.Key);
                 it.SubItems.Add(t);
                 it.SubItems.Add(entry.Size.ToString());
 
-                 //j.DeflateCompressionLevel = SharpCompress.Compressors.Deflate.CompressionLevel.BestCompression;
+                //j.DeflateCompressionLevel = SharpCompress.Compressors.Deflate.CompressionLevel.BestCompression;
                 //using (Stream es = entry.OpenEntryStream())
-               // {
-               //     
-               // }
+                // {
+                //     
+                // }
             }
         }
 
@@ -131,7 +136,7 @@ namespace Win_CBZ.Forms
 
         private void button3_Click(object sender, EventArgs e)
         {
-            
+
 
             cdg.Rows.Add("");
         }
@@ -141,7 +146,7 @@ namespace Win_CBZ.Forms
             Control textBox = e.Control;
             //textBox.KeyDown += DataGridTextBoxKeyDown;
 
-            autocompleteMenu1.Items = new string[] { "abc", "a100", "defghij", "best item", "new", "test item", "doomed", "that is a test" };
+            autocompleteMenu1.Items = new string[] { "abc", "a100", "eee", "defghij", "best item", "new", "test item", "doomed", "that is a test", "some item", "very good item" };
             autocompleteMenu1.SetAutocompleteMenu(textBox, autocompleteMenu1);
 
             editControl = e.Control;
@@ -177,6 +182,18 @@ namespace Win_CBZ.Forms
         private void autocompleteMenu1_Opening(object sender, CancelEventArgs e)
         {
             cdg.DisableArrowNavigationMode = true;
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            string[] test = new string[] { "a", "bb", "ccc" };
+
+            DebugMapObj[] x = [.. test.Map<string, DebugMapObj>(s => new DebugMapObj { Key = "test", Value = s })];
+            List<DebugMapObj> y = [.. test.Map<string, DebugMapObj>(s => new DebugMapObj { Key = RandomId.GetInstance().Make(), Value = s })];
+
+            double averageLength = test.Average(s => s.Length);
+
+            var v = x[0];
         }
     }
 }

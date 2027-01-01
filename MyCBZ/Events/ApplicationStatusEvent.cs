@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
-namespace Win_CBZ
+namespace Win_CBZ.Events
 {
     internal class ApplicationStatusEvent
     {
@@ -25,24 +24,26 @@ namespace Win_CBZ
         public int State { get; set; }
 
 
-        public delegate void Operation();
+        public delegate void CallbackDelegate(object sender, params object[] p);
 
 
-        public CBZArchiveStatusEvent.Operation Callback;
+        public CallbackDelegate Callback { get; set; } 
 
+
+        public ApplicationStatusEvent() { }
 
         public ApplicationStatusEvent(ProjectModel project, int state)
         {
-            this.ArchiveInfo = project;
-            this.State = state;
+            ArchiveInfo = project;
+            State = state;
 
         }
 
-        public ApplicationStatusEvent(ProjectModel project, int state, CBZArchiveStatusEvent.Operation callback)
+        public ApplicationStatusEvent(ProjectModel project, int state, CallbackDelegate callback)
         {
-            this.ArchiveInfo = project;
-            this.State = state;
-            this.Callback = callback;
+            ArchiveInfo = project;
+            State = state;
+            Callback = callback;
         }   
     }
 }

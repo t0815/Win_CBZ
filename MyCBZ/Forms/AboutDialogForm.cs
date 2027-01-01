@@ -2,22 +2,29 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     public partial class AboutDialogForm : Form
     {
         public AboutDialogForm()
         {
             InitializeComponent();
 
-            AppNameLabel.Text = Win_CBZSettings.Default.AppName;
-            AppVersionLabel.Text = "v" + Win_CBZSettings.Default.Version;
+            Theme.GetInstance().ApplyTheme(DialogButtonsPanel.Controls);
+
+            AppNameLabel.Text = Assembly.GetExecutingAssembly().GetName().Name;
+            AppVersionLabel.Text = string.Format(Properties.Lang.Strings.LabelVersionFormat, Assembly.GetExecutingAssembly().GetName().Version);
             LicenseInfoRichtextBox.Rtf = global::Win_CBZ.Properties.Resources.CBZMageAboutMessage;
         }
 
@@ -32,6 +39,13 @@ namespace Win_CBZ.Forms
             {
                 Close();
             }
+        }
+
+        private void LicenseInfoRichtextBox_LinkClicked(object sender, LinkClickedEventArgs e)
+        {
+            var link = e.LinkText;
+
+            Process.Start(new ProcessStartInfo(link) { UseShellExecute = true });
         }
     }
 }

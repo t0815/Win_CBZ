@@ -19,6 +19,8 @@ namespace Win_CBZ
 
         public long FileSize { get; set; }
 
+        public string SizeFormatted { get; set; }
+
         public DateTimeOffset LastModified { get; set; }
 
         public FileInfo LocalFileInfo { get; set; }
@@ -26,20 +28,47 @@ namespace Win_CBZ
         
         public LocalFile(String fileName)
         {
+            if (fileName == null)
+            {
+                throw new ArgumentNullException(nameof(fileName));
+            }
+
             FullPath = fileName;
             LocalFileInfo = new FileInfo(fileName);
             FileName = LocalFileInfo.Name;
             Name = Path.GetFileNameWithoutExtension(fileName);
-            FilePath = LocalFileInfo.Directory.FullName;
+            if (LocalFileInfo.Directory == null)
+            {
+                throw new ApplicationException(string.Format(Properties.Lang.Strings.ErrorLocalFileInvalidDirectory, fileName), true);
+            }
+
+            FilePath = LocalFileInfo.Directory.FullName + Path.DirectorySeparatorChar;
             try
             {
-                FileSize = LocalFileInfo.Length;
+                if (LocalFileInfo.Exists)
+                {
+                    FileSize = LocalFileInfo.Length;
+                } else
+                {
+                    FileSize = 0;
+                }
             } catch (Exception)
             {
                 FileSize = 0;
             }
-            LastModified = LocalFileInfo.LastWriteTime;
+
+            SizeFormatted = FormatSize(FileSize);
+            
             FileExtension = LocalFileInfo.Extension;
+
+            try
+            {
+                LastModified = LocalFileInfo.LastWriteTime;
+            }
+            catch (IOException)
+            {
+                LastModified = DateTimeOffset.MinValue;
+            }
         }
 
         public bool Exists()
@@ -49,19 +78,50 @@ namespace Win_CBZ
             return LocalFileInfo.Exists;
         }
 
+        public string FormatSize(long length = -1)
+        {
+            double size = length > -1 ? length : FileSize;
+            string[] units = new string[] { "Bytes", "KB", "MB", "GB" };
+            string selectedUnit = "Bytes";
+
+            foreach (string unit in units)
+            {
+                if (size > 999)
+                    size /= 1024;
+                else
+                {
+                    selectedUnit = unit;
+                    break;
+                }
+            }
+
+            return size.ToString("n2") + " " + selectedUnit;
+        }
+
         public void Refresh()
         {
-            LocalFileInfo.Refresh();
+            LocalFileInfo?.Refresh();
 
             try
             {
-                FileSize = LocalFileInfo.Length;
+                FullPath = LocalFileInfo?.FullName;
+                Name = LocalFileInfo?.Name;
+
+                if (LocalFileInfo.Exists)
+                {
+                    FileSize = LocalFileInfo.Length;
+                } else
+                {
+                    FileSize = 0;
+                }               
+                
             }
             catch (Exception)
             {
                 FileSize = 0;
             }
 
+            SizeFormatted = FormatSize(FileSize);
             LastModified = LocalFileInfo.LastWriteTime;
         }
 

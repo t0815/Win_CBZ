@@ -11,9 +11,11 @@ using System.Xml.Xsl;
 using System.Xml;
 using System.Data.SqlTypes;
 using System.IO;
+using System.Runtime.Versioning;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     internal partial class MetaDataForm : Form
     {
         MetaData MetaData;
@@ -25,14 +27,18 @@ namespace Win_CBZ.Forms
         XmlReader xReader;
         StringReader sr;
         XmlReaderSettings xmlReaderSettings;
+        bool WriteXmlIndex;
 
-        public MetaDataForm(MetaData metaData)
+        public MetaDataForm(MetaData metaData, bool writeIndex = true)
         {
             InitializeComponent();
 
-            MetaData = metaData;
+            Theme.GetInstance().ApplyTheme(MetaDataTablePanel.Controls);
 
-            MemoryStream fragmentStream = Program.ProjectModel.MetaData.BuildComicInfoXMLStream(true);
+            MetaData = metaData;
+            WriteXmlIndex = writeIndex;
+
+            MemoryStream fragmentStream = Program.ProjectModel.MetaData.BuildComicInfoXMLStream(true, writeIndex);
             
             var utf8WithoutBom = new System.Text.UTF8Encoding(false);
             String metaDataString = utf8WithoutBom.GetString(fragmentStream.ToArray());
@@ -41,7 +47,7 @@ namespace Win_CBZ.Forms
 
             // Load the xslt used by IE to render the xml
 
-            xsltManifest = new StringReader(Properties.Resources.ResourceManager.GetString(Uri.EscapeUriString("defaults").ToLowerInvariant()));
+            xsltManifest = new StringReader(Properties.Resources.ResourceManager.GetString(Uri.EscapeDataString("defaults").ToLowerInvariant()));
             xslReader = XmlReader.Create(xsltManifest);
             xTrans = new XslCompiledTransform();
             xTrans.Load(xslReader);
@@ -77,7 +83,7 @@ namespace Win_CBZ.Forms
             xsltManifest.Close();
             xslReader.Close();
 
-            xTrans.TemporaryFiles.Delete();
+            //xTrans.TemporaryFiles.Delete();
             
             xReader.Close();
             xReader.Dispose();

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Win_CBZ
+namespace Win_CBZ.Events
 {
     internal class ItemExtractedEvent
     {
@@ -18,9 +18,9 @@ namespace Win_CBZ
 
         public ItemExtractedEvent(int index, int total, String file)
         {
-            this.Index = index;
-            this.Total = total;
-            this.LocalFile = file;
+            Index = index;
+            Total = total;
+            LocalFile = file;
         }   
     }
 }

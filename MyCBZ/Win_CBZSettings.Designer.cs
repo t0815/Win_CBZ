@@ -12,7 +12,7 @@ namespace Win_CBZ {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.7.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "18.13.0.0")]
     internal sealed partial class Win_CBZSettings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Win_CBZSettings defaultInstance = ((Win_CBZSettings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Win_CBZSettings())));
@@ -37,10 +37,10 @@ namespace Win_CBZ {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0.18.119b")]
-        public string Version {
+        [global::System.Configuration.DefaultSettingValueAttribute("1.0.2")]
+        public string InstalledVersion {
             get {
-                return ((string)(this["Version"]));
+                return ((string)(this["InstalledVersion"]));
             }
         }
         
@@ -56,11 +56,13 @@ namespace Win_CBZ {
   <string>{index}</string>
   <string>{size}</string>
   <string>{number}</string>
-  <string>{month}</string>
   <string>{year}</string>
+  <string>{month}</string>
+  <string>{day}</string>
   <string>{lang}</string>
   <string>{series}</string>
   <string>{type}</string>
+  <string>{hash}</string>
 </ArrayOfString>")]
         public global::System.Collections.Specialized.StringCollection RenamerPlaceholders {
             get {
@@ -398,6 +400,591 @@ namespace Win_CBZ {
             }
             set {
                 this["SettingsVersion"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection Mru {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["Mru"]));
+            }
+            set {
+                this["Mru"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RecentOpenArchivePath {
+            get {
+                return ((string)(this["RecentOpenArchivePath"]));
+            }
+            set {
+                this["RecentOpenArchivePath"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RecentAddImagePath {
+            get {
+                return ((string)(this["RecentAddImagePath"]));
+            }
+            set {
+                this["RecentAddImagePath"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RecentSavedArchivePath {
+            get {
+                return ((string)(this["RecentSavedArchivePath"]));
+            }
+            set {
+                this["RecentSavedArchivePath"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool OmitEmptyXMLTags {
+            get {
+                return ((bool)(this["OmitEmptyXMLTags"]));
+            }
+            set {
+                this["OmitEmptyXMLTags"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AutoDeleteTempFiles {
+            get {
+                return ((bool)(this["AutoDeleteTempFiles"]));
+            }
+            set {
+                this["AutoDeleteTempFiles"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool SkipIndexCheck {
+            get {
+                return ((bool)(this["SkipIndexCheck"]));
+            }
+            set {
+                this["SkipIndexCheck"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int WhatsNewVersion {
+            get {
+                return ((int)(this["WhatsNewVersion"]));
+            }
+            set {
+                this["WhatsNewVersion"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool CalculateHash {
+            get {
+                return ((bool)(this["CalculateHash"]));
+            }
+            set {
+                this["CalculateHash"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool CheckDuplicatePages {
+            get {
+                return ((bool)(this["CheckDuplicatePages"]));
+            }
+            set {
+                this["CheckDuplicatePages"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Default")]
+        public string InterpolationMode {
+            get {
+                return ((string)(this["InterpolationMode"]));
+            }
+            set {
+                this["InterpolationMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool MigrationRequired {
+            get {
+                return ((bool)(this["MigrationRequired"]));
+            }
+            set {
+                this["MigrationRequired"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string Version {
+            get {
+                return ((string)(this["Version"]));
+            }
+            set {
+                this["Version"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ImageExtenstionList {
+            get {
+                return ((string)(this["ImageExtenstionList"]));
+            }
+            set {
+                this["ImageExtenstionList"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool FilterByExtension {
+            get {
+                return ((bool)(this["FilterByExtension"]));
+            }
+            set {
+                this["FilterByExtension"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool MetadataGridInstantEditMode {
+            get {
+                return ((bool)(this["MetadataGridInstantEditMode"]));
+            }
+            set {
+                this["MetadataGridInstantEditMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool MetadataGridInstantEditModeValueCol {
+            get {
+                return ((bool)(this["MetadataGridInstantEditModeValueCol"]));
+            }
+            set {
+                this["MetadataGridInstantEditModeValueCol"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool WriteXmlPageIndex {
+            get {
+                return ((bool)(this["WriteXmlPageIndex"]));
+            }
+            set {
+                this["WriteXmlPageIndex"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int CompressionLevel {
+            get {
+                return ((int)(this["CompressionLevel"]));
+            }
+            set {
+                this["CompressionLevel"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool LogValidationErrors {
+            get {
+                return ((bool)(this["LogValidationErrors"]));
+            }
+            set {
+                this["LogValidationErrors"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool RestoreWindowLayout {
+            get {
+                return ((bool)(this["RestoreWindowLayout"]));
+            }
+            set {
+                this["RestoreWindowLayout"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection KeyFilter {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["KeyFilter"]));
+            }
+            set {
+                this["KeyFilter"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int KeyFilterBaseContitionType {
+            get {
+                return ((int)(this["KeyFilterBaseContitionType"]));
+            }
+            set {
+                this["KeyFilterBaseContitionType"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool KeyFilterActive {
+            get {
+                return ((bool)(this["KeyFilterActive"]));
+            }
+            set {
+                this["KeyFilterActive"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string FilteredFilenamesList {
+            get {
+                return ((string)(this["FilteredFilenamesList"]));
+            }
+            set {
+                this["FilteredFilenamesList"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool FilterSpecificFilenames {
+            get {
+                return ((bool)(this["FilterSpecificFilenames"]));
+            }
+            set {
+                this["FilterSpecificFilenames"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool JumpToPage {
+            get {
+                return ((bool)(this["JumpToPage"]));
+            }
+            set {
+                this["JumpToPage"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DetectDoublePages {
+            get {
+                return ((bool)(this["DetectDoublePages"]));
+            }
+            set {
+                this["DetectDoublePages"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool SkipFilesInSubDirectories {
+            get {
+                return ((bool)(this["SkipFilesInSubDirectories"]));
+            }
+            set {
+                this["SkipFilesInSubDirectories"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AutoUpdate {
+            get {
+                return ((bool)(this["AutoUpdate"]));
+            }
+            set {
+                this["AutoUpdate"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public long AutoUpdateInterval {
+            get {
+                return ((long)(this["AutoUpdateInterval"]));
+            }
+            set {
+                this["AutoUpdateInterval"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public long AutoUpdateLastCheck {
+            get {
+                return ((long)(this["AutoUpdateLastCheck"]));
+            }
+            set {
+                this["AutoUpdateLastCheck"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int AutoupdateType {
+            get {
+                return ((int)(this["AutoupdateType"]));
+            }
+            set {
+                this["AutoupdateType"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFD700")]
+        public string AccentColor {
+            get {
+                return ((string)(this["AccentColor"]));
+            }
+            set {
+                this["AccentColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#F0F0F0")]
+        public string ButtonColor {
+            get {
+                return ((string)(this["ButtonColor"]));
+            }
+            set {
+                this["ButtonColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFFFFF")]
+        public string ButtonHighlightColor {
+            get {
+                return ((string)(this["ButtonHighlightColor"]));
+            }
+            set {
+                this["ButtonHighlightColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#000000")]
+        public string ButtonBorderColor {
+            get {
+                return ((string)(this["ButtonBorderColor"]));
+            }
+            set {
+                this["ButtonBorderColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#000000")]
+        public string ButtonTextColor {
+            get {
+                return ((string)(this["ButtonTextColor"]));
+            }
+            set {
+                this["ButtonTextColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFFFFF")]
+        public string ButtonPressedColor {
+            get {
+                return ((string)(this["ButtonPressedColor"]));
+            }
+            set {
+                this["ButtonPressedColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("85")]
+        public int SplitMinPercentageMatch {
+            get {
+                return ((int)(this["SplitMinPercentageMatch"]));
+            }
+            set {
+                this["SplitMinPercentageMatch"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFFFFF")]
+        public string ListBackgroundColor {
+            get {
+                return ((string)(this["ListBackgroundColor"]));
+            }
+            set {
+                this["ListBackgroundColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFFFFF")]
+        public string TabBackgroundColor {
+            get {
+                return ((string)(this["TabBackgroundColor"]));
+            }
+            set {
+                this["TabBackgroundColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#000000")]
+        public string TextColor {
+            get {
+                return ((string)(this["TextColor"]));
+            }
+            set {
+                this["TextColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string WindowBackgroundColor {
+            get {
+                return ((string)(this["WindowBackgroundColor"]));
+            }
+            set {
+                this["WindowBackgroundColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#FFFFFF")]
+        public string InputFieldColor {
+            get {
+                return ((string)(this["InputFieldColor"]));
+            }
+            set {
+                this["InputFieldColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#000000")]
+        public string SelectionTextColor {
+            get {
+                return ((string)(this["SelectionTextColor"]));
+            }
+            set {
+                this["SelectionTextColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection RomajiEditorConfig {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["RomajiEditorConfig"]));
+            }
+            set {
+                this["RomajiEditorConfig"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#F0F0F0")]
+        public string AlternatingCellColor {
+            get {
+                return ((string)(this["AlternatingCellColor"]));
+            }
+            set {
+                this["AlternatingCellColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool UseAlternatingRowColor {
+            get {
+                return ((bool)(this["UseAlternatingRowColor"]));
+            }
+            set {
+                this["UseAlternatingRowColor"] = value;
             }
         }
     }

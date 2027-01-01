@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Win_CBZ")]
 [assembly: AssemblyDescription("Windows CBZ (ComicBookZip) Archive Editor")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Trash s0Ft")]
+[assembly: AssemblyCompany("Trash_s0Ft")]
 [assembly: AssemblyProduct("Win_CBZ")]
-[assembly: AssemblyCopyright("Copyright ©  2022-2032")]
+[assembly: AssemblyCopyright("2022-2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -33,6 +33,6 @@ using System.Runtime.InteropServices;
 // Sie können alle Werte angeben oder Standardwerte für die Build- und Revisionsnummern verwenden,
 // indem Sie "*" wie unten gezeigt eingeben:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("0.16.99.0")]
-[assembly: AssemblyFileVersion("0.16.99.0")]
+[assembly: AssemblyVersion("1.0.2")]
+[assembly: AssemblyFileVersion("1.0.2")]
 [assembly: NeutralResourcesLanguage("en")]

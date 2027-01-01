@@ -8,11 +8,17 @@ namespace Win_CBZ.Exceptions
 {
     internal class SettingsPatchException : ApplicationException
     {
-        public int LastSuccessFullPatchedVersion {  get; set; }
+        public int LastSuccessFulPatchedVersion {  get; set; }
 
-        public SettingsPatchException(string message, int lastSuccessfulPatched, bool showErrorDialog) : base(message, showErrorDialog)
+        public int CurrentVersion { get; set; } 
+
+        public Exception SourceException { get; set; }
+
+        public SettingsPatchException(string message, int lastSuccessfulPatched, int currentVersion, bool showErrorDialog, Exception source) : base(message, showErrorDialog)
         {
-            LastSuccessFullPatchedVersion = lastSuccessfulPatched;
+            LastSuccessFulPatchedVersion = lastSuccessfulPatched;
+            CurrentVersion = currentVersion;
+            SourceException = source;
         }
     }
 }

@@ -1,24 +1,36 @@
-﻿using Win_CBZ;
+﻿using SharpCompress.Common;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.IO;
 using System.IO.Compression;
-using System.Linq;
-using Win_CBZ.Models;
-using System.Xml.Linq;
-using System.Runtime.CompilerServices;
-using System.Diagnostics.Eventing.Reader;
-using System.Drawing.Imaging;
-using Win_CBZ.Helper;
-using System.Xml;
-using SharpCompress.Common;
 using System.IO.Pipes;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Runtime.Versioning;
+using System.Threading;
 using System.Threading.Tasks;
+using System.Xml;
+using System.Xml.Linq;
+using Win_CBZ;
+using Win_CBZ.Base;
+using Win_CBZ.Data;
+using Win_CBZ.Events;
+using Win_CBZ.Handler;
+using Win_CBZ.Helper;
+using Win_CBZ.Img;
+using Win_CBZ.Models;
+using Win_CBZ.Tasks;
+using static System.Windows.Forms.AxHost;
 
-namespace Win_CBZ
+
+namespace Win_CBZ 
 {
-    internal class Page
+    [SupportedOSPlatform("windows")]
+    internal class Page : Invalidatable
     {
 
         public String Id { get; set; }
@@ -42,6 +54,8 @@ namespace Win_CBZ
         public bool DoublePage { get; set; } = false;
 
         public bool ImageLoaded { get; set; }
+
+        public string Bookmark { get; set; }
 
         public bool ImageMetaDataLoaded { get; set; }
 
@@ -71,13 +85,13 @@ namespace Win_CBZ
 
         public bool Changed { get; set; }
 
+        public bool ImageChanged { get; set; }
+
         public bool Deleted { get; set; }
 
         public bool ReadOnly { get; set; }
 
         public bool Selected { get; set; }
-
-        public bool Invalidated { get; set; }
 
         public bool Renamed { get; set; }   
 
@@ -88,6 +102,8 @@ namespace Win_CBZ
         public bool Closed { get; set; }
 
         public bool ThumbnailInvalidated { get; set; }
+
+        public bool ThumbnailError { get; set; }
 
         public int Index { get; set; }
 
@@ -122,41 +138,73 @@ namespace Win_CBZ
         public Page()
         {
             Id = Guid.NewGuid().ToString();
-            ImageTask = new ImageTask();
+            ImageTask = new ImageTask(Id);
             ReadOnly = true;
             Format = new PageImageFormat();
         }
 
-        public Page(String fileName, FileAccess mode = FileAccess.Read)
+        /// <summary>
+        /// Create a page from a local file on disk
+        /// </summary>
+        /// <param name="fileName">full path to image</param>
+        /// <param name="workingDir">set projects working dir (temp folder)</param>
+        /// <param name="mode">set id for new page</param>
+        public Page(String fileName, String workingDir, FileAccess mode = FileAccess.Read)
         {
             LocalFile = new LocalFile(fileName);
             ImageFileInfo = new FileInfo(fileName);
             Format = new PageImageFormat(LocalFile.FileExtension);
+
+            TemporaryFileId = RandomId.GetInstance().Make();
+
+            WorkingDir = PathHelper.ResolvePath(workingDir);
+
             ReadOnly = mode == FileAccess.Read || ImageFileInfo.IsReadOnly;
-            if ((mode == FileAccess.Write || mode == FileAccess.ReadWrite) && ImageFileInfo.IsReadOnly)
+            ReadOnly = (mode == FileAccess.Read && mode != FileAccess.ReadWrite) || ImageFileInfo.IsReadOnly;
+            try
             {
-                RemoveReadOnlyAttribute(ref ImageFileInfo);
+                if ((mode == FileAccess.Write || mode == FileAccess.ReadWrite) && ImageFileInfo.IsReadOnly)
+                {
+                    RemoveReadOnlyAttribute(ref ImageFileInfo);
+                }
+                ImageStream = ImageFileInfo.Open(FileMode.Open, mode, FileShare.ReadWrite);
+                ReadOnly = !ImageStream.CanWrite;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                ImageStream = ImageFileInfo.Open(FileMode.Open, FileAccess.Read, FileShare.Read);
+                ReadOnly = true;
+            }
+            finally
+            {              
+                if (ReadOnly)
+                {
+                    TemporaryFile = CreateLocalWorkingCopy();
+                }
             }
 
-            FileStream ImageStream = ImageFileInfo.Open(FileMode.Open, mode, FileShare.ReadWrite);
             Filename = ImageFileInfo.Name;
-            FileExtension = ImageFileInfo.Extension;
-            //LocalPath = ImageFileInfo.Directory.FullName;               
+            FileExtension = ImageFileInfo.Extension;              
             Name = ImageFileInfo.Name;
             LastModified = ImageFileInfo.LastWriteTime;
             Size = ImageFileInfo.Length;
             Id = Guid.NewGuid().ToString();
-            ImageTask = new ImageTask();
-            Key = RandomId.getInstance().make();
+            ImageTask = new ImageTask(Id);
+            
         }
 
-
+        /// <summary>
+        /// Create a page from a local file on disk
+        /// </summary>
+        /// <param name="localFile">localfile of source image</param>
+        /// <param name="workingDir">set projects working dir (temp folder)</param>
+        /// <param name="mode">set id for new page</param>
         public Page(LocalFile localFile, String workingDir, FileAccess mode = FileAccess.Read)
         {
             try {
-                //Copy(localFile.FullPath, tempFileName.FullName);
+
                 LocalFile = new LocalFile(localFile.FullPath);
-                TemporaryFileId = RandomId.getInstance().make();
+                TemporaryFileId = RandomId.GetInstance().Make();
 
                 WorkingDir = PathHelper.ResolvePath(workingDir);
 
@@ -180,8 +228,6 @@ namespace Win_CBZ
                 }
                 finally
                 {
-                    ////LocalFile = localFile;
-                    //WorkingDir = TemporaryFile.FilePath;
                     if (ReadOnly)
                     {
                         TemporaryFile = CreateLocalWorkingCopy();
@@ -189,21 +235,24 @@ namespace Win_CBZ
                 }
 
             } catch (Exception e) {
-                throw new PageException(this, "Error creating new page from local file!", true, e);
+                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorCreatePageFromLocalFile, e.Message), true, e);
             }
           
             Filename = ImageFileInfo.FullName;
             FileExtension = localFile.FileExtension;
-            //LocalPath = ImageFileInfo.Directory.FullName;
             Name = localFile.FileName;
             Size = ImageFileInfo.Length;
             Id = Guid.NewGuid().ToString();
-            ImageTask = new ImageTask();
-            Key = RandomId.getInstance().make();
+            ImageTask = new ImageTask(Id);
             LastModified = localFile.LastModified;
         }
 
-
+        /// <summary>
+        /// Create a page from archive entry
+        /// </summary>
+        /// <param name="entry">the ziparchive entry</param>
+        /// <param name="workingDir">set projects working dir (temp folder)</param>
+        /// <param name="randomId">set id for new page</param>
         public Page(ZipArchiveEntry entry, String workingDir, String randomId = null)
         {
             CompressedEntry = entry;
@@ -213,15 +262,15 @@ namespace Win_CBZ
             FileExtension = ExtractFileExtension(entry.Name);
             Name = entry.Name;
             Size = entry.Length;
+            Hash = entry.Crc32.ToString("X");
             EntryName = entry.Name;
             LastModified = entry.LastWriteTime;
             Id = Guid.NewGuid().ToString();
-            TemporaryFileId = randomId ?? RandomId.getInstance().make();
+            TemporaryFileId = randomId ?? RandomId.GetInstance().Make();
             WorkingDir = workingDir;
-            ImageTask = new ImageTask();
+            ImageTask = new ImageTask(Id);
             Format = new PageImageFormat(FileExtension);
         }
-
 
         public Page(Stream fileInputStream, String name)
         {
@@ -232,7 +281,7 @@ namespace Win_CBZ
             FileExtension = ExtractFileExtension(name);
             Size = fileInputStream.Length;
             Id = Guid.NewGuid().ToString();
-            ImageTask = new ImageTask();
+            ImageTask = new ImageTask(Id);
             Format = new PageImageFormat(FileExtension);
         }
 
@@ -244,9 +293,10 @@ namespace Win_CBZ
             Compressed = true;
             Size = zipInputStream.Length;
             Id = Guid.NewGuid().ToString();
-            ImageTask = new ImageTask();
+            ImageTask = new ImageTask(Id);
         }
 
+        // <deprecated></deprecated>
         public Page(Page sourcePage, String RandomId, int ThumbWidth = 212, int ThumbHeight = 256)
         {
             WorkingDir = sourcePage.WorkingDir;
@@ -254,10 +304,9 @@ namespace Win_CBZ
             EntryName = sourcePage.EntryName;
  
             Filename = sourcePage.Filename;
-            //LocalPath = sourcePage.LocalPath;
-            //ImageStream = sourcePage.ImageStream;
             LocalFile = sourcePage.LocalFile;
             Format = sourcePage.Format;
+            
             ImageType = sourcePage.ImageType;
 
             FileExtension = sourcePage.FileExtension;
@@ -270,6 +319,7 @@ namespace Win_CBZ
             CompressedEntry = sourcePage.CompressedEntry;
 
             Changed = sourcePage.Changed;
+            ImageChanged = sourcePage.ImageChanged;
             ReadOnly = sourcePage.ReadOnly;
             Size = sourcePage.Size;
             Id = sourcePage.Id;
@@ -278,10 +328,13 @@ namespace Win_CBZ
             Number = sourcePage.Number;
             Closed = sourcePage.Closed;
             DoublePage = sourcePage.DoublePage;
+            Bookmark = sourcePage.Bookmark;
 
             Deleted = sourcePage.Deleted;
+            Renamed = sourcePage.Renamed;
             OriginalName = sourcePage.OriginalName;
             Key = sourcePage.Key;
+            Hash = sourcePage.Hash;
             ThumbH = ThumbHeight;
             ThumbW = ThumbWidth;
 
@@ -329,9 +382,15 @@ namespace Win_CBZ
             }
             
             
-            ImageTask = new ImageTask();
+            ImageTask = new ImageTask(Id, sourcePage.ImageTask);
         }
 
+        /// <summary>
+        /// Create a page from a source-page, copying all relevant attributes
+        /// </summary>
+        /// <param name="sourcePage">Source Page</param>
+        /// <param name="inMemory">Image will be kept in Memory</param>
+        /// <param name="newCopy">create a new file and id</param>
         public Page(Page sourcePage, bool inMemory = false, bool newCopy = false)
         {
             if (sourcePage != null)
@@ -339,34 +398,35 @@ namespace Win_CBZ
                 WorkingDir = sourcePage.WorkingDir;
                 Name = sourcePage.Name;
                 EntryName = sourcePage.EntryName;
-                //TempPath = sourcePage.TempPath;
+
                 Filename = sourcePage.Filename;
                 FileExtension = sourcePage.FileExtension;
-                //LocalPath = sourcePage.LocalPath;
+              
                 LocalFile = sourcePage.LocalFile;
                 
                 Compressed = sourcePage.Compressed;
-                TemporaryFileId = newCopy ? RandomId.getInstance().make() : sourcePage.TemporaryFileId;
+                TemporaryFileId = newCopy ? RandomId.GetInstance().Make() : sourcePage.TemporaryFileId;
                 EntryName = sourcePage.EntryName;
                 CompressedEntry = sourcePage.CompressedEntry;
-                //ImageStream = sourcePage.ImageStream;
-                IsMemoryCopy = sourcePage.IsMemoryCopy;
-                //ImageStreamMemoryCopy = sourcePage.ImageStreamMemoryCopy;
+                
                 Format = sourcePage.Format;
                 ImageType = sourcePage.ImageType;
                 LastModified = sourcePage.LastModified;
+                Hash = sourcePage.Hash;
 
                 Changed = sourcePage.Changed;
+                ImageChanged = sourcePage.ImageChanged;
                 ReadOnly = sourcePage.ReadOnly;
                 Size = sourcePage.Size;
                 Id = newCopy ? Guid.NewGuid().ToString() : sourcePage.Id;
                 Index = sourcePage.Index;
                 OriginalIndex = sourcePage.OriginalIndex;
                 Number = sourcePage.Number;
-                Closed = sourcePage.Closed;
                 DoublePage = sourcePage.DoublePage;
+                Bookmark = sourcePage.Bookmark;
 
                 Deleted = sourcePage.Deleted;
+                Renamed = sourcePage.Renamed;
                 OriginalName = sourcePage.OriginalName;
                 Key = sourcePage.Key;
                 ThumbH = sourcePage.ThumbH;
@@ -374,11 +434,10 @@ namespace Win_CBZ
                 Thumbnail = sourcePage.Thumbnail;
                 ThumbnailInvalidated = sourcePage.ThumbnailInvalidated;
 
-                if (sourcePage.ImageStream != null && !newCopy)
+                if (sourcePage.ImageStream != null && !sourcePage.IsMemoryCopy && !newCopy)
                 {
                     if (sourcePage.ImageStream.CanRead)
                     {
-                        //sourcePage.ImageStream.Position = 0;
 
                         if (inMemory)
                         {
@@ -411,9 +470,10 @@ namespace Win_CBZ
                             sourcePage.ImageStreamMemoryCopy.Position = 0;
                             sourcePage.ImageStreamMemoryCopy.CopyTo(ImageStreamMemoryCopy);
                             ImageStreamMemoryCopy.Position = 0;
+                            IsMemoryCopy = true;
                         } else
                         {
-                            throw new PageException(this, "Failed to create new copy from page!\r\nUnable to read Memorystream!", true);
+                            throw new PageException(this, Properties.Lang.Strings.ErrorCreateCopyFromPageMemoryStream, true);
                         }                
                     }
                 }
@@ -440,7 +500,6 @@ namespace Win_CBZ
                                 ImageStream?.Dispose();
                             }
 
-                            //TemporaryFile = RequestTemporaryFile();
                             try
                             {
                                 IsMemoryCopy = false;
@@ -456,7 +515,7 @@ namespace Win_CBZ
                             }
                             catch (Exception ex)
                             {
-                                throw new PageException(this, "Failed to create page from source ", true, ex);
+                                throw new PageException(this, Properties.Lang.Strings.ErrorCreatePageFromSource, true, ex);
                             }
                             finally
                             {
@@ -471,20 +530,26 @@ namespace Win_CBZ
                     }
                 }
 
-                ImageTask = sourcePage.ImageTask;
+                ImageTask = new ImageTask(Id, sourcePage.ImageTask);
                 ImageMetaDataLoaded = sourcePage.ImageMetaDataLoaded;
             } else
             {
-                throw new PageException(this, "Failed to create page from source! [NULL]");
+                throw new PageException(this, Properties.Lang.Strings.ErrorCreatePageFromSourceNull);
             }
         }
 
 
-        public Page(Stream fileInputStream, FileAccess mode = FileAccess.Read)
+        /// <summary>
+        /// Create a page from XML- Data
+        /// </summary>
+        /// <param name="inputStream">XML Stream</param>
+        /// <param name="mode">Fileaccess mode</param>
+        /// <returns></returns>
+        public Page(Stream inputStream, FileAccess mode = FileAccess.Read)
         {
             XmlDocument Document = new XmlDocument();
                         
-            XmlReader MetaDataReader = XmlReader.Create(fileInputStream);
+            XmlReader MetaDataReader = XmlReader.Create(inputStream);
             MetaDataReader.Read();
             Document.Load(MetaDataReader);
 
@@ -529,53 +594,38 @@ namespace Win_CBZ
             MetaDataReader?.Close();
             MetaDataReader?.Dispose();
 
-            //TemporaryFileId = RandomId.getInstance().make();
             Id = Guid.NewGuid().ToString();
             
             ImageLoaded = false;
             IsMemoryCopy = false;
             Compressed = false;
 
-            //if (LocalFile == null)
-            //{
-                //if (Program.ProjectModel.ProjectGUID != sourceProjectId)
-                //{
-                    if (WorkingDir != null)
-                    {
-                        DirectoryInfo currentWorkingDir = new DirectoryInfo(WorkingDir);
-                        String baseDir = currentWorkingDir.Parent.FullName;
+            
+            if (WorkingDir != null)
+            {
+                DirectoryInfo currentWorkingDir = new DirectoryInfo(WorkingDir);
+                String baseDir = currentWorkingDir.Parent.FullName;
 
-                        String targetPath = Path.Combine(baseDir, sourceProjectId);
-                        String targetFile = Path.Combine(targetPath, RandomId.getInstance().make() + FileExtension);
+                String targetPath = Path.Combine(baseDir, sourceProjectId);
+                String targetFile = Path.Combine(targetPath, RandomId.GetInstance().Make() + FileExtension);
 
-                        //String targetFile = Path.Combine(targetPath, TemporaryFileId + ".tmp");
+                if (File.Exists(targetFile))
+                {
+                    targetFile = Path.Combine(targetPath, RandomId.GetInstance().Make() + ".000");
+                }
 
-                        if (File.Exists(targetFile))
-                        {
-                            targetFile = Path.Combine(targetPath, RandomId.getInstance().make() + ".000");
-                        }
-
-                        if (LocalFile != null && LocalFile.Exists())
-                        {
-                            Copy(LocalFile.FullPath, targetFile);
-                            LocalFile = new LocalFile(targetFile);
-                        } else
-                        {
-                            Copy(TemporaryFile.FullPath, targetFile);
-                            LocalFile = new LocalFile(targetFile);
-                        }
-
-                        
-                    }
-            //} else
-            //{
-            //    LocalFile = new LocalFile(TemporaryFile.FullPath);
-            //}
-
-            //
-            //}
-
-            TemporaryFileId = RandomId.getInstance().make(); // new id
+                if (LocalFile != null && LocalFile.Exists())
+                {
+                    Copy(LocalFile.FullPath, targetFile);
+                    LocalFile = new LocalFile(targetFile);
+                } else
+                {
+                    Copy(TemporaryFile.FullPath, targetFile);
+                    LocalFile = new LocalFile(targetFile);
+                }
+            }
+            
+            TemporaryFileId = RandomId.GetInstance().Make(); // new id
 
             if (LocalFile != null && LocalFile.Exists())
             {
@@ -618,9 +668,64 @@ namespace Win_CBZ
                     ImageStreamMemoryCopy.Position = 0;
                 } else
                 {
-                    throw new PageException(this, "Failed to create MemoryCopy from Image.\nImageStream not readable!", true);
+                    throw new PageException(this, Properties.Lang.Strings.ErrorCreateMemoryCopyStreamNotReadable, true);
                 }
             }
+        }
+
+        protected Point HandlePoint(XmlNode node)
+        {
+            int w = 0;
+            int h = 0;
+
+            foreach (XmlNode subNode in node.ChildNodes)
+            {
+                if (subNode.Name == "X")
+                {
+                    w = int.Parse(subNode.InnerText);
+                }
+
+                if (subNode.Name == "Y")
+                {
+                    h = int.Parse(subNode.InnerText);
+                }
+
+            }
+
+            return new Point(w, h);
+        }
+
+        protected PageImageFormat HandleFormat(XmlNode node)
+        {
+            PageImageFormat parsedFormat = new PageImageFormat();
+            foreach (XmlNode subNode in node.ChildNodes)
+            {
+                if (subNode.Name == "W")
+                {
+                    parsedFormat.W = int.Parse(subNode.InnerText);
+                }
+
+                if (subNode.Name == "H")
+                {
+                    parsedFormat.H = int.Parse(subNode.InnerText);
+                }
+
+                if (subNode.Name == "DPI")
+                {
+                    parsedFormat.DPI = float.Parse(subNode.InnerText);
+                }
+
+                if (subNode.Name == "Name")
+                {
+                    parsedFormat.Name = subNode.InnerText;
+                }
+
+                if (subNode.Name == "Format")
+                {
+                    parsedFormat.FormatFromGUID(subNode.InnerText);
+                }
+            }
+            return parsedFormat;
         }
 
         protected void HandlePageMetaData(XmlNode node, string type = null)
@@ -649,38 +754,11 @@ namespace Win_CBZ
             }
             else if (type == "Format")
             {
-                Format = new PageImageFormat();
-                foreach (XmlNode subNode in node.ChildNodes)
-                {
-                    if (subNode.Name == "W")
-                    {
-                        Format.W = int.Parse(subNode.InnerText);
-                    }
-
-                    if (subNode.Name == "H")
-                    {
-                        Format.H = int.Parse(subNode.InnerText);
-                    }
-
-                    if (subNode.Name == "DPI")
-                    {
-                        Format.DPI = float.Parse(subNode.InnerText);
-                    }
-
-                    if (subNode.Name == "Name")
-                    {
-                        Format.Name = subNode.InnerText;
-                    }
-
-                    if (subNode.Name == "Format")
-                    {
-                        Format.FormatFromGUID(subNode.InnerText);
-                    }
-                }
+                Format = HandleFormat(node);
             }
             else if (type == "ImageTask")
             {
-                ImageTask = new ImageTask();
+                ImageTask = new ImageTask(Id);
                 foreach (XmlNode subNode in node.ChildNodes)
                 {
                     if (subNode.Name == "Tasks")
@@ -691,6 +769,32 @@ namespace Win_CBZ
                             if (subNode2.Name == "Task")
                             {
                                 ImageTask.Tasks.Add(subNode2.InnerText);
+                            }
+                        }
+                    }
+
+                    if (subNode.Name == "TaskOrder")
+                    {
+                        foreach (XmlNode subNode2 in subNode.ChildNodes)
+                        {
+                            if (subNode2.Name == "Resize")
+                            {
+                                ImageTask.TaskOrder.Resize = Enum.Parse<ImageTaskOrderValue>(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "Rotate")
+                            {
+                                ImageTask.TaskOrder.Rotate = Enum.Parse<ImageTaskOrderValue>(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "Convert")
+                            {
+                                ImageTask.TaskOrder.Convert = Enum.Parse<ImageTaskOrderValue>(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "Split")
+                            {
+                                ImageTask.TaskOrder.Split = Enum.Parse<ImageTaskOrderValue>(subNode2.InnerText);
                             }
                         }
                     }
@@ -729,12 +833,73 @@ namespace Win_CBZ
                             {
                                 ImageTask.ImageAdjustments.ResizeMode = int.Parse(subNode2.InnerText);
                             }
-                        }
-                            
-                        //ImageTask.W = int.Parse(subNode.InnerText);
-                    }
 
-                    
+                            if (subNode2.Name == "ResizeTo")
+                            {
+                                ImageTask.ImageAdjustments.ResizeTo = HandlePoint(subNode2);
+                            }
+
+                            if (subNode2.Name == "MaxDimensions")
+                            {
+                                ImageTask.ImageAdjustments.MaxDimensions = HandlePoint(subNode2);
+                            }
+
+                            if (subNode2.Name == "KeepAspectRatio")
+                            {
+                                ImageTask.ImageAdjustments.KeepAspectRatio = bool.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "ConvertType")
+                            {
+                                ImageTask.ImageAdjustments.ConvertType = int.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode.Name == "ConvertFormat")
+                            {
+                                ImageTask.ImageAdjustments.ConvertFormat = HandleFormat(subNode);
+                            }
+
+                            if (subNode2.Name == "ResizeToPercentage")
+                            {
+                                ImageTask.ImageAdjustments.ResizeToPercentage = float.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "DontStretch")
+                            {
+                                ImageTask.ImageAdjustments.DontStretch = bool.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "Grayscale")
+                            {
+                                ImageTask.ImageAdjustments.Grayscale = bool.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "RotateMode")
+                            {
+                                ImageTask.ImageAdjustments.RotateMode = int.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "Interpolation")
+                            {
+                                ImageTask.ImageAdjustments.Interpolation = (InterpolationMode)Enum.Parse(typeof(InterpolationMode), subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "SplitDoublePagesFirstResizingToPage")
+                            {
+                                ImageTask.ImageAdjustments.SplitDoublePagesFirstResizing = bool.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "SplitOnlyDoublePages")
+                            {
+                                ImageTask.ImageAdjustments.SplitOnlyDoublePages = bool.Parse(subNode2.InnerText);
+                            }
+
+                            if (subNode2.Name == "IgnoreDoublePagesResizingToPage")
+                            {
+                                ImageTask.ImageAdjustments.IgnoreDoublePagesResizingToPage = bool.Parse(subNode2.InnerText);
+                            }
+                        }
+                    }                  
                 }
             }
             else
@@ -785,14 +950,6 @@ namespace Win_CBZ
                         OriginalName = node.InnerText;
                         break;
 
-                    //case "LocalPath":
-                    //    LocalPath = node.InnerText;
-                    //    break;
-
-                    //case "TempPath":
-                    //    TempPath = node.InnerText;
-                    //    break;
-
                     case "WorkingDir":
                         WorkingDir = node.InnerText;
                         break;
@@ -813,12 +970,24 @@ namespace Win_CBZ
                         DoublePage = Boolean.Parse(node.InnerText);
                         break;
 
+                    case "Bookmark":
+                        Bookmark = node.InnerText;
+                        break;
+
                     case "Deleted":
                         Deleted = Boolean.Parse(node.InnerText);
                         break;
 
+                    case "Renamed":
+                        Renamed = Boolean.Parse(node.InnerText);
+                        break;
+
                     case "Changed":
                         Changed = Boolean.Parse(node.InnerText);
+                        break;
+
+                    case "ImageChanged":
+                        ImageChanged = Boolean.Parse(node.InnerText);
                         break;
 
                     case "Compressed":
@@ -869,6 +1038,12 @@ namespace Win_CBZ
 
         }
 
+        /// <summary>
+        /// Update a pages attributes with those from specified page
+        /// </summary>
+        /// <param name="page">Page to update attributes from</param>
+        /// <param name="skipIndex">dont update any indices</param>
+        /// <param name="skipName">dont update name</param>
         public void UpdatePage(Page page, bool skipIndex = false, bool skipName = false)
         {
             Compressed = page.Compressed;
@@ -878,16 +1053,22 @@ namespace Win_CBZ
             Size = page.Size;
             Id = page.Id;
             Key = page.Key;
-            Number = page.Number;
+            
             Deleted = page.Deleted;
+            Renamed = page.Renamed;
+            ImageChanged = page.ImageChanged;
             LocalFile = page.LocalFile;
             TemporaryFileId = page.TemporaryFileId;
             Changed = page.Changed;
             ImageType = page.ImageType;
-            ImageTask = page.ImageTask;
-            Format = page.Format;
+            ImageTask = new ImageTask(Id, page.ImageTask);
+            Format = new PageImageFormat(page.Format);
             DoublePage = page.DoublePage;
+            Bookmark = page.Bookmark;
+            Hash = page.Hash;
+            LastModified = page.LastModified;
 
+            
 
             TemporaryFile = page.TemporaryFile;
 
@@ -899,10 +1080,59 @@ namespace Win_CBZ
             if (!skipIndex)
             {
                 Index = page.Index;
+                Number = page.Number;
             }
-            //OriginalIndex = page.OriginalIndex;
         }
 
+        /// <summary>
+        /// Update a pages attributes with those from specified page
+        /// </summary>
+        /// <param name="page">Page to update attributes from</param>
+        /// <param name="skipIndex">dont update any indices</param>
+        /// <param name="skipName">dont update name</param>
+        public void UpdatePageAttributes(Page page, bool skipIndex = false, bool skipName = false)
+        {
+            Compressed = page.Compressed;
+            
+            Filename = page.Filename;
+            FileExtension = page.FileExtension;
+
+            EntryName = page.EntryName;
+            CompressedEntry = page.CompressedEntry;
+            
+            Id = page.Id;
+            Key = page.Key;
+
+            Deleted = page.Deleted;
+            Renamed = page.Renamed;
+            Changed = page.Changed;
+            ImageChanged = page.ImageChanged;
+            ImageType = page.ImageType;
+            ImageTask = new ImageTask(Id, page.ImageTask);
+            Format = new PageImageFormat(page.Format);
+            DoublePage = page.DoublePage;
+            Bookmark = page.Bookmark;
+            Hash = page.Hash;
+            LastModified = page.LastModified;
+
+            if (!skipName)
+            {
+                Name = page.Name;
+                OriginalName = page.OriginalName;
+            }
+
+            if (!skipIndex)
+            {
+                Index = page.Index;
+                Number = page.Number;
+            }
+        }
+
+        /// <summary>
+        /// Update the compressed entry for given page
+        /// </summary>
+        /// <param name="entry">Archive entry to update image from</param>
+        /// <param name="randomId">set a given random id</param>
         public void UpdateImageEntry(ZipArchiveEntry entry, String randomId)
         {
             CompressedEntry = entry;
@@ -910,12 +1140,21 @@ namespace Win_CBZ
 
             Filename = entry.FullName;
             Name = entry.Name;
-            //Size = entry.Length;
+            EntryName = entry.Name;
+
+            
+
             LastModified = entry.LastWriteTime;
-            Id = Guid.NewGuid().ToString();
+           
             TemporaryFileId = randomId;
+            Hash = entry.Crc32.ToString("X");
         }
 
+        /// <summary>
+        /// Update the local working-copy (temporary file) for given page
+        /// </summary>
+        /// <param name="localFile">Localfile info for source imagefile</param>
+        /// <param name="tempFileName">Targetfile info</param>
         public void UpdateLocalWorkingCopy(LocalFile localFile, FileInfo tempFileName = null)
         {
             Copy(localFile.FullPath, tempFileName.FullName);
@@ -925,59 +1164,130 @@ namespace Win_CBZ
             LocalFile = new LocalFile(localFile.FullPath);
             TemporaryFile = new LocalFile(tempFileName.FullName);
             Size = ImageFileInfo.Length;
-            //LocalPath = localFile.FullPath;
+
             Compressed = false;
             LastModified = localFile.LastModified;
             Name = localFile.FileName;
-            Key = RandomId.getInstance().make();
 
-            //String newTempFileName = CreateLocalWorkingCopy(ExtractFileExtension(localFile.FullPath));
-            //TempPath = new FileInfo(newTempFileName).FullName;
+            Changed = true;
+
+            Format = new PageImageFormat();
+            Image = null;
+            ImageLoaded = false;
+            ImageInfoRequested = false;
+            ThumbnailInvalidated = true;
+
+            ImageStream?.Close();
+            ImageStream?.Dispose();
+
+            ThumbnailInvalidated = true;
+            
         }
 
-        public void UpdateImage(Stream imageStream, LocalFile newImageFile)
+        /// <summary>
+        /// Update the local souce for given page
+        /// </summary>
+        /// <param name="newLocalFile">Localfile info for new file</param>
+        public void UpdateLocalFileWith(LocalFile newLocalFile)
         {
-            if (imageStream == null && imageStream.CanRead && newImageFile != null)
+            Compressed = false;
+
+            if (newLocalFile.Exists())
+            {
+                if (LocalFile == null || !LocalFile.Exists())
+                {
+                    LocalFile = new LocalFile(Path.Combine(WorkingDir, RandomId.GetInstance().Make() + FileExtension));
+                }
+
+                Copy(newLocalFile.FullPath, LocalFile.FullPath);
+
+                LocalFile.Refresh();
+            }
+        }
+
+        /// <summary>
+        /// Update the local working-copy (temporary file) for given page
+        /// </summary>
+        /// <param name="newTempFile">Localfile info for new temporary file</param>
+        public void UpdateTemporaryFile(LocalFile newTempFile)
+        {
+            Close();
+
+            if (newTempFile == null)
+            {
+                throw new PageException(this, Properties.Lang.Strings.ErrorUpdatePageTempFileNull, false);
+            }
+
+            TemporaryFile = RequestTemporaryFile();
+
+            Copy(newTempFile.FullPath, TemporaryFile.FullPath);
+
+            TemporaryFile.Refresh();
+
+            if (TemporaryFile.Exists())
+            {
+                Closed = false;
+            }
+        }
+
+        /// <summary>
+        /// Update the image stream for given page
+        /// </summary>
+        /// <param name="updateStream">Sourc- Imagestream</param>
+        /// <param name="newTempFile">Localfile info for new temporary file</param>
+        public void UpdateImage(Stream updateStream, LocalFile newImageFile = null)
+        {
+            if (updateStream != null && updateStream.CanRead)
             {
                 FileStream newImageFileStream = null;
                 try
                 {
-                    newImageFileStream = File.Open(newImageFile.FullPath, FileMode.OpenOrCreate, FileAccess.ReadWrite);
-                    imageStream.CopyTo(newImageFileStream);
+                    if (newImageFile != null) 
+                    { 
+                        newImageFileStream = File.Open(newImageFile.FullPath, FileMode.OpenOrCreate, FileAccess.ReadWrite);
+                        updateStream.CopyTo(newImageFileStream);
+                    }
+
+                    Stream fs = TemporaryFile.LocalFileInfo.OpenWrite();
+
+                    updateStream.CopyTo(fs);
+
+                    fs.Close();
+
+                    updateStream.Position = 0;
+
+                    updateStream.CopyTo(ImageStream);
+
+                    ImageStream.Position = 0;
+
+                    TemporaryFile.Refresh();
+
                 } catch (FileNotFoundException fe)
                 {
-
+                    throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorUpdatePageFromSource, Name), false, fe);
                 } catch (IOException ioe) 
-                { 
-                    
+                {
+                    throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorUpdatePageFromSourceStream, Name), false, ioe);
                 } finally 
                 {
                     newImageFileStream?.Close();
                     newImageFileStream?.Dispose();
-                    //imageStream?.Close(); 
                 }
 
-
-                ImageFileInfo = new FileInfo(newImageFile.FullPath);
-
-                //LocalFile = new LocalFile(newImageFile.FullPath);
-                TemporaryFile = null;
-                Size = ImageFileInfo.Length;
+                Size = TemporaryFile.FileSize;
                 
-                Compressed = false;
+               
                 Changed = true;
-                LastModified = LocalFile.LastModified;
+                LastModified = TemporaryFile.LastModified;
                 
-                Key = RandomId.getInstance().make();
-
-                TemporaryFileId = RandomId.getInstance().make();
                 Format = new PageImageFormat();
                 Image = null;
                 ImageLoaded = false;
+                ImageMetaDataLoaded = false;
+                ImageInfoRequested = false;
                 
                 ThumbnailInvalidated = true;
                 
-
             }
         }
 
@@ -990,13 +1300,68 @@ namespace Win_CBZ
             return !ImageFileInfo.IsReadOnly;
         }
 
-        public string ExtractFileExtension(String fileName)
+        public static string ExtractFileExtension(String fileName)
         {
+            return Path.GetExtension(fileName);
+
+            /*
             string[] entryExtensionParts = fileName.Split('.');
 
             if (entryExtensionParts.Length == 0) return null;
 
             else return "." + entryExtensionParts.Last<string>();
+            */
+        }
+
+        public static bool NameEqualsIndex(Page page)
+        {
+            try
+            {
+                String name = page.Name.Replace(page.FileExtension, "");
+                int pageNumber = 0;
+
+                var isNummeric = int.TryParse(name, out pageNumber);
+                return pageNumber.Equals(page.Number);
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        public void UpdateImageExtension(string newExtension)
+        {
+            Name = Path.ChangeExtension(Name, newExtension);
+            Filename = Path.ChangeExtension(Name, newExtension);
+
+            /*
+            string[] entryExtensionParts = Name.Split('.');
+
+            if (entryExtensionParts.Length == 0) return;
+
+            else {
+                entryExtensionParts[entryExtensionParts.Length - 1] = "." + newExtension;
+            }
+
+            Name = String.Join(null, entryExtensionParts);
+
+            entryExtensionParts = Filename.Split('.');
+
+            if (entryExtensionParts.Length == 0) return;
+
+            else
+            {
+                entryExtensionParts[entryExtensionParts.Length - 1] = "." + newExtension;
+            }
+
+            Filename = String.Join(null, entryExtensionParts);
+            */
+            FileExtension = ExtractFileExtension(Filename);
+        }
+
+        public string NameWithoutExtension()
+        {
+            return Name.Replace(ExtractFileExtension(Name), "");
         }
 
         public string SizeFormat()
@@ -1019,10 +1384,16 @@ namespace Win_CBZ
             return size.ToString("n2") + " " + selectedUnit;
         }
 
-
+        /// <summary>
+        /// Serialize the page to XML- Fragment
+        /// </summary>
+        /// <param name="sourceProjectId">Source- Project ID</param>
+        /// <param name="newCopy">create a new copy from given page</param>
+        /// <param name="withoutXMLHeaderTag">if TRUE, creates only an XML- Fragment</param>
         public MemoryStream Serialize(String sourceProjectId, bool newCopy = false, bool withoutXMLHeaderTag = false)
         {
             MemoryStream ms = new MemoryStream();
+            bool MemoryCopyState = IsMemoryCopy;
             XmlWriterSettings writerSettings = new XmlWriterSettings
             {
                 OmitXmlDeclaration = withoutXMLHeaderTag
@@ -1048,6 +1419,7 @@ namespace Win_CBZ
             
             xmlWriter.WriteElementString("ImageType", ImageType);
             xmlWriter.WriteElementString("DoublePage", DoublePage.ToString());
+            xmlWriter.WriteElementString("Bookmark", Bookmark);
             xmlWriter.WriteElementString("Size", Size.ToString());
             xmlWriter.WriteElementString("WorkingDir", WorkingDir);
             
@@ -1057,6 +1429,9 @@ namespace Win_CBZ
                 // LocalFile
                 xmlWriter.WriteStartElement("LocalFile");
                 xmlWriter.WriteElementString("FullPath", LocalFile.FullPath);
+                xmlWriter.WriteElementString("FileSize", LocalFile.FileSize.ToString());
+                xmlWriter.WriteElementString("FilePath", LocalFile.FilePath);
+                xmlWriter.WriteElementString("Exists", LocalFile.Exists().ToString());
 
                 xmlWriter.WriteEndElement();
             }
@@ -1084,6 +1459,9 @@ namespace Win_CBZ
                 // TemporaryFile
                 xmlWriter.WriteStartElement("TemporaryFile");
                 xmlWriter.WriteElementString("FullPath", TemporaryFile.FullPath);
+                xmlWriter.WriteElementString("FileSize", TemporaryFile.FileSize.ToString());
+                xmlWriter.WriteElementString("FilePath", TemporaryFile.FilePath);
+                xmlWriter.WriteElementString("Exists", TemporaryFile.Exists().ToString());
 
                 xmlWriter.WriteEndElement();
             }
@@ -1108,12 +1486,21 @@ namespace Win_CBZ
                 xmlWriter.WriteStartElement("ImageTask");
                 xmlWriter.WriteElementString("TaskCount", ImageTask.TaskCount().ToString());
                 xmlWriter.WriteStartElement("Tasks");
-                
+
                 foreach (String task in ImageTask.Tasks)
                 {
                     xmlWriter.WriteElementString("Task", task.ToString());
                 }
-                
+
+                xmlWriter.WriteEndElement();
+
+                xmlWriter.WriteStartElement("TaskOrder");
+                xmlWriter.WriteElementString("Convert", ImageTask.TaskOrder.Convert.ToString());
+                xmlWriter.WriteElementString("Resize", ImageTask.TaskOrder.Resize.ToString());
+                xmlWriter.WriteElementString("Rotate", ImageTask.TaskOrder.Rotate.ToString());
+                xmlWriter.WriteElementString("Split", ImageTask.TaskOrder.Split.ToString());
+
+
                 xmlWriter.WriteEndElement();
 
                 xmlWriter.WriteStartElement("ImageAdjustments");
@@ -1123,7 +1510,42 @@ namespace Win_CBZ
                 xmlWriter.WriteElementString("SplitType", ImageTask.ImageAdjustments.SplitType.ToString());
                 xmlWriter.WriteElementString("SplitPageAt", ImageTask.ImageAdjustments.SplitPageAt.ToString());
                 xmlWriter.WriteElementString("DetectSplitAtColor", HTMLColor.ToHexColor(ImageTask.ImageAdjustments.DetectSplitAtColor));
+                xmlWriter.WriteElementString("KeepAspectRatio", ImageTask.ImageAdjustments.KeepAspectRatio.ToString());
+                xmlWriter.WriteElementString("ResizeToPercentage", ImageTask.ImageAdjustments.ResizeToPercentage.ToString());
 
+                xmlWriter.WriteElementString("SplitDoublePagesFirstResizingToPage", ImageTask.ImageAdjustments.SplitDoublePagesFirstResizing.ToString());
+                xmlWriter.WriteElementString("SplitOnlyDoublePages", ImageTask.ImageAdjustments.SplitOnlyDoublePages.ToString());
+                xmlWriter.WriteElementString("IgnoreDoublePagesResizingToPage", ImageTask.ImageAdjustments.IgnoreDoublePagesResizingToPage.ToString());
+
+                xmlWriter.WriteElementString("DontStretch", ImageTask.ImageAdjustments.DontStretch.ToString());
+                xmlWriter.WriteElementString("Grayscale", ImageTask.ImageAdjustments.Grayscale.ToString());
+                xmlWriter.WriteElementString("RotateMode", ImageTask.ImageAdjustments.RotateMode.ToString());
+                xmlWriter.WriteElementString("Interpolation", ImageTask.ImageAdjustments.Interpolation.ToString());
+
+                xmlWriter.WriteStartElement("ResizeTo");
+                xmlWriter.WriteElementString("X", ImageTask.ImageAdjustments.ResizeTo.X.ToString());
+                xmlWriter.WriteElementString("Y", ImageTask.ImageAdjustments.ResizeTo.Y.ToString());
+                xmlWriter.WriteEndElement();
+
+                xmlWriter.WriteStartElement("MaxDimensions");
+                xmlWriter.WriteElementString("X", ImageTask.ImageAdjustments.MaxDimensions.X.ToString());
+                xmlWriter.WriteElementString("Y", ImageTask.ImageAdjustments.MaxDimensions.Y.ToString());
+                xmlWriter.WriteEndElement();
+
+                xmlWriter.WriteElementString("ConvertType", ImageTask.ImageAdjustments.ConvertType.ToString());
+
+                if (ImageTask.ImageAdjustments.ConvertFormat != null)
+                {
+                    xmlWriter.WriteStartElement("ConvertFormat");
+                    xmlWriter.WriteElementString("W", ImageTask.ImageAdjustments.ConvertFormat.W.ToString());
+                    xmlWriter.WriteElementString("H", ImageTask.ImageAdjustments.ConvertFormat.H.ToString());
+                    xmlWriter.WriteElementString("DPI", ImageTask.ImageAdjustments.ConvertFormat.DPI.ToString());
+                    xmlWriter.WriteElementString("Format", ImageTask.ImageAdjustments.ConvertFormat.Format.Guid.ToString());
+                    xmlWriter.WriteElementString("Name", ImageTask.ImageAdjustments.ConvertFormat.Name.ToString());
+                    xmlWriter.WriteElementString("PixelFormat", ImageTask.ImageAdjustments.ConvertFormat.PixelFormat.ToString());
+
+                    xmlWriter.WriteEndElement();
+                }
 
                 xmlWriter.WriteEndElement();
 
@@ -1148,11 +1570,13 @@ namespace Win_CBZ
 
             xmlWriter.WriteElementString("Compressed", Compressed.ToString());
             xmlWriter.WriteElementString("Changed", Changed.ToString());
+            xmlWriter.WriteElementString("ImageChanged", ImageChanged.ToString());
             xmlWriter.WriteElementString("Deleted", Deleted.ToString());
+            xmlWriter.WriteElementString("Renamed", Renamed.ToString());
             xmlWriter.WriteElementString("ReadOnly", ReadOnly.ToString());
             xmlWriter.WriteElementString("Selected", Selected.ToString());
             xmlWriter.WriteElementString("Invalidated", Invalidated.ToString());
-            xmlWriter.WriteElementString("IsMemoryCopy", IsMemoryCopy.ToString());
+            xmlWriter.WriteElementString("IsMemoryCopy", MemoryCopyState.ToString());
             xmlWriter.WriteElementString("ImageInfoRequested", ImageInfoRequested.ToString());
             xmlWriter.WriteElementString("Closed", Closed.ToString());
             xmlWriter.WriteElementString("ThumbnailInvalidated", ThumbnailInvalidated.ToString());
@@ -1174,10 +1598,82 @@ namespace Win_CBZ
             return ms;
         }
 
+        public void Reload()
+        {
+            FreeImage();
+            DeleteTemporaryFile();
+            TemporaryFileId = RandomId.GetInstance().Make();
+            TemporaryFile = RequestTemporaryFile();
+            LoadImageInfo();
+        }
+
+
+        /// <summary>
+        /// Save the current Page to a File
+        /// </summary>
+        /// <param type="LocalFile" name="destination"></param>
+        /// <param type="EventHandler<FileOperationEvent>" name="handler"></param>
+        /// <returns></returns>
+        public void Save(LocalFile destination, EventHandler<FileOperationEvent> handler = null)
+        {
+            
+            if (TemporaryFile == null) 
+            {
+                TemporaryFile = RequestTemporaryFile();
+
+                if (TemporaryFile.Exists())
+                {
+                    try
+                    {
+                        ImageStream = File.OpenRead(TemporaryFile.FullPath);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new PageException(this, ex.Message, true, ex);
+                    }
+                }
+            }
+
+            try
+            {
+                if (ImageStream != null && ImageStream.CanRead)
+                {
+                    Task<TaskResult> copyTask = CopyFileTask.CopyStream(ImageStream, destination, handler, TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_GLOBAL).Token);
+
+                    copyTask.ContinueWith<TaskResult>(r =>
+                    {
+                        if (r.Result != null)
+                        {
+                            if (r.Result.Total != r.Result.Completed)
+                            {
+
+                            }
+                        }
+
+                        return r.Result;
+                    });
+
+                    copyTask.Start();           
+                }
+            } catch { }
+        }
+
         [MethodImpl(MethodImplOptions.Synchronized)]
         public void Close(bool keepTemporaryFiles = true)
         {
             FreeImage();
+
+            if (ImageStream != null)
+            {
+                ImageStream.Close();
+                ImageStream.Dispose();
+            }
+
+            if (ImageStreamMemoryCopy != null)
+            {
+                ImageStreamMemoryCopy.Close();
+                ImageStreamMemoryCopy.Dispose();
+            }
 
             if (!keepTemporaryFiles)
             {
@@ -1195,7 +1691,7 @@ namespace Win_CBZ
             if (Compressed || CompressedEntry != null)
             {
                 CompressedEntry = null;
-                Compressed = false;
+                //Compressed = false;  // dont reset page compressed state!
             }
         }
 
@@ -1210,14 +1706,14 @@ namespace Win_CBZ
 
             if (TemporaryFileId == null)
             {
-                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Cant create new temporary file for page [" + Name + "]! No FileID available/set.");
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogCannotCreateTempFileNoFileId, Name));
 
                 return null;
             }
 
             if (Compressed)
             {
-                if (CompressedEntry != null)
+                if (CompressedEntry != null && EntryName == CompressedEntry.Name)
                 {
                     if ((TemporaryFile == null || 
                         !TemporaryFile.Exists()) || 
@@ -1263,7 +1759,7 @@ namespace Win_CBZ
                 }
                 else
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "No Entry with name [" + Name + "] exists in archive!");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogNoEntryInArchive, EntryName));
                 }
             } else
             {
@@ -1359,28 +1855,15 @@ namespace Win_CBZ
         }
 
         [MethodImpl(MethodImplOptions.Synchronized)]
-        public void Copy(string inputFilePath, string outputFilePath)
-        {           
-            int bufferSize = 1024 * 1024;
+        public static TaskResult Copy(string inputFilePath, string outputFilePath)
+        {
+            TokenStore.GetInstance().ResetCancellationToken(TokenStore.TOKEN_SOURCE_GLOBAL);
+            Task<TaskResult> copyFile = CopyFileTask.CopyFile(new LocalFile(inputFilePath), new LocalFile(outputFilePath), null, TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_GLOBAL).Token);
 
-            using (FileStream fileStream = new FileStream(outputFilePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read))
-            {
-                FileStream fs = new FileStream(inputFilePath, FileMode.Open, FileAccess.Read, FileShare.Read);
-                fileStream.SetLength(fs.Length);
-                int bytesRead = -1;
-                int byesTotal = 0;
-                byte[] bytes = new byte[bufferSize];
-
-                while ((bytesRead = fs.Read(bytes, 0, bufferSize)) > 0)
-                {
-                    fileStream.Write(bytes, 0, bytesRead);
-                    byesTotal += bytesRead;
-                    
-                }
-
-                fs?.Close();  
-                fs?.Dispose();
-            }
+            copyFile.Start();
+            copyFile.Wait(TokenStore.GetInstance().CancellationTokenSourceForName(TokenStore.TOKEN_SOURCE_GLOBAL).Token); // run synchronously and wait for completion
+        
+            return copyFile.Result;
         }
 
         public void DeleteTemporaryFile()
@@ -1401,9 +1884,10 @@ namespace Win_CBZ
                 try
                 {
                     File.Delete(TemporaryFile.FullPath);
+                    TemporaryFile.Refresh();
                 } catch (Exception e)
                 {
-                    throw new PageException(this, "Unable to delete temporary files from disk!", true, e);
+                    throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorDeleteTempFile, TemporaryFile.FullPath), true, e);
                 }
             }
         }
@@ -1413,7 +1897,11 @@ namespace Win_CBZ
             if (!ReadOnly)
             {
                 File.Delete(LocalFile.FullPath);
-            }           
+                LocalFile.Refresh();
+            } else
+            {
+               throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorDeleteLocalFileReadOnly, LocalFile.FullPath), true);
+            }
         }
 
         public Image GetImage()
@@ -1437,7 +1925,7 @@ namespace Win_CBZ
             {
                 if ((ImageStream == null) || (!ImageStream.CanRead)) 
                 {
-                    throw new PageException(this, "Imagestream is not readable.", false);
+                    throw new PageException(this, Properties.Lang.Strings.ErrorImageStreamNotReadable, false);
                 }
 
                 return ImageStream;
@@ -1445,7 +1933,7 @@ namespace Win_CBZ
             {
                 if ((ImageStreamMemoryCopy == null) || (!ImageStreamMemoryCopy.CanRead))
                 {
-                    throw new PageException(this, "Image- memorystream is not readable.", false);
+                    throw new PageException(this, Properties.Lang.Strings.ErrorImageMemoryStreamNotReadable, false);
                 }
 
                 return ImageStreamMemoryCopy;
@@ -1467,12 +1955,12 @@ namespace Win_CBZ
                         try
                         {
                             ImageFileStream = File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                            Image ImageInfo = Image.FromStream(stream: ImageFileStream,
+                            Image ImageInfo = ImageCodec.LoadImage(stream: ImageFileStream,
                                                      useEmbeddedColorManagement: false,
                                                      validateImageData: false);
 
-                            Format = new PageImageFormat(ImageInfo);
-
+                            Format = new PageImageFormat(ImageInfo, FileExtension);
+                            ImageMetaDataLoaded = true;
                             
                         } catch ( Exception e)
                         {
@@ -1486,11 +1974,12 @@ namespace Win_CBZ
                         }
                     }
 
-                    if (Compressed)
+                    if (Compressed && (TemporaryFile == null || !TemporaryFile.Exists()))
                     {
-                        ImageInfo = Image.FromStream(CompressedEntry.Open());
-                        Format = new PageImageFormat(ImageInfo);
+                        ImageInfo = ImageCodec.LoadImage(CompressedEntry.Open());
+                        Format = new PageImageFormat(ImageInfo, FileExtension);
 
+                        ImageMetaDataLoaded = true;
 
                         ImageInfo?.Dispose();
                         ImageInfo = null;
@@ -1499,15 +1988,17 @@ namespace Win_CBZ
                 {
                     try
                     {
-                        ImageInfo = Image.FromStream(stream: ImageStream,
+                        ImageInfo = ImageCodec.LoadImage(stream: ImageStream,
                                                      useEmbeddedColorManagement: false,
                                                      validateImageData: false);
-                        Format = new PageImageFormat(ImageInfo);
+                        Format = new PageImageFormat(ImageInfo, FileExtension);
+
+                        ImageMetaDataLoaded = true;
 
                         ImageInfo?.Dispose();
                         ImageInfo = null;
                     } catch (Exception e) {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Unable to read image [" + Filename + "]");
+                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogUnableToReadImage, Filename));
 
                         throw new PageException(this, e.Message, true, e);
                     }
@@ -1515,11 +2006,112 @@ namespace Win_CBZ
             }
         }
 
-
-        public Image GetThumbnail(Image.GetThumbnailImageAbort callback, IntPtr data)
+        public Image GetThumbnail(int w = 0, int h = 0)
         {
+            if (!Closed)
+            {
+                LoadImage();
+            }
 
+            if (w == 0)
+            {
+                w = ThumbW;
+            }
 
+            if (h == 0)
+            {
+                h = ThumbH;
+            }
+
+            if (Image != null && h > 0 && w > 0)
+            {
+                var newBitmap = new Bitmap(w, h);
+                ThumbnailError = false;
+                try
+                {
+                    
+                    using (Graphics g = Graphics.FromImage(newBitmap))
+                    {
+                        g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                        g.CompositingQuality = CompositingQuality.HighQuality;
+                        g.SmoothingMode = SmoothingMode.HighQuality;
+                        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                        g.DrawImage(Image, new Rectangle(0, 0, w, h));
+                    }
+                    Thumbnail = Image.FromHbitmap(newBitmap.GetHbitmap());
+                    
+                }
+                catch (Exception et)
+                {
+                    ThumbnailError = true;
+                    throw new PageException(this, et.Message, true, et);
+                } finally 
+                {
+                    Image?.Dispose();
+                    Image = null;
+
+                    newBitmap?.Dispose();
+                    newBitmap = null;
+                }
+            }
+
+            return Thumbnail;
+        }
+
+        public Bitmap GetThumbnailBitmap(int w = 0, int h = 0)
+        {
+            if (!Closed)
+            {
+                LoadImage();
+            }
+
+            if (w == 0) {
+                w = ThumbW;
+            }
+
+            if (h == 0)
+            {
+                h = ThumbH;
+            }
+
+            if (Image != null)
+            {
+                ThumbnailError = false;
+                try
+                {
+                    var newBitmap = new Bitmap(w, h);
+                    using (Graphics g = Graphics.FromImage(newBitmap))
+                    {
+                        g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                        g.CompositingQuality = CompositingQuality.HighQuality;
+                        g.SmoothingMode = SmoothingMode.HighQuality;
+                        g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                        g.DrawImage(Image, new Rectangle(0, 0, w, h));
+                    }
+                    
+                    return newBitmap;
+                    
+                }
+                catch (Exception et)
+                {
+                    ThumbnailError = true;
+                    
+                    throw new PageException(this, et.Message, true, et);
+                }
+                finally
+                {
+                    
+                }
+            }
+
+            return null;
+        }
+
+        /*
+         * This will use Windows api fetching cached explorer thumbs
+         */
+        public Image GetWindowsThumbnail(Image.GetThumbnailImageAbort callback, IntPtr callbackData)
+        {
             if (!Closed)
             {
                 LoadImage();
@@ -1527,21 +2119,22 @@ namespace Win_CBZ
 
             if (Image != null)
             {
+                ThumbnailError = false;
                 try
                 {
-                    Thumbnail = Image.GetThumbnailImage(ThumbW, ThumbH, callback, data);
+                    Thumbnail = Image.GetThumbnailImage(ThumbW, ThumbH, callback, callbackData);
 
                     Image?.Dispose();
                     Image = null;
                 } catch (Exception ex)
                 {
+                    ThumbnailError = true;
                     throw new PageException(this, ex.Message, true, ex);
                 }
             }
 
             return Thumbnail;
         }
-
 
         public LocalFile CreateLocalWorkingCopy(String destination = null)
         {
@@ -1567,16 +2160,22 @@ namespace Win_CBZ
                         destination = Path.Combine(PathHelper.ResolvePath(WorkingDir), TemporaryFileId + ".tmp");
                     }
 
+                    if (Path.Equals(destination, TemporaryFile.FullPath))
+                    {
+                        if (TemporaryFile.Exists())
+                        {
+                            return TemporaryFile;
+                        }
+                    }
+
                     try
                     {
                         destinationStream = File.Create(destination);
                         
-                        if (ImageStream != null)
+                        if (ImageStream != null && ImageStream.CanRead)
                         {
-                            if (ImageStream.CanRead)
-                            {
-                                localCopyStream = ImageStream;
-                            }
+                            localCopyStream = ImageStream;
+                            
                         } else
                         {
                             localCopyStream = copyFileInfo.Open(FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
@@ -1744,35 +2343,32 @@ namespace Win_CBZ
                             {
                                 if (!metaDataOnly)
                                 {
-                                    Image = Image.FromStream(ImageStreamMemoryCopy);
+                                    Image = ImageCodec.LoadImage(ImageStreamMemoryCopy);
+                                    Format.Update(Image, FileExtension);
                                     ImageLoaded = true;
                                 } else
                                 {
                                     Image imgMeta = null;
                                     try
                                     {
-                                        imgMeta = Image.FromStream(stream: ImageStreamMemoryCopy,
+                                        imgMeta = ImageCodec.LoadImage(stream: ImageStreamMemoryCopy,
                                                                             useEmbeddedColorManagement: false,
                                                                             validateImageData: false);
-                                        Format.W = imgMeta.Width;
-                                        Format.H = imgMeta.Height;
-                                        Format.DPI = imgMeta.VerticalResolution;
-                                        Format.Format = imgMeta.RawFormat;
-                                        Format.Update();
+                                        Format.Update(imgMeta, FileExtension);
                                     } catch (Exception eim) 
                                     {
-                                        throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eim);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageProperties, Name), true, eim);
                                     } finally 
                                     {
                                         imgMeta?.Dispose();
                                     }                                  
                                 }
                             } catch (Exception ioe) {
-                                throw new PageException(this, "Error loading image [" + Name + "]! Invalid or corrupted image", true, ioe);
+                                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImage, Name), true, ioe);
                             }
                         } else
                         {
-                            throw new PageMemoryIOException(this, "Error loading image [" + Name + "] from System-Memory! Invalid or corrupted image", true, true);
+                            throw new PageMemoryIOException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageFromMemory, Name), true, true);
                         }
                     }
                     else
@@ -1783,25 +2379,21 @@ namespace Win_CBZ
                             {
                                 if (!metaDataOnly)
                                 {
-                                    Image = Image.FromStream(ImageStream);
+                                    Image = ImageCodec.LoadImage(ImageStream);
                                     ImageLoaded = true;
                                 } else
                                 {
                                     Image imgMeta = null;
                                     try
                                     {
-                                        imgMeta = Image.FromStream(stream: ImageStream,
+                                        imgMeta = ImageCodec.LoadImage(stream: ImageStream,
                                                                    useEmbeddedColorManagement: false,
                                                                    validateImageData: false);
-                                        Format.W = imgMeta.Width;
-                                        Format.H = imgMeta.Height;
-                                        Format.DPI = imgMeta.VerticalResolution;
-                                        Format.Format = imgMeta.RawFormat;
-                                        Format.Update();
+                                        Format.Update(imgMeta, FileExtension);
                                     }
                                     catch (Exception eii)
                                     {
-                                        throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eii);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageProperties, Name), true, eii);
                                     }
                                     finally
                                     {
@@ -1811,7 +2403,7 @@ namespace Win_CBZ
                             }
                             catch (Exception ioi) 
                             {
-                                throw new PageException(this, "Error loading image [" + Name + "]! Invalid or corrupted image", true, ioi);
+                                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImage, Name), true, ioi);
                             }
                         }
                         else
@@ -1828,41 +2420,41 @@ namespace Win_CBZ
                                     try
                                     {
                                         ImageStream = File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.ReadWrite);
-                                        Image = Image.FromStream(ImageStream);
+                                        Image = ImageCodec.LoadImage(ImageStream);
                                         ImageLoaded = true;
                                     }
                                     catch (Exception e)
                                     {
-                                        throw new PageException(this, "Failed to load image [" + Name + "] from local File [" + TemporaryFile.FileName + "]!", true, e);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageFromLocalFile, Name, TemporaryFile.FileName), true, e);
                                     }
                                 }
                                 else
                                 {
                                     Image imgMeta = null;
+                                    Stream MetaStream = null;
                                     try
                                     {
-                                        imgMeta = Image.FromStream(stream: File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.Read),
+                                        MetaStream = File.Open(TemporaryFile.FullPath, FileMode.Open, FileAccess.Read);
+                                        imgMeta = ImageCodec.LoadImage(stream: MetaStream,
                                                                             useEmbeddedColorManagement: false,
                                                                             validateImageData: false);
-                                        Format.W = imgMeta.Width;
-                                        Format.H = imgMeta.Height;
-                                        Format.DPI = imgMeta.VerticalResolution;
-                                        Format.Format = imgMeta.RawFormat;
-                                        Format.Update();
+                                        Format.Update(imgMeta, FileExtension);
                                     }
                                     catch (Exception eim)
                                     {
-                                        throw new PageException(this, "Error loading image properties [" + Name + "]! Invalid or corrupted image", true, eim);
+                                        throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorLoadingImageProperties, Name), true, eim);
                                     }
                                     finally
                                     {
                                         imgMeta?.Dispose();
+                                        MetaStream?.Close();
+                                        MetaStream?.Dispose();
                                     }
                                 }
                             }
                             else
                             {
-                                throw new PageException(this, "Failed to extract image [" + Name + "] from Archive!");
+                                throw new PageException(this, string.Format(Properties.Lang.Strings.ErrorExtractingImageFromArchive, Name));
                             }
                         }
                     }
@@ -1875,7 +2467,7 @@ namespace Win_CBZ
                 {
                     try
                     {
-                        Format.Update(Image);
+                        Format.Update(Image, FileExtension);
                         Closed = false;
                         ImageMetaDataLoaded = true;
                     } catch (Exception ie)
@@ -1898,33 +2490,64 @@ namespace Win_CBZ
                 {
                     if (!metaDataOnly)
                     {
-                        throw new PageException(this, "Failed to load/extract image!");
+                        throw new PageException(this, Properties.Lang.Strings.ErrorLoadingOrExtractingImage);
                     }                  
                 }
             }
         }
 
-
         public void FreeImage()
         {
             Image?.Dispose();
+            Image = null;
 
-            if (ImageStream != null)
-            {
-                ImageStream.Close();
-                ImageStream.Dispose();
-            }
+            Thumbnail?.Dispose();
+            Thumbnail = null;
 
-            if (IsMemoryCopy)
+            ImageInfo?.Dispose();
+            ImageInfo = null;
+
+            ImageMetaDataLoaded = false;
+
+            ImageLoaded = false;
+
+            if (ImageStreamMemoryCopy != null)
             {
-                if (ImageStreamMemoryCopy != null)
-                {
-                    ImageStreamMemoryCopy.Close();
-                    ImageStreamMemoryCopy.Dispose();
-                }
+                ImageStreamMemoryCopy.Close();
+                ImageStreamMemoryCopy.Dispose();
+                ImageStreamMemoryCopy = null;
+
+                IsMemoryCopy = false;
             }
 
             Invalidated = true;
+        }
+
+        public void FreeStreams()
+        {
+            if (TemporaryFile != null)
+            {
+                if (ImageStream != null)
+                {
+                    ImageStream.Close();
+                    ImageStream.Dispose();
+                    ImageStream = null;
+                }
+            }
+
+            if (ImageStreamMemoryCopy != null)
+            {
+                ImageStreamMemoryCopy.Close();
+                ImageStreamMemoryCopy.Dispose();
+                ImageStreamMemoryCopy = null;
+
+                IsMemoryCopy = false;
+            }
+        }
+
+        public override string ToString()
+        {
+            return Name;
         }
     }
 }

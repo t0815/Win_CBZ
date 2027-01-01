@@ -4,18 +4,20 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Win_CBZ.Data;
+using Win_CBZ.Models;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     public partial class KeyValueEditor : Form
     {
         public EditorTypeConfig Config;
 
-        BindingList<LanguageListItem> FilteredList;
+        BindingList<KeyValueItem> FilteredList;
 
         DataGridViewRow SelectedRow;
 
@@ -46,7 +48,7 @@ namespace Win_CBZ.Forms
         {
             String find = ToolStripTextBoxSearchKeyValue.Text;
 
-            //FilteredList = new BindingList<LanguageListItem>(LanguageList.Languages.Where<LanguageListItem>((item, x) => {
+            //FilteredList = new BindingList<KeyValueItem>(LanguageList.Languages.Where<LanguageListItem>((item, x) => {
             //    return item.Name.ToLower().Contains(find.ToLower());
             //}).ToArray());
 

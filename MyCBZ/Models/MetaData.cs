@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Microsoft.IdentityModel.Protocols.WsTrust;
+using SharpCompress;
+using SharpCompress.Common;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -6,20 +9,28 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.Versioning;
 using System.Security.Policy;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
 using System.Windows.Input;
 using System.Xml;
 using System.Xml.Linq;
 using Win_CBZ.Data;
+using Win_CBZ.Events;
+using Win_CBZ.Extensions;
+using Win_CBZ.Handler;
 using Win_CBZ.Helper;
+using Win_CBZ.Models;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using static Win_CBZ.Handler.AppEventHandler;
 
 namespace Win_CBZ
 {
+    [SupportedOSPlatform("windows")]
     internal class MetaData
     {
         public enum PageIndexVersion : ushort
@@ -34,8 +45,8 @@ namespace Win_CBZ
             "Series", "SeriesGroup", "AlternateSeries", "Number", "Count", "Volume", "StoryArc", "StoryArcNumber", 
             "Manga", "Web", "Summary", "Publisher", "Imprint", "Genre", "Tags", "LanguageISO", "Format",
             "Artist", "Writer", "Penciller", "Inker", "Colorist", "Cover", "Translator", "Editor", "Letterer", 
-            "Year", "Month", "Day", "Characters", "BlackAndWhite", "Review", "Rating", "CommunityRating", 
-            "Locations", "Notes", "PageCount", "GTIN" };
+            "Year", "Month", "Day", "Characters", "MainCharacterOrTeam", "Teams", "BlackAndWhite", "Review", 
+            "Rating", "CommunityRating", "Locations", "Notes", "ScanInformation", "PageCount", "GTIN" };
 
         /*
         protected static readonly string[] Ratings =
@@ -115,6 +126,8 @@ namespace Win_CBZ
 
         public BindingList<MetaDataEntry> Values { get; set; }
 
+        public List<String> DefaultSortOrderKeys { get; set; }
+
         public BindingList<MetaDataEntryPage> PageIndex { get; set; }
 
         public PageIndexVersion IndexVersionSpecification { get; set; } = PageIndexVersion.VERSION_1;
@@ -122,7 +135,7 @@ namespace Win_CBZ
 
         private readonly Stream InputStream;
 
-        public event EventHandler<MetaDataEntryChangedEvent> MetaDataEntryChanged;
+        public MetaDataEntryChangedDelegate MetaDataEntryChanged { get; set; }
 
 
         public MetaData(bool createDefault = false, String name = "ComicInfo.xml")
@@ -132,6 +145,7 @@ namespace Win_CBZ
             PageIndex = new BindingList<MetaDataEntryPage>();
             ProtectedKeys = new List<string>(ProtectedProperties);
             RemovedKeys = new List<string>();
+            DefaultSortOrderKeys = new List<string>();
 
             Document = new XmlDocument();
 
@@ -144,7 +158,8 @@ namespace Win_CBZ
             {
                 foreach (var entry in Defaults)
                 {
-                    Values.Add(HandleNewEntry(entry.Key, entry.Value));
+                    DefaultSortOrderKeys.Add(entry.Key);
+                    Values.Add(HandleNewEntry(entry.Key, entry.Value, entry.ReadOnly, entry.Uid));
                 }
             }
         }
@@ -158,6 +173,7 @@ namespace Win_CBZ
             PageIndex = new BindingList<MetaDataEntryPage>();
             ProtectedKeys = new List<string>(ProtectedProperties);
             RemovedKeys = new List<string>();
+            DefaultSortOrderKeys = new List<string>();
 
             MakeDefaultKeys();
             //UpdateCustomEditorMappings();
@@ -180,6 +196,10 @@ namespace Win_CBZ
                                 HandlePageMetaData(subNode);
                                 break;
                             default:
+                                if (!DefaultSortOrderKeys.Contains(subNode.Name))
+                                { 
+                                    DefaultSortOrderKeys.Add(subNode.Name); 
+                                }
                                 Values.Add(HandleNewEntry(subNode.Name, subNode.InnerText));
                                 break;
                         }   
@@ -190,33 +210,48 @@ namespace Win_CBZ
             MetaDataFileName = name;
 
             FillMissingDefaultProps();
+
+            ReorderProps();
         }
 
-        protected MetaDataEntry HandleNewEntry(String key, String value = null, bool readOnly = false)
+        protected MetaDataEntry HandleNewEntry(String key, String value = null, bool readOnly = false, string uid = null)
         {
             if (ProtectedKeys.IndexOf(key.ToLower()) != -1)
             {
-                throw new MetaDataValidationException(new MetaDataEntry(key, value, null, readOnly), "Metadata Value Error! Value with key ['" + key + "'] is not allowed!", true, true);
+                throw new MetaDataValidationException(new MetaDataEntry(key, value, null, readOnly), null, string.Format(Properties.Lang.Strings.ValidationMetaValueKeyNotAllowed, key), true, true);
             }
 
-            if (MetaDataFieldConfig.GetInstance().GetFieldConfigFor(key).Name == key)
+            if (MetaDataFieldConfig.GetInstance().GetFieldConfigFor(key).Name.ToLower() == key.ToLower())
             {
+                // todo: make case insensitive
                 var mapping = MetaDataFieldConfig.GetInstance().GetFieldConfigFor(key);
 
                 if (mapping.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX)
                 {
-                    int index = mapping != null ? Array.IndexOf(mapping.OptionsAsList(), value) : -1;
+                    int index = mapping != null ? Array.IndexOf(mapping.OptionsAsList().Select(s => s.ToLower()).ToArray(), value.ToLower()) : -1;
 
                     value = value != null && index > -1 ? value : (mapping.OptionsAsList()[0] ?? "???");
 
-                    return new MetaDataEntry(key, value, mapping, readOnly);
+                    return new MetaDataEntry(key, value, mapping, readOnly, uid);
                 } else
                 {
-                    return new MetaDataEntry(key, value, mapping, readOnly);
+                    return new MetaDataEntry(key, value, mapping, readOnly, uid);
                 }
             }
 
-            return new MetaDataEntry(key, value, new MetaDataFieldType(), readOnly);
+            return new MetaDataEntry(key, value, new MetaDataFieldType(), readOnly, uid);
+        }
+
+        protected MetaDataEntry HandleNewEntry(MetaDataEntry copyFrom)
+        {
+            MetaDataEntry newEntry = HandleNewEntry(copyFrom.Key, copyFrom.Value, copyFrom.ReadOnly, copyFrom.Uid);
+
+            newEntry.Visible = copyFrom.Visible;
+            newEntry.UserFiltered = copyFrom.UserFiltered;
+            newEntry.FilterMatchSourceCol = copyFrom.FilterMatchSourceCol;
+            newEntry.Type = copyFrom.Type;
+
+            return newEntry;
         }
 
         public void Save(String path)
@@ -232,12 +267,11 @@ namespace Win_CBZ
             }
             catch (Exception ex)
             {
-                throw new MetaDataException(this, "Error saving MataData [" + path + "] to disk! [" + ex.Message + "]", true);
+                throw new MetaDataException(this, string.Format(Properties.Lang.Strings.ErrorSavingMetaData, path, ex.Message), true);
             }
         }
 
-
-        public MemoryStream BuildComicInfoXMLStream(bool withoutXMLHeaderTag = false)
+        public MemoryStream BuildComicInfoXMLStream(bool withoutXMLHeaderTag = false, bool writePageIndex = true)
         {
             MemoryStream ms = new MemoryStream();
             XmlWriterSettings writerSettings = new XmlWriterSettings
@@ -252,24 +286,41 @@ namespace Win_CBZ
             xmlWriter.WriteStartElement("ComicInfo");
             foreach (MetaDataEntry entry in Values)
             {
-                    xmlWriter.WriteElementString(entry.Key, entry.Value);
-            }
-            xmlWriter.WriteStartElement("Pages");
-            foreach (MetaDataEntryPage page in PageIndex)
-            {
-                xmlWriter.WriteStartElement("Page");
-                foreach (KeyValuePair<String, String> attibute in page.Attributes)
+                if (Win_CBZSettings.Default.OmitEmptyXMLTags)
                 {
-                    xmlWriter.WriteAttributeString(attibute.Key, attibute.Value);
+                    if (entry.Value != null && entry.Value.Length > 0)
+                    {
+                        xmlWriter.WriteElementString(entry.Key, entry.Value);
+                    }
                 }
-                xmlWriter.WriteEndElement();
+                else
+                {
+                    xmlWriter.WriteElementString(entry.Key, entry.Value);
+                }
             }
 
-            xmlWriter.WriteEndElement();
+            if (writePageIndex)
+            {
+                xmlWriter.WriteStartElement("Pages");
+                foreach (MetaDataEntryPage page in PageIndex)
+                {
+                    xmlWriter.WriteStartElement("Page");
+                    foreach (KeyValuePair<String, String> attibute in page.Attributes)
+                    {
+                        xmlWriter.WriteAttributeString(attibute.Key, attibute.Value);
+                    }
+                    xmlWriter.WriteEndElement();
+                }
+
+                xmlWriter.WriteEndElement();
+            } else
+            {
+                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogNoPageIndexWrittenDisabled);
+            }
 
             //if (!withoutXMLHeaderTag)
             //{
-                xmlWriter.WriteEndDocument();
+            xmlWriter.WriteEndDocument();
             //}
 
             xmlWriter.Close();
@@ -286,7 +337,15 @@ namespace Win_CBZ
         {
             List<MetaDataEntryPage> originalPageMetaData = PageIndex.ToList<MetaDataEntryPage>();
             
+            if (pages == null) 
+            {
+                AppEventHandler.OnMessageLogged(this, new LogMessageEvent(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, Properties.Lang.Strings.LogUnableRebuildIndexNullPages));
+
+                return; 
+            }
+
             PageIndex.Clear();
+
             foreach (Page page in pages)
             {
                 try
@@ -306,12 +365,18 @@ namespace Win_CBZ
                                 .SetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE_HEIGHT, page.Format.H.ToString());
                         }
 
+                        if (!String.IsNullOrEmpty(page.Bookmark))
+                        {
+                            newPageEntry.SetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_BOOKMARK, page.Bookmark);
+
+                        }
+
                         PageIndex.Add(newPageEntry);
                     }
                 }
                 catch (Exception ex)
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Error rebuilding <pages> metadata for pagee->" + page.Name + "! [" + ex.Message + "]");
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogErrorRebuildingPageMetadata, page.Name, ex.Message));
                     //throw new MetaDataPageEntryException(newPageEntry, "Error rebuilding <pages> metadata for page->" + page.Name + "! [" + ex.Message + "]");
                 }
             }
@@ -325,9 +390,9 @@ namespace Win_CBZ
             {
                 if (!entry.Attributes.ContainsKey(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY))
                 {
-                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, new StringBuilder("Error getting page metadata entry for key [").Append(key).Append("]! [Attribute 'key' not found!]").ToString());
+                    MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.ErrorGettingPageMetaEntry, key));
 
-                    throw new MetaDataPageEntryException(entry, new StringBuilder("Error getting page metadata entry for key [").Append(key).Append("]! [Attribute 'key' not found!]").ToString());
+                    throw new MetaDataPageEntryException(entry, string.Format(Properties.Lang.Strings.ErrorGettingPageMetaEntry, key));
                 }
 
                 try
@@ -335,10 +400,10 @@ namespace Win_CBZ
                     bool condition = false;
                     if (IndexVersionSpecification.HasFlag(PageIndexVersion.VERSION_1))
                     {
-                        condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE).Equals(key);                       
+                        condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY).Equals(key);                       
                     } else if (IndexVersionSpecification.HasFlag(PageIndexVersion.VERSION_2))
                     {
-                        condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY).Equals(key);
+                        condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE).Equals(key);
                     }
 
                     if (condition)
@@ -364,11 +429,16 @@ namespace Win_CBZ
                                  .SetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE_HEIGHT, page.Format.H.ToString());
                         }
 
+                        if (!String.IsNullOrEmpty(page.Bookmark))
+                        {
+                            entry.SetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_BOOKMARK, page.Bookmark);
+                        }
+
                         return entry;
                     }
                 } catch (Exception ex)
                 {
-                    throw new MetaDataPageEntryException(entry, "Error updating <pages> metadata for page with key " + key + "! [" + ex.Message + "]");
+                    throw new MetaDataPageEntryException(entry, string.Format(Properties.Lang.Strings.ErrorUpdatingPageMetaEntry, key, ex.Message));
                 }
                 
             }
@@ -376,7 +446,7 @@ namespace Win_CBZ
             return null;
         }
 
-        public void UpdatePageIndexMetaDataEntry(Page page, String oldName, String newName)
+        public MetaData UpdatePageIndexMetaDataEntry(Page page, String oldName, String newName)
         {
             foreach (MetaDataEntryPage entry in PageIndex)
             {
@@ -414,9 +484,159 @@ namespace Win_CBZ
                              .SetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE_HEIGHT, page.Format.H.ToString());
                     }
 
+                    if (!String.IsNullOrEmpty(page.Bookmark))
+                    {
+                        entry.SetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_BOOKMARK, page.Bookmark);
+
+                    }
+
                     break;
                 }
             }
+
+            return this;
+        }
+
+        public void SortByKey(SortOrder sortOrder)
+        {
+            if (sortOrder == SortOrder.Ascending)
+            {
+                Values = new BindingList<MetaDataEntry>(Values.OrderBy((entry) => entry.Key).ToList());
+            }
+            else
+            {
+                Values = new BindingList<MetaDataEntry>(Values.OrderByDescending((entry) => entry.Key).ToList());
+            }
+        }
+
+        public void SortByValue(SortOrder sortOrder)
+        {
+            if (sortOrder == SortOrder.Ascending)
+            {
+                Values = new BindingList<MetaDataEntry>(Values.OrderBy((entry) => entry.Value).ToList());
+            }
+            else
+            {
+                Values = new BindingList<MetaDataEntry>(Values.OrderByDescending((entry) => entry.Value).ToList());
+            }
+        }
+
+        public void RemoveSort()
+        {
+            Values = new BindingList<MetaDataEntry>(Values.Select((entry) => { entry.Index = DefaultSortOrderKeys.IndexOf(entry.Key); return entry; })
+                .OrderBy((entry) => entry.Index)
+                .ToList());
+        }
+
+        public MetaData FilterMetaData(String search)
+        {
+            foreach (MetaDataEntry entry in Values)
+            {
+                if (!String.IsNullOrEmpty(search))
+                {
+                    bool keyMatch = false;
+                    bool valueMatch = false;
+
+                    if (entry.Value != null)
+                    {
+                        valueMatch = entry.Value.ToLower().Contains(search.ToLower());
+                        entry.FilterMatchSourceCol[1] = valueMatch;
+                    } else
+                    {
+                        entry.FilterMatchSourceCol[1] = false;
+                    }
+                        
+                    if (entry.Key != null)
+                    {
+                        keyMatch = entry.Key.ToLower().Contains(search.ToLower());
+                        entry.FilterMatchSourceCol[0] = keyMatch || entry.UserFiltered;                        
+                    } else
+                    {
+                        entry.FilterMatchSourceCol[0] = entry.UserFiltered;
+                    }
+
+                    entry.Visible = keyMatch || valueMatch;
+                } else
+                {
+                    entry.FilterMatchSourceCol[0] = entry.UserFiltered;
+                    entry.FilterMatchSourceCol[1] = false;
+
+                    entry.Visible = true;
+                }               
+            }
+
+            return this;
+        }
+
+        public MetaData UserFilterMetaData(String[] keys = null, int condition = 0)
+        {
+            if (keys != null && keys.Length > 0)
+            {
+                if (condition == 0)
+                {
+                    Values.Each(entry =>
+                      {
+                          entry.UserFiltered = !keys.Contains(entry.Key);
+                          entry.FilterMatchSourceCol[0] = entry.FilterMatchSourceCol[0] || keys.Contains(entry.Key);
+
+                      });
+                }
+                else if (condition == 1)
+                {
+                    Values.Each(entry => {
+                        entry.UserFiltered = keys.Contains(entry.Key);
+                        entry.FilterMatchSourceCol[0] = entry.FilterMatchSourceCol[0] || !keys.Contains(entry.Key);
+                    });
+                }
+            } else
+            {
+                Values.Each(entry => {
+                    entry.UserFiltered = false;
+                    entry.FilterMatchSourceCol[0] = !entry.Visible;
+                });
+            }
+
+            return this;
+        }
+
+        public bool IsColumnFiltered(int col)
+        {
+            if (col < 2)
+            {
+
+                int countFilteredForCol = Values.Where(entry => entry.FilterMatchSourceCol[col]).Count();
+
+                return countFilteredForCol > 0 || CountVisible() == 0;
+            }
+
+            return false;
+        }
+
+        public MetaData ClearUserFilterMetaData()
+        {
+            Values.Each(entry => entry.UserFiltered = false);
+
+            return this;
+        }
+
+        public MetaDataEntry[] GetVisibleEntries()
+        {
+            return Values.Where(entry => entry.Visible && !entry.UserFiltered).ToArray();
+        }
+
+        public int CountVisible()
+        {
+            return Values.Where(entry => !entry.UserFiltered && entry.Visible).Count();
+        }
+
+        public int CountUserFiltered()
+        {
+            return Values.Where(entry => entry.UserFiltered).Count();
+        }
+
+        public bool HasUserFiltered()
+        {
+            return CountVisible() != Values.Count;
         }
 
         public MetaDataEntryPage FindIndexEntryForPage(Page page, PageIndexVersion indexFormatVersion = PageIndexVersion.VERSION_1)
@@ -429,11 +649,17 @@ namespace Win_CBZ
                 {
                     if (indexFormatVersion.HasFlag(PageIndexVersion.VERSION_2))
                     {
-                        condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE).Equals(page.Name);
+                        if (entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE) != null)
+                        {
+                            condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_IMAGE).Equals(page.Name);
+                        }
                     }
                     else if (indexFormatVersion.HasFlag(PageIndexVersion.VERSION_1))
                     {
-                        condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY).Equals(page.Name);
+                        if (entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY) != null)
+                        {
+                            condition = entry.GetAttribute(MetaDataEntryPage.COMIC_PAGE_ATTRIBUTE_KEY).Equals(page.Name);
+                        }
                     }
                 } catch (Exception e)
                 {
@@ -475,7 +701,7 @@ namespace Win_CBZ
             {
                 defaultValueChanged = false;
                 keyChanged = true;
-                if (entry.Value != null && entry.Value != "")
+                if (!String.IsNullOrEmpty(entry.Value))
                 {
                     foreach (var defaultEntry in Defaults)
                     {
@@ -528,10 +754,21 @@ namespace Win_CBZ
             return null;
         }
 
+        public MetaDataEntry EntryById(String id)
+        {
+            MetaDataEntry result = Values.Where((e) => e.Uid == id).FirstOrDefault();
+
+            return result;
+        }
+
         public int Add(MetaDataEntry entry)
         {
-            Values.Add(HandleNewEntry(entry.Key, entry.Value));
-
+            Values.Add(HandleNewEntry(entry));
+            if (!DefaultSortOrderKeys.Contains(entry.Key))
+            {
+                DefaultSortOrderKeys.Add(entry.Key);
+            }
+            
             if (RemovedKeys.IndexOf(entry.Key) > -1)
             {
                 RemovedKeys.Remove(entry.Key);
@@ -545,6 +782,10 @@ namespace Win_CBZ
             MetaDataEntry newEntry = HandleNewEntry(key, value);
 
             Values.Add(newEntry);
+            if (!DefaultSortOrderKeys.Contains(newEntry.Key))
+            {
+                DefaultSortOrderKeys.Add(newEntry.Key);
+            }
 
             if (RemovedKeys.IndexOf(key) > -1)
             {
@@ -556,20 +797,21 @@ namespace Win_CBZ
             return Values.Count - 1;
         }
 
-        public int Remove(String key)
+        public int Remove(String uid)
         {
-            MetaDataEntry entry = EntryByKey(key);
+            MetaDataEntry entry = EntryById(uid);
             
             if (entry != null)
             {
                 int index = Values.IndexOf(entry);
                 bool success = Values.Remove(entry);
+                DefaultSortOrderKeys.Remove(entry.Key);
 
                 if (success)
                 {
-                    if (RemovedKeys.IndexOf(key) == -1)
+                    if (RemovedKeys.IndexOf(entry.Key) == -1)
                     {
-                        RemovedKeys.Add(key);
+                        RemovedKeys.Add(entry.Key);
                     }
 
                     OnMetaDataEntryChanged(new MetaDataEntryChangedEvent(MetaDataEntryChangedEvent.ENTRY_DELETED, index, entry));
@@ -588,6 +830,7 @@ namespace Win_CBZ
             if (entry != null)
             {
                 Values.RemoveAt(index);
+                DefaultSortOrderKeys.RemoveAt(index);
 
                 if (RemovedKeys.IndexOf(entry.Key) == -1)
                 {
@@ -610,6 +853,7 @@ namespace Win_CBZ
 
             if (success)
             {
+                DefaultSortOrderKeys.Remove(entry.Key);
                 if (RemovedKeys.IndexOf(entry.Key) == -1)
                 {
                     RemovedKeys.Add(entry.Key);
@@ -642,19 +886,22 @@ namespace Win_CBZ
                 existing.Key = entry.Key;
                 if (ProtectedKeys.IndexOf(entry.Key.ToLower()) != -1)
                 {
-                    throw new MetaDataValidationException(entry, "Metadata Value Error! Value with key ['" + entry.Key + "'] is not allowed!", true, true);
+                    throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationMetaValueKeyNotAllowed, entry.Key), true, true);
                 }
                 
                 existing.Value = entry.Value;
 
-                if (MetaDataFieldConfig.GetInstance().GetFieldConfigFor(entry.Key).Name == entry.Key)
+                if (MetaDataFieldConfig.GetInstance().GetFieldConfigFor(entry.Key).Name.ToLower() == entry.Key.ToLower())
                 {
                     var mapping = MetaDataFieldConfig.GetInstance().GetFieldConfigFor(entry.Key);
 
                     existing.Type = mapping;
-                    if (entry.Value == null || entry.Value == "")
+                    if (String.IsNullOrEmpty(entry.Value))
                     {
-                        existing.Value = mapping.OptionsAsList()[0] ?? "???";
+                        if (existing.Type.FieldType == MetaDataFieldType.METADATA_FIELD_TYPE_COMBO_BOX)
+                        {
+                            existing.Value = mapping.OptionsAsList()[0] ?? "???";
+                        }
                     }
                 } else
                 {
@@ -694,7 +941,7 @@ namespace Win_CBZ
                             {
                                 pageMeta.SetAttribute(attrib.Name, attrib.Value);
                             } catch (Exception) {
-                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to read value from index for Pages->" + attrib.Name + " from ComicInfo.xml");
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, string.Format(Properties.Lang.Strings.LogFailedReadPagesIndexAttrib, attrib.Name));
                             }
                         }
 
@@ -706,56 +953,31 @@ namespace Win_CBZ
 
         public void MakeDefaultKeys(List<string> custom = null)
         {
+            List<String> itemsToMerge = new List<String>();
+            string[] customDefaults = null;
+
             Defaults.Clear();
             if (custom == null) {
-
-                if (Win_CBZSettings.Default.CustomDefaultProperties != null) {
-                    foreach (String prop in Win_CBZSettings.Default.CustomDefaultProperties)
-                    {
-                        try
-                        {
-                            MetaDataEntry defaultEntry = ParseDefaultProp(prop);
-
-                            Defaults.Add(HandleNewEntry(defaultEntry.Key, defaultEntry.Value));
-                        }
-                        catch (MetaDataValidationException ve)
-                        {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry ['" + prop + "']!  [" + ve.Message + "]");
-
-                            if (ve.ShowErrorDialog)
-                            {
-                                throw ve;
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry ['" + prop + "']! [" + e.Message + "]");
-                        }
-                    }
+                if (Win_CBZSettings.Default.CustomDefaultProperties != null)
+                {
+                    customDefaults = new string[Win_CBZSettings.Default.CustomDefaultProperties.Count];
+                    Win_CBZSettings.Default.CustomDefaultProperties.CopyTo(customDefaults, 0);
                 }
             } else
             {
-                foreach (String prop in custom)
-                {
-                    try
-                    {
-                        MetaDataEntry defaultEntry = ParseDefaultProp(prop);
+                customDefaults = new string[custom.Count];
+                custom.CopyTo(customDefaults, 0);
+            }
 
-                        Defaults.Add(HandleNewEntry(defaultEntry.Key, defaultEntry.Value));
-                    }
-                    catch (MetaDataValidationException ve)
-                    {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry ['" + prop + "']!  [" + ve.Message + "]");
-                    
-                        if (ve.ShowErrorDialog)
-                        {
-                            throw ve;
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_WARNING, "Failed to parse default metadata entry ['" + prop + "']! With error  [" + e.Message + "]");
-                    }
+
+            if (customDefaults != null)
+            { 
+                foreach (String prop in customDefaults)
+                {                 
+                    MetaDataEntry defaultEntry = ParseDefaultProp(prop);
+
+                    Defaults.Add(HandleNewEntry(defaultEntry.Key, defaultEntry.Value));
+                       
                 }
             }
 
@@ -778,7 +1000,12 @@ namespace Win_CBZ
                 result.AppendLine(prop);
             }
 
-            return result.ToString();
+            return result.ToString().TrimEnd('\r').TrimEnd('\n');
+        }
+
+        public List<MetaDataEntry> GetDefaultEntries()
+        {
+            return Defaults;
         }
 
         public MetaDataEntry ParseDefaultProp(String prop)
@@ -821,29 +1048,72 @@ namespace Win_CBZ
             return i;
         }
 
-        public void Validate(MetaDataEntry entry, String newKey)
+        public void ReorderProps()
         {
-            int occurence = 0;
+            List<MetaDataEntry> sortedProps = new List<MetaDataEntry>();
 
-            if (ProtectedKeys.IndexOf(newKey.ToLower()) != -1)
-            {
-                throw new MetaDataValidationException(entry, "Metadata Value Error! Value with key ['" + newKey + "'] is not allowed!", true, true);
-            }
+            bool valueAdded;
 
-            foreach (MetaDataEntry entryA in Values)
+            foreach (MetaDataEntry entry in Defaults)
             {
-                if (entryA.Key.ToLower().Equals(newKey.ToLower()))
+                valueAdded = false;
+                foreach (MetaDataEntry v in Values)
                 {
-                    occurence++;
+                    if (v.Key.ToLower().Equals(entry.Key.ToLower()))
+                    {
+                        sortedProps.Add(v);
+                        valueAdded = true;
+                        break;
+                    }
                 }
+
+                if (!valueAdded)
+                {
+                    sortedProps.Add(HandleNewEntry(entry.Key, entry.Value));
+                   
+                }
+
             }
 
-            if (occurence > 1)
+            Values.Clear();
+
+            sortedProps.ForEach(v => Values.Add(v));
+        }
+
+        public void Validate(MetaDataEntry entry, String newKey = null, String newVal = null, bool silent = true)
+        {
+            
+            DataValidation validation = new DataValidation();
+
+            if (ProtectedKeys.IndexOf(newKey?.ToLower()) != -1)
             {
-                throw new MetaDataValidationException(entry, "Duplicate keys ['" + newKey + "'] not allowed!");
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationMetaKeyNotAllowed, newKey), !silent, true);
             }
 
+            //Regex re = Regex.("/[a-z]+$/gi");
+       
+            if (newKey != null && !Regex.IsMatch(newKey, @"^[a-z]+$", RegexOptions.IgnoreCase))
+            {
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationMetaKeyAlphaOnly, newKey), !silent, true);
+            }
+            
+            string[] duplicates = validation.ValidateDuplicateStrings(Values.ToArray().Select(s => s.Key).ToArray());
+            string[] checkValues = Values.ToArray().Select(s => s.Key).ToArray();
 
+            if (newKey != entry.Key && duplicates.Length == 0)
+            {
+                checkValues = checkValues.Append(newKey).ToArray();
+            }
+
+            if (validation.ValidateItemOccurence(newKey, checkValues) > 1)
+            {
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, newKey), !silent, true);
+            }
+
+            if (duplicates.Length > 0 && Array.IndexOf(duplicates, newKey) > -1)
+            {
+                throw new MetaDataValidationException(entry, null, string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, String.Join(",", duplicates)), !silent, true);
+            }
         }
 
         public void ValidateDefaults()
@@ -862,7 +1132,7 @@ namespace Win_CBZ
 
                 if (occurence > 1)
                 {
-                    throw new MetaDataValidationException(entryA, "Duplicate keys ['" + entryA.Key + "'] not allowed!");
+                    throw new MetaDataValidationException(entryA, null, string.Format(Properties.Lang.Strings.ValidationDuplicateKeysNotAllowed, entryA.Key));
                 }              
             }  
         }
@@ -887,6 +1157,7 @@ namespace Win_CBZ
             Defaults.Clear();
             Values.Clear();
             PageIndex.Clear();
+            DefaultSortOrderKeys.Clear();
         }
 
         protected virtual void OnMetaDataEntryChanged(MetaDataEntryChangedEvent e)

@@ -7,12 +7,15 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Win_CBZ.Events;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     internal partial class ExtractFilesDialog : Form
     {
 
@@ -21,14 +24,14 @@ namespace Win_CBZ.Forms
 
         public int ExtractType = 0;
 
-        private bool FormShown = false;
         private bool CanClose;
 
         public ExtractFilesDialog()
         {
             InitializeComponent();      
             
-            
+            Theme.GetInstance().ApplyTheme(ExtractToTablePanel.Controls);
+
         }
 
         private void ButtonCancel_Click(object sender, EventArgs e)
@@ -48,7 +51,9 @@ namespace Win_CBZ.Forms
 
         private void ButtonBrowse_Click(object sender, EventArgs e)
         {
-            if (FolderBrowserDialog.ShowDialog() == DialogResult.OK)
+            DialogResult res = FolderBrowserDialog.ShowDialog();
+
+            if (res == DialogResult.OK)
             {
                 TextBoxOutputFolder.Text = FolderBrowserDialog.SelectedPath.ToString();
             }
@@ -56,18 +61,14 @@ namespace Win_CBZ.Forms
 
         private void ExtractFilesDialog_Shown(object sender, EventArgs e)
         {
-            if (!FormShown)
+            TextBoxOutputFolder.Text = TargetFolder;
+            if (SelectedPages != null && SelectedPages.Count > 0)
             {
-                TextBoxOutputFolder.Text = TargetFolder;
-                if (SelectedPages != null && SelectedPages.Count > 0)
-                {
-                    RadioButtonExtractSelected.Enabled = true;
-                    RadioButtonExtractSelected.Text = "Selected Pages (" + SelectedPages.Count.ToString() + ")";
-                    RadioButtonExtractSelected.Checked = true;
-                    ExtractType = 1;
-                }
-                FormShown = true;
-            }
+                RadioButtonExtractSelected.Enabled = true;
+                RadioButtonExtractSelected.Text = string.Format(Properties.Lang.Strings.RadioSelectedPages, SelectedPages.Count);
+                RadioButtonExtractSelected.Checked = true;
+                ExtractType = 1;
+            }           
         }
 
         private void ButtonOk_Click(object sender, EventArgs e)
@@ -79,7 +80,7 @@ namespace Win_CBZ.Forms
                 if (!di.Exists)
                 {
                     CanClose = false;
-                    ApplicationMessage.ShowWarning("Selected Path does not exist! Please choose an other one!", "Extract Files");
+                    ApplicationMessage.ShowWarning(Properties.Lang.Strings.ExtractFilesPathNotFound, Properties.Lang.Strings.ExtractFiles);
                     return;
                 }
                 TargetFolder = TextBoxOutputFolder.Text;

@@ -5,12 +5,12 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Win_CBZ.Models;
 
 namespace Win_CBZ.Data
 {
     internal class LanguageList
     {
-
 
         public LanguageList() { 
         

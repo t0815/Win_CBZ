@@ -29,2316 +29,3323 @@ namespace Win_CBZ
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.ToolBar = new System.Windows.Forms.ToolStrip();
-            this.ToolButtonNew = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonOpen = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonSave = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonAddFolder = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonAddFiles = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonRemoveFiles = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator10 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonMovePageUp = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonMovePageDown = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonBuild = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonEditImage = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonEditImageProps = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonImagePreview = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonSetPageType = new System.Windows.Forms.ToolStripSplitButton();
-            this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolButtonExtractArchive = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolStripButtonShowRawMetadata = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonStatistics = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
-            this.TogglePagePreviewToolbutton = new System.Windows.Forms.ToolStripButton();
-            this.ToolButtonValidateCBZ = new System.Windows.Forms.ToolStripButton();
-            this.toolStripSeparator11 = new System.Windows.Forms.ToolStripSeparator();
-            this.ToolBarSearchLabel = new System.Windows.Forms.ToolStripLabel();
-            this.ToolBarSearchInput = new System.Windows.Forms.ToolStripTextBox();
-            this.ToolStripButtonSearch = new System.Windows.Forms.ToolStripButton();
-            this.MenuBar = new System.Windows.Forms.MenuStrip();
-            this.FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.NewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.ToolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
-            this.OpenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
-            this.SaveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.SaveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripSeparator();
-            this.QuitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.EditToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.CopyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.PasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem7 = new System.Windows.Forms.ToolStripSeparator();
-            this.SelectAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem10 = new System.Windows.Forms.ToolStripSeparator();
-            this.SettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.ProjectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.AddFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
-            this.AddFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem8 = new System.Windows.Forms.ToolStripSeparator();
-            this.ExtractSelectedPages = new System.Windows.Forms.ToolStripMenuItem();
-            this.ExtrasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.ClearTemporaryFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem9 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
-            this.AboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.DebugToolsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.OpenCBFDialog = new System.Windows.Forms.OpenFileDialog();
-            this.MainStatusToolStrip = new System.Windows.Forms.StatusStrip();
-            this.ApplicationStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.MainToolStripProgressBar = new System.Windows.Forms.ToolStripProgressBar();
-            this.FileNameLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.PageCountStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
-            this.PageImages = new System.Windows.Forms.ImageList(this.components);
-            this.TabImages = new System.Windows.Forms.ImageList(this.components);
-            this.MetaDataEditorContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.toolStripMenuItem5 = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem6 = new System.Windows.Forms.ToolStripMenuItem();
-            this.ToolButtonImages = new System.Windows.Forms.ImageList(this.components);
-            this.OpenImagesDialog = new System.Windows.Forms.OpenFileDialog();
-            this.PrimarySplitBox = new System.Windows.Forms.SplitContainer();
-            this.MainPanel = new System.Windows.Forms.Panel();
-            this.MainPanelTableLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.GlobalAlertTableLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.LabelGlobalActionStatusMessage = new System.Windows.Forms.Label();
-            this.ExecuteCurrentGlobalAction = new System.Windows.Forms.Button();
-            this.GlobalAlertMessageIcon = new System.Windows.Forms.PictureBox();
-            this.MainSplitBox = new System.Windows.Forms.SplitContainer();
-            this.SplitBoxPageView = new System.Windows.Forms.SplitContainer();
-            this.PageThumbsListBox = new System.Windows.Forms.ListBox();
-            this.PageView = new Win_CBZ.ExtendetListView();
-            this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.TabControlPageSettings = new System.Windows.Forms.TabControl();
-            this.TabPagePageSettings = new System.Windows.Forms.TabPage();
-            this.TablePanePageAdjustments = new System.Windows.Forms.TableLayoutPanel();
-            this.GroupBoxDimensions = new System.Windows.Forms.GroupBox();
-            this.LabelH = new System.Windows.Forms.Label();
-            this.LabelW = new System.Windows.Forms.Label();
-            this.LabelHeight = new System.Windows.Forms.Label();
-            this.LabelWidth = new System.Windows.Forms.Label();
-            this.RadioApplyAdjustmentsGlobal = new System.Windows.Forms.RadioButton();
-            this.RadioApplyAdjustmentsPage = new System.Windows.Forms.RadioButton();
-            this.GetImageProcessExcludesFromSelectedButton = new System.Windows.Forms.Button();
-            this.GroupBoxResize = new System.Windows.Forms.GroupBox();
-            this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.TextBoxResizePageIndexReference = new System.Windows.Forms.TextBox();
-            this.LabelResizeH = new System.Windows.Forms.Label();
-            this.LabelResizeW = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.RadioButtonResizeIfLarger = new System.Windows.Forms.RadioButton();
-            this.RadioButtonResizeNever = new System.Windows.Forms.RadioButton();
-            this.RadioButtonResizeTo = new System.Windows.Forms.RadioButton();
-            this.TextBoxResizeH = new System.Windows.Forms.TextBox();
-            this.TextBoxResizeW = new System.Windows.Forms.TextBox();
-            this.GroupBoxDoublePages = new System.Windows.Forms.GroupBox();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
-            this.LabelDetectSplitColor = new System.Windows.Forms.Label();
-            this.ComboBoxSplitAtType = new System.Windows.Forms.ComboBox();
-            this.TextBoxSplitPageAt = new System.Windows.Forms.TextBox();
-            this.CheckBoxSplitDoublePages = new System.Windows.Forms.CheckBox();
-            this.ExcludeHeaderLabel = new System.Windows.Forms.Label();
-            this.TextBoxExcöudePagesImageProcessing = new System.Windows.Forms.TextBox();
-            this.TabPageGlobalSettings = new System.Windows.Forms.TabPage();
-            this.FileSettingsTablePanel = new System.Windows.Forms.TableLayoutPanel();
-            this.PlaceholdersInfoLabel = new System.Windows.Forms.Label();
-            this.CheckBoxDoRenamePages = new System.Windows.Forms.CheckBox();
-            this.LabelRenameStoryPage = new System.Windows.Forms.Label();
-            this.TextboxStoryPageRenamingPattern = new System.Windows.Forms.TextBox();
-            this.LabelRenameSpecialPage = new System.Windows.Forms.Label();
-            this.TextboxSpecialPageRenamingPattern = new System.Windows.Forms.TextBox();
-            this.PlaceholdersFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.CheckBoxPreview = new System.Windows.Forms.CheckBox();
-            this.RenamerExcludePages = new System.Windows.Forms.TextBox();
-            this.btnGetExcludesFromSelectedPages = new System.Windows.Forms.Button();
-            this.TabPageArchiveSettings = new System.Windows.Forms.TabPage();
-            this.ArchiveBuildSettingsTableLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.CompatInfoText = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.CheckBoxIgnoreErrorsOnSave = new System.Windows.Forms.CheckBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.ComboBoxCompressionLevel = new System.Windows.Forms.ComboBox();
-            this.InfoIconTooltip = new System.Windows.Forms.PictureBox();
-            this.CheckBoxCompatibilityMode = new System.Windows.Forms.CheckBox();
-            this.SplitBoxItemsList = new System.Windows.Forms.SplitContainer();
-            this.PagesList = new Win_CBZ.ExtendetListView();
-            this.NamePageCol = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.IndexPageCol = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.TypePageCol = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.ModifiedPageCol = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.SizeFormatedPageCol = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.MetadataPanel = new System.Windows.Forms.TableLayoutPanel();
-            this.MetadataEditorHeaderFlowLayoutPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.LabelMetadataPanel = new System.Windows.Forms.Label();
-            this.TextBoxMetaDataFilename = new System.Windows.Forms.TextBox();
-            this.TextBoxMetadataKeys = new System.Windows.Forms.Label();
-            this.TextBoxCountKeys = new System.Windows.Forms.TextBox();
-            this.BtnAddMetaData = new System.Windows.Forms.Button();
-            this.SmallIconsImages = new System.Windows.Forms.ImageList(this.components);
-            this.BtnRemoveMetaData = new System.Windows.Forms.Button();
-            this.MetaDataTableActionsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.AddMetaDataRowBtn = new System.Windows.Forms.Button();
-            this.RemoveMetadataRowBtn = new System.Windows.Forms.Button();
-            this.MetaDataGrid = new System.Windows.Forms.DataGridView();
-            this.DataGridContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.ToolStripMenuItemDataGridRemoveSort = new System.Windows.Forms.ToolStripMenuItem();
-            this.MessageLogListView = new System.Windows.Forms.ListView();
-            this.MessageLogColumnIcon = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.MessageLogColumnTime = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.MessageLogColumnMessage = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-            this.LogMessageImageList = new System.Windows.Forms.ImageList(this.components);
-            this.SaveArchiveDialog = new System.Windows.Forms.SaveFileDialog();
-            this.Tooltip = new System.Windows.Forms.ToolTip(this.components);
-            this.SelectColorDialog = new System.Windows.Forms.ColorDialog();
-            this.AddPagesDirDialog = new System.Windows.Forms.FolderBrowserDialog();
-            this.backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
-            this.AutoCompleteItems = new AutocompleteMenuNS.AutocompleteMenu();
-            this.ToolBar.SuspendLayout();
-            this.MenuBar.SuspendLayout();
-            this.MainStatusToolStrip.SuspendLayout();
-            this.MetaDataEditorContextMenu.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PrimarySplitBox)).BeginInit();
-            this.PrimarySplitBox.Panel1.SuspendLayout();
-            this.PrimarySplitBox.Panel2.SuspendLayout();
-            this.PrimarySplitBox.SuspendLayout();
-            this.MainPanel.SuspendLayout();
-            this.MainPanelTableLayout.SuspendLayout();
-            this.GlobalAlertTableLayout.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.GlobalAlertMessageIcon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.MainSplitBox)).BeginInit();
-            this.MainSplitBox.Panel1.SuspendLayout();
-            this.MainSplitBox.Panel2.SuspendLayout();
-            this.MainSplitBox.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.SplitBoxPageView)).BeginInit();
-            this.SplitBoxPageView.Panel1.SuspendLayout();
-            this.SplitBoxPageView.Panel2.SuspendLayout();
-            this.SplitBoxPageView.SuspendLayout();
-            this.TabControlPageSettings.SuspendLayout();
-            this.TabPagePageSettings.SuspendLayout();
-            this.TablePanePageAdjustments.SuspendLayout();
-            this.GroupBoxDimensions.SuspendLayout();
-            this.GroupBoxResize.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            this.GroupBoxDoublePages.SuspendLayout();
-            this.panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PictureBoxColorSelect)).BeginInit();
-            this.TabPageGlobalSettings.SuspendLayout();
-            this.FileSettingsTablePanel.SuspendLayout();
-            this.TabPageArchiveSettings.SuspendLayout();
-            this.ArchiveBuildSettingsTableLayout.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.InfoIconTooltip)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.SplitBoxItemsList)).BeginInit();
-            this.SplitBoxItemsList.Panel1.SuspendLayout();
-            this.SplitBoxItemsList.Panel2.SuspendLayout();
-            this.SplitBoxItemsList.SuspendLayout();
-            this.MetadataPanel.SuspendLayout();
-            this.MetadataEditorHeaderFlowLayoutPanel.SuspendLayout();
-            this.MetaDataTableActionsPanel.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.MetaDataGrid)).BeginInit();
-            this.DataGridContextMenu.SuspendLayout();
-            this.SuspendLayout();
+            ToolBar = new System.Windows.Forms.ToolStrip();
+            ToolButtonNew = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator4 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonOpen = new System.Windows.Forms.ToolStripButton();
+            ToolButtonSave = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonAddFolder = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonAddFiles = new System.Windows.Forms.ToolStripButton();
+            ToolButtonRemoveFiles = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator10 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonMovePageUp = new System.Windows.Forms.ToolStripButton();
+            ToolButtonMovePageDown = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonBuild = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonEditImage = new System.Windows.Forms.ToolStripButton();
+            ToolButtonEditImageProps = new System.Windows.Forms.ToolStripButton();
+            ToolButtonImagePreview = new System.Windows.Forms.ToolStripButton();
+            ToolButtonSetBookmark = new System.Windows.Forms.ToolStripButton();
+            ToolButtonSetPageType = new System.Windows.Forms.ToolStripSplitButton();
+            toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonExtractArchive = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
+            ToolStripButtonShowRawMetadata = new System.Windows.Forms.ToolStripButton();
+            ToolButtonStatistics = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
+            TogglePagePreviewToolbutton = new System.Windows.Forms.ToolStripButton();
+            ToolButtonValidateCBZ = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator11 = new System.Windows.Forms.ToolStripSeparator();
+            ToolBarSearchLabel = new System.Windows.Forms.ToolStripLabel();
+            ToolBarSearchInput = new System.Windows.Forms.ToolStripTextBox();
+            ToolStripButtonSearch = new System.Windows.Forms.ToolStripButton();
+            MenuBar = new System.Windows.Forms.MenuStrip();
+            FileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            NewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            ToolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
+            OpenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
+            SaveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            SaveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem3 = new System.Windows.Forms.ToolStripSeparator();
+            QuitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            EditToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            CopyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            PasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem7 = new System.Windows.Forms.ToolStripSeparator();
+            selectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            SelectAllToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem10 = new System.Windows.Forms.ToolStripSeparator();
+            deleteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripSeparator12 = new System.Windows.Forms.ToolStripSeparator();
+            SettingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            ProjectToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            AddFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripSeparator9 = new System.Windows.Forms.ToolStripSeparator();
+            AddFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem8 = new System.Windows.Forms.ToolStripSeparator();
+            ExtractSelectedPages = new System.Windows.Forms.ToolStripMenuItem();
+            bookmarksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            ExtrasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            ClearTemporaryFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem9 = new System.Windows.Forms.ToolStripSeparator();
+            toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
+            UpdateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripSeparator16 = new System.Windows.Forms.ToolStripSeparator();
+            AboutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            DebugToolsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            OpenCBFDialog = new System.Windows.Forms.OpenFileDialog();
+            MainStatusToolStrip = new System.Windows.Forms.StatusStrip();
+            ApplicationStatusLabel_ = new System.Windows.Forms.ToolStripStatusLabel();
+            MainToolStripProgressBar_ = new System.Windows.Forms.ToolStripProgressBar();
+            FileNameLabel_ = new System.Windows.Forms.ToolStripStatusLabel();
+            PageCountStatusLabel_ = new System.Windows.Forms.ToolStripStatusLabel();
+            PageImages = new System.Windows.Forms.ImageList(components);
+            TabImages = new System.Windows.Forms.ImageList(components);
+            MetaDataEditorContextMenu = new System.Windows.Forms.ContextMenuStrip(components);
+            toolStripMenuItem5 = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem6 = new System.Windows.Forms.ToolStripMenuItem();
+            ToolButtonImages = new System.Windows.Forms.ImageList(components);
+            OpenImagesDialog = new System.Windows.Forms.OpenFileDialog();
+            PrimarySplitBox = new System.Windows.Forms.SplitContainer();
+            MainPanel = new System.Windows.Forms.Panel();
+            MainPanelTableLayout = new System.Windows.Forms.TableLayoutPanel();
+            GlobalAlertTableLayout = new System.Windows.Forms.TableLayoutPanel();
+            LabelGlobalActionStatusMessage = new System.Windows.Forms.Label();
+            GlobalAlertMessageIcon = new System.Windows.Forms.PictureBox();
+            ExecuteCurrentGlobalAction = new System.Windows.Forms.Button();
+            MainSplitBox = new System.Windows.Forms.SplitContainer();
+            SplitBoxPageView = new System.Windows.Forms.SplitContainer();
+            PageThumbsListBox = new System.Windows.Forms.ListBox();
+            PageView = new ExtendetListView();
+            columnHeader1 = new System.Windows.Forms.ColumnHeader();
+            TabControlPageSettings = new System.Windows.Forms.TabControl();
+            TabPagePageSettings = new System.Windows.Forms.TabPage();
+            TablePanePageAdjustments = new System.Windows.Forms.TableLayoutPanel();
+            GroupBoxDimensions = new System.Windows.Forms.GroupBox();
+            LabelH = new System.Windows.Forms.Label();
+            LabelW = new System.Windows.Forms.Label();
+            LabelHeight = new System.Windows.Forms.Label();
+            LabelWidth = new System.Windows.Forms.Label();
+            GetImageProcessExcludesFromSelectedButton = new System.Windows.Forms.Button();
+            GroupBoxResize = new System.Windows.Forms.GroupBox();
+            CheckboxIgnoreDoublePages = new System.Windows.Forms.CheckBox();
+            CheckBoxSplitDoublepagesFirst = new System.Windows.Forms.CheckBox();
+            label1 = new System.Windows.Forms.Label();
+            pictureBox7 = new System.Windows.Forms.PictureBox();
+            CheckBoxDontStretch = new System.Windows.Forms.CheckBox();
+            CheckboxKeepAspectratio = new System.Windows.Forms.CheckBox();
+            TextboxResizePercentage = new System.Windows.Forms.TextBox();
+            RadioButtonResizePercent = new System.Windows.Forms.RadioButton();
+            TextBoxResizePageIndexReference = new System.Windows.Forms.TextBox();
+            LabelResizeH = new System.Windows.Forms.Label();
+            LabelResizeW = new System.Windows.Forms.Label();
+            label3 = new System.Windows.Forms.Label();
+            RadioButtonResizeIfLarger = new System.Windows.Forms.RadioButton();
+            RadioButtonResizeNever = new System.Windows.Forms.RadioButton();
+            RadioButtonResizeTo = new System.Windows.Forms.RadioButton();
+            TextBoxResizeH = new System.Windows.Forms.TextBox();
+            TextBoxResizeW = new System.Windows.Forms.TextBox();
+            GroupBoxImageConversion = new System.Windows.Forms.GroupBox();
+            ComboBoxConvertPages = new System.Windows.Forms.ComboBox();
+            GroupBoxDoublePages = new System.Windows.Forms.GroupBox();
+            label10 = new System.Windows.Forms.Label();
+            CheckBoxSplitDetectColor = new System.Windows.Forms.CheckBox();
+            label9 = new System.Windows.Forms.Label();
+            TextBoxColorTolerance = new System.Windows.Forms.TextBox();
+            CheckBoxSplitOnlyIfDoubleSize = new System.Windows.Forms.CheckBox();
+            pictureBox2 = new System.Windows.Forms.PictureBox();
+            panel2 = new System.Windows.Forms.Panel();
+            PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
+            ComboBoxSplitAtType = new System.Windows.Forms.ComboBox();
+            TextBoxSplitPageAt = new System.Windows.Forms.TextBox();
+            CheckBoxSplitDoublePages = new System.Windows.Forms.CheckBox();
+            ExcludeHeaderLabel = new System.Windows.Forms.Label();
+            TextBoxExcludePagesImageProcessing = new System.Windows.Forms.TextBox();
+            GroupBoxRotate = new System.Windows.Forms.GroupBox();
+            RadioButtonRotate270 = new System.Windows.Forms.RadioButton();
+            RadioButtonRotate180 = new System.Windows.Forms.RadioButton();
+            RadioButtonRotate90 = new System.Windows.Forms.RadioButton();
+            RadioButtonRotateNone = new System.Windows.Forms.RadioButton();
+            GroupBoxTasksOrder = new System.Windows.Forms.GroupBox();
+            tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            label4 = new System.Windows.Forms.Label();
+            label5 = new System.Windows.Forms.Label();
+            label6 = new System.Windows.Forms.Label();
+            label8 = new System.Windows.Forms.Label();
+            ComboBoxTaskOrderConversion = new System.Windows.Forms.ComboBox();
+            ComboBoxTaskOrderResize = new System.Windows.Forms.ComboBox();
+            ComboBoxTaskOrderRotation = new System.Windows.Forms.ComboBox();
+            ComboBoxTaskOrderSplit = new System.Windows.Forms.ComboBox();
+            pictureBox8 = new System.Windows.Forms.PictureBox();
+            TableLayoutTaskSelection = new System.Windows.Forms.TableLayoutPanel();
+            ToolbarImageTasks = new System.Windows.Forms.ToolStrip();
+            ToolButtonAddImageTask = new System.Windows.Forms.ToolStripButton();
+            ToolButtonRemoveImageTask = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator14 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonRemoveAllTasks = new System.Windows.Forms.ToolStripButton();
+            toolStripSeparator15 = new System.Windows.Forms.ToolStripSeparator();
+            ToolButtonCreateTasksForEach = new System.Windows.Forms.ToolStripButton();
+            ToolButtonAssignPagesToImageTask = new System.Windows.Forms.ToolStripDropDownButton();
+            AssignSelectedPagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            AssignAllPagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripMenuItem12 = new System.Windows.Forms.ToolStripSeparator();
+            UnAssignAllPagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            ToolButtonSelectAssignedPages = new System.Windows.Forms.ToolStripButton();
+            ImageTaskListView = new ExtendetListView();
+            columnHeader2 = new System.Windows.Forms.ColumnHeader();
+            columnHeader3 = new System.Windows.Forms.ColumnHeader();
+            TabPageGlobalSettings = new System.Windows.Forms.TabPage();
+            FileSettingsTablePanel = new System.Windows.Forms.TableLayoutPanel();
+            PlaceholdersInfoLabel = new System.Windows.Forms.Label();
+            CheckBoxDoRenamePages = new System.Windows.Forms.CheckBox();
+            LabelRenameStoryPage = new System.Windows.Forms.Label();
+            TextboxStoryPageRenamingPattern = new System.Windows.Forms.TextBox();
+            LabelRenameSpecialPage = new System.Windows.Forms.Label();
+            TextboxSpecialPageRenamingPattern = new System.Windows.Forms.TextBox();
+            PlaceholdersFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
+            label2 = new System.Windows.Forms.Label();
+            CheckBoxPreview = new System.Windows.Forms.CheckBox();
+            RenamerExcludePages = new System.Windows.Forms.TextBox();
+            btnGetExcludesFromSelectedPages = new System.Windows.Forms.Button();
+            TabPageArchiveSettings = new System.Windows.Forms.TabPage();
+            ArchiveBuildSettingsTableLayout = new System.Windows.Forms.TableLayoutPanel();
+            CompatInfoText = new System.Windows.Forms.Label();
+            label7 = new System.Windows.Forms.Label();
+            CheckBoxIgnoreErrorsOnSave = new System.Windows.Forms.CheckBox();
+            pictureBox1 = new System.Windows.Forms.PictureBox();
+            ComboBoxCompressionLevel = new System.Windows.Forms.ComboBox();
+            InfoIconTooltip = new System.Windows.Forms.PictureBox();
+            CheckBoxCompatibilityMode = new System.Windows.Forms.CheckBox();
+            SplitBoxItemsList = new System.Windows.Forms.SplitContainer();
+            PagesList = new ExtendetListView();
+            NamePageCol = new System.Windows.Forms.ColumnHeader();
+            IndexPageCol = new System.Windows.Forms.ColumnHeader();
+            TypePageCol = new System.Windows.Forms.ColumnHeader();
+            BookmarkPageCol = new System.Windows.Forms.ColumnHeader();
+            ModifiedPageCol = new System.Windows.Forms.ColumnHeader();
+            SizeFormatedPageCol = new System.Windows.Forms.ColumnHeader();
+            PageListContextMenu = new System.Windows.Forms.ContextMenuStrip(components);
+            removeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripSeparator13 = new System.Windows.Forms.ToolStripSeparator();
+            selectAssignedTaskToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            propertiesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            toolStripSeparator17 = new System.Windows.Forms.ToolStripSeparator();
+            SaveSelectedPageAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            PageSmallIcons = new System.Windows.Forms.ImageList(components);
+            MetadataPanel = new System.Windows.Forms.TableLayoutPanel();
+            TableLayoutPanelMetadataHeader = new System.Windows.Forms.TableLayoutPanel();
+            BtnRemoveMetaData = new System.Windows.Forms.Button();
+            SmallIconsImages = new System.Windows.Forms.ImageList(components);
+            BtnAddMetaData = new System.Windows.Forms.Button();
+            TextBoxCountKeys = new System.Windows.Forms.TextBox();
+            TextBoxMetaDataFilename = new System.Windows.Forms.TextBox();
+            ButtonFilter = new System.Windows.Forms.Button();
+            ButtonConfigureKeyFilter = new System.Windows.Forms.Button();
+            LabelMetadataPanel = new System.Windows.Forms.Label();
+            ButtonSelectFilter = new System.Windows.Forms.Button();
+            ContextMenuUserFilterList = new System.Windows.Forms.ContextMenuStrip(components);
+            requiredToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            TextBoxMetadataKeys = new System.Windows.Forms.Label();
+            MetaDataGrid = new System.Windows.Forms.DataGridView();
+            DataGridContextMenu = new System.Windows.Forms.ContextMenuStrip(components);
+            ToolStripMenuItemDataGridRemoveSort = new System.Windows.Forms.ToolStripMenuItem();
+            MetaDataTableActionsPanel = new System.Windows.Forms.FlowLayoutPanel();
+            AddMetaDataRowBtn = new System.Windows.Forms.Button();
+            RemoveMetadataRowBtn = new System.Windows.Forms.Button();
+            MessageLogListView = new ExtendetListView();
+            MessageLogColumnIcon = new System.Windows.Forms.ColumnHeader();
+            MessageLogColumnTime = new System.Windows.Forms.ColumnHeader();
+            MessageLogColumnMessage = new System.Windows.Forms.ColumnHeader();
+            LogMessageImageList = new System.Windows.Forms.ImageList(components);
+            ContextMenuPropertyFilter = new System.Windows.Forms.ContextMenuStrip(components);
+            ToolstripTextboxFilterProperties = new System.Windows.Forms.ToolStripTextBox();
+            SaveArchiveDialog = new System.Windows.Forms.SaveFileDialog();
+            Tooltip = new System.Windows.Forms.ToolTip(components);
+            SelectColorDialog = new System.Windows.Forms.ColorDialog();
+            AddPagesDirDialog = new System.Windows.Forms.FolderBrowserDialog();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            AutoCompleteItems = new AutocompleteMenuNS.AutocompleteMenu();
+            AutocompleteIcons = new System.Windows.Forms.ImageList(components);
+            StatusToolStripTableLayout = new System.Windows.Forms.TableLayoutPanel();
+            pictureBox6 = new System.Windows.Forms.PictureBox();
+            pictureBox5 = new System.Windows.Forms.PictureBox();
+            pictureBox4 = new System.Windows.Forms.PictureBox();
+            ApplicationStatusLabel = new System.Windows.Forms.Label();
+            FileNameLabel = new System.Windows.Forms.LinkLabel();
+            MainToolStripProgressBar = new System.Windows.Forms.ProgressBar();
+            PageCountStatusLabel = new System.Windows.Forms.Label();
+            pictureBox3 = new System.Windows.Forms.PictureBox();
+            BackgroundTaskStatusPanel = new System.Windows.Forms.FlowLayoutPanel();
+            BackgroundTaskStatusLabel = new System.Windows.Forms.Label();
+            PrimaryTableLayout = new System.Windows.Forms.TableLayoutPanel();
+            ComboIcons = new System.Windows.Forms.ImageList(components);
+            DataGridErrorTooltip = new System.Windows.Forms.ToolTip(components);
+            UpdateCheckTimer = new System.Windows.Forms.Timer(components);
+            SavePagesDialog = new System.Windows.Forms.SaveFileDialog();
+            ToolBar.SuspendLayout();
+            MenuBar.SuspendLayout();
+            MainStatusToolStrip.SuspendLayout();
+            MetaDataEditorContextMenu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)PrimarySplitBox).BeginInit();
+            PrimarySplitBox.Panel1.SuspendLayout();
+            PrimarySplitBox.Panel2.SuspendLayout();
+            PrimarySplitBox.SuspendLayout();
+            MainPanel.SuspendLayout();
+            MainPanelTableLayout.SuspendLayout();
+            GlobalAlertTableLayout.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)GlobalAlertMessageIcon).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)MainSplitBox).BeginInit();
+            MainSplitBox.Panel1.SuspendLayout();
+            MainSplitBox.Panel2.SuspendLayout();
+            MainSplitBox.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)SplitBoxPageView).BeginInit();
+            SplitBoxPageView.Panel1.SuspendLayout();
+            SplitBoxPageView.Panel2.SuspendLayout();
+            SplitBoxPageView.SuspendLayout();
+            TabControlPageSettings.SuspendLayout();
+            TabPagePageSettings.SuspendLayout();
+            TablePanePageAdjustments.SuspendLayout();
+            GroupBoxDimensions.SuspendLayout();
+            GroupBoxResize.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
+            GroupBoxImageConversion.SuspendLayout();
+            GroupBoxDoublePages.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)PictureBoxColorSelect).BeginInit();
+            GroupBoxRotate.SuspendLayout();
+            GroupBoxTasksOrder.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
+            TableLayoutTaskSelection.SuspendLayout();
+            ToolbarImageTasks.SuspendLayout();
+            TabPageGlobalSettings.SuspendLayout();
+            FileSettingsTablePanel.SuspendLayout();
+            TabPageArchiveSettings.SuspendLayout();
+            ArchiveBuildSettingsTableLayout.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)InfoIconTooltip).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)SplitBoxItemsList).BeginInit();
+            SplitBoxItemsList.Panel1.SuspendLayout();
+            SplitBoxItemsList.Panel2.SuspendLayout();
+            SplitBoxItemsList.SuspendLayout();
+            PageListContextMenu.SuspendLayout();
+            MetadataPanel.SuspendLayout();
+            TableLayoutPanelMetadataHeader.SuspendLayout();
+            ContextMenuUserFilterList.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)MetaDataGrid).BeginInit();
+            DataGridContextMenu.SuspendLayout();
+            MetaDataTableActionsPanel.SuspendLayout();
+            ContextMenuPropertyFilter.SuspendLayout();
+            StatusToolStripTableLayout.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            BackgroundTaskStatusPanel.SuspendLayout();
+            PrimaryTableLayout.SuspendLayout();
+            SuspendLayout();
             // 
             // ToolBar
             // 
-            this.ToolBar.ImageScalingSize = new System.Drawing.Size(24, 24);
-            this.ToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ToolButtonNew,
-            this.toolStripSeparator4,
-            this.ToolButtonOpen,
-            this.ToolButtonSave,
-            this.toolStripSeparator8,
-            this.ToolButtonAddFolder,
-            this.toolStripSeparator1,
-            this.ToolButtonAddFiles,
-            this.ToolButtonRemoveFiles,
-            this.toolStripSeparator10,
-            this.ToolButtonMovePageUp,
-            this.ToolButtonMovePageDown,
-            this.toolStripSeparator2,
-            this.ToolButtonBuild,
-            this.toolStripSeparator3,
-            this.ToolButtonEditImage,
-            this.ToolButtonEditImageProps,
-            this.ToolButtonImagePreview,
-            this.ToolButtonSetPageType,
-            this.toolStripSeparator5,
-            this.ToolButtonExtractArchive,
-            this.toolStripSeparator6,
-            this.ToolStripButtonShowRawMetadata,
-            this.ToolButtonStatistics,
-            this.toolStripSeparator7,
-            this.TogglePagePreviewToolbutton,
-            this.ToolButtonValidateCBZ,
-            this.toolStripSeparator11,
-            this.ToolBarSearchLabel,
-            this.ToolBarSearchInput,
-            this.ToolStripButtonSearch});
-            this.ToolBar.Location = new System.Drawing.Point(1, 29);
-            this.ToolBar.Name = "ToolBar";
-            this.ToolBar.Size = new System.Drawing.Size(1316, 31);
-            this.ToolBar.TabIndex = 0;
+            ToolBar.ImageScalingSize = new System.Drawing.Size(24, 24);
+            ToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolButtonNew, toolStripSeparator4, ToolButtonOpen, ToolButtonSave, toolStripSeparator8, ToolButtonAddFolder, toolStripSeparator1, ToolButtonAddFiles, ToolButtonRemoveFiles, toolStripSeparator10, ToolButtonMovePageUp, ToolButtonMovePageDown, toolStripSeparator2, ToolButtonBuild, toolStripSeparator3, ToolButtonEditImage, ToolButtonEditImageProps, ToolButtonImagePreview, ToolButtonSetBookmark, ToolButtonSetPageType, toolStripSeparator5, ToolButtonExtractArchive, toolStripSeparator6, ToolStripButtonShowRawMetadata, ToolButtonStatistics, toolStripSeparator7, TogglePagePreviewToolbutton, ToolButtonValidateCBZ, toolStripSeparator11, ToolBarSearchLabel, ToolBarSearchInput, ToolStripButtonSearch });
+            ToolBar.Location = new System.Drawing.Point(1, 29);
+            ToolBar.Name = "ToolBar";
+            ToolBar.Size = new System.Drawing.Size(1298, 31);
+            ToolBar.TabIndex = 0;
             // 
             // ToolButtonNew
             // 
-            this.ToolButtonNew.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonNew.Image = global::Win_CBZ.Properties.Resources.document_zip;
-            this.ToolButtonNew.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonNew.Name = "ToolButtonNew";
-            this.ToolButtonNew.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonNew.Text = "toolStripButton7";
-            this.ToolButtonNew.ToolTipText = "Create a blank cbz Archive";
-            this.ToolButtonNew.Click += new System.EventHandler(this.NewToolStripMenuItem_Click);
+            ToolButtonNew.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonNew.Image = Properties.Resources.document_zip;
+            ToolButtonNew.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonNew.Name = "ToolButtonNew";
+            ToolButtonNew.Size = new System.Drawing.Size(29, 28);
+            ToolButtonNew.Text = "toolStripButton7";
+            ToolButtonNew.ToolTipText = "Create a blank cbz Archive";
+            ToolButtonNew.Click += NewToolStripMenuItem_Click;
             // 
             // toolStripSeparator4
             // 
-            this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator4.Name = "toolStripSeparator4";
+            toolStripSeparator4.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolButtonOpen
             // 
-            this.ToolButtonOpen.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonOpen.Image = global::Win_CBZ.Properties.Resources.folder_open;
-            this.ToolButtonOpen.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonOpen.Name = "ToolButtonOpen";
-            this.ToolButtonOpen.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonOpen.Text = "toolStripButton1";
-            this.ToolButtonOpen.ToolTipText = "Open CBZ Archive";
-            this.ToolButtonOpen.Click += new System.EventHandler(this.OpenToolStripMenuItem_Click);
+            ToolButtonOpen.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonOpen.Image = Properties.Resources.folder_open;
+            ToolButtonOpen.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonOpen.Name = "ToolButtonOpen";
+            ToolButtonOpen.Size = new System.Drawing.Size(29, 28);
+            ToolButtonOpen.Text = "toolStripButton1";
+            ToolButtonOpen.ToolTipText = "Open CBZ Archive";
+            ToolButtonOpen.Click += OpenToolStripMenuItem_Click;
             // 
             // ToolButtonSave
             // 
-            this.ToolButtonSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonSave.Enabled = false;
-            this.ToolButtonSave.Image = global::Win_CBZ.Properties.Resources.floppy_disk;
-            this.ToolButtonSave.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonSave.Name = "ToolButtonSave";
-            this.ToolButtonSave.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonSave.Text = "toolStripButton2";
-            this.ToolButtonSave.ToolTipText = "Save";
-            this.ToolButtonSave.Click += new System.EventHandler(this.ToolButtonSave_Click);
+            ToolButtonSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonSave.Enabled = false;
+            ToolButtonSave.Image = Properties.Resources.floppy_disk;
+            ToolButtonSave.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonSave.Name = "ToolButtonSave";
+            ToolButtonSave.Size = new System.Drawing.Size(29, 28);
+            ToolButtonSave.Text = "toolStripButton2";
+            ToolButtonSave.ToolTipText = "Save";
+            ToolButtonSave.Click += ToolButtonSave_Click;
             // 
             // toolStripSeparator8
             // 
-            this.toolStripSeparator8.Name = "toolStripSeparator8";
-            this.toolStripSeparator8.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator8.Name = "toolStripSeparator8";
+            toolStripSeparator8.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolButtonAddFolder
             // 
-            this.ToolButtonAddFolder.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonAddFolder.Image = global::Win_CBZ.Properties.Resources.folder_into;
-            this.ToolButtonAddFolder.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonAddFolder.Name = "ToolButtonAddFolder";
-            this.ToolButtonAddFolder.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonAddFolder.Text = "toolStripButton13";
-            this.ToolButtonAddFolder.ToolTipText = "Add Folder containing Images...";
-            this.ToolButtonAddFolder.Click += new System.EventHandler(this.ToolButtonAddFolder_Click);
+            ToolButtonAddFolder.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonAddFolder.Image = Properties.Resources.folder_into;
+            ToolButtonAddFolder.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonAddFolder.Name = "ToolButtonAddFolder";
+            ToolButtonAddFolder.Size = new System.Drawing.Size(29, 28);
+            ToolButtonAddFolder.Text = "toolStripButton13";
+            ToolButtonAddFolder.ToolTipText = "Add Folder containing Images...";
+            ToolButtonAddFolder.Click += ToolButtonAddFolder_Click;
             // 
             // toolStripSeparator1
             // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolButtonAddFiles
             // 
-            this.ToolButtonAddFiles.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonAddFiles.Image = global::Win_CBZ.Properties.Resources.folder_document;
-            this.ToolButtonAddFiles.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonAddFiles.Name = "ToolButtonAddFiles";
-            this.ToolButtonAddFiles.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonAddFiles.Text = "toolStripButton3";
-            this.ToolButtonAddFiles.ToolTipText = "Add Images...";
-            this.ToolButtonAddFiles.Click += new System.EventHandler(this.AddFilesToolStripMenuItem_Click);
+            ToolButtonAddFiles.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonAddFiles.Image = Properties.Resources.folder_document;
+            ToolButtonAddFiles.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonAddFiles.Name = "ToolButtonAddFiles";
+            ToolButtonAddFiles.Size = new System.Drawing.Size(29, 28);
+            ToolButtonAddFiles.Text = "toolStripButton3";
+            ToolButtonAddFiles.ToolTipText = "Add Images...";
+            ToolButtonAddFiles.Click += AddFilesToolStripMenuItem_Click;
             // 
             // ToolButtonRemoveFiles
             // 
-            this.ToolButtonRemoveFiles.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonRemoveFiles.Enabled = false;
-            this.ToolButtonRemoveFiles.Image = global::Win_CBZ.Properties.Resources.garbage;
-            this.ToolButtonRemoveFiles.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonRemoveFiles.Name = "ToolButtonRemoveFiles";
-            this.ToolButtonRemoveFiles.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonRemoveFiles.Text = "toolStripButton4";
-            this.ToolButtonRemoveFiles.ToolTipText = "Remove selected Page(s)";
-            this.ToolButtonRemoveFiles.Click += new System.EventHandler(this.ToolButtonRemoveFiles_Click);
+            ToolButtonRemoveFiles.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonRemoveFiles.Enabled = false;
+            ToolButtonRemoveFiles.Image = Properties.Resources.garbage;
+            ToolButtonRemoveFiles.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonRemoveFiles.Name = "ToolButtonRemoveFiles";
+            ToolButtonRemoveFiles.Size = new System.Drawing.Size(29, 28);
+            ToolButtonRemoveFiles.Text = "toolStripButton4";
+            ToolButtonRemoveFiles.ToolTipText = "Remove selected Page(s)";
+            ToolButtonRemoveFiles.Click += ToolButtonRemoveFiles_Click;
             // 
             // toolStripSeparator10
             // 
-            this.toolStripSeparator10.Name = "toolStripSeparator10";
-            this.toolStripSeparator10.Size = new System.Drawing.Size(6, 31);
-            this.toolStripSeparator10.Visible = false;
+            toolStripSeparator10.Name = "toolStripSeparator10";
+            toolStripSeparator10.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator10.Visible = false;
             // 
             // ToolButtonMovePageUp
             // 
-            this.ToolButtonMovePageUp.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonMovePageUp.Enabled = false;
-            this.ToolButtonMovePageUp.Image = global::Win_CBZ.Properties.Resources.nav_up;
-            this.ToolButtonMovePageUp.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonMovePageUp.Name = "ToolButtonMovePageUp";
-            this.ToolButtonMovePageUp.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonMovePageUp.Text = "toolStripButton6";
-            this.ToolButtonMovePageUp.ToolTipText = "Move selected Page(s) up";
-            this.ToolButtonMovePageUp.Click += new System.EventHandler(this.ToolButtonMovePageUp_Click);
+            ToolButtonMovePageUp.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonMovePageUp.Enabled = false;
+            ToolButtonMovePageUp.Image = Properties.Resources.nav_up;
+            ToolButtonMovePageUp.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonMovePageUp.Name = "ToolButtonMovePageUp";
+            ToolButtonMovePageUp.Size = new System.Drawing.Size(29, 28);
+            ToolButtonMovePageUp.Text = "toolStripButton6";
+            ToolButtonMovePageUp.ToolTipText = "Move selected Page(s) up";
+            ToolButtonMovePageUp.Click += ToolButtonMovePageUp_Click;
             // 
             // ToolButtonMovePageDown
             // 
-            this.ToolButtonMovePageDown.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonMovePageDown.Enabled = false;
-            this.ToolButtonMovePageDown.Image = global::Win_CBZ.Properties.Resources.nav_down;
-            this.ToolButtonMovePageDown.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonMovePageDown.Name = "ToolButtonMovePageDown";
-            this.ToolButtonMovePageDown.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonMovePageDown.Text = "toolStripButton5";
-            this.ToolButtonMovePageDown.ToolTipText = "Move selected Page(s) down";
-            this.ToolButtonMovePageDown.Click += new System.EventHandler(this.ToolButtonMovePageDown_Click);
+            ToolButtonMovePageDown.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonMovePageDown.Enabled = false;
+            ToolButtonMovePageDown.Image = Properties.Resources.nav_down;
+            ToolButtonMovePageDown.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonMovePageDown.Name = "ToolButtonMovePageDown";
+            ToolButtonMovePageDown.Size = new System.Drawing.Size(29, 28);
+            ToolButtonMovePageDown.Text = "toolStripButton5";
+            ToolButtonMovePageDown.ToolTipText = "Move selected Page(s) down";
+            ToolButtonMovePageDown.Click += ToolButtonMovePageDown_Click;
             // 
             // toolStripSeparator2
             // 
-            this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator2.Name = "toolStripSeparator2";
+            toolStripSeparator2.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolButtonBuild
             // 
-            this.ToolButtonBuild.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonBuild.Enabled = false;
-            this.ToolButtonBuild.Image = global::Win_CBZ.Properties.Resources.box_into;
-            this.ToolButtonBuild.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonBuild.Name = "ToolButtonBuild";
-            this.ToolButtonBuild.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonBuild.Text = "toolStripButton1";
-            this.ToolButtonBuild.ToolTipText = "Build CBZ";
-            this.ToolButtonBuild.Visible = false;
+            ToolButtonBuild.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonBuild.Enabled = false;
+            ToolButtonBuild.Image = Properties.Resources.box_into;
+            ToolButtonBuild.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonBuild.Name = "ToolButtonBuild";
+            ToolButtonBuild.Size = new System.Drawing.Size(29, 28);
+            ToolButtonBuild.Text = "toolStripButton1";
+            ToolButtonBuild.ToolTipText = "Build CBZ";
+            ToolButtonBuild.Visible = false;
             // 
             // toolStripSeparator3
             // 
-            this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(6, 31);
-            this.toolStripSeparator3.Visible = false;
+            toolStripSeparator3.Name = "toolStripSeparator3";
+            toolStripSeparator3.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator3.Visible = false;
             // 
             // ToolButtonEditImage
             // 
-            this.ToolButtonEditImage.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonEditImage.Enabled = false;
-            this.ToolButtonEditImage.Image = global::Win_CBZ.Properties.Resources.paint_bucket;
-            this.ToolButtonEditImage.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonEditImage.Name = "ToolButtonEditImage";
-            this.ToolButtonEditImage.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonEditImage.Text = "Edit Image";
-            this.ToolButtonEditImage.Click += new System.EventHandler(this.ToolButtonEditImage_Click);
+            ToolButtonEditImage.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonEditImage.Enabled = false;
+            ToolButtonEditImage.Image = Properties.Resources.paint_bucket;
+            ToolButtonEditImage.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonEditImage.Name = "ToolButtonEditImage";
+            ToolButtonEditImage.Size = new System.Drawing.Size(29, 28);
+            ToolButtonEditImage.Text = "Edit Image";
+            ToolButtonEditImage.Visible = false;
+            ToolButtonEditImage.Click += ToolButtonEditImage_Click;
             // 
             // ToolButtonEditImageProps
             // 
-            this.ToolButtonEditImageProps.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonEditImageProps.Enabled = false;
-            this.ToolButtonEditImageProps.Image = global::Win_CBZ.Properties.Resources.edit;
-            this.ToolButtonEditImageProps.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonEditImageProps.Name = "ToolButtonEditImageProps";
-            this.ToolButtonEditImageProps.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonEditImageProps.Text = "Page Properties";
-            this.ToolButtonEditImageProps.Click += new System.EventHandler(this.ToolButtonEditImageProps_Click);
+            ToolButtonEditImageProps.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonEditImageProps.Enabled = false;
+            ToolButtonEditImageProps.Image = Properties.Resources.photo_portrait_checkbox_checked_checkbox_unchecked_24;
+            ToolButtonEditImageProps.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonEditImageProps.Name = "ToolButtonEditImageProps";
+            ToolButtonEditImageProps.Size = new System.Drawing.Size(29, 28);
+            ToolButtonEditImageProps.Text = "Page Properties";
+            ToolButtonEditImageProps.Click += ToolButtonEditImageProps_Click;
             // 
             // ToolButtonImagePreview
             // 
-            this.ToolButtonImagePreview.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonImagePreview.Enabled = false;
-            this.ToolButtonImagePreview.Image = global::Win_CBZ.Properties.Resources.painting_landscape;
-            this.ToolButtonImagePreview.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonImagePreview.Name = "ToolButtonImagePreview";
-            this.ToolButtonImagePreview.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonImagePreview.Text = "View Page";
-            this.ToolButtonImagePreview.Click += new System.EventHandler(this.ToolButtonImagePreview_Click);
+            ToolButtonImagePreview.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonImagePreview.Enabled = false;
+            ToolButtonImagePreview.Image = Properties.Resources.painting_landscape;
+            ToolButtonImagePreview.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonImagePreview.Name = "ToolButtonImagePreview";
+            ToolButtonImagePreview.Size = new System.Drawing.Size(29, 28);
+            ToolButtonImagePreview.Text = "View Page";
+            ToolButtonImagePreview.Click += ToolButtonImagePreview_Click;
+            // 
+            // ToolButtonSetBookmark
+            // 
+            ToolButtonSetBookmark.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonSetBookmark.Image = Properties.Resources.book_bookmark;
+            ToolButtonSetBookmark.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonSetBookmark.Name = "ToolButtonSetBookmark";
+            ToolButtonSetBookmark.Size = new System.Drawing.Size(29, 28);
+            ToolButtonSetBookmark.Text = "Manage Bookmarks";
+            ToolButtonSetBookmark.Click += ToolButtonSetBookmark_Click;
             // 
             // ToolButtonSetPageType
             // 
-            this.ToolButtonSetPageType.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonSetPageType.Enabled = false;
-            this.ToolButtonSetPageType.Image = global::Win_CBZ.Properties.Resources.photo_landscape;
-            this.ToolButtonSetPageType.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonSetPageType.Name = "ToolButtonSetPageType";
-            this.ToolButtonSetPageType.Size = new System.Drawing.Size(43, 28);
-            this.ToolButtonSetPageType.Text = "toolStripSplitButton1";
-            this.ToolButtonSetPageType.ToolTipText = "Set Type for selected pages";
-            this.ToolButtonSetPageType.ButtonClick += new System.EventHandler(this.ToolButtonSetPageType_ButtonClick);
+            ToolButtonSetPageType.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonSetPageType.Enabled = false;
+            ToolButtonSetPageType.Image = Properties.Resources.photo_landscape;
+            ToolButtonSetPageType.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonSetPageType.Name = "ToolButtonSetPageType";
+            ToolButtonSetPageType.Size = new System.Drawing.Size(43, 28);
+            ToolButtonSetPageType.Text = "toolStripSplitButton1";
+            ToolButtonSetPageType.ToolTipText = "Set Type for selected pages";
+            ToolButtonSetPageType.ButtonClick += ToolButtonSetPageType_ButtonClick;
             // 
             // toolStripSeparator5
             // 
-            this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator5.Name = "toolStripSeparator5";
+            toolStripSeparator5.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolButtonExtractArchive
             // 
-            this.ToolButtonExtractArchive.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonExtractArchive.Enabled = false;
-            this.ToolButtonExtractArchive.Image = global::Win_CBZ.Properties.Resources.box_out;
-            this.ToolButtonExtractArchive.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonExtractArchive.Name = "ToolButtonExtractArchive";
-            this.ToolButtonExtractArchive.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonExtractArchive.Text = "toolStripButton10";
-            this.ToolButtonExtractArchive.ToolTipText = "Extract selected pages...";
-            this.ToolButtonExtractArchive.Click += new System.EventHandler(this.ExtractAllToolStripMenuItem_Click);
+            ToolButtonExtractArchive.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonExtractArchive.Enabled = false;
+            ToolButtonExtractArchive.Image = Properties.Resources.box_out;
+            ToolButtonExtractArchive.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonExtractArchive.Name = "ToolButtonExtractArchive";
+            ToolButtonExtractArchive.Size = new System.Drawing.Size(29, 28);
+            ToolButtonExtractArchive.Text = "toolStripButton10";
+            ToolButtonExtractArchive.ToolTipText = "Extract selected pages...";
+            ToolButtonExtractArchive.Click += ExtractAllToolStripMenuItem_Click;
             // 
             // toolStripSeparator6
             // 
-            this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator6.Name = "toolStripSeparator6";
+            toolStripSeparator6.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolStripButtonShowRawMetadata
             // 
-            this.ToolStripButtonShowRawMetadata.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolStripButtonShowRawMetadata.Enabled = false;
-            this.ToolStripButtonShowRawMetadata.Image = global::Win_CBZ.Properties.Resources.document_page_number;
-            this.ToolStripButtonShowRawMetadata.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolStripButtonShowRawMetadata.Name = "ToolStripButtonShowRawMetadata";
-            this.ToolStripButtonShowRawMetadata.Size = new System.Drawing.Size(29, 28);
-            this.ToolStripButtonShowRawMetadata.Text = "Show Raw-MetaData";
-            this.ToolStripButtonShowRawMetadata.Click += new System.EventHandler(this.ToolStripButtonShowRawMetadata_Click);
+            ToolStripButtonShowRawMetadata.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolStripButtonShowRawMetadata.Enabled = false;
+            ToolStripButtonShowRawMetadata.Image = Properties.Resources.document_page_number;
+            ToolStripButtonShowRawMetadata.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolStripButtonShowRawMetadata.Name = "ToolStripButtonShowRawMetadata";
+            ToolStripButtonShowRawMetadata.Size = new System.Drawing.Size(29, 28);
+            ToolStripButtonShowRawMetadata.Text = "Show Raw-MetaData";
+            ToolStripButtonShowRawMetadata.Click += ToolStripButtonShowRawMetadata_Click;
             // 
             // ToolButtonStatistics
             // 
-            this.ToolButtonStatistics.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonStatistics.Enabled = false;
-            this.ToolButtonStatistics.Image = global::Win_CBZ.Properties.Resources.window_information;
-            this.ToolButtonStatistics.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonStatistics.Name = "ToolButtonStatistics";
-            this.ToolButtonStatistics.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonStatistics.Text = "Statistics...";
+            ToolButtonStatistics.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonStatistics.Enabled = false;
+            ToolButtonStatistics.Image = Properties.Resources.window_information;
+            ToolButtonStatistics.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonStatistics.Name = "ToolButtonStatistics";
+            ToolButtonStatistics.Size = new System.Drawing.Size(29, 28);
+            ToolButtonStatistics.Text = "Statistics...";
             // 
             // toolStripSeparator7
             // 
-            this.toolStripSeparator7.Name = "toolStripSeparator7";
-            this.toolStripSeparator7.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator7.Name = "toolStripSeparator7";
+            toolStripSeparator7.Size = new System.Drawing.Size(6, 31);
             // 
             // TogglePagePreviewToolbutton
             // 
-            this.TogglePagePreviewToolbutton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.TogglePagePreviewToolbutton.Image = global::Win_CBZ.Properties.Resources.photos;
-            this.TogglePagePreviewToolbutton.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.TogglePagePreviewToolbutton.Name = "TogglePagePreviewToolbutton";
-            this.TogglePagePreviewToolbutton.Size = new System.Drawing.Size(29, 28);
-            this.TogglePagePreviewToolbutton.Text = "toolStripButton2";
-            this.TogglePagePreviewToolbutton.ToolTipText = "Enable Preview Pictures";
-            this.TogglePagePreviewToolbutton.Click += new System.EventHandler(this.TogglePagePreviewToolbutton_Click);
+            TogglePagePreviewToolbutton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            TogglePagePreviewToolbutton.Image = Properties.Resources.photos;
+            TogglePagePreviewToolbutton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            TogglePagePreviewToolbutton.Name = "TogglePagePreviewToolbutton";
+            TogglePagePreviewToolbutton.Size = new System.Drawing.Size(29, 28);
+            TogglePagePreviewToolbutton.Text = "toolStripButton2";
+            TogglePagePreviewToolbutton.ToolTipText = "Enable Preview Pictures";
+            TogglePagePreviewToolbutton.Click += TogglePagePreviewToolbutton_Click;
             // 
             // ToolButtonValidateCBZ
             // 
-            this.ToolButtonValidateCBZ.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolButtonValidateCBZ.Image = global::Win_CBZ.Properties.Resources.validate;
-            this.ToolButtonValidateCBZ.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolButtonValidateCBZ.Name = "ToolButtonValidateCBZ";
-            this.ToolButtonValidateCBZ.Size = new System.Drawing.Size(29, 28);
-            this.ToolButtonValidateCBZ.Text = "toolStripButton11";
-            this.ToolButtonValidateCBZ.ToolTipText = "Validate CBZ";
-            this.ToolButtonValidateCBZ.Click += new System.EventHandler(this.ToolButtonValidateCBZ_Click);
+            ToolButtonValidateCBZ.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonValidateCBZ.Image = Properties.Resources.validate;
+            ToolButtonValidateCBZ.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonValidateCBZ.Name = "ToolButtonValidateCBZ";
+            ToolButtonValidateCBZ.Size = new System.Drawing.Size(29, 28);
+            ToolButtonValidateCBZ.Text = "toolStripButton11";
+            ToolButtonValidateCBZ.ToolTipText = "Validate CBZ";
+            ToolButtonValidateCBZ.Click += ToolButtonValidateCBZ_Click;
             // 
             // toolStripSeparator11
             // 
-            this.toolStripSeparator11.Name = "toolStripSeparator11";
-            this.toolStripSeparator11.Size = new System.Drawing.Size(6, 31);
+            toolStripSeparator11.Name = "toolStripSeparator11";
+            toolStripSeparator11.Size = new System.Drawing.Size(6, 31);
             // 
             // ToolBarSearchLabel
             // 
-            this.ToolBarSearchLabel.Name = "ToolBarSearchLabel";
-            this.ToolBarSearchLabel.Size = new System.Drawing.Size(37, 28);
-            this.ToolBarSearchLabel.Text = "Find";
+            ToolBarSearchLabel.Name = "ToolBarSearchLabel";
+            ToolBarSearchLabel.Size = new System.Drawing.Size(42, 28);
+            ToolBarSearchLabel.Text = "Filter";
             // 
             // ToolBarSearchInput
             // 
-            this.ToolBarSearchInput.Enabled = false;
-            this.ToolBarSearchInput.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.ToolBarSearchInput.Name = "ToolBarSearchInput";
-            this.ToolBarSearchInput.Size = new System.Drawing.Size(124, 31);
-            this.ToolBarSearchInput.ToolTipText = "Search...";
+            ToolBarSearchInput.Name = "ToolBarSearchInput";
+            ToolBarSearchInput.Size = new System.Drawing.Size(124, 31);
+            ToolBarSearchInput.ToolTipText = "Filter items...";
+            ToolBarSearchInput.TextChanged += ToolBarSearchInput_TextChanged;
             // 
             // ToolStripButtonSearch
             // 
-            this.ToolStripButtonSearch.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.ToolStripButtonSearch.Enabled = false;
-            this.ToolStripButtonSearch.Image = global::Win_CBZ.Properties.Resources.magnifying_glass;
-            this.ToolStripButtonSearch.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.ToolStripButtonSearch.Name = "ToolStripButtonSearch";
-            this.ToolStripButtonSearch.Size = new System.Drawing.Size(29, 28);
-            this.ToolStripButtonSearch.Text = "Search...";
+            ToolStripButtonSearch.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolStripButtonSearch.Image = Properties.Resources.magnifying_glass;
+            ToolStripButtonSearch.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolStripButtonSearch.Name = "ToolStripButtonSearch";
+            ToolStripButtonSearch.Size = new System.Drawing.Size(29, 28);
+            ToolStripButtonSearch.Text = "Search...";
             // 
             // MenuBar
             // 
-            this.MenuBar.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.MenuBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.FileToolStripMenuItem,
-            this.EditToolStripMenuItem,
-            this.ProjectToolStripMenuItem,
-            this.ExtrasToolStripMenuItem,
-            this.toolStripMenuItem4});
-            this.MenuBar.Location = new System.Drawing.Point(1, 1);
-            this.MenuBar.Name = "MenuBar";
-            this.MenuBar.Size = new System.Drawing.Size(1316, 28);
-            this.MenuBar.TabIndex = 1;
-            this.MenuBar.Text = "menuStrip1";
+            MenuBar.ImageScalingSize = new System.Drawing.Size(20, 20);
+            MenuBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { FileToolStripMenuItem, EditToolStripMenuItem, ProjectToolStripMenuItem, ExtrasToolStripMenuItem, toolStripMenuItem4 });
+            MenuBar.Location = new System.Drawing.Point(1, 1);
+            MenuBar.Name = "MenuBar";
+            MenuBar.Size = new System.Drawing.Size(1298, 28);
+            MenuBar.TabIndex = 1;
+            MenuBar.Text = "menuStrip1";
             // 
             // FileToolStripMenuItem
             // 
-            this.FileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.NewToolStripMenuItem,
-            this.ToolStripMenuItem1,
-            this.OpenToolStripMenuItem,
-            this.toolStripMenuItem2,
-            this.SaveToolStripMenuItem,
-            this.SaveAsToolStripMenuItem,
-            this.toolStripMenuItem3,
-            this.QuitToolStripMenuItem});
-            this.FileToolStripMenuItem.Name = "FileToolStripMenuItem";
-            this.FileToolStripMenuItem.Size = new System.Drawing.Size(46, 24);
-            this.FileToolStripMenuItem.Text = "File";
+            FileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { NewToolStripMenuItem, ToolStripMenuItem1, OpenToolStripMenuItem, toolStripMenuItem2, SaveToolStripMenuItem, SaveAsToolStripMenuItem, toolStripMenuItem3, QuitToolStripMenuItem });
+            FileToolStripMenuItem.Name = "FileToolStripMenuItem";
+            FileToolStripMenuItem.Size = new System.Drawing.Size(46, 24);
+            FileToolStripMenuItem.Text = "File";
             // 
             // NewToolStripMenuItem
             // 
-            this.NewToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.document_zip;
-            this.NewToolStripMenuItem.Name = "NewToolStripMenuItem";
-            this.NewToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N)));
-            this.NewToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
-            this.NewToolStripMenuItem.Text = "New";
-            this.NewToolStripMenuItem.Click += new System.EventHandler(this.NewToolStripMenuItem_Click);
+            NewToolStripMenuItem.Image = Properties.Resources.document_zip;
+            NewToolStripMenuItem.Name = "NewToolStripMenuItem";
+            NewToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.N;
+            NewToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
+            NewToolStripMenuItem.Text = "New";
+            NewToolStripMenuItem.Click += NewToolStripMenuItem_Click;
             // 
             // ToolStripMenuItem1
             // 
-            this.ToolStripMenuItem1.Name = "ToolStripMenuItem1";
-            this.ToolStripMenuItem1.Size = new System.Drawing.Size(176, 6);
+            ToolStripMenuItem1.Name = "ToolStripMenuItem1";
+            ToolStripMenuItem1.Size = new System.Drawing.Size(176, 6);
             // 
             // OpenToolStripMenuItem
             // 
-            this.OpenToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.folder_open;
-            this.OpenToolStripMenuItem.Name = "OpenToolStripMenuItem";
-            this.OpenToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
-            this.OpenToolStripMenuItem.Text = "Open";
-            this.OpenToolStripMenuItem.Click += new System.EventHandler(this.OpenToolStripMenuItem_Click);
+            OpenToolStripMenuItem.Image = Properties.Resources.folder_open;
+            OpenToolStripMenuItem.Name = "OpenToolStripMenuItem";
+            OpenToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
+            OpenToolStripMenuItem.Text = "Open";
+            OpenToolStripMenuItem.Click += OpenToolStripMenuItem_Click;
             // 
             // toolStripMenuItem2
             // 
-            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
-            this.toolStripMenuItem2.Size = new System.Drawing.Size(176, 6);
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new System.Drawing.Size(176, 6);
             // 
             // SaveToolStripMenuItem
             // 
-            this.SaveToolStripMenuItem.Enabled = false;
-            this.SaveToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.floppy_disk;
-            this.SaveToolStripMenuItem.Name = "SaveToolStripMenuItem";
-            this.SaveToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
-            this.SaveToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
-            this.SaveToolStripMenuItem.Text = "Save";
-            this.SaveToolStripMenuItem.Click += new System.EventHandler(this.ToolButtonSave_Click);
+            SaveToolStripMenuItem.Enabled = false;
+            SaveToolStripMenuItem.Image = Properties.Resources.floppy_disk;
+            SaveToolStripMenuItem.Name = "SaveToolStripMenuItem";
+            SaveToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S;
+            SaveToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
+            SaveToolStripMenuItem.Text = "Save";
+            SaveToolStripMenuItem.Click += ToolButtonSave_Click;
             // 
             // SaveAsToolStripMenuItem
             // 
-            this.SaveAsToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.save_as;
-            this.SaveAsToolStripMenuItem.Name = "SaveAsToolStripMenuItem";
-            this.SaveAsToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
-            this.SaveAsToolStripMenuItem.Text = "Save as...";
-            this.SaveAsToolStripMenuItem.Click += new System.EventHandler(this.SaveAsToolStripMenuItem_Click);
+            SaveAsToolStripMenuItem.Image = Properties.Resources.save_as;
+            SaveAsToolStripMenuItem.Name = "SaveAsToolStripMenuItem";
+            SaveAsToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
+            SaveAsToolStripMenuItem.Text = "Save as...";
+            SaveAsToolStripMenuItem.Click += SaveAsToolStripMenuItem_Click;
             // 
             // toolStripMenuItem3
             // 
-            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
-            this.toolStripMenuItem3.Size = new System.Drawing.Size(176, 6);
+            toolStripMenuItem3.Name = "toolStripMenuItem3";
+            toolStripMenuItem3.Size = new System.Drawing.Size(176, 6);
             // 
             // QuitToolStripMenuItem
             // 
-            this.QuitToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.door_exit;
-            this.QuitToolStripMenuItem.Name = "QuitToolStripMenuItem";
-            this.QuitToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
-            this.QuitToolStripMenuItem.Text = "Quit";
-            this.QuitToolStripMenuItem.Click += new System.EventHandler(this.QuitToolStripMenuItem_Click);
+            QuitToolStripMenuItem.Image = Properties.Resources.door_exit;
+            QuitToolStripMenuItem.Name = "QuitToolStripMenuItem";
+            QuitToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
+            QuitToolStripMenuItem.Text = "Quit";
+            QuitToolStripMenuItem.Click += QuitToolStripMenuItem_Click;
             // 
             // EditToolStripMenuItem
             // 
-            this.EditToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.CopyToolStripMenuItem,
-            this.PasteToolStripMenuItem,
-            this.toolStripMenuItem7,
-            this.SelectAllToolStripMenuItem,
-            this.toolStripMenuItem10,
-            this.SettingsToolStripMenuItem});
-            this.EditToolStripMenuItem.Name = "EditToolStripMenuItem";
-            this.EditToolStripMenuItem.Size = new System.Drawing.Size(49, 24);
-            this.EditToolStripMenuItem.Text = "Edit";
+            EditToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { CopyToolStripMenuItem, PasteToolStripMenuItem, toolStripMenuItem7, selectToolStripMenuItem, SelectAllToolStripMenuItem, toolStripMenuItem10, deleteToolStripMenuItem, toolStripSeparator12, SettingsToolStripMenuItem });
+            EditToolStripMenuItem.Name = "EditToolStripMenuItem";
+            EditToolStripMenuItem.Size = new System.Drawing.Size(49, 24);
+            EditToolStripMenuItem.Text = "Edit";
             // 
             // CopyToolStripMenuItem
             // 
-            this.CopyToolStripMenuItem.Name = "CopyToolStripMenuItem";
-            this.CopyToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
-            this.CopyToolStripMenuItem.Size = new System.Drawing.Size(208, 26);
-            this.CopyToolStripMenuItem.Text = "Copy";
-            this.CopyToolStripMenuItem.Click += new System.EventHandler(this.CopyToolStripMenuItem_Click);
+            CopyToolStripMenuItem.Name = "CopyToolStripMenuItem";
+            CopyToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C;
+            CopyToolStripMenuItem.Size = new System.Drawing.Size(298, 26);
+            CopyToolStripMenuItem.Text = "Copy";
+            CopyToolStripMenuItem.Click += CopyToolStripMenuItem_Click;
             // 
             // PasteToolStripMenuItem
             // 
-            this.PasteToolStripMenuItem.Enabled = false;
-            this.PasteToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.clipboard_paste;
-            this.PasteToolStripMenuItem.Name = "PasteToolStripMenuItem";
-            this.PasteToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V)));
-            this.PasteToolStripMenuItem.Size = new System.Drawing.Size(208, 26);
-            this.PasteToolStripMenuItem.Text = "Paste";
-            this.PasteToolStripMenuItem.Click += new System.EventHandler(this.PasteToolStripMenuItem_Click);
+            PasteToolStripMenuItem.Enabled = false;
+            PasteToolStripMenuItem.Image = Properties.Resources.clipboard_paste;
+            PasteToolStripMenuItem.Name = "PasteToolStripMenuItem";
+            PasteToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V;
+            PasteToolStripMenuItem.Size = new System.Drawing.Size(298, 26);
+            PasteToolStripMenuItem.Text = "Paste";
+            PasteToolStripMenuItem.Click += PasteToolStripMenuItem_Click;
             // 
             // toolStripMenuItem7
             // 
-            this.toolStripMenuItem7.Name = "toolStripMenuItem7";
-            this.toolStripMenuItem7.Size = new System.Drawing.Size(205, 6);
+            toolStripMenuItem7.Name = "toolStripMenuItem7";
+            toolStripMenuItem7.Size = new System.Drawing.Size(295, 6);
+            // 
+            // selectToolStripMenuItem
+            // 
+            selectToolStripMenuItem.Image = Properties.Resources.selection;
+            selectToolStripMenuItem.Name = "selectToolStripMenuItem";
+            selectToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.Y;
+            selectToolStripMenuItem.Size = new System.Drawing.Size(298, 26);
+            selectToolStripMenuItem.Text = "Select...";
+            selectToolStripMenuItem.Click += SelectToolStripMenuItem_Click;
             // 
             // SelectAllToolStripMenuItem
             // 
-            this.SelectAllToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.elements_selection;
-            this.SelectAllToolStripMenuItem.Name = "SelectAllToolStripMenuItem";
-            this.SelectAllToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A)));
-            this.SelectAllToolStripMenuItem.Size = new System.Drawing.Size(208, 26);
-            this.SelectAllToolStripMenuItem.Text = "Select all";
-            this.SelectAllToolStripMenuItem.Click += new System.EventHandler(this.SelectAllToolStripMenuItem_Click);
+            SelectAllToolStripMenuItem.Image = Properties.Resources.elements_selection;
+            SelectAllToolStripMenuItem.Name = "SelectAllToolStripMenuItem";
+            SelectAllToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.A;
+            SelectAllToolStripMenuItem.Size = new System.Drawing.Size(298, 26);
+            SelectAllToolStripMenuItem.Text = "Select all";
+            SelectAllToolStripMenuItem.Click += SelectAllToolStripMenuItem_Click;
             // 
             // toolStripMenuItem10
             // 
-            this.toolStripMenuItem10.Name = "toolStripMenuItem10";
-            this.toolStripMenuItem10.Size = new System.Drawing.Size(205, 6);
+            toolStripMenuItem10.Name = "toolStripMenuItem10";
+            toolStripMenuItem10.Size = new System.Drawing.Size(295, 6);
+            // 
+            // deleteToolStripMenuItem
+            // 
+            deleteToolStripMenuItem.Enabled = false;
+            deleteToolStripMenuItem.Image = Properties.Resources.garbage;
+            deleteToolStripMenuItem.Name = "deleteToolStripMenuItem";
+            deleteToolStripMenuItem.ShortcutKeyDisplayString = "";
+            deleteToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Delete;
+            deleteToolStripMenuItem.Size = new System.Drawing.Size(298, 26);
+            deleteToolStripMenuItem.Text = "Delete";
+            deleteToolStripMenuItem.Click += ToolButtonRemoveFiles_Click;
+            // 
+            // toolStripSeparator12
+            // 
+            toolStripSeparator12.Name = "toolStripSeparator12";
+            toolStripSeparator12.Size = new System.Drawing.Size(295, 6);
             // 
             // SettingsToolStripMenuItem
             // 
-            this.SettingsToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.window_gear;
-            this.SettingsToolStripMenuItem.Name = "SettingsToolStripMenuItem";
-            this.SettingsToolStripMenuItem.Size = new System.Drawing.Size(208, 26);
-            this.SettingsToolStripMenuItem.Text = "Settings";
-            this.SettingsToolStripMenuItem.Click += new System.EventHandler(this.SettingsToolStripMenuItem_Click);
+            SettingsToolStripMenuItem.Image = Properties.Resources.window_gear;
+            SettingsToolStripMenuItem.Name = "SettingsToolStripMenuItem";
+            SettingsToolStripMenuItem.Size = new System.Drawing.Size(298, 26);
+            SettingsToolStripMenuItem.Text = "Settings";
+            SettingsToolStripMenuItem.Click += SettingsToolStripMenuItem_Click;
             // 
             // ProjectToolStripMenuItem
             // 
-            this.ProjectToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.AddFolderToolStripMenuItem,
-            this.toolStripSeparator9,
-            this.AddFilesToolStripMenuItem,
-            this.toolStripMenuItem8,
-            this.ExtractSelectedPages});
-            this.ProjectToolStripMenuItem.Name = "ProjectToolStripMenuItem";
-            this.ProjectToolStripMenuItem.Size = new System.Drawing.Size(61, 24);
-            this.ProjectToolStripMenuItem.Text = "Pages";
+            ProjectToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { AddFolderToolStripMenuItem, toolStripSeparator9, AddFilesToolStripMenuItem, toolStripMenuItem8, ExtractSelectedPages, bookmarksToolStripMenuItem });
+            ProjectToolStripMenuItem.Name = "ProjectToolStripMenuItem";
+            ProjectToolStripMenuItem.Size = new System.Drawing.Size(61, 24);
+            ProjectToolStripMenuItem.Text = "Pages";
             // 
             // AddFolderToolStripMenuItem
             // 
-            this.AddFolderToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.folder_into;
-            this.AddFolderToolStripMenuItem.Name = "AddFolderToolStripMenuItem";
-            this.AddFolderToolStripMenuItem.Size = new System.Drawing.Size(345, 26);
-            this.AddFolderToolStripMenuItem.Text = "Add Folder...";
-            this.AddFolderToolStripMenuItem.Click += new System.EventHandler(this.AddFolderToolStripMenuItem_Click);
+            AddFolderToolStripMenuItem.Image = Properties.Resources.folder_into;
+            AddFolderToolStripMenuItem.Name = "AddFolderToolStripMenuItem";
+            AddFolderToolStripMenuItem.Size = new System.Drawing.Size(345, 26);
+            AddFolderToolStripMenuItem.Text = "Add Folder...";
+            AddFolderToolStripMenuItem.Click += AddFolderToolStripMenuItem_Click;
             // 
             // toolStripSeparator9
             // 
-            this.toolStripSeparator9.Name = "toolStripSeparator9";
-            this.toolStripSeparator9.Size = new System.Drawing.Size(342, 6);
+            toolStripSeparator9.Name = "toolStripSeparator9";
+            toolStripSeparator9.Size = new System.Drawing.Size(342, 6);
             // 
             // AddFilesToolStripMenuItem
             // 
-            this.AddFilesToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.folder_document;
-            this.AddFilesToolStripMenuItem.Name = "AddFilesToolStripMenuItem";
-            this.AddFilesToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) 
-            | System.Windows.Forms.Keys.Insert)));
-            this.AddFilesToolStripMenuItem.Size = new System.Drawing.Size(345, 26);
-            this.AddFilesToolStripMenuItem.Text = "Add Files...";
-            this.AddFilesToolStripMenuItem.Click += new System.EventHandler(this.AddFilesToolStripMenuItem_Click);
+            AddFilesToolStripMenuItem.Image = Properties.Resources.folder_document;
+            AddFilesToolStripMenuItem.Name = "AddFilesToolStripMenuItem";
+            AddFilesToolStripMenuItem.ShortcutKeys = System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift | System.Windows.Forms.Keys.Insert;
+            AddFilesToolStripMenuItem.Size = new System.Drawing.Size(345, 26);
+            AddFilesToolStripMenuItem.Text = "Add Files...";
+            AddFilesToolStripMenuItem.Click += AddFilesToolStripMenuItem_Click;
             // 
             // toolStripMenuItem8
             // 
-            this.toolStripMenuItem8.Name = "toolStripMenuItem8";
-            this.toolStripMenuItem8.Size = new System.Drawing.Size(342, 6);
+            toolStripMenuItem8.Name = "toolStripMenuItem8";
+            toolStripMenuItem8.Size = new System.Drawing.Size(342, 6);
             // 
             // ExtractSelectedPages
             // 
-            this.ExtractSelectedPages.Enabled = false;
-            this.ExtractSelectedPages.Image = global::Win_CBZ.Properties.Resources.box_out;
-            this.ExtractSelectedPages.Name = "ExtractSelectedPages";
-            this.ExtractSelectedPages.Size = new System.Drawing.Size(345, 26);
-            this.ExtractSelectedPages.Text = "Extract selected Pages...";
-            this.ExtractSelectedPages.Click += new System.EventHandler(this.ExtractAllToolStripMenuItem_Click);
+            ExtractSelectedPages.Enabled = false;
+            ExtractSelectedPages.Image = Properties.Resources.box_out;
+            ExtractSelectedPages.Name = "ExtractSelectedPages";
+            ExtractSelectedPages.Size = new System.Drawing.Size(345, 26);
+            ExtractSelectedPages.Text = "Extract selected Pages...";
+            ExtractSelectedPages.Click += ExtractAllToolStripMenuItem_Click;
+            // 
+            // bookmarksToolStripMenuItem
+            // 
+            bookmarksToolStripMenuItem.Image = Properties.Resources.book_bookmark;
+            bookmarksToolStripMenuItem.Name = "bookmarksToolStripMenuItem";
+            bookmarksToolStripMenuItem.Size = new System.Drawing.Size(345, 26);
+            bookmarksToolStripMenuItem.Text = "Bookmarks";
+            bookmarksToolStripMenuItem.Click += BookmarksToolStripMenuItem_Click;
             // 
             // ExtrasToolStripMenuItem
             // 
-            this.ExtrasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ClearTemporaryFolderToolStripMenuItem,
-            this.toolStripMenuItem9});
-            this.ExtrasToolStripMenuItem.Name = "ExtrasToolStripMenuItem";
-            this.ExtrasToolStripMenuItem.Size = new System.Drawing.Size(62, 24);
-            this.ExtrasToolStripMenuItem.Text = "Extras";
+            ExtrasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { ClearTemporaryFolderToolStripMenuItem, toolStripMenuItem9 });
+            ExtrasToolStripMenuItem.Name = "ExtrasToolStripMenuItem";
+            ExtrasToolStripMenuItem.Size = new System.Drawing.Size(62, 24);
+            ExtrasToolStripMenuItem.Text = "Extras";
             // 
             // ClearTemporaryFolderToolStripMenuItem
             // 
-            this.ClearTemporaryFolderToolStripMenuItem.Name = "ClearTemporaryFolderToolStripMenuItem";
-            this.ClearTemporaryFolderToolStripMenuItem.Size = new System.Drawing.Size(247, 26);
-            this.ClearTemporaryFolderToolStripMenuItem.Text = "Clear Temporary Folder";
-            this.ClearTemporaryFolderToolStripMenuItem.Click += new System.EventHandler(this.ClearTemporaryFolderToolStripMenuItem_Click);
+            ClearTemporaryFolderToolStripMenuItem.Name = "ClearTemporaryFolderToolStripMenuItem";
+            ClearTemporaryFolderToolStripMenuItem.Size = new System.Drawing.Size(247, 26);
+            ClearTemporaryFolderToolStripMenuItem.Text = "Clear Temporary Folder";
+            ClearTemporaryFolderToolStripMenuItem.Click += ClearTemporaryFolderToolStripMenuItem_Click;
             // 
             // toolStripMenuItem9
             // 
-            this.toolStripMenuItem9.Name = "toolStripMenuItem9";
-            this.toolStripMenuItem9.Size = new System.Drawing.Size(244, 6);
+            toolStripMenuItem9.Name = "toolStripMenuItem9";
+            toolStripMenuItem9.Size = new System.Drawing.Size(244, 6);
             // 
             // toolStripMenuItem4
             // 
-            this.toolStripMenuItem4.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.AboutToolStripMenuItem,
-            this.DebugToolsToolStripMenuItem});
-            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
-            this.toolStripMenuItem4.Size = new System.Drawing.Size(30, 24);
-            this.toolStripMenuItem4.Text = "?";
+            toolStripMenuItem4.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { UpdateToolStripMenuItem, toolStripSeparator16, AboutToolStripMenuItem, DebugToolsToolStripMenuItem });
+            toolStripMenuItem4.Name = "toolStripMenuItem4";
+            toolStripMenuItem4.Size = new System.Drawing.Size(30, 24);
+            toolStripMenuItem4.Text = "?";
+            // 
+            // UpdateToolStripMenuItem
+            // 
+            UpdateToolStripMenuItem.Image = Properties.Resources.cloud_download;
+            UpdateToolStripMenuItem.Name = "UpdateToolStripMenuItem";
+            UpdateToolStripMenuItem.Size = new System.Drawing.Size(222, 26);
+            UpdateToolStripMenuItem.Text = "Check for Updates...";
+            UpdateToolStripMenuItem.Click += UpdateToolStripMenuItem_Click;
+            // 
+            // toolStripSeparator16
+            // 
+            toolStripSeparator16.Name = "toolStripSeparator16";
+            toolStripSeparator16.Size = new System.Drawing.Size(219, 6);
             // 
             // AboutToolStripMenuItem
             // 
-            this.AboutToolStripMenuItem.Image = global::Win_CBZ.Properties.Resources.speech_balloon_answer;
-            this.AboutToolStripMenuItem.Name = "AboutToolStripMenuItem";
-            this.AboutToolStripMenuItem.Size = new System.Drawing.Size(176, 26);
-            this.AboutToolStripMenuItem.Text = "About";
-            this.AboutToolStripMenuItem.Click += new System.EventHandler(this.AboutToolStripMenuItem_Click);
+            AboutToolStripMenuItem.Image = Properties.Resources.speech_balloon_answer;
+            AboutToolStripMenuItem.Name = "AboutToolStripMenuItem";
+            AboutToolStripMenuItem.Size = new System.Drawing.Size(222, 26);
+            AboutToolStripMenuItem.Text = "About";
+            AboutToolStripMenuItem.Click += AboutToolStripMenuItem_Click;
             // 
             // DebugToolsToolStripMenuItem
             // 
-            this.DebugToolsToolStripMenuItem.Name = "DebugToolsToolStripMenuItem";
-            this.DebugToolsToolStripMenuItem.Size = new System.Drawing.Size(176, 26);
-            this.DebugToolsToolStripMenuItem.Text = "Debug Tools";
-            this.DebugToolsToolStripMenuItem.Visible = false;
-            this.DebugToolsToolStripMenuItem.Click += new System.EventHandler(this.DebugToolsToolStripMenuItem_Click);
+            DebugToolsToolStripMenuItem.Name = "DebugToolsToolStripMenuItem";
+            DebugToolsToolStripMenuItem.Size = new System.Drawing.Size(222, 26);
+            DebugToolsToolStripMenuItem.Text = "Debug Tools";
+            DebugToolsToolStripMenuItem.Visible = false;
+            DebugToolsToolStripMenuItem.Click += DebugToolsToolStripMenuItem_Click;
             // 
             // OpenCBFDialog
             // 
-            this.OpenCBFDialog.Filter = "Comic Book Archive (*.cbz)|*.cbz";
+            OpenCBFDialog.Filter = "Comic Book Archive (*.cbz)|*.cbz";
             // 
             // MainStatusToolStrip
             // 
-            this.MainStatusToolStrip.AutoSize = false;
-            this.MainStatusToolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Visible;
-            this.MainStatusToolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.MainStatusToolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ApplicationStatusLabel,
-            this.MainToolStripProgressBar,
-            this.FileNameLabel,
-            this.PageCountStatusLabel});
-            this.MainStatusToolStrip.Location = new System.Drawing.Point(1, 753);
-            this.MainStatusToolStrip.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
-            this.MainStatusToolStrip.Name = "MainStatusToolStrip";
-            this.MainStatusToolStrip.Padding = new System.Windows.Forms.Padding(2, 0, 18, 0);
-            this.MainStatusToolStrip.Size = new System.Drawing.Size(1316, 28);
-            this.MainStatusToolStrip.TabIndex = 2;
+            MainStatusToolStrip.AutoSize = false;
+            MainStatusToolStrip.Dock = System.Windows.Forms.DockStyle.None;
+            MainStatusToolStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Visible;
+            MainStatusToolStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
+            MainStatusToolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ApplicationStatusLabel_, MainToolStripProgressBar_, FileNameLabel_, PageCountStatusLabel_ });
+            MainStatusToolStrip.Location = new System.Drawing.Point(21, 845);
+            MainStatusToolStrip.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
+            MainStatusToolStrip.Name = "MainStatusToolStrip";
+            MainStatusToolStrip.Padding = new System.Windows.Forms.Padding(2, 0, 18, 0);
+            MainStatusToolStrip.Size = new System.Drawing.Size(406, 28);
+            MainStatusToolStrip.TabIndex = 2;
+            MainStatusToolStrip.Visible = false;
             // 
-            // ApplicationStatusLabel
+            // ApplicationStatusLabel_
             // 
-            this.ApplicationStatusLabel.AutoSize = false;
-            this.ApplicationStatusLabel.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Right;
-            this.ApplicationStatusLabel.Name = "ApplicationStatusLabel";
-            this.ApplicationStatusLabel.Size = new System.Drawing.Size(200, 22);
-            this.ApplicationStatusLabel.Text = "Ready.";
-            this.ApplicationStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            ApplicationStatusLabel_.AutoSize = false;
+            ApplicationStatusLabel_.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Right;
+            ApplicationStatusLabel_.Name = "ApplicationStatusLabel_";
+            ApplicationStatusLabel_.Size = new System.Drawing.Size(200, 22);
+            ApplicationStatusLabel_.Text = "Ready.";
+            ApplicationStatusLabel_.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // MainToolStripProgressBar
+            // MainToolStripProgressBar_
             // 
-            this.MainToolStripProgressBar.Margin = new System.Windows.Forms.Padding(2, 4, 2, 4);
-            this.MainToolStripProgressBar.Name = "MainToolStripProgressBar";
-            this.MainToolStripProgressBar.Size = new System.Drawing.Size(150, 20);
+            MainToolStripProgressBar_.Name = "MainToolStripProgressBar_";
+            MainToolStripProgressBar_.Size = new System.Drawing.Size(150, 20);
             // 
-            // FileNameLabel
+            // FileNameLabel_
             // 
-            this.FileNameLabel.AutoSize = false;
-            this.FileNameLabel.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
-            this.FileNameLabel.IsLink = true;
-            this.FileNameLabel.Margin = new System.Windows.Forms.Padding(2, 4, 2, 2);
-            this.FileNameLabel.Name = "FileNameLabel";
-            this.FileNameLabel.Overflow = System.Windows.Forms.ToolStripItemOverflow.Never;
-            this.FileNameLabel.Size = new System.Drawing.Size(550, 22);
-            this.FileNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.FileNameLabel.Click += new System.EventHandler(this.FileNameLabel_Click);
+            FileNameLabel_.AutoSize = false;
+            FileNameLabel_.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
+            FileNameLabel_.IsLink = true;
+            FileNameLabel_.Margin = new System.Windows.Forms.Padding(2, 4, 2, 2);
+            FileNameLabel_.Name = "FileNameLabel_";
+            FileNameLabel_.Overflow = System.Windows.Forms.ToolStripItemOverflow.Never;
+            FileNameLabel_.Size = new System.Drawing.Size(550, 22);
+            FileNameLabel_.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            FileNameLabel_.Click += FileNameLabel_Click;
             // 
-            // PageCountStatusLabel
+            // PageCountStatusLabel_
             // 
-            this.PageCountStatusLabel.AutoSize = false;
-            this.PageCountStatusLabel.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
-            this.PageCountStatusLabel.Margin = new System.Windows.Forms.Padding(2, 4, 0, 2);
-            this.PageCountStatusLabel.Name = "PageCountStatusLabel";
-            this.PageCountStatusLabel.Size = new System.Drawing.Size(100, 22);
-            this.PageCountStatusLabel.Text = "0 Pages";
-            this.PageCountStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            PageCountStatusLabel_.AutoSize = false;
+            PageCountStatusLabel_.BorderSides = System.Windows.Forms.ToolStripStatusLabelBorderSides.Left;
+            PageCountStatusLabel_.Margin = new System.Windows.Forms.Padding(2, 4, 0, 2);
+            PageCountStatusLabel_.Name = "PageCountStatusLabel_";
+            PageCountStatusLabel_.Size = new System.Drawing.Size(100, 22);
+            PageCountStatusLabel_.Text = "0 Pages";
+            PageCountStatusLabel_.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // PageImages
             // 
-            this.PageImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth24Bit;
-            this.PageImages.ImageSize = new System.Drawing.Size(212, 244);
-            this.PageImages.TransparentColor = System.Drawing.Color.Transparent;
+            PageImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth32Bit;
+            PageImages.ImageSize = new System.Drawing.Size(212, 244);
+            PageImages.TransparentColor = System.Drawing.Color.Transparent;
             // 
             // TabImages
             // 
-            this.TabImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("TabImages.ImageStream")));
-            this.TabImages.TransparentColor = System.Drawing.Color.Transparent;
-            this.TabImages.Images.SetKeyName(0, "painting_landscape.png");
-            this.TabImages.Images.SetKeyName(1, "document_page_number.png");
-            this.TabImages.Images.SetKeyName(2, "compress2.png");
+            TabImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
+            TabImages.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("TabImages.ImageStream");
+            TabImages.TransparentColor = System.Drawing.Color.Transparent;
+            TabImages.Images.SetKeyName(0, "painting_landscape.png");
+            TabImages.Images.SetKeyName(1, "document_page_number.png");
+            TabImages.Images.SetKeyName(2, "compress2.png");
             // 
             // MetaDataEditorContextMenu
             // 
-            this.MetaDataEditorContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.MetaDataEditorContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem5,
-            this.toolStripMenuItem6});
-            this.MetaDataEditorContextMenu.Name = "metaDataEditorContextMenu";
-            this.MetaDataEditorContextMenu.Size = new System.Drawing.Size(133, 52);
+            MetaDataEditorContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
+            MetaDataEditorContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { toolStripMenuItem5, toolStripMenuItem6 });
+            MetaDataEditorContextMenu.Name = "metaDataEditorContextMenu";
+            MetaDataEditorContextMenu.Size = new System.Drawing.Size(133, 52);
             // 
             // toolStripMenuItem5
             // 
-            this.toolStripMenuItem5.Name = "toolStripMenuItem5";
-            this.toolStripMenuItem5.Size = new System.Drawing.Size(132, 24);
-            this.toolStripMenuItem5.Text = "Add";
+            toolStripMenuItem5.Name = "toolStripMenuItem5";
+            toolStripMenuItem5.Size = new System.Drawing.Size(132, 24);
+            toolStripMenuItem5.Text = "Add";
             // 
             // toolStripMenuItem6
             // 
-            this.toolStripMenuItem6.Name = "toolStripMenuItem6";
-            this.toolStripMenuItem6.Size = new System.Drawing.Size(132, 24);
-            this.toolStripMenuItem6.Text = "Remove";
+            toolStripMenuItem6.Name = "toolStripMenuItem6";
+            toolStripMenuItem6.Size = new System.Drawing.Size(132, 24);
+            toolStripMenuItem6.Text = "Remove";
             // 
             // ToolButtonImages
             // 
-            this.ToolButtonImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("ToolButtonImages.ImageStream")));
-            this.ToolButtonImages.TransparentColor = System.Drawing.Color.Transparent;
-            this.ToolButtonImages.Images.SetKeyName(0, "box_out.png");
-            this.ToolButtonImages.Images.SetKeyName(1, "box_surprise.png");
-            this.ToolButtonImages.Images.SetKeyName(2, "clipboard_check_edit.png");
-            this.ToolButtonImages.Images.SetKeyName(3, "clipboard_paste.png");
-            this.ToolButtonImages.Images.SetKeyName(4, "delete.png");
-            this.ToolButtonImages.Images.SetKeyName(5, "document_zip.png");
-            this.ToolButtonImages.Images.SetKeyName(6, "floppy_disk.png");
-            this.ToolButtonImages.Images.SetKeyName(7, "folder_document.png");
-            this.ToolButtonImages.Images.SetKeyName(8, "folder_open.png");
-            this.ToolButtonImages.Images.SetKeyName(9, "magnifying_glass.png");
-            this.ToolButtonImages.Images.SetKeyName(10, "nav_down.png");
-            this.ToolButtonImages.Images.SetKeyName(11, "nav_up.png");
-            this.ToolButtonImages.Images.SetKeyName(12, "navigate_plus.png");
-            this.ToolButtonImages.Images.SetKeyName(13, "photo_landscape.png");
-            this.ToolButtonImages.Images.SetKeyName(14, "save_as.png");
-            this.ToolButtonImages.Images.SetKeyName(15, "window_gear.png");
-            this.ToolButtonImages.Images.SetKeyName(16, "window_information.png");
+            ToolButtonImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth24Bit;
+            ToolButtonImages.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("ToolButtonImages.ImageStream");
+            ToolButtonImages.TransparentColor = System.Drawing.Color.Transparent;
+            ToolButtonImages.Images.SetKeyName(0, "box_out.png");
+            ToolButtonImages.Images.SetKeyName(1, "box_surprise.png");
+            ToolButtonImages.Images.SetKeyName(2, "clipboard_check_edit.png");
+            ToolButtonImages.Images.SetKeyName(3, "clipboard_paste.png");
+            ToolButtonImages.Images.SetKeyName(4, "delete.png");
+            ToolButtonImages.Images.SetKeyName(5, "document_zip.png");
+            ToolButtonImages.Images.SetKeyName(6, "floppy_disk.png");
+            ToolButtonImages.Images.SetKeyName(7, "folder_document.png");
+            ToolButtonImages.Images.SetKeyName(8, "folder_open.png");
+            ToolButtonImages.Images.SetKeyName(9, "magnifying_glass.png");
+            ToolButtonImages.Images.SetKeyName(10, "nav_down.png");
+            ToolButtonImages.Images.SetKeyName(11, "nav_up.png");
+            ToolButtonImages.Images.SetKeyName(12, "navigate_plus.png");
+            ToolButtonImages.Images.SetKeyName(13, "photo_landscape.png");
+            ToolButtonImages.Images.SetKeyName(14, "save_as.png");
+            ToolButtonImages.Images.SetKeyName(15, "window_gear.png");
+            ToolButtonImages.Images.SetKeyName(16, "window_information.png");
+            ToolButtonImages.Images.SetKeyName(17, "photo_portrait_checkbox_checked_checkbox_unchecked_24.png");
             // 
             // OpenImagesDialog
             // 
-            this.OpenImagesDialog.Multiselect = true;
+            OpenImagesDialog.Multiselect = true;
             // 
             // PrimarySplitBox
             // 
-            this.PrimarySplitBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PrimarySplitBox.Location = new System.Drawing.Point(1, 60);
-            this.PrimarySplitBox.Margin = new System.Windows.Forms.Padding(2);
-            this.PrimarySplitBox.Name = "PrimarySplitBox";
-            this.PrimarySplitBox.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            PrimarySplitBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            PrimarySplitBox.Location = new System.Drawing.Point(2, 0);
+            PrimarySplitBox.Margin = new System.Windows.Forms.Padding(2, 0, 2, 2);
+            PrimarySplitBox.Name = "PrimarySplitBox";
+            PrimarySplitBox.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
             // PrimarySplitBox.Panel1
             // 
-            this.PrimarySplitBox.Panel1.Controls.Add(this.MainPanel);
+            PrimarySplitBox.Panel1.Controls.Add(MainPanel);
             // 
             // PrimarySplitBox.Panel2
             // 
-            this.PrimarySplitBox.Panel2.Controls.Add(this.MessageLogListView);
-            this.PrimarySplitBox.Size = new System.Drawing.Size(1316, 693);
-            this.PrimarySplitBox.SplitterDistance = 522;
-            this.PrimarySplitBox.SplitterWidth = 5;
-            this.PrimarySplitBox.TabIndex = 4;
+            PrimarySplitBox.Panel2.Controls.Add(MessageLogListView);
+            PrimarySplitBox.Size = new System.Drawing.Size(1294, 591);
+            PrimarySplitBox.SplitterDistance = 464;
+            PrimarySplitBox.SplitterWidth = 5;
+            PrimarySplitBox.TabIndex = 4;
             // 
             // MainPanel
             // 
-            this.MainPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.MainPanel.Controls.Add(this.MainPanelTableLayout);
-            this.MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MainPanel.Location = new System.Drawing.Point(0, 0);
-            this.MainPanel.Margin = new System.Windows.Forms.Padding(2);
-            this.MainPanel.Name = "MainPanel";
-            this.MainPanel.Size = new System.Drawing.Size(1316, 522);
-            this.MainPanel.TabIndex = 4;
+            MainPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            MainPanel.Controls.Add(MainPanelTableLayout);
+            MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            MainPanel.Location = new System.Drawing.Point(0, 0);
+            MainPanel.Margin = new System.Windows.Forms.Padding(2);
+            MainPanel.Name = "MainPanel";
+            MainPanel.Size = new System.Drawing.Size(1294, 464);
+            MainPanel.TabIndex = 4;
             // 
             // MainPanelTableLayout
             // 
-            this.MainPanelTableLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.MainPanelTableLayout.ColumnCount = 1;
-            this.MainPanelTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.MainPanelTableLayout.Controls.Add(this.GlobalAlertTableLayout, 0, 0);
-            this.MainPanelTableLayout.Controls.Add(this.MainSplitBox, 0, 1);
-            this.MainPanelTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MainPanelTableLayout.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
-            this.MainPanelTableLayout.Location = new System.Drawing.Point(0, 0);
-            this.MainPanelTableLayout.Margin = new System.Windows.Forms.Padding(2);
-            this.MainPanelTableLayout.Name = "MainPanelTableLayout";
-            this.MainPanelTableLayout.RowCount = 2;
-            this.MainPanelTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.MainPanelTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.MainPanelTableLayout.Size = new System.Drawing.Size(1316, 522);
-            this.MainPanelTableLayout.TabIndex = 8;
+            MainPanelTableLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            MainPanelTableLayout.ColumnCount = 1;
+            MainPanelTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            MainPanelTableLayout.Controls.Add(GlobalAlertTableLayout, 0, 0);
+            MainPanelTableLayout.Controls.Add(MainSplitBox, 0, 1);
+            MainPanelTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            MainPanelTableLayout.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
+            MainPanelTableLayout.Location = new System.Drawing.Point(0, 0);
+            MainPanelTableLayout.Margin = new System.Windows.Forms.Padding(2, 0, 2, 2);
+            MainPanelTableLayout.Name = "MainPanelTableLayout";
+            MainPanelTableLayout.RowCount = 2;
+            MainPanelTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            MainPanelTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            MainPanelTableLayout.Size = new System.Drawing.Size(1294, 464);
+            MainPanelTableLayout.TabIndex = 8;
             // 
             // GlobalAlertTableLayout
             // 
-            this.GlobalAlertTableLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.GlobalAlertTableLayout.BackColor = System.Drawing.SystemColors.Info;
-            this.GlobalAlertTableLayout.ColumnCount = 3;
-            this.GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 672F));
-            this.GlobalAlertTableLayout.Controls.Add(this.LabelGlobalActionStatusMessage, 1, 0);
-            this.GlobalAlertTableLayout.Controls.Add(this.ExecuteCurrentGlobalAction, 2, 0);
-            this.GlobalAlertTableLayout.Controls.Add(this.GlobalAlertMessageIcon, 0, 0);
-            this.GlobalAlertTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.GlobalAlertTableLayout.Location = new System.Drawing.Point(5, 5);
-            this.GlobalAlertTableLayout.Margin = new System.Windows.Forms.Padding(5);
-            this.GlobalAlertTableLayout.Name = "GlobalAlertTableLayout";
-            this.GlobalAlertTableLayout.RowCount = 1;
-            this.GlobalAlertTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.GlobalAlertTableLayout.Size = new System.Drawing.Size(1306, 35);
-            this.GlobalAlertTableLayout.TabIndex = 7;
-            this.GlobalAlertTableLayout.Visible = false;
+            GlobalAlertTableLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            GlobalAlertTableLayout.BackColor = System.Drawing.SystemColors.Info;
+            GlobalAlertTableLayout.ColumnCount = 4;
+            GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 72F));
+            GlobalAlertTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 189F));
+            GlobalAlertTableLayout.Controls.Add(LabelGlobalActionStatusMessage, 1, 0);
+            GlobalAlertTableLayout.Controls.Add(GlobalAlertMessageIcon, 0, 0);
+            GlobalAlertTableLayout.Controls.Add(ExecuteCurrentGlobalAction, 3, 0);
+            GlobalAlertTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            GlobalAlertTableLayout.Location = new System.Drawing.Point(2, 1);
+            GlobalAlertTableLayout.Margin = new System.Windows.Forms.Padding(2, 1, 2, 5);
+            GlobalAlertTableLayout.Name = "GlobalAlertTableLayout";
+            GlobalAlertTableLayout.RowCount = 1;
+            GlobalAlertTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            GlobalAlertTableLayout.Size = new System.Drawing.Size(1290, 35);
+            GlobalAlertTableLayout.TabIndex = 7;
+            GlobalAlertTableLayout.Visible = false;
             // 
             // LabelGlobalActionStatusMessage
             // 
-            this.LabelGlobalActionStatusMessage.AutoSize = true;
-            this.LabelGlobalActionStatusMessage.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LabelGlobalActionStatusMessage.Location = new System.Drawing.Point(41, 8);
-            this.LabelGlobalActionStatusMessage.Margin = new System.Windows.Forms.Padding(5, 8, 5, 0);
-            this.LabelGlobalActionStatusMessage.Name = "LabelGlobalActionStatusMessage";
-            this.LabelGlobalActionStatusMessage.Size = new System.Drawing.Size(89, 17);
-            this.LabelGlobalActionStatusMessage.TabIndex = 0;
-            this.LabelGlobalActionStatusMessage.Text = "Information";
-            // 
-            // ExecuteCurrentGlobalAction
-            // 
-            this.ExecuteCurrentGlobalAction.Dock = System.Windows.Forms.DockStyle.Right;
-            this.ExecuteCurrentGlobalAction.Location = new System.Drawing.Point(1141, 5);
-            this.ExecuteCurrentGlobalAction.Margin = new System.Windows.Forms.Padding(5);
-            this.ExecuteCurrentGlobalAction.Name = "ExecuteCurrentGlobalAction";
-            this.ExecuteCurrentGlobalAction.Size = new System.Drawing.Size(160, 25);
-            this.ExecuteCurrentGlobalAction.TabIndex = 1;
-            this.ExecuteCurrentGlobalAction.Text = "Ok";
-            this.ExecuteCurrentGlobalAction.UseVisualStyleBackColor = true;
-            this.ExecuteCurrentGlobalAction.Click += new System.EventHandler(this.ExecuteCurrentGlobalAction_Click_1);
+            LabelGlobalActionStatusMessage.AutoSize = true;
+            LabelGlobalActionStatusMessage.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            LabelGlobalActionStatusMessage.Location = new System.Drawing.Point(41, 8);
+            LabelGlobalActionStatusMessage.Margin = new System.Windows.Forms.Padding(5, 8, 5, 0);
+            LabelGlobalActionStatusMessage.Name = "LabelGlobalActionStatusMessage";
+            LabelGlobalActionStatusMessage.Size = new System.Drawing.Size(89, 17);
+            LabelGlobalActionStatusMessage.TabIndex = 0;
+            LabelGlobalActionStatusMessage.Text = "Information";
             // 
             // GlobalAlertMessageIcon
             // 
-            this.GlobalAlertMessageIcon.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.GlobalAlertMessageIcon.Image = global::Win_CBZ.Properties.Resources.information;
-            this.GlobalAlertMessageIcon.InitialImage = null;
-            this.GlobalAlertMessageIcon.Location = new System.Drawing.Point(2, 2);
-            this.GlobalAlertMessageIcon.Margin = new System.Windows.Forms.Padding(2);
-            this.GlobalAlertMessageIcon.Name = "GlobalAlertMessageIcon";
-            this.GlobalAlertMessageIcon.Size = new System.Drawing.Size(32, 31);
-            this.GlobalAlertMessageIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
-            this.GlobalAlertMessageIcon.TabIndex = 2;
-            this.GlobalAlertMessageIcon.TabStop = false;
+            GlobalAlertMessageIcon.Dock = System.Windows.Forms.DockStyle.Fill;
+            GlobalAlertMessageIcon.Image = Properties.Resources.information;
+            GlobalAlertMessageIcon.InitialImage = null;
+            GlobalAlertMessageIcon.Location = new System.Drawing.Point(2, 2);
+            GlobalAlertMessageIcon.Margin = new System.Windows.Forms.Padding(2);
+            GlobalAlertMessageIcon.Name = "GlobalAlertMessageIcon";
+            GlobalAlertMessageIcon.Size = new System.Drawing.Size(32, 31);
+            GlobalAlertMessageIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            GlobalAlertMessageIcon.TabIndex = 2;
+            GlobalAlertMessageIcon.TabStop = false;
+            // 
+            // ExecuteCurrentGlobalAction
+            // 
+            ExecuteCurrentGlobalAction.Dock = System.Windows.Forms.DockStyle.Right;
+            ExecuteCurrentGlobalAction.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            ExecuteCurrentGlobalAction.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            ExecuteCurrentGlobalAction.Location = new System.Drawing.Point(1125, 3);
+            ExecuteCurrentGlobalAction.Margin = new System.Windows.Forms.Padding(5, 3, 5, 3);
+            ExecuteCurrentGlobalAction.Name = "ExecuteCurrentGlobalAction";
+            ExecuteCurrentGlobalAction.Size = new System.Drawing.Size(160, 29);
+            ExecuteCurrentGlobalAction.TabIndex = 1;
+            ExecuteCurrentGlobalAction.Text = "Ok";
+            ExecuteCurrentGlobalAction.UseVisualStyleBackColor = true;
+            ExecuteCurrentGlobalAction.Click += ExecuteCurrentGlobalAction_Click_1;
             // 
             // MainSplitBox
             // 
-            this.MainSplitBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.MainSplitBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MainSplitBox.Location = new System.Drawing.Point(2, 47);
-            this.MainSplitBox.Margin = new System.Windows.Forms.Padding(2);
-            this.MainSplitBox.Name = "MainSplitBox";
+            MainSplitBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            MainSplitBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            MainSplitBox.Location = new System.Drawing.Point(2, 43);
+            MainSplitBox.Margin = new System.Windows.Forms.Padding(2);
+            MainSplitBox.Name = "MainSplitBox";
             // 
             // MainSplitBox.Panel1
             // 
-            this.MainSplitBox.Panel1.Controls.Add(this.SplitBoxPageView);
+            MainSplitBox.Panel1.Controls.Add(SplitBoxPageView);
             // 
             // MainSplitBox.Panel2
             // 
-            this.MainSplitBox.Panel2.AutoScroll = true;
-            this.MainSplitBox.Panel2.Controls.Add(this.SplitBoxItemsList);
-            this.MainSplitBox.Size = new System.Drawing.Size(1312, 473);
-            this.MainSplitBox.SplitterDistance = 388;
-            this.MainSplitBox.SplitterWidth = 5;
-            this.MainSplitBox.TabIndex = 6;
+            MainSplitBox.Panel2.AutoScroll = true;
+            MainSplitBox.Panel2.Controls.Add(SplitBoxItemsList);
+            MainSplitBox.Size = new System.Drawing.Size(1290, 419);
+            MainSplitBox.SplitterDistance = 360;
+            MainSplitBox.SplitterWidth = 5;
+            MainSplitBox.TabIndex = 6;
             // 
             // SplitBoxPageView
             // 
-            this.SplitBoxPageView.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.SplitBoxPageView.Location = new System.Drawing.Point(0, 0);
-            this.SplitBoxPageView.Margin = new System.Windows.Forms.Padding(2);
-            this.SplitBoxPageView.Name = "SplitBoxPageView";
-            this.SplitBoxPageView.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            SplitBoxPageView.Dock = System.Windows.Forms.DockStyle.Fill;
+            SplitBoxPageView.Location = new System.Drawing.Point(0, 0);
+            SplitBoxPageView.Margin = new System.Windows.Forms.Padding(2);
+            SplitBoxPageView.Name = "SplitBoxPageView";
+            SplitBoxPageView.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
             // SplitBoxPageView.Panel1
             // 
-            this.SplitBoxPageView.Panel1.Controls.Add(this.PageThumbsListBox);
-            this.SplitBoxPageView.Panel1.Controls.Add(this.PageView);
+            SplitBoxPageView.Panel1.Controls.Add(PageThumbsListBox);
+            SplitBoxPageView.Panel1.Controls.Add(PageView);
             // 
             // SplitBoxPageView.Panel2
             // 
-            this.SplitBoxPageView.Panel2.Controls.Add(this.TabControlPageSettings);
-            this.SplitBoxPageView.Size = new System.Drawing.Size(386, 471);
-            this.SplitBoxPageView.SplitterDistance = 130;
-            this.SplitBoxPageView.SplitterWidth = 5;
-            this.SplitBoxPageView.TabIndex = 6;
+            SplitBoxPageView.Panel2.Controls.Add(TabControlPageSettings);
+            SplitBoxPageView.Size = new System.Drawing.Size(358, 417);
+            SplitBoxPageView.SplitterDistance = 99;
+            SplitBoxPageView.SplitterWidth = 5;
+            SplitBoxPageView.TabIndex = 6;
             // 
             // PageThumbsListBox
             // 
-            this.PageThumbsListBox.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PageThumbsListBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
-            this.PageThumbsListBox.FormattingEnabled = true;
-            this.PageThumbsListBox.IntegralHeight = false;
-            this.PageThumbsListBox.ItemHeight = 255;
-            this.PageThumbsListBox.Location = new System.Drawing.Point(0, 0);
-            this.PageThumbsListBox.Margin = new System.Windows.Forms.Padding(2);
-            this.PageThumbsListBox.Name = "PageThumbsListBox";
-            this.PageThumbsListBox.Size = new System.Drawing.Size(386, 130);
-            this.PageThumbsListBox.TabIndex = 7;
-            this.PageThumbsListBox.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.PageThumbsListBox_DrawItem);
-            this.PageThumbsListBox.MeasureItem += new System.Windows.Forms.MeasureItemEventHandler(this.PageThumbsListBox_MeasureItem);
-            this.PageThumbsListBox.SelectedIndexChanged += new System.EventHandler(this.PageThumbsListBox_SelectedIndexChanged);
-            this.PageThumbsListBox.SelectedValueChanged += new System.EventHandler(this.PageThumbsListBox_SelectedValueChanged);
-            this.PageThumbsListBox.DoubleClick += new System.EventHandler(this.PageThumbsListBox_DoubleClick);
+            PageThumbsListBox.Dock = System.Windows.Forms.DockStyle.Fill;
+            PageThumbsListBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawVariable;
+            PageThumbsListBox.FormattingEnabled = true;
+            PageThumbsListBox.IntegralHeight = false;
+            PageThumbsListBox.ItemHeight = 255;
+            PageThumbsListBox.Location = new System.Drawing.Point(0, 0);
+            PageThumbsListBox.Margin = new System.Windows.Forms.Padding(2);
+            PageThumbsListBox.Name = "PageThumbsListBox";
+            PageThumbsListBox.Size = new System.Drawing.Size(358, 99);
+            PageThumbsListBox.TabIndex = 7;
+            PageThumbsListBox.DrawItem += PageThumbsListBox_DrawItem;
+            PageThumbsListBox.MeasureItem += PageThumbsListBox_MeasureItem;
+            PageThumbsListBox.SelectedIndexChanged += PageThumbsListBox_SelectedIndexChanged;
+            PageThumbsListBox.SelectedValueChanged += PageThumbsListBox_SelectedValueChanged;
+            PageThumbsListBox.DoubleClick += PageThumbsListBox_DoubleClick;
             // 
             // PageView
             // 
-            this.PageView.Alignment = System.Windows.Forms.ListViewAlignment.Default;
-            this.PageView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.columnHeader1});
-            this.PageView.FullRowSelect = true;
-            this.PageView.GridLines = true;
-            this.PageView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
-            this.PageView.HideSelection = false;
-            this.PageView.LabelWrap = false;
-            this.PageView.LargeImageList = this.PageImages;
-            this.PageView.Location = new System.Drawing.Point(252, 132);
-            this.PageView.Margin = new System.Windows.Forms.Padding(2);
-            this.PageView.Name = "PageView";
-            this.PageView.OwnerDraw = true;
-            this.PageView.Size = new System.Drawing.Size(122, 16);
-            this.PageView.TabIndex = 6;
-            this.PageView.UseCompatibleStateImageBehavior = false;
-            this.PageView.DrawItem += new System.Windows.Forms.DrawListViewItemEventHandler(this.PageView_DrawItem);
-            this.PageView.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.PageView_ItemSelectionChanged);
-            this.PageView.SelectedIndexChanged += new System.EventHandler(this.PageView_SelectedIndexChanged);
-            this.PageView.DoubleClick += new System.EventHandler(this.PageView_DoubleClick);
+            PageView.Alignment = System.Windows.Forms.ListViewAlignment.Default;
+            PageView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader1 });
+            PageView.FullRowSelect = true;
+            PageView.GridLines = true;
+            PageView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.Nonclickable;
+            PageView.LabelWrap = false;
+            PageView.LargeImageList = PageImages;
+            PageView.Location = new System.Drawing.Point(252, 132);
+            PageView.Margin = new System.Windows.Forms.Padding(2);
+            PageView.Name = "PageView";
+            PageView.OwnerDraw = true;
+            PageView.SelectionColor = System.Drawing.SystemColors.Highlight;
+            PageView.SelectionInactiveColor = System.Drawing.SystemColors.Control;
+            PageView.Size = new System.Drawing.Size(122, 16);
+            PageView.TabIndex = 6;
+            PageView.UseCompatibleStateImageBehavior = false;
+            PageView.DrawItem += PageView_DrawItem;
+            PageView.ItemSelectionChanged += PageView_ItemSelectionChanged;
+            PageView.SelectedIndexChanged += PageView_SelectedIndexChanged;
+            PageView.DoubleClick += PageView_DoubleClick;
             // 
             // columnHeader1
             // 
-            this.columnHeader1.Text = "Page";
-            this.columnHeader1.Width = 455;
+            columnHeader1.Text = "Page";
+            columnHeader1.Width = 455;
             // 
             // TabControlPageSettings
             // 
-            this.TabControlPageSettings.Controls.Add(this.TabPagePageSettings);
-            this.TabControlPageSettings.Controls.Add(this.TabPageGlobalSettings);
-            this.TabControlPageSettings.Controls.Add(this.TabPageArchiveSettings);
-            this.TabControlPageSettings.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.TabControlPageSettings.ImageList = this.TabImages;
-            this.TabControlPageSettings.Location = new System.Drawing.Point(0, 0);
-            this.TabControlPageSettings.Margin = new System.Windows.Forms.Padding(2);
-            this.TabControlPageSettings.Name = "TabControlPageSettings";
-            this.TabControlPageSettings.SelectedIndex = 0;
-            this.TabControlPageSettings.Size = new System.Drawing.Size(386, 336);
-            this.TabControlPageSettings.TabIndex = 0;
+            TabControlPageSettings.Controls.Add(TabPagePageSettings);
+            TabControlPageSettings.Controls.Add(TabPageGlobalSettings);
+            TabControlPageSettings.Controls.Add(TabPageArchiveSettings);
+            TabControlPageSettings.Dock = System.Windows.Forms.DockStyle.Fill;
+            TabControlPageSettings.ImageList = TabImages;
+            TabControlPageSettings.Location = new System.Drawing.Point(0, 0);
+            TabControlPageSettings.Margin = new System.Windows.Forms.Padding(2);
+            TabControlPageSettings.Name = "TabControlPageSettings";
+            TabControlPageSettings.SelectedIndex = 0;
+            TabControlPageSettings.Size = new System.Drawing.Size(358, 313);
+            TabControlPageSettings.TabIndex = 0;
             // 
             // TabPagePageSettings
             // 
-            this.TabPagePageSettings.AutoScroll = true;
-            this.TabPagePageSettings.Controls.Add(this.TablePanePageAdjustments);
-            this.TabPagePageSettings.ImageIndex = 0;
-            this.TabPagePageSettings.Location = new System.Drawing.Point(4, 25);
-            this.TabPagePageSettings.Margin = new System.Windows.Forms.Padding(2);
-            this.TabPagePageSettings.Name = "TabPagePageSettings";
-            this.TabPagePageSettings.Padding = new System.Windows.Forms.Padding(2);
-            this.TabPagePageSettings.Size = new System.Drawing.Size(378, 307);
-            this.TabPagePageSettings.TabIndex = 0;
-            this.TabPagePageSettings.Text = "Page Adjustments";
-            this.TabPagePageSettings.UseVisualStyleBackColor = true;
+            TabPagePageSettings.Controls.Add(TablePanePageAdjustments);
+            TabPagePageSettings.ImageIndex = 0;
+            TabPagePageSettings.Location = new System.Drawing.Point(4, 29);
+            TabPagePageSettings.Margin = new System.Windows.Forms.Padding(2);
+            TabPagePageSettings.Name = "TabPagePageSettings";
+            TabPagePageSettings.Padding = new System.Windows.Forms.Padding(2);
+            TabPagePageSettings.Size = new System.Drawing.Size(350, 280);
+            TabPagePageSettings.TabIndex = 0;
+            TabPagePageSettings.Text = "Page Adjustments";
+            TabPagePageSettings.UseVisualStyleBackColor = true;
             // 
             // TablePanePageAdjustments
             // 
-            this.TablePanePageAdjustments.AutoScroll = true;
-            this.TablePanePageAdjustments.AutoSize = true;
-            this.TablePanePageAdjustments.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.TablePanePageAdjustments.ColumnCount = 2;
-            this.TablePanePageAdjustments.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.TablePanePageAdjustments.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.TablePanePageAdjustments.Controls.Add(this.GroupBoxDimensions, 0, 0);
-            this.TablePanePageAdjustments.Controls.Add(this.RadioApplyAdjustmentsGlobal, 0, 1);
-            this.TablePanePageAdjustments.Controls.Add(this.RadioApplyAdjustmentsPage, 1, 1);
-            this.TablePanePageAdjustments.Controls.Add(this.GetImageProcessExcludesFromSelectedButton, 0, 6);
-            this.TablePanePageAdjustments.Controls.Add(this.GroupBoxResize, 0, 2);
-            this.TablePanePageAdjustments.Controls.Add(this.GroupBoxDoublePages, 0, 3);
-            this.TablePanePageAdjustments.Controls.Add(this.ExcludeHeaderLabel, 0, 4);
-            this.TablePanePageAdjustments.Controls.Add(this.TextBoxExcöudePagesImageProcessing, 0, 5);
-            this.TablePanePageAdjustments.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.TablePanePageAdjustments.Location = new System.Drawing.Point(2, 2);
-            this.TablePanePageAdjustments.Margin = new System.Windows.Forms.Padding(2);
-            this.TablePanePageAdjustments.Name = "TablePanePageAdjustments";
-            this.TablePanePageAdjustments.Padding = new System.Windows.Forms.Padding(8);
-            this.TablePanePageAdjustments.RowCount = 8;
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 78F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 50F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 188F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 190F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 63F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
-            this.TablePanePageAdjustments.Size = new System.Drawing.Size(374, 303);
-            this.TablePanePageAdjustments.TabIndex = 7;
+            TablePanePageAdjustments.AutoScroll = true;
+            TablePanePageAdjustments.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            TablePanePageAdjustments.ColumnCount = 2;
+            TablePanePageAdjustments.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            TablePanePageAdjustments.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            TablePanePageAdjustments.Controls.Add(GroupBoxDimensions, 0, 0);
+            TablePanePageAdjustments.Controls.Add(GetImageProcessExcludesFromSelectedButton, 0, 14);
+            TablePanePageAdjustments.Controls.Add(GroupBoxResize, 0, 7);
+            TablePanePageAdjustments.Controls.Add(GroupBoxImageConversion, 0, 5);
+            TablePanePageAdjustments.Controls.Add(GroupBoxDoublePages, 0, 11);
+            TablePanePageAdjustments.Controls.Add(ExcludeHeaderLabel, 0, 12);
+            TablePanePageAdjustments.Controls.Add(TextBoxExcludePagesImageProcessing, 0, 13);
+            TablePanePageAdjustments.Controls.Add(GroupBoxRotate, 0, 9);
+            TablePanePageAdjustments.Controls.Add(GroupBoxTasksOrder, 0, 3);
+            TablePanePageAdjustments.Controls.Add(TableLayoutTaskSelection, 0, 1);
+            TablePanePageAdjustments.Dock = System.Windows.Forms.DockStyle.Fill;
+            TablePanePageAdjustments.Location = new System.Drawing.Point(2, 2);
+            TablePanePageAdjustments.Margin = new System.Windows.Forms.Padding(2);
+            TablePanePageAdjustments.Name = "TablePanePageAdjustments";
+            TablePanePageAdjustments.Padding = new System.Windows.Forms.Padding(8);
+            TablePanePageAdjustments.RowCount = 18;
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 78F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 158F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 12F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 165F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 13F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 80F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 354F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 14F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 167F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 313F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 75F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 37F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 18F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 31F));
+            TablePanePageAdjustments.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 8F));
+            TablePanePageAdjustments.Size = new System.Drawing.Size(346, 276);
+            TablePanePageAdjustments.TabIndex = 7;
             // 
             // GroupBoxDimensions
             // 
-            this.GroupBoxDimensions.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.TablePanePageAdjustments.SetColumnSpan(this.GroupBoxDimensions, 2);
-            this.GroupBoxDimensions.Controls.Add(this.LabelH);
-            this.GroupBoxDimensions.Controls.Add(this.LabelW);
-            this.GroupBoxDimensions.Controls.Add(this.LabelHeight);
-            this.GroupBoxDimensions.Controls.Add(this.LabelWidth);
-            this.GroupBoxDimensions.Location = new System.Drawing.Point(10, 10);
-            this.GroupBoxDimensions.Margin = new System.Windows.Forms.Padding(2);
-            this.GroupBoxDimensions.Name = "GroupBoxDimensions";
-            this.GroupBoxDimensions.Padding = new System.Windows.Forms.Padding(2);
-            this.GroupBoxDimensions.Size = new System.Drawing.Size(333, 74);
-            this.GroupBoxDimensions.TabIndex = 4;
-            this.GroupBoxDimensions.TabStop = false;
-            this.GroupBoxDimensions.Text = "Dimensions";
+            GroupBoxDimensions.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TablePanePageAdjustments.SetColumnSpan(GroupBoxDimensions, 2);
+            GroupBoxDimensions.Controls.Add(LabelH);
+            GroupBoxDimensions.Controls.Add(LabelW);
+            GroupBoxDimensions.Controls.Add(LabelHeight);
+            GroupBoxDimensions.Controls.Add(LabelWidth);
+            GroupBoxDimensions.Location = new System.Drawing.Point(10, 10);
+            GroupBoxDimensions.Margin = new System.Windows.Forms.Padding(2);
+            GroupBoxDimensions.Name = "GroupBoxDimensions";
+            GroupBoxDimensions.Padding = new System.Windows.Forms.Padding(2);
+            GroupBoxDimensions.Size = new System.Drawing.Size(305, 74);
+            GroupBoxDimensions.TabIndex = 4;
+            GroupBoxDimensions.TabStop = false;
+            GroupBoxDimensions.Text = "Dimensions";
             // 
             // LabelH
             // 
-            this.LabelH.AutoSize = true;
-            this.LabelH.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LabelH.Location = new System.Drawing.Point(238, 32);
-            this.LabelH.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelH.Name = "LabelH";
-            this.LabelH.Size = new System.Drawing.Size(15, 16);
-            this.LabelH.TabIndex = 3;
-            this.LabelH.Text = "0";
+            LabelH.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            LabelH.AutoSize = true;
+            LabelH.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            LabelH.Location = new System.Drawing.Point(240, 35);
+            LabelH.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelH.Name = "LabelH";
+            LabelH.Size = new System.Drawing.Size(15, 16);
+            LabelH.TabIndex = 3;
+            LabelH.Text = "0";
             // 
             // LabelW
             // 
-            this.LabelW.AutoSize = true;
-            this.LabelW.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LabelW.Location = new System.Drawing.Point(88, 32);
-            this.LabelW.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelW.Name = "LabelW";
-            this.LabelW.Size = new System.Drawing.Size(15, 16);
-            this.LabelW.TabIndex = 2;
-            this.LabelW.Text = "0";
+            LabelW.AutoSize = true;
+            LabelW.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            LabelW.Location = new System.Drawing.Point(86, 35);
+            LabelW.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelW.Name = "LabelW";
+            LabelW.Size = new System.Drawing.Size(15, 16);
+            LabelW.TabIndex = 2;
+            LabelW.Text = "0";
             // 
             // LabelHeight
             // 
-            this.LabelHeight.AutoSize = true;
-            this.LabelHeight.Location = new System.Drawing.Point(175, 32);
-            this.LabelHeight.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelHeight.Name = "LabelHeight";
-            this.LabelHeight.Size = new System.Drawing.Size(49, 16);
-            this.LabelHeight.TabIndex = 1;
-            this.LabelHeight.Text = "Height:";
+            LabelHeight.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            LabelHeight.AutoSize = true;
+            LabelHeight.Location = new System.Drawing.Point(177, 32);
+            LabelHeight.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelHeight.Name = "LabelHeight";
+            LabelHeight.Size = new System.Drawing.Size(57, 20);
+            LabelHeight.TabIndex = 1;
+            LabelHeight.Text = "Height:";
             // 
             // LabelWidth
             // 
-            this.LabelWidth.AutoSize = true;
-            this.LabelWidth.Location = new System.Drawing.Point(28, 32);
-            this.LabelWidth.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelWidth.Name = "LabelWidth";
-            this.LabelWidth.Size = new System.Drawing.Size(44, 16);
-            this.LabelWidth.TabIndex = 0;
-            this.LabelWidth.Text = "Width:";
-            // 
-            // RadioApplyAdjustmentsGlobal
-            // 
-            this.RadioApplyAdjustmentsGlobal.Appearance = System.Windows.Forms.Appearance.Button;
-            this.RadioApplyAdjustmentsGlobal.AutoSize = true;
-            this.RadioApplyAdjustmentsGlobal.Checked = true;
-            this.RadioApplyAdjustmentsGlobal.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.RadioApplyAdjustmentsGlobal.Location = new System.Drawing.Point(18, 101);
-            this.RadioApplyAdjustmentsGlobal.Margin = new System.Windows.Forms.Padding(10, 15, 10, 5);
-            this.RadioApplyAdjustmentsGlobal.Name = "RadioApplyAdjustmentsGlobal";
-            this.RadioApplyAdjustmentsGlobal.Size = new System.Drawing.Size(148, 30);
-            this.RadioApplyAdjustmentsGlobal.TabIndex = 7;
-            this.RadioApplyAdjustmentsGlobal.TabStop = true;
-            this.RadioApplyAdjustmentsGlobal.Tag = "<Global>";
-            this.RadioApplyAdjustmentsGlobal.Text = "All Pages";
-            this.RadioApplyAdjustmentsGlobal.UseVisualStyleBackColor = true;
-            this.RadioApplyAdjustmentsGlobal.CheckedChanged += new System.EventHandler(this.RadioApplyAdjustments_CheckedChanged);
-            // 
-            // RadioApplyAdjustmentsPage
-            // 
-            this.RadioApplyAdjustmentsPage.Appearance = System.Windows.Forms.Appearance.Button;
-            this.RadioApplyAdjustmentsPage.AutoSize = true;
-            this.RadioApplyAdjustmentsPage.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.RadioApplyAdjustmentsPage.Enabled = false;
-            this.RadioApplyAdjustmentsPage.Location = new System.Drawing.Point(186, 101);
-            this.RadioApplyAdjustmentsPage.Margin = new System.Windows.Forms.Padding(10, 15, 10, 5);
-            this.RadioApplyAdjustmentsPage.Name = "RadioApplyAdjustmentsPage";
-            this.RadioApplyAdjustmentsPage.Size = new System.Drawing.Size(149, 30);
-            this.RadioApplyAdjustmentsPage.TabIndex = 8;
-            this.RadioApplyAdjustmentsPage.TabStop = true;
-            this.RadioApplyAdjustmentsPage.Text = "(no page selected)";
-            this.RadioApplyAdjustmentsPage.UseVisualStyleBackColor = true;
-            this.RadioApplyAdjustmentsPage.CheckedChanged += new System.EventHandler(this.RadioApplyAdjustments_CheckedChanged);
+            LabelWidth.AutoSize = true;
+            LabelWidth.Location = new System.Drawing.Point(28, 32);
+            LabelWidth.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelWidth.Name = "LabelWidth";
+            LabelWidth.Size = new System.Drawing.Size(52, 20);
+            LabelWidth.TabIndex = 0;
+            LabelWidth.Text = "Width:";
             // 
             // GetImageProcessExcludesFromSelectedButton
             // 
-            this.GetImageProcessExcludesFromSelectedButton.Dock = System.Windows.Forms.DockStyle.Top;
-            this.GetImageProcessExcludesFromSelectedButton.Location = new System.Drawing.Point(10, 607);
-            this.GetImageProcessExcludesFromSelectedButton.Margin = new System.Windows.Forms.Padding(2);
-            this.GetImageProcessExcludesFromSelectedButton.Name = "GetImageProcessExcludesFromSelectedButton";
-            this.GetImageProcessExcludesFromSelectedButton.Size = new System.Drawing.Size(164, 28);
-            this.GetImageProcessExcludesFromSelectedButton.TabIndex = 18;
-            this.GetImageProcessExcludesFromSelectedButton.Text = "Get From selected Pages";
-            this.GetImageProcessExcludesFromSelectedButton.UseVisualStyleBackColor = true;
+            GetImageProcessExcludesFromSelectedButton.Dock = System.Windows.Forms.DockStyle.Bottom;
+            GetImageProcessExcludesFromSelectedButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            GetImageProcessExcludesFromSelectedButton.Location = new System.Drawing.Point(10, 1510);
+            GetImageProcessExcludesFromSelectedButton.Margin = new System.Windows.Forms.Padding(2);
+            GetImageProcessExcludesFromSelectedButton.Name = "GetImageProcessExcludesFromSelectedButton";
+            GetImageProcessExcludesFromSelectedButton.Size = new System.Drawing.Size(150, 27);
+            GetImageProcessExcludesFromSelectedButton.TabIndex = 18;
+            GetImageProcessExcludesFromSelectedButton.Text = "Get From selected Pages";
+            GetImageProcessExcludesFromSelectedButton.UseVisualStyleBackColor = true;
+            GetImageProcessExcludesFromSelectedButton.Click += GetImageProcessExcludesFromSelectedButton_Click;
             // 
             // GroupBoxResize
             // 
-            this.GroupBoxResize.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.TablePanePageAdjustments.SetColumnSpan(this.GroupBoxResize, 2);
-            this.GroupBoxResize.Controls.Add(this.pictureBox2);
-            this.GroupBoxResize.Controls.Add(this.TextBoxResizePageIndexReference);
-            this.GroupBoxResize.Controls.Add(this.LabelResizeH);
-            this.GroupBoxResize.Controls.Add(this.LabelResizeW);
-            this.GroupBoxResize.Controls.Add(this.label3);
-            this.GroupBoxResize.Controls.Add(this.RadioButtonResizeIfLarger);
-            this.GroupBoxResize.Controls.Add(this.RadioButtonResizeNever);
-            this.GroupBoxResize.Controls.Add(this.RadioButtonResizeTo);
-            this.GroupBoxResize.Controls.Add(this.TextBoxResizeH);
-            this.GroupBoxResize.Controls.Add(this.TextBoxResizeW);
-            this.GroupBoxResize.Location = new System.Drawing.Point(10, 138);
-            this.GroupBoxResize.Margin = new System.Windows.Forms.Padding(2);
-            this.GroupBoxResize.Name = "GroupBoxResize";
-            this.GroupBoxResize.Padding = new System.Windows.Forms.Padding(2);
-            this.GroupBoxResize.Size = new System.Drawing.Size(333, 184);
-            this.GroupBoxResize.TabIndex = 5;
-            this.GroupBoxResize.TabStop = false;
-            this.GroupBoxResize.Text = "Resize";
+            TablePanePageAdjustments.SetColumnSpan(GroupBoxResize, 2);
+            GroupBoxResize.Controls.Add(CheckboxIgnoreDoublePages);
+            GroupBoxResize.Controls.Add(CheckBoxSplitDoublepagesFirst);
+            GroupBoxResize.Controls.Add(label1);
+            GroupBoxResize.Controls.Add(pictureBox7);
+            GroupBoxResize.Controls.Add(CheckBoxDontStretch);
+            GroupBoxResize.Controls.Add(CheckboxKeepAspectratio);
+            GroupBoxResize.Controls.Add(TextboxResizePercentage);
+            GroupBoxResize.Controls.Add(RadioButtonResizePercent);
+            GroupBoxResize.Controls.Add(TextBoxResizePageIndexReference);
+            GroupBoxResize.Controls.Add(LabelResizeH);
+            GroupBoxResize.Controls.Add(LabelResizeW);
+            GroupBoxResize.Controls.Add(label3);
+            GroupBoxResize.Controls.Add(RadioButtonResizeIfLarger);
+            GroupBoxResize.Controls.Add(RadioButtonResizeNever);
+            GroupBoxResize.Controls.Add(RadioButtonResizeTo);
+            GroupBoxResize.Controls.Add(TextBoxResizeH);
+            GroupBoxResize.Controls.Add(TextBoxResizeW);
+            GroupBoxResize.Dock = System.Windows.Forms.DockStyle.Fill;
+            GroupBoxResize.Location = new System.Drawing.Point(10, 530);
+            GroupBoxResize.Margin = new System.Windows.Forms.Padding(2);
+            GroupBoxResize.Name = "GroupBoxResize";
+            GroupBoxResize.Padding = new System.Windows.Forms.Padding(2);
+            GroupBoxResize.Size = new System.Drawing.Size(305, 350);
+            GroupBoxResize.TabIndex = 5;
+            GroupBoxResize.TabStop = false;
+            GroupBoxResize.Text = "Resize";
             // 
-            // pictureBox2
+            // CheckboxIgnoreDoublePages
             // 
-            this.pictureBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox2.Image = global::Win_CBZ.Properties.Resources.information;
-            this.pictureBox2.InitialImage = global::Win_CBZ.Properties.Resources.information;
-            this.pictureBox2.Location = new System.Drawing.Point(301, 15);
-            this.pictureBox2.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(24, 24);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox2.TabIndex = 9;
-            this.pictureBox2.TabStop = false;
-            this.Tooltip.SetToolTip(this.pictureBox2, "Not yet implemented!");
+            CheckboxIgnoreDoublePages.AutoSize = true;
+            CheckboxIgnoreDoublePages.Location = new System.Drawing.Point(32, 314);
+            CheckboxIgnoreDoublePages.Name = "CheckboxIgnoreDoublePages";
+            CheckboxIgnoreDoublePages.Size = new System.Drawing.Size(154, 24);
+            CheckboxIgnoreDoublePages.TabIndex = 17;
+            CheckboxIgnoreDoublePages.Text = "Skip double pages";
+            CheckboxIgnoreDoublePages.UseVisualStyleBackColor = true;
+            CheckboxIgnoreDoublePages.CheckedChanged += CheckboxIgnoreDoublePages_CheckedChanged;
+            // 
+            // CheckBoxSplitDoublepagesFirst
+            // 
+            CheckBoxSplitDoublepagesFirst.AutoSize = true;
+            CheckBoxSplitDoublepagesFirst.Enabled = false;
+            CheckBoxSplitDoublepagesFirst.Location = new System.Drawing.Point(32, 284);
+            CheckBoxSplitDoublepagesFirst.Name = "CheckBoxSplitDoublepagesFirst";
+            CheckBoxSplitDoublepagesFirst.Size = new System.Drawing.Size(185, 24);
+            CheckBoxSplitDoublepagesFirst.TabIndex = 16;
+            CheckBoxSplitDoublepagesFirst.Text = "Split double pages first";
+            CheckBoxSplitDoublepagesFirst.UseVisualStyleBackColor = true;
+            CheckBoxSplitDoublepagesFirst.CheckedChanged += CheckBoxSplitDoublepagesFirst_CheckedChanged;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(222, 241);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(21, 20);
+            label1.TabIndex = 15;
+            label1.Text = "%";
+            // 
+            // pictureBox7
+            // 
+            pictureBox7.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox7.Image = Properties.Resources.information;
+            pictureBox7.InitialImage = Properties.Resources.information;
+            pictureBox7.Location = new System.Drawing.Point(229, 167);
+            pictureBox7.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new System.Drawing.Size(24, 24);
+            pictureBox7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox7.TabIndex = 14;
+            pictureBox7.TabStop = false;
+            Tooltip.SetToolTip(pictureBox7, "If this is checked, only one of either WIDTH or HEIGHT is allowed for target size!");
+            // 
+            // CheckBoxDontStretch
+            // 
+            CheckBoxDontStretch.AutoSize = true;
+            CheckBoxDontStretch.Location = new System.Drawing.Point(61, 197);
+            CheckBoxDontStretch.Name = "CheckBoxDontStretch";
+            CheckBoxDontStretch.Size = new System.Drawing.Size(112, 24);
+            CheckBoxDontStretch.TabIndex = 13;
+            CheckBoxDontStretch.Text = "Dont stretch";
+            CheckBoxDontStretch.UseVisualStyleBackColor = true;
+            CheckBoxDontStretch.CheckedChanged += CheckBoxDontStretch_CheckedChanged;
+            // 
+            // CheckboxKeepAspectratio
+            // 
+            CheckboxKeepAspectratio.AutoSize = true;
+            CheckboxKeepAspectratio.Location = new System.Drawing.Point(61, 168);
+            CheckboxKeepAspectratio.Name = "CheckboxKeepAspectratio";
+            CheckboxKeepAspectratio.Size = new System.Drawing.Size(155, 24);
+            CheckboxKeepAspectratio.TabIndex = 12;
+            CheckboxKeepAspectratio.Text = "Keep Aspect-Ratio";
+            CheckboxKeepAspectratio.UseVisualStyleBackColor = true;
+            CheckboxKeepAspectratio.CheckedChanged += CheckboxKeepAspectratio_CheckedChanged;
+            // 
+            // TextboxResizePercentage
+            // 
+            AutoCompleteItems.SetAutocompleteMenu(TextboxResizePercentage, null);
+            TextboxResizePercentage.Location = new System.Drawing.Point(160, 237);
+            TextboxResizePercentage.Name = "TextboxResizePercentage";
+            TextboxResizePercentage.Size = new System.Drawing.Size(56, 27);
+            TextboxResizePercentage.TabIndex = 11;
+            TextboxResizePercentage.TextChanged += TextboxResizePercentage_TextChanged;
+            // 
+            // RadioButtonResizePercent
+            // 
+            RadioButtonResizePercent.AutoSize = true;
+            RadioButtonResizePercent.Location = new System.Drawing.Point(32, 237);
+            RadioButtonResizePercent.Name = "RadioButtonResizePercent";
+            RadioButtonResizePercent.Size = new System.Drawing.Size(103, 24);
+            RadioButtonResizePercent.TabIndex = 10;
+            RadioButtonResizePercent.TabStop = true;
+            RadioButtonResizePercent.Text = "Percentage";
+            RadioButtonResizePercent.UseVisualStyleBackColor = true;
+            RadioButtonResizePercent.CheckedChanged += ImageResizeRadioChanged;
             // 
             // TextBoxResizePageIndexReference
             // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxResizePageIndexReference, null);
-            this.TextBoxResizePageIndexReference.Location = new System.Drawing.Point(238, 58);
-            this.TextBoxResizePageIndexReference.Margin = new System.Windows.Forms.Padding(2);
-            this.TextBoxResizePageIndexReference.Name = "TextBoxResizePageIndexReference";
-            this.TextBoxResizePageIndexReference.Size = new System.Drawing.Size(46, 22);
-            this.TextBoxResizePageIndexReference.TabIndex = 8;
-            this.TextBoxResizePageIndexReference.TextChanged += new System.EventHandler(this.TextBoxResizePageIndexReference_TextChanged);
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxResizePageIndexReference, null);
+            TextBoxResizePageIndexReference.Location = new System.Drawing.Point(238, 58);
+            TextBoxResizePageIndexReference.Margin = new System.Windows.Forms.Padding(2);
+            TextBoxResizePageIndexReference.Name = "TextBoxResizePageIndexReference";
+            TextBoxResizePageIndexReference.Size = new System.Drawing.Size(46, 27);
+            TextBoxResizePageIndexReference.TabIndex = 8;
+            TextBoxResizePageIndexReference.TextChanged += TextBoxResizePageIndexReference_TextChanged;
             // 
             // LabelResizeH
             // 
-            this.LabelResizeH.AutoSize = true;
-            this.LabelResizeH.Location = new System.Drawing.Point(162, 132);
-            this.LabelResizeH.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelResizeH.Name = "LabelResizeH";
-            this.LabelResizeH.Size = new System.Drawing.Size(14, 16);
-            this.LabelResizeH.TabIndex = 7;
-            this.LabelResizeH.Text = "h";
+            LabelResizeH.AutoSize = true;
+            LabelResizeH.Location = new System.Drawing.Point(162, 131);
+            LabelResizeH.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelResizeH.Name = "LabelResizeH";
+            LabelResizeH.Size = new System.Drawing.Size(17, 20);
+            LabelResizeH.TabIndex = 7;
+            LabelResizeH.Text = "h";
             // 
             // LabelResizeW
             // 
-            this.LabelResizeW.AutoSize = true;
-            this.LabelResizeW.Location = new System.Drawing.Point(30, 132);
-            this.LabelResizeW.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelResizeW.Name = "LabelResizeW";
-            this.LabelResizeW.Size = new System.Drawing.Size(16, 16);
-            this.LabelResizeW.TabIndex = 6;
-            this.LabelResizeW.Text = "w";
+            LabelResizeW.AutoSize = true;
+            LabelResizeW.Location = new System.Drawing.Point(30, 131);
+            LabelResizeW.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelResizeW.Name = "LabelResizeW";
+            LabelResizeW.Size = new System.Drawing.Size(20, 20);
+            LabelResizeW.TabIndex = 6;
+            LabelResizeW.Text = "w";
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(175, 62);
-            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(43, 16);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "Page ";
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(175, 62);
+            label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(45, 20);
+            label3.TabIndex = 5;
+            label3.Text = "Page ";
             // 
             // RadioButtonResizeIfLarger
             // 
-            this.RadioButtonResizeIfLarger.AutoSize = true;
-            this.RadioButtonResizeIfLarger.Enabled = false;
-            this.RadioButtonResizeIfLarger.Location = new System.Drawing.Point(32, 60);
-            this.RadioButtonResizeIfLarger.Margin = new System.Windows.Forms.Padding(2);
-            this.RadioButtonResizeIfLarger.Name = "RadioButtonResizeIfLarger";
-            this.RadioButtonResizeIfLarger.Size = new System.Drawing.Size(130, 20);
-            this.RadioButtonResizeIfLarger.TabIndex = 4;
-            this.RadioButtonResizeIfLarger.Text = "Only if larger than";
-            this.RadioButtonResizeIfLarger.UseVisualStyleBackColor = true;
-            this.RadioButtonResizeIfLarger.CheckedChanged += new System.EventHandler(this.ImageResizeRadioChanged);
+            RadioButtonResizeIfLarger.AutoSize = true;
+            RadioButtonResizeIfLarger.Location = new System.Drawing.Point(32, 60);
+            RadioButtonResizeIfLarger.Margin = new System.Windows.Forms.Padding(2);
+            RadioButtonResizeIfLarger.Name = "RadioButtonResizeIfLarger";
+            RadioButtonResizeIfLarger.Size = new System.Drawing.Size(149, 24);
+            RadioButtonResizeIfLarger.TabIndex = 4;
+            RadioButtonResizeIfLarger.Text = "Only if larger than";
+            RadioButtonResizeIfLarger.UseVisualStyleBackColor = true;
+            RadioButtonResizeIfLarger.CheckedChanged += ImageResizeRadioChanged;
             // 
             // RadioButtonResizeNever
             // 
-            this.RadioButtonResizeNever.AutoSize = true;
-            this.RadioButtonResizeNever.Checked = true;
-            this.RadioButtonResizeNever.Enabled = false;
-            this.RadioButtonResizeNever.Location = new System.Drawing.Point(32, 28);
-            this.RadioButtonResizeNever.Margin = new System.Windows.Forms.Padding(2);
-            this.RadioButtonResizeNever.Name = "RadioButtonResizeNever";
-            this.RadioButtonResizeNever.Size = new System.Drawing.Size(110, 20);
-            this.RadioButtonResizeNever.TabIndex = 3;
-            this.RadioButtonResizeNever.TabStop = true;
-            this.RadioButtonResizeNever.Text = "Never Resize";
-            this.RadioButtonResizeNever.UseVisualStyleBackColor = true;
-            this.RadioButtonResizeNever.CheckedChanged += new System.EventHandler(this.ImageResizeRadioChanged);
+            RadioButtonResizeNever.AutoSize = true;
+            RadioButtonResizeNever.Checked = true;
+            RadioButtonResizeNever.Location = new System.Drawing.Point(32, 28);
+            RadioButtonResizeNever.Margin = new System.Windows.Forms.Padding(2);
+            RadioButtonResizeNever.Name = "RadioButtonResizeNever";
+            RadioButtonResizeNever.Size = new System.Drawing.Size(109, 24);
+            RadioButtonResizeNever.TabIndex = 3;
+            RadioButtonResizeNever.TabStop = true;
+            RadioButtonResizeNever.Text = "Dont Resize";
+            RadioButtonResizeNever.UseVisualStyleBackColor = true;
+            RadioButtonResizeNever.CheckedChanged += ImageResizeRadioChanged;
             // 
             // RadioButtonResizeTo
             // 
-            this.RadioButtonResizeTo.AutoSize = true;
-            this.RadioButtonResizeTo.Enabled = false;
-            this.RadioButtonResizeTo.Location = new System.Drawing.Point(32, 95);
-            this.RadioButtonResizeTo.Margin = new System.Windows.Forms.Padding(2);
-            this.RadioButtonResizeTo.Name = "RadioButtonResizeTo";
-            this.RadioButtonResizeTo.Size = new System.Drawing.Size(84, 20);
-            this.RadioButtonResizeTo.TabIndex = 2;
-            this.RadioButtonResizeTo.Text = "Resize to";
-            this.RadioButtonResizeTo.UseVisualStyleBackColor = true;
-            this.RadioButtonResizeTo.CheckedChanged += new System.EventHandler(this.ImageResizeRadioChanged);
+            RadioButtonResizeTo.AutoSize = true;
+            RadioButtonResizeTo.Location = new System.Drawing.Point(32, 92);
+            RadioButtonResizeTo.Margin = new System.Windows.Forms.Padding(2);
+            RadioButtonResizeTo.Name = "RadioButtonResizeTo";
+            RadioButtonResizeTo.Size = new System.Drawing.Size(90, 24);
+            RadioButtonResizeTo.TabIndex = 2;
+            RadioButtonResizeTo.Text = "Resize to";
+            RadioButtonResizeTo.UseVisualStyleBackColor = true;
+            RadioButtonResizeTo.CheckedChanged += ImageResizeRadioChanged;
             // 
             // TextBoxResizeH
             // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxResizeH, null);
-            this.TextBoxResizeH.Location = new System.Drawing.Point(188, 128);
-            this.TextBoxResizeH.Margin = new System.Windows.Forms.Padding(2);
-            this.TextBoxResizeH.Name = "TextBoxResizeH";
-            this.TextBoxResizeH.Size = new System.Drawing.Size(64, 22);
-            this.TextBoxResizeH.TabIndex = 1;
-            this.TextBoxResizeH.TextChanged += new System.EventHandler(this.TextBoxResizeH_TextChanged);
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxResizeH, null);
+            TextBoxResizeH.Location = new System.Drawing.Point(188, 127);
+            TextBoxResizeH.Margin = new System.Windows.Forms.Padding(2);
+            TextBoxResizeH.Name = "TextBoxResizeH";
+            TextBoxResizeH.PlaceholderText = "0";
+            TextBoxResizeH.Size = new System.Drawing.Size(64, 27);
+            TextBoxResizeH.TabIndex = 1;
+            TextBoxResizeH.TextChanged += TextBoxResizeH_TextChanged;
             // 
             // TextBoxResizeW
             // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxResizeW, null);
-            this.TextBoxResizeW.Location = new System.Drawing.Point(60, 128);
-            this.TextBoxResizeW.Margin = new System.Windows.Forms.Padding(2);
-            this.TextBoxResizeW.Name = "TextBoxResizeW";
-            this.TextBoxResizeW.Size = new System.Drawing.Size(64, 22);
-            this.TextBoxResizeW.TabIndex = 0;
-            this.TextBoxResizeW.TextChanged += new System.EventHandler(this.TextBoxResizeW_TextChanged);
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxResizeW, null);
+            TextBoxResizeW.Location = new System.Drawing.Point(60, 127);
+            TextBoxResizeW.Margin = new System.Windows.Forms.Padding(2);
+            TextBoxResizeW.Name = "TextBoxResizeW";
+            TextBoxResizeW.PlaceholderText = "0";
+            TextBoxResizeW.Size = new System.Drawing.Size(64, 27);
+            TextBoxResizeW.TabIndex = 0;
+            TextBoxResizeW.TextChanged += TextBoxResizeW_TextChanged;
+            // 
+            // GroupBoxImageConversion
+            // 
+            TablePanePageAdjustments.SetColumnSpan(GroupBoxImageConversion, 2);
+            GroupBoxImageConversion.Controls.Add(ComboBoxConvertPages);
+            GroupBoxImageConversion.Dock = System.Windows.Forms.DockStyle.Fill;
+            GroupBoxImageConversion.Location = new System.Drawing.Point(11, 437);
+            GroupBoxImageConversion.Name = "GroupBoxImageConversion";
+            GroupBoxImageConversion.Size = new System.Drawing.Size(303, 74);
+            GroupBoxImageConversion.TabIndex = 19;
+            GroupBoxImageConversion.TabStop = false;
+            GroupBoxImageConversion.Text = "Conversion";
+            // 
+            // ComboBoxConvertPages
+            // 
+            ComboBoxConvertPages.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ComboBoxConvertPages.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxConvertPages.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            ComboBoxConvertPages.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            ComboBoxConvertPages.FormattingEnabled = true;
+            ComboBoxConvertPages.Items.AddRange(new object[] { "Dont Convert, keep original Format", "Bitmap", "Jpeg", "PNG", "Tiff", "WebP" });
+            ComboBoxConvertPages.Location = new System.Drawing.Point(23, 28);
+            ComboBoxConvertPages.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            ComboBoxConvertPages.Name = "ComboBoxConvertPages";
+            ComboBoxConvertPages.Size = new System.Drawing.Size(271, 28);
+            ComboBoxConvertPages.TabIndex = 24;
+            ComboBoxConvertPages.DrawItem += ComboBox_DrawItem;
+            ComboBoxConvertPages.SelectedIndexChanged += ComboBoxConvertPages_SelectedIndexChanged;
             // 
             // GroupBoxDoublePages
             // 
-            this.GroupBoxDoublePages.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.TablePanePageAdjustments.SetColumnSpan(this.GroupBoxDoublePages, 2);
-            this.GroupBoxDoublePages.Controls.Add(this.panel2);
-            this.GroupBoxDoublePages.Controls.Add(this.LabelDetectSplitColor);
-            this.GroupBoxDoublePages.Controls.Add(this.ComboBoxSplitAtType);
-            this.GroupBoxDoublePages.Controls.Add(this.TextBoxSplitPageAt);
-            this.GroupBoxDoublePages.Controls.Add(this.CheckBoxSplitDoublePages);
-            this.GroupBoxDoublePages.Location = new System.Drawing.Point(10, 326);
-            this.GroupBoxDoublePages.Margin = new System.Windows.Forms.Padding(2);
-            this.GroupBoxDoublePages.Name = "GroupBoxDoublePages";
-            this.GroupBoxDoublePages.Padding = new System.Windows.Forms.Padding(2);
-            this.GroupBoxDoublePages.Size = new System.Drawing.Size(333, 186);
-            this.GroupBoxDoublePages.TabIndex = 6;
-            this.GroupBoxDoublePages.TabStop = false;
-            this.GroupBoxDoublePages.Text = "Split Double-Pages";
+            GroupBoxDoublePages.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TablePanePageAdjustments.SetColumnSpan(GroupBoxDoublePages, 2);
+            GroupBoxDoublePages.Controls.Add(label10);
+            GroupBoxDoublePages.Controls.Add(CheckBoxSplitDetectColor);
+            GroupBoxDoublePages.Controls.Add(label9);
+            GroupBoxDoublePages.Controls.Add(TextBoxColorTolerance);
+            GroupBoxDoublePages.Controls.Add(CheckBoxSplitOnlyIfDoubleSize);
+            GroupBoxDoublePages.Controls.Add(pictureBox2);
+            GroupBoxDoublePages.Controls.Add(panel2);
+            GroupBoxDoublePages.Controls.Add(ComboBoxSplitAtType);
+            GroupBoxDoublePages.Controls.Add(TextBoxSplitPageAt);
+            GroupBoxDoublePages.Controls.Add(CheckBoxSplitDoublePages);
+            GroupBoxDoublePages.Location = new System.Drawing.Point(10, 1081);
+            GroupBoxDoublePages.Margin = new System.Windows.Forms.Padding(2);
+            GroupBoxDoublePages.Name = "GroupBoxDoublePages";
+            GroupBoxDoublePages.Padding = new System.Windows.Forms.Padding(2);
+            GroupBoxDoublePages.Size = new System.Drawing.Size(305, 309);
+            GroupBoxDoublePages.TabIndex = 6;
+            GroupBoxDoublePages.TabStop = false;
+            GroupBoxDoublePages.Text = "Split Double Pages";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new System.Drawing.Point(249, 224);
+            label10.Name = "label10";
+            label10.Size = new System.Drawing.Size(21, 20);
+            label10.TabIndex = 15;
+            label10.Text = "%";
+            // 
+            // CheckBoxSplitDetectColor
+            // 
+            CheckBoxSplitDetectColor.AutoSize = true;
+            CheckBoxSplitDetectColor.Location = new System.Drawing.Point(61, 143);
+            CheckBoxSplitDetectColor.Name = "CheckBoxSplitDetectColor";
+            CheckBoxSplitDetectColor.Size = new System.Drawing.Size(188, 24);
+            CheckBoxSplitDetectColor.TabIndex = 14;
+            CheckBoxSplitDetectColor.Text = "Try to detect from color";
+            CheckBoxSplitDetectColor.UseVisualStyleBackColor = true;
+            CheckBoxSplitDetectColor.CheckedChanged += CheckBoxSplitDetectColor_CheckedChanged;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new System.Drawing.Point(60, 224);
+            label9.Name = "label9";
+            label9.Size = new System.Drawing.Size(113, 20);
+            label9.TabIndex = 13;
+            label9.Text = "Color Tolerance";
+            // 
+            // TextBoxColorTolerance
+            // 
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxColorTolerance, null);
+            TextBoxColorTolerance.Location = new System.Drawing.Point(178, 221);
+            TextBoxColorTolerance.Name = "TextBoxColorTolerance";
+            TextBoxColorTolerance.Size = new System.Drawing.Size(65, 27);
+            TextBoxColorTolerance.TabIndex = 12;
+            TextBoxColorTolerance.TextChanged += TextBoxColorTolerance_TextChanged;
+            // 
+            // CheckBoxSplitOnlyIfDoubleSize
+            // 
+            CheckBoxSplitOnlyIfDoubleSize.AutoSize = true;
+            CheckBoxSplitOnlyIfDoubleSize.Location = new System.Drawing.Point(61, 105);
+            CheckBoxSplitOnlyIfDoubleSize.Name = "CheckBoxSplitOnlyIfDoubleSize";
+            CheckBoxSplitOnlyIfDoubleSize.Size = new System.Drawing.Size(195, 24);
+            CheckBoxSplitOnlyIfDoubleSize.TabIndex = 11;
+            CheckBoxSplitOnlyIfDoubleSize.Text = "Apply only if double size";
+            CheckBoxSplitOnlyIfDoubleSize.UseVisualStyleBackColor = true;
+            CheckBoxSplitOnlyIfDoubleSize.CheckedChanged += CheckBoxSplitOnlyIfDoubleSize_CheckedChanged;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox2.Image = Properties.Resources.information;
+            pictureBox2.InitialImage = Properties.Resources.information;
+            pictureBox2.Location = new System.Drawing.Point(161, 171);
+            pictureBox2.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new System.Drawing.Size(24, 24);
+            pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox2.TabIndex = 10;
+            pictureBox2.TabStop = false;
+            Tooltip.SetToolTip(pictureBox2, "This method is only being used, if split by percentage is selected.");
             // 
             // panel2
             // 
-            this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.panel2.Controls.Add(this.PictureBoxColorSelect);
-            this.panel2.Location = new System.Drawing.Point(60, 132);
-            this.panel2.Margin = new System.Windows.Forms.Padding(2);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(50, 44);
-            this.panel2.TabIndex = 6;
+            panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            panel2.Controls.Add(PictureBoxColorSelect);
+            panel2.Location = new System.Drawing.Point(84, 171);
+            panel2.Margin = new System.Windows.Forms.Padding(2);
+            panel2.Name = "panel2";
+            panel2.Size = new System.Drawing.Size(50, 29);
+            panel2.TabIndex = 6;
             // 
             // PictureBoxColorSelect
             // 
-            this.PictureBoxColorSelect.BackColor = System.Drawing.Color.Black;
-            this.PictureBoxColorSelect.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PictureBoxColorSelect.Location = new System.Drawing.Point(0, 0);
-            this.PictureBoxColorSelect.Margin = new System.Windows.Forms.Padding(2);
-            this.PictureBoxColorSelect.Name = "PictureBoxColorSelect";
-            this.PictureBoxColorSelect.Size = new System.Drawing.Size(48, 42);
-            this.PictureBoxColorSelect.TabIndex = 5;
-            this.PictureBoxColorSelect.TabStop = false;
-            this.PictureBoxColorSelect.Click += new System.EventHandler(this.PictureBoxColorSelect_Click);
-            // 
-            // LabelDetectSplitColor
-            // 
-            this.LabelDetectSplitColor.AutoSize = true;
-            this.LabelDetectSplitColor.Location = new System.Drawing.Point(132, 148);
-            this.LabelDetectSplitColor.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelDetectSplitColor.Name = "LabelDetectSplitColor";
-            this.LabelDetectSplitColor.Size = new System.Drawing.Size(143, 16);
-            this.LabelDetectSplitColor.TabIndex = 5;
-            this.LabelDetectSplitColor.Text = "Try to detect from color";
+            PictureBoxColorSelect.BackColor = System.Drawing.Color.Black;
+            PictureBoxColorSelect.Cursor = System.Windows.Forms.Cursors.Hand;
+            PictureBoxColorSelect.Location = new System.Drawing.Point(1, 2);
+            PictureBoxColorSelect.Margin = new System.Windows.Forms.Padding(2);
+            PictureBoxColorSelect.Name = "PictureBoxColorSelect";
+            PictureBoxColorSelect.Size = new System.Drawing.Size(45, 24);
+            PictureBoxColorSelect.TabIndex = 5;
+            PictureBoxColorSelect.TabStop = false;
+            PictureBoxColorSelect.Click += PictureBoxColorSelect_Click;
             // 
             // ComboBoxSplitAtType
             // 
-            this.ComboBoxSplitAtType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.ComboBoxSplitAtType.FormattingEnabled = true;
-            this.ComboBoxSplitAtType.Items.AddRange(new object[] {
-            "%",
-            "px"});
-            this.ComboBoxSplitAtType.Location = new System.Drawing.Point(158, 78);
-            this.ComboBoxSplitAtType.Margin = new System.Windows.Forms.Padding(2);
-            this.ComboBoxSplitAtType.Name = "ComboBoxSplitAtType";
-            this.ComboBoxSplitAtType.Size = new System.Drawing.Size(62, 24);
-            this.ComboBoxSplitAtType.TabIndex = 2;
-            this.ComboBoxSplitAtType.SelectedIndexChanged += new System.EventHandler(this.ComboBoxSplitAtType_SelectedIndexChanged);
+            ComboBoxSplitAtType.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxSplitAtType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            ComboBoxSplitAtType.FormattingEnabled = true;
+            ComboBoxSplitAtType.Items.AddRange(new object[] { "%", "px" });
+            ComboBoxSplitAtType.Location = new System.Drawing.Point(158, 65);
+            ComboBoxSplitAtType.Margin = new System.Windows.Forms.Padding(2);
+            ComboBoxSplitAtType.Name = "ComboBoxSplitAtType";
+            ComboBoxSplitAtType.Size = new System.Drawing.Size(62, 28);
+            ComboBoxSplitAtType.TabIndex = 2;
+            ComboBoxSplitAtType.DrawItem += ComboBox_DrawItem;
+            ComboBoxSplitAtType.SelectedIndexChanged += ComboBoxSplitAtType_SelectedIndexChanged;
             // 
             // TextBoxSplitPageAt
             // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxSplitPageAt, null);
-            this.TextBoxSplitPageAt.Location = new System.Drawing.Point(60, 78);
-            this.TextBoxSplitPageAt.Margin = new System.Windows.Forms.Padding(2);
-            this.TextBoxSplitPageAt.Name = "TextBoxSplitPageAt";
-            this.TextBoxSplitPageAt.Size = new System.Drawing.Size(74, 22);
-            this.TextBoxSplitPageAt.TabIndex = 1;
-            this.TextBoxSplitPageAt.TextAlignChanged += new System.EventHandler(this.TextBoxSplitPageAt_TextAlignChanged);
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxSplitPageAt, null);
+            TextBoxSplitPageAt.Location = new System.Drawing.Point(60, 65);
+            TextBoxSplitPageAt.Margin = new System.Windows.Forms.Padding(2);
+            TextBoxSplitPageAt.Name = "TextBoxSplitPageAt";
+            TextBoxSplitPageAt.Size = new System.Drawing.Size(74, 27);
+            TextBoxSplitPageAt.TabIndex = 1;
+            TextBoxSplitPageAt.TextChanged += TextBoxSplitPageAt_TextChanged;
             // 
             // CheckBoxSplitDoublePages
             // 
-            this.CheckBoxSplitDoublePages.AutoSize = true;
-            this.CheckBoxSplitDoublePages.Location = new System.Drawing.Point(32, 38);
-            this.CheckBoxSplitDoublePages.Margin = new System.Windows.Forms.Padding(2);
-            this.CheckBoxSplitDoublePages.Name = "CheckBoxSplitDoublePages";
-            this.CheckBoxSplitDoublePages.Size = new System.Drawing.Size(69, 20);
-            this.CheckBoxSplitDoublePages.TabIndex = 0;
-            this.CheckBoxSplitDoublePages.Text = "Split at";
-            this.CheckBoxSplitDoublePages.UseVisualStyleBackColor = true;
-            this.CheckBoxSplitDoublePages.CheckedChanged += new System.EventHandler(this.CheckBoxSplitDoublePages_CheckedChanged);
+            CheckBoxSplitDoublePages.AutoSize = true;
+            CheckBoxSplitDoublePages.Location = new System.Drawing.Point(32, 28);
+            CheckBoxSplitDoublePages.Margin = new System.Windows.Forms.Padding(2);
+            CheckBoxSplitDoublePages.Name = "CheckBoxSplitDoublePages";
+            CheckBoxSplitDoublePages.Size = new System.Drawing.Size(78, 24);
+            CheckBoxSplitDoublePages.TabIndex = 0;
+            CheckBoxSplitDoublePages.Text = "Split at";
+            CheckBoxSplitDoublePages.UseVisualStyleBackColor = true;
+            CheckBoxSplitDoublePages.CheckedChanged += CheckBoxSplitDoublePages_CheckedChanged;
             // 
             // ExcludeHeaderLabel
             // 
-            this.ExcludeHeaderLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.ExcludeHeaderLabel.AutoSize = true;
-            this.ExcludeHeaderLabel.Location = new System.Drawing.Point(10, 526);
-            this.ExcludeHeaderLabel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.ExcludeHeaderLabel.Name = "ExcludeHeaderLabel";
-            this.ExcludeHeaderLabel.Size = new System.Drawing.Size(55, 16);
-            this.ExcludeHeaderLabel.TabIndex = 14;
-            this.ExcludeHeaderLabel.Text = "Exclude";
+            ExcludeHeaderLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            ExcludeHeaderLabel.AutoSize = true;
+            ExcludeHeaderLabel.Location = new System.Drawing.Point(10, 1407);
+            ExcludeHeaderLabel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            ExcludeHeaderLabel.Name = "ExcludeHeaderLabel";
+            ExcludeHeaderLabel.Size = new System.Drawing.Size(60, 20);
+            ExcludeHeaderLabel.TabIndex = 14;
+            ExcludeHeaderLabel.Text = "Exclude";
             // 
-            // TextBoxExcöudePagesImageProcessing
+            // TextBoxExcludePagesImageProcessing
             // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxExcöudePagesImageProcessing, null);
-            this.TablePanePageAdjustments.SetColumnSpan(this.TextBoxExcöudePagesImageProcessing, 2);
-            this.TextBoxExcöudePagesImageProcessing.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.TextBoxExcöudePagesImageProcessing.Location = new System.Drawing.Point(10, 544);
-            this.TextBoxExcöudePagesImageProcessing.Margin = new System.Windows.Forms.Padding(2);
-            this.TextBoxExcöudePagesImageProcessing.Multiline = true;
-            this.TextBoxExcöudePagesImageProcessing.Name = "TextBoxExcöudePagesImageProcessing";
-            this.TextBoxExcöudePagesImageProcessing.Size = new System.Drawing.Size(333, 59);
-            this.TextBoxExcöudePagesImageProcessing.TabIndex = 17;
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxExcludePagesImageProcessing, null);
+            TablePanePageAdjustments.SetColumnSpan(TextBoxExcludePagesImageProcessing, 2);
+            TextBoxExcludePagesImageProcessing.Dock = System.Windows.Forms.DockStyle.Fill;
+            TextBoxExcludePagesImageProcessing.Location = new System.Drawing.Point(10, 1429);
+            TextBoxExcludePagesImageProcessing.Margin = new System.Windows.Forms.Padding(2);
+            TextBoxExcludePagesImageProcessing.Multiline = true;
+            TextBoxExcludePagesImageProcessing.Name = "TextBoxExcludePagesImageProcessing";
+            TextBoxExcludePagesImageProcessing.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            TextBoxExcludePagesImageProcessing.Size = new System.Drawing.Size(305, 71);
+            TextBoxExcludePagesImageProcessing.TabIndex = 17;
+            TextBoxExcludePagesImageProcessing.TextChanged += TextBoxExcludePagesImageProcessing_TextChanged;
+            // 
+            // GroupBoxRotate
+            // 
+            TablePanePageAdjustments.SetColumnSpan(GroupBoxRotate, 2);
+            GroupBoxRotate.Controls.Add(RadioButtonRotate270);
+            GroupBoxRotate.Controls.Add(RadioButtonRotate180);
+            GroupBoxRotate.Controls.Add(RadioButtonRotate90);
+            GroupBoxRotate.Controls.Add(RadioButtonRotateNone);
+            GroupBoxRotate.Dock = System.Windows.Forms.DockStyle.Fill;
+            GroupBoxRotate.Location = new System.Drawing.Point(11, 899);
+            GroupBoxRotate.Name = "GroupBoxRotate";
+            GroupBoxRotate.Size = new System.Drawing.Size(303, 161);
+            GroupBoxRotate.TabIndex = 20;
+            GroupBoxRotate.TabStop = false;
+            GroupBoxRotate.Text = "Rotate (Clockwise)";
+            // 
+            // RadioButtonRotate270
+            // 
+            RadioButtonRotate270.AutoSize = true;
+            RadioButtonRotate270.Location = new System.Drawing.Point(31, 118);
+            RadioButtonRotate270.Name = "RadioButtonRotate270";
+            RadioButtonRotate270.Size = new System.Drawing.Size(60, 24);
+            RadioButtonRotate270.TabIndex = 3;
+            RadioButtonRotate270.Text = "270°";
+            RadioButtonRotate270.UseVisualStyleBackColor = true;
+            RadioButtonRotate270.CheckedChanged += ImageRotateRadioChanged;
+            // 
+            // RadioButtonRotate180
+            // 
+            RadioButtonRotate180.AutoSize = true;
+            RadioButtonRotate180.Location = new System.Drawing.Point(32, 88);
+            RadioButtonRotate180.Name = "RadioButtonRotate180";
+            RadioButtonRotate180.Size = new System.Drawing.Size(60, 24);
+            RadioButtonRotate180.TabIndex = 2;
+            RadioButtonRotate180.Text = "180°";
+            RadioButtonRotate180.UseVisualStyleBackColor = true;
+            RadioButtonRotate180.CheckedChanged += ImageRotateRadioChanged;
+            // 
+            // RadioButtonRotate90
+            // 
+            RadioButtonRotate90.AutoSize = true;
+            RadioButtonRotate90.Location = new System.Drawing.Point(32, 58);
+            RadioButtonRotate90.Name = "RadioButtonRotate90";
+            RadioButtonRotate90.Size = new System.Drawing.Size(52, 24);
+            RadioButtonRotate90.TabIndex = 1;
+            RadioButtonRotate90.Text = "90°";
+            RadioButtonRotate90.UseVisualStyleBackColor = true;
+            RadioButtonRotate90.CheckedChanged += ImageRotateRadioChanged;
+            // 
+            // RadioButtonRotateNone
+            // 
+            RadioButtonRotateNone.AutoSize = true;
+            RadioButtonRotateNone.Checked = true;
+            RadioButtonRotateNone.Location = new System.Drawing.Point(32, 28);
+            RadioButtonRotateNone.Name = "RadioButtonRotateNone";
+            RadioButtonRotateNone.Size = new System.Drawing.Size(111, 24);
+            RadioButtonRotateNone.TabIndex = 0;
+            RadioButtonRotateNone.TabStop = true;
+            RadioButtonRotateNone.Text = "Dont Rotate";
+            RadioButtonRotateNone.UseVisualStyleBackColor = true;
+            RadioButtonRotateNone.CheckedChanged += ImageRotateRadioChanged;
+            // 
+            // GroupBoxTasksOrder
+            // 
+            TablePanePageAdjustments.SetColumnSpan(GroupBoxTasksOrder, 2);
+            GroupBoxTasksOrder.Controls.Add(tableLayoutPanel1);
+            GroupBoxTasksOrder.Dock = System.Windows.Forms.DockStyle.Fill;
+            GroupBoxTasksOrder.Location = new System.Drawing.Point(11, 259);
+            GroupBoxTasksOrder.Name = "GroupBoxTasksOrder";
+            GroupBoxTasksOrder.Size = new System.Drawing.Size(303, 159);
+            GroupBoxTasksOrder.TabIndex = 21;
+            GroupBoxTasksOrder.TabStop = false;
+            GroupBoxTasksOrder.Text = "Task Order";
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 3;
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            tableLayoutPanel1.Controls.Add(label4, 0, 0);
+            tableLayoutPanel1.Controls.Add(label5, 0, 1);
+            tableLayoutPanel1.Controls.Add(label6, 0, 2);
+            tableLayoutPanel1.Controls.Add(label8, 0, 3);
+            tableLayoutPanel1.Controls.Add(ComboBoxTaskOrderConversion, 2, 0);
+            tableLayoutPanel1.Controls.Add(ComboBoxTaskOrderResize, 2, 1);
+            tableLayoutPanel1.Controls.Add(ComboBoxTaskOrderRotation, 2, 2);
+            tableLayoutPanel1.Controls.Add(ComboBoxTaskOrderSplit, 2, 3);
+            tableLayoutPanel1.Controls.Add(pictureBox8, 1, 3);
+            tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            tableLayoutPanel1.Location = new System.Drawing.Point(3, 23);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 4;
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 25F));
+            tableLayoutPanel1.Size = new System.Drawing.Size(297, 133);
+            tableLayoutPanel1.TabIndex = 0;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(3, 5);
+            label4.Margin = new System.Windows.Forms.Padding(3, 5, 3, 0);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(82, 20);
+            label4.TabIndex = 0;
+            label4.Text = "Conversion";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new System.Drawing.Point(3, 38);
+            label5.Margin = new System.Windows.Forms.Padding(3, 5, 3, 0);
+            label5.Name = "label5";
+            label5.Size = new System.Drawing.Size(51, 20);
+            label5.TabIndex = 1;
+            label5.Text = "Resize";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new System.Drawing.Point(3, 71);
+            label6.Margin = new System.Windows.Forms.Padding(3, 5, 3, 0);
+            label6.Name = "label6";
+            label6.Size = new System.Drawing.Size(53, 20);
+            label6.TabIndex = 2;
+            label6.Text = "Rotate";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Enabled = false;
+            label8.Location = new System.Drawing.Point(3, 104);
+            label8.Margin = new System.Windows.Forms.Padding(3, 5, 3, 0);
+            label8.Name = "label8";
+            label8.Size = new System.Drawing.Size(39, 20);
+            label8.TabIndex = 3;
+            label8.Text = "Split";
+            // 
+            // ComboBoxTaskOrderConversion
+            // 
+            ComboBoxTaskOrderConversion.Dock = System.Windows.Forms.DockStyle.Fill;
+            ComboBoxTaskOrderConversion.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxTaskOrderConversion.FormattingEnabled = true;
+            ComboBoxTaskOrderConversion.Items.AddRange(new object[] { "auto", "1", "2", "3", "4" });
+            ComboBoxTaskOrderConversion.Location = new System.Drawing.Point(150, 3);
+            ComboBoxTaskOrderConversion.Name = "ComboBoxTaskOrderConversion";
+            ComboBoxTaskOrderConversion.Size = new System.Drawing.Size(144, 28);
+            ComboBoxTaskOrderConversion.TabIndex = 4;
+            ComboBoxTaskOrderConversion.DrawItem += ComboBox_DrawItem;
+            ComboBoxTaskOrderConversion.SelectedIndexChanged += ComboBoxTaskOrder_SelectedIndexChanged;
+            // 
+            // ComboBoxTaskOrderResize
+            // 
+            ComboBoxTaskOrderResize.Dock = System.Windows.Forms.DockStyle.Fill;
+            ComboBoxTaskOrderResize.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxTaskOrderResize.FormattingEnabled = true;
+            ComboBoxTaskOrderResize.Items.AddRange(new object[] { "auto", "1", "2", "3", "4" });
+            ComboBoxTaskOrderResize.Location = new System.Drawing.Point(150, 36);
+            ComboBoxTaskOrderResize.Name = "ComboBoxTaskOrderResize";
+            ComboBoxTaskOrderResize.Size = new System.Drawing.Size(144, 28);
+            ComboBoxTaskOrderResize.TabIndex = 5;
+            ComboBoxTaskOrderResize.DrawItem += ComboBox_DrawItem;
+            ComboBoxTaskOrderResize.SelectedIndexChanged += ComboBoxTaskOrder_SelectedIndexChanged;
+            // 
+            // ComboBoxTaskOrderRotation
+            // 
+            ComboBoxTaskOrderRotation.Dock = System.Windows.Forms.DockStyle.Fill;
+            ComboBoxTaskOrderRotation.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxTaskOrderRotation.FormattingEnabled = true;
+            ComboBoxTaskOrderRotation.Items.AddRange(new object[] { "auto", "1", "2", "3", "4" });
+            ComboBoxTaskOrderRotation.Location = new System.Drawing.Point(150, 69);
+            ComboBoxTaskOrderRotation.Name = "ComboBoxTaskOrderRotation";
+            ComboBoxTaskOrderRotation.Size = new System.Drawing.Size(144, 28);
+            ComboBoxTaskOrderRotation.TabIndex = 6;
+            ComboBoxTaskOrderRotation.DrawItem += ComboBox_DrawItem;
+            ComboBoxTaskOrderRotation.SelectedIndexChanged += ComboBoxTaskOrder_SelectedIndexChanged;
+            // 
+            // ComboBoxTaskOrderSplit
+            // 
+            ComboBoxTaskOrderSplit.Dock = System.Windows.Forms.DockStyle.Fill;
+            ComboBoxTaskOrderSplit.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxTaskOrderSplit.Enabled = false;
+            ComboBoxTaskOrderSplit.FormattingEnabled = true;
+            ComboBoxTaskOrderSplit.Items.AddRange(new object[] { "auto", "1", "2", "3", "4" });
+            ComboBoxTaskOrderSplit.Location = new System.Drawing.Point(150, 102);
+            ComboBoxTaskOrderSplit.Name = "ComboBoxTaskOrderSplit";
+            ComboBoxTaskOrderSplit.Size = new System.Drawing.Size(144, 28);
+            ComboBoxTaskOrderSplit.TabIndex = 7;
+            ComboBoxTaskOrderSplit.DrawItem += ComboBox_DrawItem;
+            ComboBoxTaskOrderSplit.SelectedIndexChanged += ComboBoxTaskOrder_SelectedIndexChanged;
+            // 
+            // pictureBox8
+            // 
+            pictureBox8.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            pictureBox8.Image = Properties.Resources.information;
+            pictureBox8.InitialImage = Properties.Resources.information;
+            pictureBox8.Location = new System.Drawing.Point(123, 100);
+            pictureBox8.Margin = new System.Windows.Forms.Padding(0, 1, 0, 0);
+            pictureBox8.Name = "pictureBox8";
+            pictureBox8.Size = new System.Drawing.Size(24, 24);
+            pictureBox8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox8.TabIndex = 15;
+            pictureBox8.TabStop = false;
+            Tooltip.SetToolTip(pictureBox8, "Splitting pages is currently always performed after all other operations.");
+            // 
+            // TableLayoutTaskSelection
+            // 
+            TableLayoutTaskSelection.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TableLayoutTaskSelection.ColumnCount = 2;
+            TablePanePageAdjustments.SetColumnSpan(TableLayoutTaskSelection, 2);
+            TableLayoutTaskSelection.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 69.17808F));
+            TableLayoutTaskSelection.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 30.8219185F));
+            TableLayoutTaskSelection.Controls.Add(ToolbarImageTasks, 0, 0);
+            TableLayoutTaskSelection.Controls.Add(ImageTaskListView, 0, 1);
+            TableLayoutTaskSelection.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize;
+            TableLayoutTaskSelection.Location = new System.Drawing.Point(11, 89);
+            TableLayoutTaskSelection.Name = "TableLayoutTaskSelection";
+            TableLayoutTaskSelection.RowCount = 3;
+            TableLayoutTaskSelection.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
+            TableLayoutTaskSelection.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            TableLayoutTaskSelection.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 8F));
+            TableLayoutTaskSelection.Size = new System.Drawing.Size(303, 152);
+            TableLayoutTaskSelection.TabIndex = 23;
+            // 
+            // ToolbarImageTasks
+            // 
+            ToolbarImageTasks.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ToolbarImageTasks.BackColor = System.Drawing.SystemColors.ButtonFace;
+            TableLayoutTaskSelection.SetColumnSpan(ToolbarImageTasks, 2);
+            ToolbarImageTasks.Dock = System.Windows.Forms.DockStyle.None;
+            ToolbarImageTasks.ImageScalingSize = new System.Drawing.Size(20, 20);
+            ToolbarImageTasks.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolButtonAddImageTask, ToolButtonRemoveImageTask, toolStripSeparator14, ToolButtonRemoveAllTasks, toolStripSeparator15, ToolButtonCreateTasksForEach, ToolButtonAssignPagesToImageTask, ToolButtonSelectAssignedPages });
+            ToolbarImageTasks.Location = new System.Drawing.Point(0, 0);
+            ToolbarImageTasks.Name = "ToolbarImageTasks";
+            ToolbarImageTasks.RenderMode = System.Windows.Forms.ToolStripRenderMode.System;
+            ToolbarImageTasks.Size = new System.Drawing.Size(303, 27);
+            ToolbarImageTasks.TabIndex = 0;
+            ToolbarImageTasks.Text = "ToolbarImageTasks";
+            // 
+            // ToolButtonAddImageTask
+            // 
+            ToolButtonAddImageTask.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonAddImageTask.Image = Properties.Resources.navigate_plus;
+            ToolButtonAddImageTask.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonAddImageTask.Name = "ToolButtonAddImageTask";
+            ToolButtonAddImageTask.Size = new System.Drawing.Size(29, 24);
+            ToolButtonAddImageTask.Text = "Add a new image processing Task";
+            ToolButtonAddImageTask.Click += ToolButtonAddImageTask_Click;
+            // 
+            // ToolButtonRemoveImageTask
+            // 
+            ToolButtonRemoveImageTask.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonRemoveImageTask.Enabled = false;
+            ToolButtonRemoveImageTask.Image = Properties.Resources.delete;
+            ToolButtonRemoveImageTask.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonRemoveImageTask.Name = "ToolButtonRemoveImageTask";
+            ToolButtonRemoveImageTask.Size = new System.Drawing.Size(29, 24);
+            ToolButtonRemoveImageTask.Text = "Remove selected Image-Tasks";
+            ToolButtonRemoveImageTask.Click += ToolButtonRemoveImageTask_Click;
+            // 
+            // toolStripSeparator14
+            // 
+            toolStripSeparator14.Name = "toolStripSeparator14";
+            toolStripSeparator14.Size = new System.Drawing.Size(6, 27);
+            // 
+            // ToolButtonRemoveAllTasks
+            // 
+            ToolButtonRemoveAllTasks.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonRemoveAllTasks.Image = Properties.Resources.garbage;
+            ToolButtonRemoveAllTasks.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonRemoveAllTasks.Name = "ToolButtonRemoveAllTasks";
+            ToolButtonRemoveAllTasks.Size = new System.Drawing.Size(29, 24);
+            ToolButtonRemoveAllTasks.Text = "Delete all Tasks";
+            ToolButtonRemoveAllTasks.Click += ToolButtonRemoveAllTasks_Click;
+            // 
+            // toolStripSeparator15
+            // 
+            toolStripSeparator15.Name = "toolStripSeparator15";
+            toolStripSeparator15.Size = new System.Drawing.Size(6, 27);
+            // 
+            // ToolButtonCreateTasksForEach
+            // 
+            ToolButtonCreateTasksForEach.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonCreateTasksForEach.Image = Properties.Resources.magic_wand;
+            ToolButtonCreateTasksForEach.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonCreateTasksForEach.Name = "ToolButtonCreateTasksForEach";
+            ToolButtonCreateTasksForEach.Size = new System.Drawing.Size(29, 24);
+            ToolButtonCreateTasksForEach.Text = "Create a Task for each Page";
+            ToolButtonCreateTasksForEach.Click += ToolButtonCreateTasksForEach_Click;
+            // 
+            // ToolButtonAssignPagesToImageTask
+            // 
+            ToolButtonAssignPagesToImageTask.AutoToolTip = false;
+            ToolButtonAssignPagesToImageTask.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { AssignSelectedPagesToolStripMenuItem, AssignAllPagesToolStripMenuItem, toolStripMenuItem12, UnAssignAllPagesToolStripMenuItem });
+            ToolButtonAssignPagesToImageTask.Enabled = false;
+            ToolButtonAssignPagesToImageTask.Image = Properties.Resources.photo_landscape_right_left;
+            ToolButtonAssignPagesToImageTask.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonAssignPagesToImageTask.Name = "ToolButtonAssignPagesToImageTask";
+            ToolButtonAssignPagesToImageTask.Size = new System.Drawing.Size(95, 24);
+            ToolButtonAssignPagesToImageTask.Text = "Assign...";
+            // 
+            // AssignSelectedPagesToolStripMenuItem
+            // 
+            AssignSelectedPagesToolStripMenuItem.Name = "AssignSelectedPagesToolStripMenuItem";
+            AssignSelectedPagesToolStripMenuItem.Size = new System.Drawing.Size(236, 26);
+            AssignSelectedPagesToolStripMenuItem.Text = "Assign selected Pages";
+            AssignSelectedPagesToolStripMenuItem.Click += AssignSelectedPagesToolStripMenuItem_Click;
+            // 
+            // AssignAllPagesToolStripMenuItem
+            // 
+            AssignAllPagesToolStripMenuItem.Name = "AssignAllPagesToolStripMenuItem";
+            AssignAllPagesToolStripMenuItem.Size = new System.Drawing.Size(236, 26);
+            AssignAllPagesToolStripMenuItem.Text = "Assign all Pages";
+            AssignAllPagesToolStripMenuItem.Click += AssignSelectedPagesToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem12
+            // 
+            toolStripMenuItem12.Name = "toolStripMenuItem12";
+            toolStripMenuItem12.Size = new System.Drawing.Size(233, 6);
+            // 
+            // UnAssignAllPagesToolStripMenuItem
+            // 
+            UnAssignAllPagesToolStripMenuItem.Name = "UnAssignAllPagesToolStripMenuItem";
+            UnAssignAllPagesToolStripMenuItem.Size = new System.Drawing.Size(236, 26);
+            UnAssignAllPagesToolStripMenuItem.Text = "Unassign all Pages";
+            UnAssignAllPagesToolStripMenuItem.Click += UnAssignAllPagesToolStripMenuItem_Click;
+            // 
+            // ToolButtonSelectAssignedPages
+            // 
+            ToolButtonSelectAssignedPages.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonSelectAssignedPages.Enabled = false;
+            ToolButtonSelectAssignedPages.Image = Properties.Resources.selection;
+            ToolButtonSelectAssignedPages.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonSelectAssignedPages.Name = "ToolButtonSelectAssignedPages";
+            ToolButtonSelectAssignedPages.Size = new System.Drawing.Size(29, 24);
+            ToolButtonSelectAssignedPages.Text = "Select all assigned Pages";
+            ToolButtonSelectAssignedPages.Click += ToolButtonSelectAssignedPages_Click;
+            // 
+            // ImageTaskListView
+            // 
+            ImageTaskListView.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ImageTaskListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeader2, columnHeader3 });
+            TableLayoutTaskSelection.SetColumnSpan(ImageTaskListView, 2);
+            ImageTaskListView.FullRowSelect = true;
+            ImageTaskListView.LabelWrap = false;
+            ImageTaskListView.Location = new System.Drawing.Point(3, 33);
+            ImageTaskListView.Name = "ImageTaskListView";
+            ImageTaskListView.OwnerDraw = true;
+            ImageTaskListView.SelectionColor = System.Drawing.Color.Gold;
+            ImageTaskListView.SelectionInactiveColor = System.Drawing.SystemColors.Control;
+            ImageTaskListView.Size = new System.Drawing.Size(297, 108);
+            ImageTaskListView.TabIndex = 1;
+            ImageTaskListView.UseCompatibleStateImageBehavior = false;
+            ImageTaskListView.View = System.Windows.Forms.View.Details;
+            ImageTaskListView.DrawColumnHeader += ListView_DrawColumnHeader;
+            ImageTaskListView.ItemSelectionChanged += ImageTaskListView_ItemSelectionChanged;
+            ImageTaskListView.MouseMove += ListView_MouseMove;
+            // 
+            // columnHeader2
+            // 
+            columnHeader2.Text = "Tasks";
+            columnHeader2.Width = 120;
+            // 
+            // columnHeader3
+            // 
+            columnHeader3.Text = "Pages";
+            columnHeader3.Width = 100;
             // 
             // TabPageGlobalSettings
             // 
-            this.TabPageGlobalSettings.Controls.Add(this.FileSettingsTablePanel);
-            this.TabPageGlobalSettings.ImageIndex = 1;
-            this.TabPageGlobalSettings.Location = new System.Drawing.Point(4, 25);
-            this.TabPageGlobalSettings.Margin = new System.Windows.Forms.Padding(2);
-            this.TabPageGlobalSettings.Name = "TabPageGlobalSettings";
-            this.TabPageGlobalSettings.Padding = new System.Windows.Forms.Padding(2);
-            this.TabPageGlobalSettings.Size = new System.Drawing.Size(378, 307);
-            this.TabPageGlobalSettings.TabIndex = 1;
-            this.TabPageGlobalSettings.Text = "File Settings";
-            this.TabPageGlobalSettings.UseVisualStyleBackColor = true;
+            TabPageGlobalSettings.Controls.Add(FileSettingsTablePanel);
+            TabPageGlobalSettings.ImageIndex = 1;
+            TabPageGlobalSettings.Location = new System.Drawing.Point(4, 29);
+            TabPageGlobalSettings.Margin = new System.Windows.Forms.Padding(2);
+            TabPageGlobalSettings.Name = "TabPageGlobalSettings";
+            TabPageGlobalSettings.Padding = new System.Windows.Forms.Padding(2);
+            TabPageGlobalSettings.Size = new System.Drawing.Size(350, 280);
+            TabPageGlobalSettings.TabIndex = 1;
+            TabPageGlobalSettings.Text = "File Settings";
+            TabPageGlobalSettings.UseVisualStyleBackColor = true;
             // 
             // FileSettingsTablePanel
             // 
-            this.FileSettingsTablePanel.AutoScroll = true;
-            this.FileSettingsTablePanel.ColumnCount = 2;
-            this.FileSettingsTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60.28369F));
-            this.FileSettingsTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 39.71631F));
-            this.FileSettingsTablePanel.Controls.Add(this.PlaceholdersInfoLabel, 0, 5);
-            this.FileSettingsTablePanel.Controls.Add(this.CheckBoxDoRenamePages, 0, 0);
-            this.FileSettingsTablePanel.Controls.Add(this.LabelRenameStoryPage, 0, 1);
-            this.FileSettingsTablePanel.Controls.Add(this.TextboxStoryPageRenamingPattern, 0, 2);
-            this.FileSettingsTablePanel.Controls.Add(this.LabelRenameSpecialPage, 0, 3);
-            this.FileSettingsTablePanel.Controls.Add(this.TextboxSpecialPageRenamingPattern, 0, 4);
-            this.FileSettingsTablePanel.Controls.Add(this.PlaceholdersFlowPanel, 0, 6);
-            this.FileSettingsTablePanel.Controls.Add(this.label2, 0, 7);
-            this.FileSettingsTablePanel.Controls.Add(this.CheckBoxPreview, 1, 0);
-            this.FileSettingsTablePanel.Controls.Add(this.RenamerExcludePages, 0, 8);
-            this.FileSettingsTablePanel.Controls.Add(this.btnGetExcludesFromSelectedPages, 0, 9);
-            this.FileSettingsTablePanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.FileSettingsTablePanel.Location = new System.Drawing.Point(2, 2);
-            this.FileSettingsTablePanel.Margin = new System.Windows.Forms.Padding(2);
-            this.FileSettingsTablePanel.Name = "FileSettingsTablePanel";
-            this.FileSettingsTablePanel.Padding = new System.Windows.Forms.Padding(12);
-            this.FileSettingsTablePanel.RowCount = 11;
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 125F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 132F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
-            this.FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 10F));
-            this.FileSettingsTablePanel.Size = new System.Drawing.Size(374, 303);
-            this.FileSettingsTablePanel.TabIndex = 1;
+            FileSettingsTablePanel.AutoScroll = true;
+            FileSettingsTablePanel.ColumnCount = 2;
+            FileSettingsTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 60.28369F));
+            FileSettingsTablePanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 39.71631F));
+            FileSettingsTablePanel.Controls.Add(PlaceholdersInfoLabel, 0, 5);
+            FileSettingsTablePanel.Controls.Add(CheckBoxDoRenamePages, 0, 0);
+            FileSettingsTablePanel.Controls.Add(LabelRenameStoryPage, 0, 1);
+            FileSettingsTablePanel.Controls.Add(TextboxStoryPageRenamingPattern, 0, 2);
+            FileSettingsTablePanel.Controls.Add(LabelRenameSpecialPage, 0, 3);
+            FileSettingsTablePanel.Controls.Add(TextboxSpecialPageRenamingPattern, 0, 4);
+            FileSettingsTablePanel.Controls.Add(PlaceholdersFlowPanel, 0, 6);
+            FileSettingsTablePanel.Controls.Add(label2, 0, 7);
+            FileSettingsTablePanel.Controls.Add(CheckBoxPreview, 1, 0);
+            FileSettingsTablePanel.Controls.Add(RenamerExcludePages, 0, 8);
+            FileSettingsTablePanel.Controls.Add(btnGetExcludesFromSelectedPages, 0, 9);
+            FileSettingsTablePanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            FileSettingsTablePanel.Location = new System.Drawing.Point(2, 2);
+            FileSettingsTablePanel.Margin = new System.Windows.Forms.Padding(2);
+            FileSettingsTablePanel.Name = "FileSettingsTablePanel";
+            FileSettingsTablePanel.Padding = new System.Windows.Forms.Padding(12);
+            FileSettingsTablePanel.RowCount = 11;
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 125F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 132F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
+            FileSettingsTablePanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 10F));
+            FileSettingsTablePanel.Size = new System.Drawing.Size(346, 276);
+            FileSettingsTablePanel.TabIndex = 1;
             // 
             // PlaceholdersInfoLabel
             // 
-            this.PlaceholdersInfoLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.PlaceholdersInfoLabel.AutoSize = true;
-            this.PlaceholdersInfoLabel.Location = new System.Drawing.Point(14, 188);
-            this.PlaceholdersInfoLabel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.PlaceholdersInfoLabel.Name = "PlaceholdersInfoLabel";
-            this.PlaceholdersInfoLabel.Size = new System.Drawing.Size(87, 16);
-            this.PlaceholdersInfoLabel.TabIndex = 11;
-            this.PlaceholdersInfoLabel.Text = "Placeholders";
+            PlaceholdersInfoLabel.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            PlaceholdersInfoLabel.AutoSize = true;
+            PlaceholdersInfoLabel.Location = new System.Drawing.Point(14, 186);
+            PlaceholdersInfoLabel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            PlaceholdersInfoLabel.Name = "PlaceholdersInfoLabel";
+            PlaceholdersInfoLabel.Size = new System.Drawing.Size(93, 20);
+            PlaceholdersInfoLabel.TabIndex = 11;
+            PlaceholdersInfoLabel.Text = "Placeholders";
             // 
             // CheckBoxDoRenamePages
             // 
-            this.CheckBoxDoRenamePages.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.CheckBoxDoRenamePages.AutoSize = true;
-            this.CheckBoxDoRenamePages.Enabled = false;
-            this.CheckBoxDoRenamePages.Location = new System.Drawing.Point(14, 21);
-            this.CheckBoxDoRenamePages.Margin = new System.Windows.Forms.Padding(2);
-            this.CheckBoxDoRenamePages.Name = "CheckBoxDoRenamePages";
-            this.CheckBoxDoRenamePages.Size = new System.Drawing.Size(124, 20);
-            this.CheckBoxDoRenamePages.TabIndex = 1;
-            this.CheckBoxDoRenamePages.Text = "Rename Pages";
-            this.CheckBoxDoRenamePages.UseVisualStyleBackColor = true;
-            this.CheckBoxDoRenamePages.CheckedChanged += new System.EventHandler(this.CheckBoxDoRenamePages_CheckedChanged);
+            CheckBoxDoRenamePages.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            CheckBoxDoRenamePages.AutoSize = true;
+            CheckBoxDoRenamePages.Enabled = false;
+            CheckBoxDoRenamePages.Location = new System.Drawing.Point(14, 19);
+            CheckBoxDoRenamePages.Margin = new System.Windows.Forms.Padding(2);
+            CheckBoxDoRenamePages.Name = "CheckBoxDoRenamePages";
+            CheckBoxDoRenamePages.Size = new System.Drawing.Size(127, 24);
+            CheckBoxDoRenamePages.TabIndex = 1;
+            CheckBoxDoRenamePages.Text = "Rename Pages";
+            CheckBoxDoRenamePages.UseVisualStyleBackColor = true;
+            CheckBoxDoRenamePages.CheckedChanged += CheckBoxDoRenamePages_CheckedChanged;
             // 
             // LabelRenameStoryPage
             // 
-            this.LabelRenameStoryPage.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.LabelRenameStoryPage.AutoSize = true;
-            this.LabelRenameStoryPage.Location = new System.Drawing.Point(14, 53);
-            this.LabelRenameStoryPage.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelRenameStoryPage.Name = "LabelRenameStoryPage";
-            this.LabelRenameStoryPage.Size = new System.Drawing.Size(119, 16);
-            this.LabelRenameStoryPage.TabIndex = 7;
-            this.LabelRenameStoryPage.Text = "Default Story Page";
+            LabelRenameStoryPage.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            LabelRenameStoryPage.AutoSize = true;
+            LabelRenameStoryPage.Location = new System.Drawing.Point(14, 51);
+            LabelRenameStoryPage.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelRenameStoryPage.Name = "LabelRenameStoryPage";
+            LabelRenameStoryPage.Size = new System.Drawing.Size(132, 20);
+            LabelRenameStoryPage.TabIndex = 7;
+            LabelRenameStoryPage.Text = "Default Story Page";
             // 
             // TextboxStoryPageRenamingPattern
             // 
-            this.TextboxStoryPageRenamingPattern.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextboxStoryPageRenamingPattern, null);
-            this.FileSettingsTablePanel.SetColumnSpan(this.TextboxStoryPageRenamingPattern, 2);
-            this.TextboxStoryPageRenamingPattern.Enabled = false;
-            this.TextboxStoryPageRenamingPattern.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TextboxStoryPageRenamingPattern.Location = new System.Drawing.Point(14, 79);
-            this.TextboxStoryPageRenamingPattern.Margin = new System.Windows.Forms.Padding(2);
-            this.TextboxStoryPageRenamingPattern.Name = "TextboxStoryPageRenamingPattern";
-            this.TextboxStoryPageRenamingPattern.Size = new System.Drawing.Size(325, 24);
-            this.TextboxStoryPageRenamingPattern.TabIndex = 8;
-            this.TextboxStoryPageRenamingPattern.Text = "{title}_p{page}.{ext}";
-            this.TextboxStoryPageRenamingPattern.TextChanged += new System.EventHandler(this.TextboxStoryPageRenamingPattern_TextChanged_1);
+            TextboxStoryPageRenamingPattern.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            AutoCompleteItems.SetAutocompleteMenu(TextboxStoryPageRenamingPattern, null);
+            FileSettingsTablePanel.SetColumnSpan(TextboxStoryPageRenamingPattern, 2);
+            TextboxStoryPageRenamingPattern.Enabled = false;
+            TextboxStoryPageRenamingPattern.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            TextboxStoryPageRenamingPattern.Location = new System.Drawing.Point(14, 79);
+            TextboxStoryPageRenamingPattern.Margin = new System.Windows.Forms.Padding(2);
+            TextboxStoryPageRenamingPattern.Name = "TextboxStoryPageRenamingPattern";
+            TextboxStoryPageRenamingPattern.Size = new System.Drawing.Size(297, 24);
+            TextboxStoryPageRenamingPattern.TabIndex = 8;
+            TextboxStoryPageRenamingPattern.Text = "{title}_p{page}.{ext}";
+            TextboxStoryPageRenamingPattern.TextChanged += TextboxStoryPageRenamingPattern_TextChanged_1;
             // 
             // LabelRenameSpecialPage
             // 
-            this.LabelRenameSpecialPage.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.LabelRenameSpecialPage.AutoSize = true;
-            this.LabelRenameSpecialPage.Location = new System.Drawing.Point(14, 118);
-            this.LabelRenameSpecialPage.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.LabelRenameSpecialPage.Name = "LabelRenameSpecialPage";
-            this.LabelRenameSpecialPage.Size = new System.Drawing.Size(160, 16);
-            this.LabelRenameSpecialPage.TabIndex = 9;
-            this.LabelRenameSpecialPage.Text = "Special Pages (i.e Cover)";
+            LabelRenameSpecialPage.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            LabelRenameSpecialPage.AutoSize = true;
+            LabelRenameSpecialPage.Location = new System.Drawing.Point(14, 116);
+            LabelRenameSpecialPage.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelRenameSpecialPage.Name = "LabelRenameSpecialPage";
+            LabelRenameSpecialPage.Size = new System.Drawing.Size(170, 20);
+            LabelRenameSpecialPage.TabIndex = 9;
+            LabelRenameSpecialPage.Text = "Special Pages (i.e Cover)";
             // 
             // TextboxSpecialPageRenamingPattern
             // 
-            this.TextboxSpecialPageRenamingPattern.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextboxSpecialPageRenamingPattern, null);
-            this.FileSettingsTablePanel.SetColumnSpan(this.TextboxSpecialPageRenamingPattern, 2);
-            this.TextboxSpecialPageRenamingPattern.Enabled = false;
-            this.TextboxSpecialPageRenamingPattern.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TextboxSpecialPageRenamingPattern.Location = new System.Drawing.Point(14, 149);
-            this.TextboxSpecialPageRenamingPattern.Margin = new System.Windows.Forms.Padding(2);
-            this.TextboxSpecialPageRenamingPattern.Name = "TextboxSpecialPageRenamingPattern";
-            this.TextboxSpecialPageRenamingPattern.Size = new System.Drawing.Size(325, 24);
-            this.TextboxSpecialPageRenamingPattern.TabIndex = 10;
-            this.TextboxSpecialPageRenamingPattern.Text = "{type}_{index}.{ext}";
-            this.TextboxSpecialPageRenamingPattern.TextChanged += new System.EventHandler(this.TextboxSpecialPageRenamingPattern_TextChanged_1);
+            TextboxSpecialPageRenamingPattern.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            AutoCompleteItems.SetAutocompleteMenu(TextboxSpecialPageRenamingPattern, null);
+            FileSettingsTablePanel.SetColumnSpan(TextboxSpecialPageRenamingPattern, 2);
+            TextboxSpecialPageRenamingPattern.Enabled = false;
+            TextboxSpecialPageRenamingPattern.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            TextboxSpecialPageRenamingPattern.Location = new System.Drawing.Point(14, 149);
+            TextboxSpecialPageRenamingPattern.Margin = new System.Windows.Forms.Padding(2);
+            TextboxSpecialPageRenamingPattern.Name = "TextboxSpecialPageRenamingPattern";
+            TextboxSpecialPageRenamingPattern.Size = new System.Drawing.Size(297, 24);
+            TextboxSpecialPageRenamingPattern.TabIndex = 10;
+            TextboxSpecialPageRenamingPattern.Text = "{type}_{index}.{ext}";
+            TextboxSpecialPageRenamingPattern.TextChanged += TextboxSpecialPageRenamingPattern_TextChanged_1;
             // 
             // PlaceholdersFlowPanel
             // 
-            this.PlaceholdersFlowPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.FileSettingsTablePanel.SetColumnSpan(this.PlaceholdersFlowPanel, 2);
-            this.PlaceholdersFlowPanel.Location = new System.Drawing.Point(14, 214);
-            this.PlaceholdersFlowPanel.Margin = new System.Windows.Forms.Padding(2);
-            this.PlaceholdersFlowPanel.Name = "PlaceholdersFlowPanel";
-            this.PlaceholdersFlowPanel.Padding = new System.Windows.Forms.Padding(5);
-            this.PlaceholdersFlowPanel.Size = new System.Drawing.Size(325, 121);
-            this.PlaceholdersFlowPanel.TabIndex = 12;
+            PlaceholdersFlowPanel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            FileSettingsTablePanel.SetColumnSpan(PlaceholdersFlowPanel, 2);
+            PlaceholdersFlowPanel.Location = new System.Drawing.Point(14, 214);
+            PlaceholdersFlowPanel.Margin = new System.Windows.Forms.Padding(2);
+            PlaceholdersFlowPanel.Name = "PlaceholdersFlowPanel";
+            PlaceholdersFlowPanel.Padding = new System.Windows.Forms.Padding(5);
+            PlaceholdersFlowPanel.Size = new System.Drawing.Size(297, 121);
+            PlaceholdersFlowPanel.TabIndex = 12;
             // 
             // label2
             // 
-            this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(14, 349);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label2.Name = "label2";
-            this.label2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 4);
-            this.label2.Size = new System.Drawing.Size(55, 20);
-            this.label2.TabIndex = 13;
-            this.label2.Text = "Exclude";
+            label2.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(14, 345);
+            label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            label2.Name = "label2";
+            label2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 4);
+            label2.Size = new System.Drawing.Size(60, 24);
+            label2.TabIndex = 13;
+            label2.Text = "Exclude";
             // 
             // CheckBoxPreview
             // 
-            this.CheckBoxPreview.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.CheckBoxPreview.AutoSize = true;
-            this.CheckBoxPreview.Enabled = false;
-            this.CheckBoxPreview.Location = new System.Drawing.Point(212, 21);
-            this.CheckBoxPreview.Margin = new System.Windows.Forms.Padding(2);
-            this.CheckBoxPreview.Name = "CheckBoxPreview";
-            this.CheckBoxPreview.Size = new System.Drawing.Size(77, 20);
-            this.CheckBoxPreview.TabIndex = 15;
-            this.CheckBoxPreview.Text = "Preview";
-            this.CheckBoxPreview.UseVisualStyleBackColor = true;
-            this.CheckBoxPreview.CheckedChanged += new System.EventHandler(this.CheckBoxPreview_CheckedChanged);
+            CheckBoxPreview.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            CheckBoxPreview.AutoSize = true;
+            CheckBoxPreview.Enabled = false;
+            CheckBoxPreview.Location = new System.Drawing.Point(195, 19);
+            CheckBoxPreview.Margin = new System.Windows.Forms.Padding(2);
+            CheckBoxPreview.Name = "CheckBoxPreview";
+            CheckBoxPreview.Size = new System.Drawing.Size(82, 24);
+            CheckBoxPreview.TabIndex = 15;
+            CheckBoxPreview.Text = "Preview";
+            CheckBoxPreview.UseVisualStyleBackColor = true;
+            CheckBoxPreview.CheckedChanged += CheckBoxPreview_CheckedChanged;
             // 
             // RenamerExcludePages
             // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.RenamerExcludePages, null);
-            this.FileSettingsTablePanel.SetColumnSpan(this.RenamerExcludePages, 2);
-            this.RenamerExcludePages.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.RenamerExcludePages.Location = new System.Drawing.Point(14, 371);
-            this.RenamerExcludePages.Margin = new System.Windows.Forms.Padding(2);
-            this.RenamerExcludePages.Multiline = true;
-            this.RenamerExcludePages.Name = "RenamerExcludePages";
-            this.RenamerExcludePages.Size = new System.Drawing.Size(325, 128);
-            this.RenamerExcludePages.TabIndex = 16;
-            this.RenamerExcludePages.TextChanged += new System.EventHandler(this.RenamerExcludePages_TextChanged);
+            AutoCompleteItems.SetAutocompleteMenu(RenamerExcludePages, null);
+            FileSettingsTablePanel.SetColumnSpan(RenamerExcludePages, 2);
+            RenamerExcludePages.Dock = System.Windows.Forms.DockStyle.Fill;
+            RenamerExcludePages.Location = new System.Drawing.Point(14, 371);
+            RenamerExcludePages.Margin = new System.Windows.Forms.Padding(2);
+            RenamerExcludePages.Multiline = true;
+            RenamerExcludePages.Name = "RenamerExcludePages";
+            RenamerExcludePages.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            RenamerExcludePages.Size = new System.Drawing.Size(297, 128);
+            RenamerExcludePages.TabIndex = 16;
+            RenamerExcludePages.TextChanged += RenamerExcludePages_TextChanged;
             // 
             // btnGetExcludesFromSelectedPages
             // 
-            this.btnGetExcludesFromSelectedPages.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnGetExcludesFromSelectedPages.Location = new System.Drawing.Point(13, 505);
-            this.btnGetExcludesFromSelectedPages.Margin = new System.Windows.Forms.Padding(1, 4, 4, 4);
-            this.btnGetExcludesFromSelectedPages.Name = "btnGetExcludesFromSelectedPages";
-            this.btnGetExcludesFromSelectedPages.Size = new System.Drawing.Size(193, 34);
-            this.btnGetExcludesFromSelectedPages.TabIndex = 17;
-            this.btnGetExcludesFromSelectedPages.Text = "Get From selected Pages";
-            this.btnGetExcludesFromSelectedPages.UseVisualStyleBackColor = true;
-            this.btnGetExcludesFromSelectedPages.Click += new System.EventHandler(this.BtnGetExcludesFromSelectedPages_Click);
+            btnGetExcludesFromSelectedPages.Dock = System.Windows.Forms.DockStyle.Fill;
+            btnGetExcludesFromSelectedPages.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            btnGetExcludesFromSelectedPages.Location = new System.Drawing.Point(13, 505);
+            btnGetExcludesFromSelectedPages.Margin = new System.Windows.Forms.Padding(1, 4, 4, 4);
+            btnGetExcludesFromSelectedPages.Name = "btnGetExcludesFromSelectedPages";
+            btnGetExcludesFromSelectedPages.Size = new System.Drawing.Size(176, 34);
+            btnGetExcludesFromSelectedPages.TabIndex = 17;
+            btnGetExcludesFromSelectedPages.Text = "Get From selected Pages";
+            btnGetExcludesFromSelectedPages.UseVisualStyleBackColor = true;
+            btnGetExcludesFromSelectedPages.Click += BtnGetExcludesFromSelectedPages_Click;
             // 
             // TabPageArchiveSettings
             // 
-            this.TabPageArchiveSettings.Controls.Add(this.ArchiveBuildSettingsTableLayout);
-            this.TabPageArchiveSettings.ImageIndex = 2;
-            this.TabPageArchiveSettings.Location = new System.Drawing.Point(4, 25);
-            this.TabPageArchiveSettings.Margin = new System.Windows.Forms.Padding(2);
-            this.TabPageArchiveSettings.Name = "TabPageArchiveSettings";
-            this.TabPageArchiveSettings.Padding = new System.Windows.Forms.Padding(2);
-            this.TabPageArchiveSettings.Size = new System.Drawing.Size(378, 307);
-            this.TabPageArchiveSettings.TabIndex = 2;
-            this.TabPageArchiveSettings.Text = "Build settings";
-            this.TabPageArchiveSettings.UseVisualStyleBackColor = true;
+            TabPageArchiveSettings.Controls.Add(ArchiveBuildSettingsTableLayout);
+            TabPageArchiveSettings.ImageIndex = 2;
+            TabPageArchiveSettings.Location = new System.Drawing.Point(4, 29);
+            TabPageArchiveSettings.Margin = new System.Windows.Forms.Padding(2);
+            TabPageArchiveSettings.Name = "TabPageArchiveSettings";
+            TabPageArchiveSettings.Padding = new System.Windows.Forms.Padding(2);
+            TabPageArchiveSettings.Size = new System.Drawing.Size(350, 280);
+            TabPageArchiveSettings.TabIndex = 2;
+            TabPageArchiveSettings.Text = "Build settings";
+            TabPageArchiveSettings.UseVisualStyleBackColor = true;
             // 
             // ArchiveBuildSettingsTableLayout
             // 
-            this.ArchiveBuildSettingsTableLayout.AutoScroll = true;
-            this.ArchiveBuildSettingsTableLayout.ColumnCount = 2;
-            this.ArchiveBuildSettingsTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45.07042F));
-            this.ArchiveBuildSettingsTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 54.92958F));
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.CompatInfoText, 0, 4);
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.label7, 0, 0);
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.CheckBoxIgnoreErrorsOnSave, 0, 3);
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.pictureBox1, 1, 3);
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.ComboBoxCompressionLevel, 0, 1);
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.InfoIconTooltip, 1, 2);
-            this.ArchiveBuildSettingsTableLayout.Controls.Add(this.CheckBoxCompatibilityMode, 0, 2);
-            this.ArchiveBuildSettingsTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.ArchiveBuildSettingsTableLayout.Location = new System.Drawing.Point(2, 2);
-            this.ArchiveBuildSettingsTableLayout.Margin = new System.Windows.Forms.Padding(2);
-            this.ArchiveBuildSettingsTableLayout.Name = "ArchiveBuildSettingsTableLayout";
-            this.ArchiveBuildSettingsTableLayout.Padding = new System.Windows.Forms.Padding(12);
-            this.ArchiveBuildSettingsTableLayout.RowCount = 5;
-            this.ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
-            this.ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
-            this.ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 125F));
-            this.ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.ArchiveBuildSettingsTableLayout.Size = new System.Drawing.Size(374, 303);
-            this.ArchiveBuildSettingsTableLayout.TabIndex = 0;
+            ArchiveBuildSettingsTableLayout.AutoScroll = true;
+            ArchiveBuildSettingsTableLayout.ColumnCount = 2;
+            ArchiveBuildSettingsTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 85F));
+            ArchiveBuildSettingsTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 15F));
+            ArchiveBuildSettingsTableLayout.Controls.Add(CompatInfoText, 0, 4);
+            ArchiveBuildSettingsTableLayout.Controls.Add(label7, 0, 0);
+            ArchiveBuildSettingsTableLayout.Controls.Add(CheckBoxIgnoreErrorsOnSave, 0, 3);
+            ArchiveBuildSettingsTableLayout.Controls.Add(pictureBox1, 1, 3);
+            ArchiveBuildSettingsTableLayout.Controls.Add(ComboBoxCompressionLevel, 0, 1);
+            ArchiveBuildSettingsTableLayout.Controls.Add(InfoIconTooltip, 1, 2);
+            ArchiveBuildSettingsTableLayout.Controls.Add(CheckBoxCompatibilityMode, 0, 2);
+            ArchiveBuildSettingsTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            ArchiveBuildSettingsTableLayout.Location = new System.Drawing.Point(2, 2);
+            ArchiveBuildSettingsTableLayout.Margin = new System.Windows.Forms.Padding(2);
+            ArchiveBuildSettingsTableLayout.Name = "ArchiveBuildSettingsTableLayout";
+            ArchiveBuildSettingsTableLayout.Padding = new System.Windows.Forms.Padding(12);
+            ArchiveBuildSettingsTableLayout.RowCount = 5;
+            ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
+            ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
+            ArchiveBuildSettingsTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 125F));
+            ArchiveBuildSettingsTableLayout.Size = new System.Drawing.Size(346, 276);
+            ArchiveBuildSettingsTableLayout.TabIndex = 0;
             // 
             // CompatInfoText
             // 
-            this.CompatInfoText.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.ArchiveBuildSettingsTableLayout.SetColumnSpan(this.CompatInfoText, 2);
-            this.CompatInfoText.Location = new System.Drawing.Point(14, 156);
-            this.CompatInfoText.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.CompatInfoText.Name = "CompatInfoText";
-            this.CompatInfoText.Size = new System.Drawing.Size(346, 42);
-            this.CompatInfoText.TabIndex = 1;
-            this.CompatInfoText.Text = resources.GetString("CompatInfoText.Text");
-            this.CompatInfoText.Visible = false;
+            CompatInfoText.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ArchiveBuildSettingsTableLayout.SetColumnSpan(CompatInfoText, 2);
+            CompatInfoText.Location = new System.Drawing.Point(14, 160);
+            CompatInfoText.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            CompatInfoText.Name = "CompatInfoText";
+            CompatInfoText.Size = new System.Drawing.Size(318, 42);
+            CompatInfoText.TabIndex = 1;
+            CompatInfoText.Text = resources.GetString("CompatInfoText.Text");
+            CompatInfoText.Visible = false;
             // 
             // label7
             // 
-            this.label7.Anchor = System.Windows.Forms.AnchorStyles.Left;
-            this.label7.AutoSize = true;
-            this.ArchiveBuildSettingsTableLayout.SetColumnSpan(this.label7, 2);
-            this.label7.Location = new System.Drawing.Point(12, 14);
-            this.label7.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(123, 16);
-            this.label7.TabIndex = 1;
-            this.label7.Text = "Compression Level";
+            label7.Anchor = System.Windows.Forms.AnchorStyles.Left;
+            label7.AutoSize = true;
+            ArchiveBuildSettingsTableLayout.SetColumnSpan(label7, 2);
+            label7.Location = new System.Drawing.Point(12, 12);
+            label7.Margin = new System.Windows.Forms.Padding(0, 0, 2, 0);
+            label7.Name = "label7";
+            label7.Size = new System.Drawing.Size(133, 20);
+            label7.TabIndex = 1;
+            label7.Text = "Compression Level";
             // 
             // CheckBoxIgnoreErrorsOnSave
             // 
-            this.CheckBoxIgnoreErrorsOnSave.AutoSize = true;
-            this.CheckBoxIgnoreErrorsOnSave.Location = new System.Drawing.Point(12, 113);
-            this.CheckBoxIgnoreErrorsOnSave.Margin = new System.Windows.Forms.Padding(0, 2, 2, 2);
-            this.CheckBoxIgnoreErrorsOnSave.Name = "CheckBoxIgnoreErrorsOnSave";
-            this.CheckBoxIgnoreErrorsOnSave.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.CheckBoxIgnoreErrorsOnSave.Size = new System.Drawing.Size(131, 28);
-            this.CheckBoxIgnoreErrorsOnSave.TabIndex = 7;
-            this.CheckBoxIgnoreErrorsOnSave.Text = "Continue on Error";
-            this.CheckBoxIgnoreErrorsOnSave.UseVisualStyleBackColor = true;
-            this.CheckBoxIgnoreErrorsOnSave.CheckedChanged += new System.EventHandler(this.CheckBoxIgnoreErrorsOnSave_CheckedChanged);
+            CheckBoxIgnoreErrorsOnSave.AutoSize = true;
+            CheckBoxIgnoreErrorsOnSave.Location = new System.Drawing.Point(12, 117);
+            CheckBoxIgnoreErrorsOnSave.Margin = new System.Windows.Forms.Padding(0, 2, 2, 2);
+            CheckBoxIgnoreErrorsOnSave.Name = "CheckBoxIgnoreErrorsOnSave";
+            CheckBoxIgnoreErrorsOnSave.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            CheckBoxIgnoreErrorsOnSave.Size = new System.Drawing.Size(147, 32);
+            CheckBoxIgnoreErrorsOnSave.TabIndex = 7;
+            CheckBoxIgnoreErrorsOnSave.Text = "Continue on Error";
+            CheckBoxIgnoreErrorsOnSave.UseVisualStyleBackColor = true;
+            CheckBoxIgnoreErrorsOnSave.CheckedChanged += CheckBoxIgnoreErrorsOnSave_CheckedChanged;
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = global::Win_CBZ.Properties.Resources.information;
-            this.pictureBox1.InitialImage = global::Win_CBZ.Properties.Resources.information;
-            this.pictureBox1.Location = new System.Drawing.Point(169, 119);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(24, 24);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.pictureBox1.TabIndex = 8;
-            this.pictureBox1.TabStop = false;
-            this.Tooltip.SetToolTip(this.pictureBox1, "If checked, archives will continue to be written even if a file failed to compres" +
-        "s. \r\nThis may lead to incomplete archives with missing files!");
+            pictureBox1.Image = Properties.Resources.information;
+            pictureBox1.InitialImage = Properties.Resources.information;
+            pictureBox1.Location = new System.Drawing.Point(285, 123);
+            pictureBox1.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new System.Drawing.Size(24, 24);
+            pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            pictureBox1.TabIndex = 8;
+            pictureBox1.TabStop = false;
+            Tooltip.SetToolTip(pictureBox1, "If checked, archives will continue to be written even if a file failed to compress. \r\nThis may lead to incomplete archives with missing files!");
             // 
             // ComboBoxCompressionLevel
             // 
-            this.ComboBoxCompressionLevel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.ArchiveBuildSettingsTableLayout.SetColumnSpan(this.ComboBoxCompressionLevel, 2);
-            this.ComboBoxCompressionLevel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.ComboBoxCompressionLevel.FormattingEnabled = true;
-            this.ComboBoxCompressionLevel.Items.AddRange(new object[] {
-            "Optimal",
-            "Fastest",
-            "None"});
-            this.ComboBoxCompressionLevel.Location = new System.Drawing.Point(12, 34);
-            this.ComboBoxCompressionLevel.Margin = new System.Windows.Forms.Padding(0, 2, 2, 8);
-            this.ComboBoxCompressionLevel.Name = "ComboBoxCompressionLevel";
-            this.ComboBoxCompressionLevel.Size = new System.Drawing.Size(348, 24);
-            this.ComboBoxCompressionLevel.TabIndex = 0;
-            this.ComboBoxCompressionLevel.SelectedIndexChanged += new System.EventHandler(this.ComboBoxCompressionLevel_SelectedIndexChanged);
+            ComboBoxCompressionLevel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ComboBoxCompressionLevel.BackColor = System.Drawing.SystemColors.Window;
+            ArchiveBuildSettingsTableLayout.SetColumnSpan(ComboBoxCompressionLevel, 2);
+            ComboBoxCompressionLevel.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            ComboBoxCompressionLevel.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            ComboBoxCompressionLevel.FormattingEnabled = true;
+            ComboBoxCompressionLevel.Items.AddRange(new object[] { "Optimal", "Fastest", "None", "Best" });
+            ComboBoxCompressionLevel.Location = new System.Drawing.Point(12, 34);
+            ComboBoxCompressionLevel.Margin = new System.Windows.Forms.Padding(0, 2, 2, 8);
+            ComboBoxCompressionLevel.Name = "ComboBoxCompressionLevel";
+            ComboBoxCompressionLevel.Size = new System.Drawing.Size(320, 28);
+            ComboBoxCompressionLevel.TabIndex = 0;
+            ComboBoxCompressionLevel.Tag = "compress_icon";
+            ComboBoxCompressionLevel.DrawItem += ComboBox_DrawItem;
+            ComboBoxCompressionLevel.SelectedIndexChanged += ComboBoxCompressionLevel_SelectedIndexChanged;
             // 
             // InfoIconTooltip
             // 
-            this.InfoIconTooltip.Image = global::Win_CBZ.Properties.Resources.information;
-            this.InfoIconTooltip.InitialImage = global::Win_CBZ.Properties.Resources.information;
-            this.InfoIconTooltip.Location = new System.Drawing.Point(169, 74);
-            this.InfoIconTooltip.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.InfoIconTooltip.Name = "InfoIconTooltip";
-            this.InfoIconTooltip.Size = new System.Drawing.Size(24, 24);
-            this.InfoIconTooltip.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
-            this.InfoIconTooltip.TabIndex = 6;
-            this.InfoIconTooltip.TabStop = false;
-            this.Tooltip.SetToolTip(this.InfoIconTooltip, resources.GetString("InfoIconTooltip.ToolTip"));
+            InfoIconTooltip.Image = Properties.Resources.information;
+            InfoIconTooltip.InitialImage = Properties.Resources.information;
+            InfoIconTooltip.Location = new System.Drawing.Point(285, 78);
+            InfoIconTooltip.Margin = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            InfoIconTooltip.Name = "InfoIconTooltip";
+            InfoIconTooltip.Size = new System.Drawing.Size(24, 24);
+            InfoIconTooltip.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
+            InfoIconTooltip.TabIndex = 6;
+            InfoIconTooltip.TabStop = false;
+            Tooltip.SetToolTip(InfoIconTooltip, resources.GetString("InfoIconTooltip.ToolTip"));
             // 
             // CheckBoxCompatibilityMode
             // 
-            this.CheckBoxCompatibilityMode.AutoSize = true;
-            this.CheckBoxCompatibilityMode.Location = new System.Drawing.Point(12, 68);
-            this.CheckBoxCompatibilityMode.Margin = new System.Windows.Forms.Padding(0, 2, 2, 2);
-            this.CheckBoxCompatibilityMode.Name = "CheckBoxCompatibilityMode";
-            this.CheckBoxCompatibilityMode.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
-            this.CheckBoxCompatibilityMode.Size = new System.Drawing.Size(144, 28);
-            this.CheckBoxCompatibilityMode.TabIndex = 0;
-            this.CheckBoxCompatibilityMode.Text = "Compatibility mode";
-            this.CheckBoxCompatibilityMode.UseVisualStyleBackColor = true;
-            this.CheckBoxCompatibilityMode.CheckedChanged += new System.EventHandler(this.CheckBoxCompatibilityMode_CheckedChanged);
+            CheckBoxCompatibilityMode.AutoSize = true;
+            CheckBoxCompatibilityMode.Location = new System.Drawing.Point(12, 72);
+            CheckBoxCompatibilityMode.Margin = new System.Windows.Forms.Padding(0, 2, 2, 2);
+            CheckBoxCompatibilityMode.Name = "CheckBoxCompatibilityMode";
+            CheckBoxCompatibilityMode.Padding = new System.Windows.Forms.Padding(0, 8, 0, 0);
+            CheckBoxCompatibilityMode.Size = new System.Drawing.Size(164, 32);
+            CheckBoxCompatibilityMode.TabIndex = 0;
+            CheckBoxCompatibilityMode.Text = "Compatibility mode";
+            CheckBoxCompatibilityMode.UseVisualStyleBackColor = true;
+            CheckBoxCompatibilityMode.CheckedChanged += CheckBoxCompatibilityMode_CheckedChanged;
             // 
             // SplitBoxItemsList
             // 
-            this.SplitBoxItemsList.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.SplitBoxItemsList.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.SplitBoxItemsList.Location = new System.Drawing.Point(0, 0);
-            this.SplitBoxItemsList.Margin = new System.Windows.Forms.Padding(2);
-            this.SplitBoxItemsList.Name = "SplitBoxItemsList";
-            this.SplitBoxItemsList.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            SplitBoxItemsList.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            SplitBoxItemsList.Dock = System.Windows.Forms.DockStyle.Fill;
+            SplitBoxItemsList.Location = new System.Drawing.Point(0, 0);
+            SplitBoxItemsList.Margin = new System.Windows.Forms.Padding(2);
+            SplitBoxItemsList.Name = "SplitBoxItemsList";
+            SplitBoxItemsList.Orientation = System.Windows.Forms.Orientation.Horizontal;
             // 
             // SplitBoxItemsList.Panel1
             // 
-            this.SplitBoxItemsList.Panel1.Controls.Add(this.PagesList);
+            SplitBoxItemsList.Panel1.Controls.Add(PagesList);
             // 
             // SplitBoxItemsList.Panel2
             // 
-            this.SplitBoxItemsList.Panel2.Controls.Add(this.MetadataPanel);
-            this.SplitBoxItemsList.Size = new System.Drawing.Size(919, 473);
-            this.SplitBoxItemsList.SplitterDistance = 182;
-            this.SplitBoxItemsList.SplitterWidth = 5;
-            this.SplitBoxItemsList.TabIndex = 7;
+            SplitBoxItemsList.Panel2.Controls.Add(MetadataPanel);
+            SplitBoxItemsList.Size = new System.Drawing.Size(925, 419);
+            SplitBoxItemsList.SplitterDistance = 146;
+            SplitBoxItemsList.SplitterWidth = 5;
+            SplitBoxItemsList.TabIndex = 7;
             // 
             // PagesList
             // 
-            this.PagesList.AllowDrop = true;
-            this.PagesList.AllowItemDrag = true;
-            this.PagesList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.NamePageCol,
-            this.IndexPageCol,
-            this.TypePageCol,
-            this.ModifiedPageCol,
-            this.SizeFormatedPageCol});
-            this.PagesList.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.PagesList.FullRowSelect = true;
-            this.PagesList.HideSelection = false;
-            this.PagesList.InsertionLineColor = System.Drawing.Color.DodgerBlue;
-            this.PagesList.LabelEdit = true;
-            this.PagesList.Location = new System.Drawing.Point(0, 0);
-            this.PagesList.Margin = new System.Windows.Forms.Padding(2);
-            this.PagesList.Name = "PagesList";
-            this.PagesList.ShowItemToolTips = true;
-            this.PagesList.Size = new System.Drawing.Size(917, 180);
-            this.PagesList.TabIndex = 5;
-            this.PagesList.UseCompatibleStateImageBehavior = false;
-            this.PagesList.View = System.Windows.Forms.View.Details;
-            this.PagesList.AfterLabelEdit += new System.Windows.Forms.LabelEditEventHandler(this.PagesList_AfterLabelEdit);
-            this.PagesList.ItemDrag += new System.Windows.Forms.ItemDragEventHandler(this.PagesList_ItemDrag);
-            this.PagesList.ItemSelectionChanged += new System.Windows.Forms.ListViewItemSelectionChangedEventHandler(this.PagesList_ItemSelectionChanged);
-            this.PagesList.DragDrop += new System.Windows.Forms.DragEventHandler(this.PagesList_DragDrop);
-            this.PagesList.DragOver += new System.Windows.Forms.DragEventHandler(this.PagesList_DragOver);
-            this.PagesList.DoubleClick += new System.EventHandler(this.PagesList_DoubleClick);
+            PagesList.AllowDrop = true;
+            PagesList.AllowItemDrag = true;
+            PagesList.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { NamePageCol, IndexPageCol, TypePageCol, BookmarkPageCol, ModifiedPageCol, SizeFormatedPageCol });
+            PagesList.ContextMenuStrip = PageListContextMenu;
+            PagesList.Dock = System.Windows.Forms.DockStyle.Fill;
+            PagesList.FullRowSelect = true;
+            PagesList.InsertionLineColor = System.Drawing.Color.DodgerBlue;
+            PagesList.LabelEdit = true;
+            PagesList.Location = new System.Drawing.Point(0, 0);
+            PagesList.Margin = new System.Windows.Forms.Padding(2);
+            PagesList.Name = "PagesList";
+            PagesList.OwnerDraw = true;
+            PagesList.SelectionColor = System.Drawing.Color.Gold;
+            PagesList.SelectionInactiveColor = System.Drawing.SystemColors.Control;
+            PagesList.SelectionTextColor = System.Drawing.Color.White;
+            PagesList.ShowItemToolTips = true;
+            PagesList.Size = new System.Drawing.Size(923, 144);
+            PagesList.SmallImageList = PageSmallIcons;
+            PagesList.TabIndex = 5;
+            PagesList.UseCompatibleStateImageBehavior = false;
+            PagesList.View = System.Windows.Forms.View.Details;
+            PagesList.AfterLabelEdit += PagesList_AfterLabelEdit;
+            PagesList.DrawColumnHeader += ListView_DrawColumnHeader;
+            PagesList.ItemSelectionChanged += PagesList_ItemSelectionChanged;
+            PagesList.SelectedIndexChanged += PagesList_SelectedIndexChanged;
+            PagesList.DragDrop += PagesList_DragDrop;
+            PagesList.DragOver += PagesList_DragOver;
+            PagesList.DoubleClick += PagesList_DoubleClick;
+            PagesList.MouseMove += ListView_MouseMove;
             // 
             // NamePageCol
             // 
-            this.NamePageCol.Text = "Filename";
-            this.NamePageCol.Width = 189;
+            NamePageCol.Text = "Filename";
+            NamePageCol.Width = 220;
             // 
             // IndexPageCol
             // 
-            this.IndexPageCol.Text = "Index";
-            this.IndexPageCol.Width = 195;
+            IndexPageCol.Text = "Index";
             // 
             // TypePageCol
             // 
-            this.TypePageCol.Text = "Type";
+            TypePageCol.Text = "Type";
+            TypePageCol.Width = 110;
+            // 
+            // BookmarkPageCol
+            // 
+            BookmarkPageCol.Text = "Bookmark";
             // 
             // ModifiedPageCol
             // 
-            this.ModifiedPageCol.Text = "Modified";
-            this.ModifiedPageCol.Width = 147;
+            ModifiedPageCol.Text = "Modified";
+            ModifiedPageCol.Width = 160;
             // 
             // SizeFormatedPageCol
             // 
-            this.SizeFormatedPageCol.Text = "Size";
-            this.SizeFormatedPageCol.Width = 160;
+            SizeFormatedPageCol.Text = "Size";
+            SizeFormatedPageCol.Width = 100;
+            // 
+            // PageListContextMenu
+            // 
+            PageListContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
+            PageListContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { removeToolStripMenuItem, toolStripSeparator13, selectAssignedTaskToolStripMenuItem, propertiesToolStripMenuItem, toolStripSeparator17, SaveSelectedPageAsToolStripMenuItem });
+            PageListContextMenu.Name = "PageListContextMenu";
+            PageListContextMenu.Size = new System.Drawing.Size(236, 120);
+            // 
+            // removeToolStripMenuItem
+            // 
+            removeToolStripMenuItem.Enabled = false;
+            removeToolStripMenuItem.Image = Properties.Resources.garbage;
+            removeToolStripMenuItem.Name = "removeToolStripMenuItem";
+            removeToolStripMenuItem.Size = new System.Drawing.Size(235, 26);
+            removeToolStripMenuItem.Text = "Remove";
+            removeToolStripMenuItem.Click += ToolButtonRemoveFiles_Click;
+            // 
+            // toolStripSeparator13
+            // 
+            toolStripSeparator13.Name = "toolStripSeparator13";
+            toolStripSeparator13.Size = new System.Drawing.Size(232, 6);
+            // 
+            // selectAssignedTaskToolStripMenuItem
+            // 
+            selectAssignedTaskToolStripMenuItem.Image = Properties.Resources.photo_landscape_left_right24;
+            selectAssignedTaskToolStripMenuItem.Name = "selectAssignedTaskToolStripMenuItem";
+            selectAssignedTaskToolStripMenuItem.Size = new System.Drawing.Size(235, 26);
+            selectAssignedTaskToolStripMenuItem.Text = "Select assigned Task";
+            selectAssignedTaskToolStripMenuItem.Click += SelectAssignedTaskToolStripMenuItem_Click;
+            // 
+            // propertiesToolStripMenuItem
+            // 
+            propertiesToolStripMenuItem.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            propertiesToolStripMenuItem.Enabled = false;
+            propertiesToolStripMenuItem.Image = Properties.Resources.photo_portrait_checkbox_checked_checkbox_unchecked_24;
+            propertiesToolStripMenuItem.Name = "propertiesToolStripMenuItem";
+            propertiesToolStripMenuItem.Size = new System.Drawing.Size(235, 26);
+            propertiesToolStripMenuItem.Text = "Properties";
+            propertiesToolStripMenuItem.Click += ToolButtonEditImageProps_Click;
+            // 
+            // toolStripSeparator17
+            // 
+            toolStripSeparator17.Name = "toolStripSeparator17";
+            toolStripSeparator17.Size = new System.Drawing.Size(232, 6);
+            // 
+            // SaveSelectedPageAsToolStripMenuItem
+            // 
+            SaveSelectedPageAsToolStripMenuItem.Enabled = false;
+            SaveSelectedPageAsToolStripMenuItem.Image = Properties.Resources.floppy_disk_ok;
+            SaveSelectedPageAsToolStripMenuItem.Name = "SaveSelectedPageAsToolStripMenuItem";
+            SaveSelectedPageAsToolStripMenuItem.Size = new System.Drawing.Size(235, 26);
+            SaveSelectedPageAsToolStripMenuItem.Text = "Save selected Page as...";
+            SaveSelectedPageAsToolStripMenuItem.Click += SaveSelectedPageAsToolStripMenuItem_Click;
+            // 
+            // PageSmallIcons
+            // 
+            PageSmallIcons.ColorDepth = System.Windows.Forms.ColorDepth.Depth32Bit;
+            PageSmallIcons.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("PageSmallIcons.ImageStream");
+            PageSmallIcons.TransparentColor = System.Drawing.Color.Transparent;
+            PageSmallIcons.Images.SetKeyName(0, "box_closed");
+            PageSmallIcons.Images.SetKeyName(1, "photo_landscape");
             // 
             // MetadataPanel
             // 
-            this.MetadataPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.MetadataPanel.ColumnCount = 1;
-            this.MetadataPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.MetadataPanel.Controls.Add(this.MetadataEditorHeaderFlowLayoutPanel, 0, 0);
-            this.MetadataPanel.Controls.Add(this.MetaDataTableActionsPanel, 0, 2);
-            this.MetadataPanel.Controls.Add(this.MetaDataGrid, 0, 1);
-            this.MetadataPanel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MetadataPanel.Location = new System.Drawing.Point(0, 0);
-            this.MetadataPanel.Margin = new System.Windows.Forms.Padding(2);
-            this.MetadataPanel.Name = "MetadataPanel";
-            this.MetadataPanel.RowCount = 3;
-            this.MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
-            this.MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
-            this.MetadataPanel.Size = new System.Drawing.Size(917, 284);
-            this.MetadataPanel.TabIndex = 10;
+            MetadataPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            MetadataPanel.ColumnCount = 1;
+            MetadataPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            MetadataPanel.Controls.Add(TableLayoutPanelMetadataHeader, 0, 0);
+            MetadataPanel.Controls.Add(MetaDataGrid, 0, 1);
+            MetadataPanel.Controls.Add(MetaDataTableActionsPanel, 0, 2);
+            MetadataPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            MetadataPanel.Location = new System.Drawing.Point(0, 0);
+            MetadataPanel.Margin = new System.Windows.Forms.Padding(2);
+            MetadataPanel.Name = "MetadataPanel";
+            MetadataPanel.RowCount = 3;
+            MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 41F));
+            MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 45F));
+            MetadataPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            MetadataPanel.Size = new System.Drawing.Size(923, 266);
+            MetadataPanel.TabIndex = 10;
             // 
-            // MetadataEditorHeaderFlowLayoutPanel
+            // TableLayoutPanelMetadataHeader
             // 
-            this.MetadataEditorHeaderFlowLayoutPanel.AutoSize = true;
-            this.MetadataEditorHeaderFlowLayoutPanel.Controls.Add(this.LabelMetadataPanel);
-            this.MetadataEditorHeaderFlowLayoutPanel.Controls.Add(this.TextBoxMetaDataFilename);
-            this.MetadataEditorHeaderFlowLayoutPanel.Controls.Add(this.TextBoxMetadataKeys);
-            this.MetadataEditorHeaderFlowLayoutPanel.Controls.Add(this.TextBoxCountKeys);
-            this.MetadataEditorHeaderFlowLayoutPanel.Controls.Add(this.BtnAddMetaData);
-            this.MetadataEditorHeaderFlowLayoutPanel.Controls.Add(this.BtnRemoveMetaData);
-            this.MetadataEditorHeaderFlowLayoutPanel.Location = new System.Drawing.Point(5, 5);
-            this.MetadataEditorHeaderFlowLayoutPanel.Margin = new System.Windows.Forms.Padding(5);
-            this.MetadataEditorHeaderFlowLayoutPanel.Name = "MetadataEditorHeaderFlowLayoutPanel";
-            this.MetadataEditorHeaderFlowLayoutPanel.Padding = new System.Windows.Forms.Padding(0, 2, 0, 0);
-            this.MetadataEditorHeaderFlowLayoutPanel.Size = new System.Drawing.Size(685, 35);
-            this.MetadataEditorHeaderFlowLayoutPanel.TabIndex = 9;
-            // 
-            // LabelMetadataPanel
-            // 
-            this.LabelMetadataPanel.Location = new System.Drawing.Point(2, 7);
-            this.LabelMetadataPanel.Margin = new System.Windows.Forms.Padding(2, 5, 2, 0);
-            this.LabelMetadataPanel.Name = "LabelMetadataPanel";
-            this.LabelMetadataPanel.Size = new System.Drawing.Size(78, 18);
-            this.LabelMetadataPanel.TabIndex = 1;
-            this.LabelMetadataPanel.Text = "Metadata";
-            // 
-            // TextBoxMetaDataFilename
-            // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxMetaDataFilename, null);
-            this.TextBoxMetaDataFilename.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TextBoxMetaDataFilename.Location = new System.Drawing.Point(84, 5);
-            this.TextBoxMetaDataFilename.Margin = new System.Windows.Forms.Padding(2, 3, 2, 2);
-            this.TextBoxMetaDataFilename.Name = "TextBoxMetaDataFilename";
-            this.TextBoxMetaDataFilename.ReadOnly = true;
-            this.TextBoxMetaDataFilename.Size = new System.Drawing.Size(169, 27);
-            this.TextBoxMetaDataFilename.TabIndex = 9;
-            // 
-            // TextBoxMetadataKeys
-            // 
-            this.TextBoxMetadataKeys.AutoSize = true;
-            this.TextBoxMetadataKeys.Location = new System.Drawing.Point(263, 2);
-            this.TextBoxMetadataKeys.Margin = new System.Windows.Forms.Padding(8, 0, 2, 0);
-            this.TextBoxMetadataKeys.Name = "TextBoxMetadataKeys";
-            this.TextBoxMetadataKeys.Padding = new System.Windows.Forms.Padding(0, 5, 5, 0);
-            this.TextBoxMetadataKeys.Size = new System.Drawing.Size(45, 21);
-            this.TextBoxMetadataKeys.TabIndex = 10;
-            this.TextBoxMetadataKeys.Text = "Keys:";
-            // 
-            // TextBoxCountKeys
-            // 
-            this.AutoCompleteItems.SetAutocompleteMenu(this.TextBoxCountKeys, null);
-            this.TextBoxCountKeys.BackColor = System.Drawing.SystemColors.Control;
-            this.TextBoxCountKeys.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TextBoxCountKeys.Location = new System.Drawing.Point(313, 5);
-            this.TextBoxCountKeys.Margin = new System.Windows.Forms.Padding(3, 3, 9, 3);
-            this.TextBoxCountKeys.Name = "TextBoxCountKeys";
-            this.TextBoxCountKeys.Size = new System.Drawing.Size(36, 27);
-            this.TextBoxCountKeys.TabIndex = 12;
-            // 
-            // BtnAddMetaData
-            // 
-            this.BtnAddMetaData.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnAddMetaData.AutoSize = true;
-            this.BtnAddMetaData.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.BtnAddMetaData.ImageIndex = 0;
-            this.BtnAddMetaData.ImageList = this.SmallIconsImages;
-            this.BtnAddMetaData.Location = new System.Drawing.Point(358, 2);
-            this.BtnAddMetaData.Margin = new System.Windows.Forms.Padding(0);
-            this.BtnAddMetaData.Name = "BtnAddMetaData";
-            this.BtnAddMetaData.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.BtnAddMetaData.Size = new System.Drawing.Size(159, 33);
-            this.BtnAddMetaData.TabIndex = 7;
-            this.BtnAddMetaData.Text = "Add Metadata";
-            this.BtnAddMetaData.UseVisualStyleBackColor = true;
-            this.BtnAddMetaData.Click += new System.EventHandler(this.BtnAddMetaData_Click);
-            // 
-            // SmallIconsImages
-            // 
-            this.SmallIconsImages.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("SmallIconsImages.ImageStream")));
-            this.SmallIconsImages.TransparentColor = System.Drawing.Color.Transparent;
-            this.SmallIconsImages.Images.SetKeyName(0, "add.png");
-            this.SmallIconsImages.Images.SetKeyName(1, "delete.png");
+            TableLayoutPanelMetadataHeader.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            TableLayoutPanelMetadataHeader.ColumnCount = 10;
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 59F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 56F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 167F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 170F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 40F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 41F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 154F));
+            TableLayoutPanelMetadataHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 33F));
+            TableLayoutPanelMetadataHeader.Controls.Add(BtnRemoveMetaData, 5, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(BtnAddMetaData, 4, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(TextBoxCountKeys, 3, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(TextBoxMetaDataFilename, 1, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(ButtonFilter, 6, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(ButtonConfigureKeyFilter, 7, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(LabelMetadataPanel, 0, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(ButtonSelectFilter, 8, 0);
+            TableLayoutPanelMetadataHeader.Controls.Add(TextBoxMetadataKeys, 2, 0);
+            TableLayoutPanelMetadataHeader.Location = new System.Drawing.Point(3, 3);
+            TableLayoutPanelMetadataHeader.Name = "TableLayoutPanelMetadataHeader";
+            TableLayoutPanelMetadataHeader.RowCount = 1;
+            TableLayoutPanelMetadataHeader.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            TableLayoutPanelMetadataHeader.Size = new System.Drawing.Size(917, 35);
+            TableLayoutPanelMetadataHeader.TabIndex = 16;
             // 
             // BtnRemoveMetaData
             // 
-            this.BtnRemoveMetaData.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.BtnRemoveMetaData.AutoSize = true;
-            this.BtnRemoveMetaData.Enabled = false;
-            this.BtnRemoveMetaData.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.BtnRemoveMetaData.ImageIndex = 1;
-            this.BtnRemoveMetaData.ImageList = this.SmallIconsImages;
-            this.BtnRemoveMetaData.Location = new System.Drawing.Point(517, 2);
-            this.BtnRemoveMetaData.Margin = new System.Windows.Forms.Padding(0);
-            this.BtnRemoveMetaData.Name = "BtnRemoveMetaData";
-            this.BtnRemoveMetaData.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            this.BtnRemoveMetaData.Size = new System.Drawing.Size(168, 33);
-            this.BtnRemoveMetaData.TabIndex = 8;
-            this.BtnRemoveMetaData.Text = "Remove Metadata";
-            this.BtnRemoveMetaData.UseVisualStyleBackColor = true;
-            this.BtnRemoveMetaData.Click += new System.EventHandler(this.BtnRemoveMetaData_Click);
+            BtnRemoveMetaData.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            BtnRemoveMetaData.Enabled = false;
+            BtnRemoveMetaData.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            BtnRemoveMetaData.ImageIndex = 1;
+            BtnRemoveMetaData.ImageList = SmallIconsImages;
+            BtnRemoveMetaData.Location = new System.Drawing.Point(539, 2);
+            BtnRemoveMetaData.Margin = new System.Windows.Forms.Padding(2);
+            BtnRemoveMetaData.Name = "BtnRemoveMetaData";
+            BtnRemoveMetaData.RightToLeft = System.Windows.Forms.RightToLeft.No;
+            BtnRemoveMetaData.Size = new System.Drawing.Size(166, 31);
+            BtnRemoveMetaData.TabIndex = 8;
+            BtnRemoveMetaData.Text = "Remove Metadata";
+            BtnRemoveMetaData.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            BtnRemoveMetaData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            BtnRemoveMetaData.UseMnemonic = false;
+            BtnRemoveMetaData.UseVisualStyleBackColor = true;
+            BtnRemoveMetaData.Click += BtnRemoveMetaData_Click;
             // 
-            // MetaDataTableActionsPanel
+            // SmallIconsImages
             // 
-            this.MetaDataTableActionsPanel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.MetaDataTableActionsPanel.AutoSize = true;
-            this.MetaDataTableActionsPanel.Controls.Add(this.AddMetaDataRowBtn);
-            this.MetaDataTableActionsPanel.Controls.Add(this.RemoveMetadataRowBtn);
-            this.MetaDataTableActionsPanel.Location = new System.Drawing.Point(2, 243);
-            this.MetaDataTableActionsPanel.Margin = new System.Windows.Forms.Padding(2);
-            this.MetaDataTableActionsPanel.Name = "MetaDataTableActionsPanel";
-            this.MetaDataTableActionsPanel.Size = new System.Drawing.Size(913, 39);
-            this.MetaDataTableActionsPanel.TabIndex = 13;
+            SmallIconsImages.ColorDepth = System.Windows.Forms.ColorDepth.Depth24Bit;
+            SmallIconsImages.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("SmallIconsImages.ImageStream");
+            SmallIconsImages.TransparentColor = System.Drawing.Color.Transparent;
+            SmallIconsImages.Images.SetKeyName(0, "add.png");
+            SmallIconsImages.Images.SetKeyName(1, "delete.png");
             // 
-            // AddMetaDataRowBtn
+            // BtnAddMetaData
             // 
-            this.AddMetaDataRowBtn.Enabled = false;
-            this.AddMetaDataRowBtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.AddMetaDataRowBtn.ImageKey = "add.png";
-            this.AddMetaDataRowBtn.ImageList = this.SmallIconsImages;
-            this.AddMetaDataRowBtn.Location = new System.Drawing.Point(2, 2);
-            this.AddMetaDataRowBtn.Margin = new System.Windows.Forms.Padding(2);
-            this.AddMetaDataRowBtn.Name = "AddMetaDataRowBtn";
-            this.AddMetaDataRowBtn.Size = new System.Drawing.Size(152, 35);
-            this.AddMetaDataRowBtn.TabIndex = 0;
-            this.AddMetaDataRowBtn.Text = "Add Property";
-            this.AddMetaDataRowBtn.UseVisualStyleBackColor = true;
-            this.AddMetaDataRowBtn.Click += new System.EventHandler(this.AddMetaDataRowBtn_Click);
+            BtnAddMetaData.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            BtnAddMetaData.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            BtnAddMetaData.ImageKey = "add.png";
+            BtnAddMetaData.ImageList = SmallIconsImages;
+            BtnAddMetaData.Location = new System.Drawing.Point(372, 2);
+            BtnAddMetaData.Margin = new System.Windows.Forms.Padding(2);
+            BtnAddMetaData.Name = "BtnAddMetaData";
+            BtnAddMetaData.Size = new System.Drawing.Size(163, 31);
+            BtnAddMetaData.TabIndex = 7;
+            BtnAddMetaData.Text = "Add Metadata";
+            BtnAddMetaData.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+            BtnAddMetaData.UseVisualStyleBackColor = true;
+            BtnAddMetaData.Click += BtnAddMetaData_Click;
             // 
-            // RemoveMetadataRowBtn
+            // TextBoxCountKeys
             // 
-            this.RemoveMetadataRowBtn.Enabled = false;
-            this.RemoveMetadataRowBtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.RemoveMetadataRowBtn.ImageKey = "delete.png";
-            this.RemoveMetadataRowBtn.ImageList = this.SmallIconsImages;
-            this.RemoveMetadataRowBtn.Location = new System.Drawing.Point(158, 2);
-            this.RemoveMetadataRowBtn.Margin = new System.Windows.Forms.Padding(2);
-            this.RemoveMetadataRowBtn.Name = "RemoveMetadataRowBtn";
-            this.RemoveMetadataRowBtn.Size = new System.Drawing.Size(152, 35);
-            this.RemoveMetadataRowBtn.TabIndex = 1;
-            this.RemoveMetadataRowBtn.Text = "Remove";
-            this.RemoveMetadataRowBtn.UseVisualStyleBackColor = true;
-            this.RemoveMetadataRowBtn.Click += new System.EventHandler(this.RemoveMetadataRowBtn_Click);
+            TextBoxCountKeys.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxCountKeys, null);
+            TextBoxCountKeys.BackColor = System.Drawing.SystemColors.Control;
+            TextBoxCountKeys.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            TextBoxCountKeys.Location = new System.Drawing.Point(317, 4);
+            TextBoxCountKeys.Margin = new System.Windows.Forms.Padding(3, 4, 9, 3);
+            TextBoxCountKeys.Name = "TextBoxCountKeys";
+            TextBoxCountKeys.ReadOnly = true;
+            TextBoxCountKeys.Size = new System.Drawing.Size(36, 27);
+            TextBoxCountKeys.TabIndex = 12;
+            TextBoxCountKeys.Text = "0";
+            TextBoxCountKeys.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // TextBoxMetaDataFilename
+            // 
+            TextBoxMetaDataFilename.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            AutoCompleteItems.SetAutocompleteMenu(TextBoxMetaDataFilename, null);
+            TextBoxMetaDataFilename.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            TextBoxMetaDataFilename.Location = new System.Drawing.Point(84, 4);
+            TextBoxMetaDataFilename.Margin = new System.Windows.Forms.Padding(2, 4, 2, 2);
+            TextBoxMetaDataFilename.Name = "TextBoxMetaDataFilename";
+            TextBoxMetaDataFilename.ReadOnly = true;
+            TextBoxMetaDataFilename.Size = new System.Drawing.Size(169, 27);
+            TextBoxMetaDataFilename.TabIndex = 9;
+            // 
+            // ButtonFilter
+            // 
+            ButtonFilter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ButtonFilter.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            ButtonFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            ButtonFilter.Image = Properties.Resources.funnel;
+            ButtonFilter.Location = new System.Drawing.Point(709, 2);
+            ButtonFilter.Margin = new System.Windows.Forms.Padding(2);
+            ButtonFilter.Name = "ButtonFilter";
+            ButtonFilter.Size = new System.Drawing.Size(36, 31);
+            ButtonFilter.TabIndex = 13;
+            ButtonFilter.TextImageRelation = System.Windows.Forms.TextImageRelation.TextBeforeImage;
+            ButtonFilter.UseMnemonic = false;
+            ButtonFilter.UseVisualStyleBackColor = true;
+            ButtonFilter.Click += ButtonFilter_Click;
+            // 
+            // ButtonConfigureKeyFilter
+            // 
+            ButtonConfigureKeyFilter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ButtonConfigureKeyFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            ButtonConfigureKeyFilter.Image = Properties.Resources.funnel_gearwheels_16;
+            ButtonConfigureKeyFilter.Location = new System.Drawing.Point(749, 2);
+            ButtonConfigureKeyFilter.Margin = new System.Windows.Forms.Padding(2);
+            ButtonConfigureKeyFilter.Name = "ButtonConfigureKeyFilter";
+            ButtonConfigureKeyFilter.Size = new System.Drawing.Size(37, 31);
+            ButtonConfigureKeyFilter.TabIndex = 15;
+            ButtonConfigureKeyFilter.UseVisualStyleBackColor = true;
+            ButtonConfigureKeyFilter.Click += ButtonConfigureKeyFilter_Click;
+            // 
+            // LabelMetadataPanel
+            // 
+            LabelMetadataPanel.Location = new System.Drawing.Point(2, 0);
+            LabelMetadataPanel.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            LabelMetadataPanel.Name = "LabelMetadataPanel";
+            LabelMetadataPanel.Padding = new System.Windows.Forms.Padding(0, 7, 0, 0);
+            LabelMetadataPanel.Size = new System.Drawing.Size(78, 33);
+            LabelMetadataPanel.TabIndex = 1;
+            LabelMetadataPanel.Text = "Metadata";
+            // 
+            // ButtonSelectFilter
+            // 
+            ButtonSelectFilter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            ButtonSelectFilter.AutoEllipsis = true;
+            ButtonSelectFilter.ContextMenuStrip = ContextMenuUserFilterList;
+            ButtonSelectFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            ButtonSelectFilter.Image = Properties.Resources.dropdown_arrow;
+            ButtonSelectFilter.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            ButtonSelectFilter.Location = new System.Drawing.Point(789, 2);
+            ButtonSelectFilter.Margin = new System.Windows.Forms.Padding(1, 2, 2, 2);
+            ButtonSelectFilter.Name = "ButtonSelectFilter";
+            ButtonSelectFilter.Size = new System.Drawing.Size(54, 31);
+            ButtonSelectFilter.TabIndex = 14;
+            ButtonSelectFilter.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            ButtonSelectFilter.TextImageRelation = System.Windows.Forms.TextImageRelation.TextBeforeImage;
+            ButtonSelectFilter.UseMnemonic = false;
+            ButtonSelectFilter.UseVisualStyleBackColor = true;
+            ButtonSelectFilter.Visible = false;
+            // 
+            // ContextMenuUserFilterList
+            // 
+            ContextMenuUserFilterList.ImageScalingSize = new System.Drawing.Size(20, 20);
+            ContextMenuUserFilterList.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { requiredToolStripMenuItem });
+            ContextMenuUserFilterList.Name = "ContextMenuUserFilterList";
+            ContextMenuUserFilterList.Size = new System.Drawing.Size(139, 28);
+            // 
+            // requiredToolStripMenuItem
+            // 
+            requiredToolStripMenuItem.Name = "requiredToolStripMenuItem";
+            requiredToolStripMenuItem.Size = new System.Drawing.Size(138, 24);
+            requiredToolStripMenuItem.Text = "Required";
+            // 
+            // TextBoxMetadataKeys
+            // 
+            TextBoxMetadataKeys.Location = new System.Drawing.Point(263, 0);
+            TextBoxMetadataKeys.Margin = new System.Windows.Forms.Padding(8, 0, 2, 0);
+            TextBoxMetadataKeys.Name = "TextBoxMetadataKeys";
+            TextBoxMetadataKeys.Padding = new System.Windows.Forms.Padding(0, 7, 5, 0);
+            TextBoxMetadataKeys.Size = new System.Drawing.Size(47, 33);
+            TextBoxMetadataKeys.TabIndex = 10;
+            TextBoxMetadataKeys.Text = "Keys:";
             // 
             // MetaDataGrid
             // 
-            this.MetaDataGrid.AllowUserToAddRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.MetaDataGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            MetaDataGrid.AllowUserToAddRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Control;
+            MetaDataGrid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.Gold;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.MetaDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this.MetaDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.MetaDataGrid.ContextMenuStrip = this.DataGridContextMenu;
+            MetaDataGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            MetaDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            MetaDataGrid.ContextMenuStrip = DataGridContextMenu;
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
             dataGridViewCellStyle3.Padding = new System.Windows.Forms.Padding(0, 1, 1, 1);
             dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Gold;
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.MetaDataGrid.DefaultCellStyle = dataGridViewCellStyle3;
-            this.MetaDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MetaDataGrid.Location = new System.Drawing.Point(2, 47);
-            this.MetaDataGrid.Margin = new System.Windows.Forms.Padding(2);
-            this.MetaDataGrid.MultiSelect = false;
-            this.MetaDataGrid.Name = "MetaDataGrid";
+            MetaDataGrid.DefaultCellStyle = dataGridViewCellStyle3;
+            MetaDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            MetaDataGrid.Location = new System.Drawing.Point(2, 43);
+            MetaDataGrid.Margin = new System.Windows.Forms.Padding(2);
+            MetaDataGrid.MultiSelect = false;
+            MetaDataGrid.Name = "MetaDataGrid";
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.MetaDataGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
-            this.MetaDataGrid.RowHeadersWidth = 51;
-            this.MetaDataGrid.RowTemplate.Height = 24;
-            this.MetaDataGrid.Size = new System.Drawing.Size(913, 190);
-            this.MetaDataGrid.TabIndex = 12;
-            this.MetaDataGrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.MetaDataGrid_CellContentClick);
-            this.MetaDataGrid.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.MetaDataGrid_CellEndEdit);
-            this.MetaDataGrid.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.MetaDataGrid_CellValidating);
-            this.MetaDataGrid.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.MetaDataGrid_CellValueChanged);
-            this.MetaDataGrid.ColumnSortModeChanged += new System.Windows.Forms.DataGridViewColumnEventHandler(this.MetaDataGrid_ColumnSortModeChanged);
-            this.MetaDataGrid.DataError += new System.Windows.Forms.DataGridViewDataErrorEventHandler(this.MetaDataGrid_DataError);
-            this.MetaDataGrid.EditingControlShowing += new System.Windows.Forms.DataGridViewEditingControlShowingEventHandler(this.MetaDataGrid_EditingControlShowing);
-            this.MetaDataGrid.SelectionChanged += new System.EventHandler(this.MetaDataGrid_SelectionChanged);
-            this.MetaDataGrid.Sorted += new System.EventHandler(this.MetaDataGrid_Sorted);
-            this.MetaDataGrid.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MetaDataGrid_KeyDown);
+            MetaDataGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            MetaDataGrid.RowHeadersWidth = 51;
+            MetaDataGrid.RowTemplate.Height = 27;
+            MetaDataGrid.RowTemplate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            MetaDataGrid.Size = new System.Drawing.Size(919, 176);
+            MetaDataGrid.TabIndex = 12;
+            MetaDataGrid.CellClick += MetaDataGrid_CellClick;
+            MetaDataGrid.CellContentClick += MetaDataGrid_CellContentClick;
+            MetaDataGrid.CellEndEdit += MetaDataGrid_CellEndEdit;
+            MetaDataGrid.CellPainting += MetaDataGrid_CellPainting;
+            MetaDataGrid.CellValidating += MetaDataGrid_CellValidating;
+            MetaDataGrid.CellValueChanged += MetaDataGrid_CellValueChanged;
+            MetaDataGrid.DataError += MetaDataGrid_DataError;
+            MetaDataGrid.EditingControlShowing += MetaDataGrid_EditingControlShowing;
+            MetaDataGrid.SelectionChanged += MetaDataGrid_SelectionChanged;
+            MetaDataGrid.Sorted += MetaDataGrid_Sorted;
+            MetaDataGrid.KeyDown += MetaDataGrid_KeyDown;
             // 
             // DataGridContextMenu
             // 
-            this.DataGridContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.DataGridContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.ToolStripMenuItemDataGridRemoveSort});
-            this.DataGridContextMenu.Name = "DataGridContextMenu";
-            this.DataGridContextMenu.Size = new System.Drawing.Size(164, 28);
+            DataGridContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
+            DataGridContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolStripMenuItemDataGridRemoveSort });
+            DataGridContextMenu.Name = "DataGridContextMenu";
+            DataGridContextMenu.Size = new System.Drawing.Size(164, 28);
             // 
             // ToolStripMenuItemDataGridRemoveSort
             // 
-            this.ToolStripMenuItemDataGridRemoveSort.Name = "ToolStripMenuItemDataGridRemoveSort";
-            this.ToolStripMenuItemDataGridRemoveSort.Size = new System.Drawing.Size(163, 24);
-            this.ToolStripMenuItemDataGridRemoveSort.Text = "Remove Sort";
-            this.ToolStripMenuItemDataGridRemoveSort.Click += new System.EventHandler(this.ToolStripMenuItemDataGridRemoveSort_Click);
+            ToolStripMenuItemDataGridRemoveSort.Name = "ToolStripMenuItemDataGridRemoveSort";
+            ToolStripMenuItemDataGridRemoveSort.Size = new System.Drawing.Size(163, 24);
+            ToolStripMenuItemDataGridRemoveSort.Text = "Remove Sort";
+            ToolStripMenuItemDataGridRemoveSort.Click += ToolStripMenuItemDataGridRemoveSort_Click;
+            // 
+            // MetaDataTableActionsPanel
+            // 
+            MetaDataTableActionsPanel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            MetaDataTableActionsPanel.AutoSize = true;
+            MetaDataTableActionsPanel.Controls.Add(AddMetaDataRowBtn);
+            MetaDataTableActionsPanel.Controls.Add(RemoveMetadataRowBtn);
+            MetaDataTableActionsPanel.Location = new System.Drawing.Point(3, 224);
+            MetaDataTableActionsPanel.Name = "MetaDataTableActionsPanel";
+            MetaDataTableActionsPanel.Size = new System.Drawing.Size(312, 39);
+            MetaDataTableActionsPanel.TabIndex = 13;
+            // 
+            // AddMetaDataRowBtn
+            // 
+            AddMetaDataRowBtn.Enabled = false;
+            AddMetaDataRowBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            AddMetaDataRowBtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            AddMetaDataRowBtn.ImageKey = "add.png";
+            AddMetaDataRowBtn.ImageList = SmallIconsImages;
+            AddMetaDataRowBtn.Location = new System.Drawing.Point(2, 2);
+            AddMetaDataRowBtn.Margin = new System.Windows.Forms.Padding(2);
+            AddMetaDataRowBtn.Name = "AddMetaDataRowBtn";
+            AddMetaDataRowBtn.Size = new System.Drawing.Size(152, 35);
+            AddMetaDataRowBtn.TabIndex = 0;
+            AddMetaDataRowBtn.Text = "Add Property";
+            AddMetaDataRowBtn.UseVisualStyleBackColor = true;
+            AddMetaDataRowBtn.Click += AddMetaDataRowBtn_Click;
+            // 
+            // RemoveMetadataRowBtn
+            // 
+            RemoveMetadataRowBtn.Enabled = false;
+            RemoveMetadataRowBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            RemoveMetadataRowBtn.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            RemoveMetadataRowBtn.ImageKey = "delete.png";
+            RemoveMetadataRowBtn.ImageList = SmallIconsImages;
+            RemoveMetadataRowBtn.Location = new System.Drawing.Point(158, 2);
+            RemoveMetadataRowBtn.Margin = new System.Windows.Forms.Padding(2);
+            RemoveMetadataRowBtn.Name = "RemoveMetadataRowBtn";
+            RemoveMetadataRowBtn.Size = new System.Drawing.Size(152, 35);
+            RemoveMetadataRowBtn.TabIndex = 1;
+            RemoveMetadataRowBtn.Text = "Remove";
+            RemoveMetadataRowBtn.UseVisualStyleBackColor = true;
+            RemoveMetadataRowBtn.Click += RemoveMetadataRowBtn_Click;
             // 
             // MessageLogListView
             // 
-            this.MessageLogListView.AutoArrange = false;
-            this.MessageLogListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] {
-            this.MessageLogColumnIcon,
-            this.MessageLogColumnTime,
-            this.MessageLogColumnMessage});
-            this.MessageLogListView.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.MessageLogListView.FullRowSelect = true;
-            this.MessageLogListView.GridLines = true;
-            this.MessageLogListView.HideSelection = false;
-            this.MessageLogListView.Location = new System.Drawing.Point(0, 0);
-            this.MessageLogListView.Margin = new System.Windows.Forms.Padding(2);
-            this.MessageLogListView.Name = "MessageLogListView";
-            this.MessageLogListView.Size = new System.Drawing.Size(1316, 166);
-            this.MessageLogListView.SmallImageList = this.LogMessageImageList;
-            this.MessageLogListView.TabIndex = 0;
-            this.MessageLogListView.UseCompatibleStateImageBehavior = false;
-            this.MessageLogListView.View = System.Windows.Forms.View.Details;
+            MessageLogListView.AutoArrange = false;
+            MessageLogListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { MessageLogColumnIcon, MessageLogColumnTime, MessageLogColumnMessage });
+            MessageLogListView.Dock = System.Windows.Forms.DockStyle.Fill;
+            MessageLogListView.FullRowSelect = true;
+            MessageLogListView.GridLines = true;
+            MessageLogListView.InsertionLineColor = System.Drawing.Color.DodgerBlue;
+            MessageLogListView.Location = new System.Drawing.Point(0, 0);
+            MessageLogListView.Margin = new System.Windows.Forms.Padding(2);
+            MessageLogListView.Name = "MessageLogListView";
+            MessageLogListView.OwnerDraw = true;
+            MessageLogListView.SelectionColor = System.Drawing.Color.Gold;
+            MessageLogListView.SelectionInactiveColor = System.Drawing.SystemColors.Control;
+            MessageLogListView.SelectionTextColor = System.Drawing.Color.White;
+            MessageLogListView.Size = new System.Drawing.Size(1294, 122);
+            MessageLogListView.SmallImageList = LogMessageImageList;
+            MessageLogListView.TabIndex = 0;
+            MessageLogListView.UseCompatibleStateImageBehavior = false;
+            MessageLogListView.View = System.Windows.Forms.View.Details;
+            MessageLogListView.DrawColumnHeader += ListView_DrawColumnHeader;
             // 
             // MessageLogColumnIcon
             // 
-            this.MessageLogColumnIcon.Text = "";
+            MessageLogColumnIcon.Text = "";
             // 
             // MessageLogColumnTime
             // 
-            this.MessageLogColumnTime.Text = "Time";
-            this.MessageLogColumnTime.Width = 120;
+            MessageLogColumnTime.Text = "Time";
+            MessageLogColumnTime.Width = 120;
             // 
             // MessageLogColumnMessage
             // 
-            this.MessageLogColumnMessage.Text = "Message";
-            this.MessageLogColumnMessage.Width = 917;
+            MessageLogColumnMessage.Text = "Message";
+            MessageLogColumnMessage.Width = 917;
             // 
             // LogMessageImageList
             // 
-            this.LogMessageImageList.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("LogMessageImageList.ImageStream")));
-            this.LogMessageImageList.TransparentColor = System.Drawing.Color.Transparent;
-            this.LogMessageImageList.Images.SetKeyName(0, "information.png");
-            this.LogMessageImageList.Images.SetKeyName(1, "sign_warning.png");
-            this.LogMessageImageList.Images.SetKeyName(2, "error.png");
-            this.LogMessageImageList.Images.SetKeyName(3, "speech_balloon_answer.png");
+            LogMessageImageList.ColorDepth = System.Windows.Forms.ColorDepth.Depth16Bit;
+            LogMessageImageList.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("LogMessageImageList.ImageStream");
+            LogMessageImageList.TransparentColor = System.Drawing.Color.Fuchsia;
+            LogMessageImageList.Images.SetKeyName(0, "error");
+            LogMessageImageList.Images.SetKeyName(1, "star");
+            LogMessageImageList.Images.SetKeyName(2, "info");
+            LogMessageImageList.Images.SetKeyName(3, "warning");
+            // 
+            // ContextMenuPropertyFilter
+            // 
+            ContextMenuPropertyFilter.ImageScalingSize = new System.Drawing.Size(20, 20);
+            ContextMenuPropertyFilter.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolstripTextboxFilterProperties });
+            ContextMenuPropertyFilter.Name = "ContextMenuPropertyFilter";
+            ContextMenuPropertyFilter.Size = new System.Drawing.Size(161, 33);
+            // 
+            // ToolstripTextboxFilterProperties
+            // 
+            ToolstripTextboxFilterProperties.Name = "ToolstripTextboxFilterProperties";
+            ToolstripTextboxFilterProperties.Size = new System.Drawing.Size(100, 27);
             // 
             // SaveArchiveDialog
             // 
-            this.SaveArchiveDialog.Filter = "ComicBookArchive (*.cbz)|*.cbz";
+            SaveArchiveDialog.Filter = "ComicBookArchive (*.cbz)|*.cbz";
             // 
             // Tooltip
             // 
-            this.Tooltip.AutoPopDelay = 30000;
-            this.Tooltip.InitialDelay = 500;
-            this.Tooltip.IsBalloon = true;
-            this.Tooltip.ReshowDelay = 100;
-            this.Tooltip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Info;
-            this.Tooltip.ToolTipTitle = "Win_CBZ";
+            Tooltip.AutoPopDelay = 30000;
+            Tooltip.InitialDelay = 500;
+            Tooltip.IsBalloon = true;
+            Tooltip.ReshowDelay = 100;
+            Tooltip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Info;
+            Tooltip.ToolTipTitle = "Win_CBZ";
             // 
             // SelectColorDialog
             // 
-            this.SelectColorDialog.AnyColor = true;
+            SelectColorDialog.AnyColor = true;
             // 
             // AddPagesDirDialog
             // 
-            this.AddPagesDirDialog.Description = "Select a Folder containing images to add";
-            this.AddPagesDirDialog.ShowNewFolderButton = false;
+            AddPagesDirDialog.Description = "Select a Folder containing images to add";
+            AddPagesDirDialog.ShowNewFolderButton = false;
             // 
             // backgroundWorker1
             // 
-            this.backgroundWorker1.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker1_DoWork);
+            backgroundWorker1.WorkerSupportsCancellation = true;
+            backgroundWorker1.DoWork += backgroundWorker1_DoWork;
             // 
             // AutoCompleteItems
             // 
-            this.AutoCompleteItems.Colors = ((AutocompleteMenuNS.Colors)(resources.GetObject("AutoCompleteItems.Colors")));
-            this.AutoCompleteItems.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.AutoCompleteItems.ImageList = null;
-            this.AutoCompleteItems.Items = new string[0];
-            this.AutoCompleteItems.MinFragmentLength = 1;
-            this.AutoCompleteItems.SearchPattern = "[\\w+( +\\w+)*$]";
-            this.AutoCompleteItems.TargetControlWrapper = null;
-            this.AutoCompleteItems.Selected += new System.EventHandler<AutocompleteMenuNS.SelectedEventArgs>(this.AutoCompleteItems_Selected);
+            AutoCompleteItems.Colors = (AutocompleteMenuNS.Colors)resources.GetObject("AutoCompleteItems.Colors");
+            AutoCompleteItems.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
+            AutoCompleteItems.ImageList = AutocompleteIcons;
+            AutoCompleteItems.MinFragmentLength = 1;
+            AutoCompleteItems.SearchPattern = "[\\w+( +\\w+)*$]";
+            AutoCompleteItems.TargetControlWrapper = null;
+            AutoCompleteItems.Selected += AutoCompleteItems_Selected;
+            // 
+            // AutocompleteIcons
+            // 
+            AutocompleteIcons.ColorDepth = System.Windows.Forms.ColorDepth.Depth32Bit;
+            AutocompleteIcons.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("AutocompleteIcons.ImageStream");
+            AutocompleteIcons.TransparentColor = System.Drawing.Color.Transparent;
+            AutocompleteIcons.Images.SetKeyName(0, "tag");
+            AutocompleteIcons.Images.SetKeyName(1, "star");
+            AutocompleteIcons.Images.SetKeyName(2, "user");
+            AutocompleteIcons.Images.SetKeyName(3, "barcode");
+            AutocompleteIcons.Images.SetKeyName(4, "books");
+            AutocompleteIcons.Images.SetKeyName(5, "users");
+            AutocompleteIcons.Images.SetKeyName(6, "book");
+            AutocompleteIcons.Images.SetKeyName(7, "planet");
+            AutocompleteIcons.Images.SetKeyName(8, "box");
+            AutocompleteIcons.Images.SetKeyName(9, "message");
+            AutocompleteIcons.Images.SetKeyName(10, "earth");
+            AutocompleteIcons.Images.SetKeyName(11, "clock");
+            AutocompleteIcons.Images.SetKeyName(12, "hash");
+            AutocompleteIcons.Images.SetKeyName(13, "blackwhite");
+            AutocompleteIcons.Images.SetKeyName(14, "family");
+            // 
+            // StatusToolStripTableLayout
+            // 
+            StatusToolStripTableLayout.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            StatusToolStripTableLayout.ColumnCount = 9;
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 18.87574F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 8F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 11.2522964F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 8F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 40.119854F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 8F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 9.692186F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 8F));
+            StatusToolStripTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.059927F));
+            StatusToolStripTableLayout.Controls.Add(pictureBox6, 7, 0);
+            StatusToolStripTableLayout.Controls.Add(pictureBox5, 5, 0);
+            StatusToolStripTableLayout.Controls.Add(pictureBox4, 3, 0);
+            StatusToolStripTableLayout.Controls.Add(ApplicationStatusLabel, 0, 0);
+            StatusToolStripTableLayout.Controls.Add(FileNameLabel, 4, 0);
+            StatusToolStripTableLayout.Controls.Add(MainToolStripProgressBar, 2, 0);
+            StatusToolStripTableLayout.Controls.Add(PageCountStatusLabel, 6, 0);
+            StatusToolStripTableLayout.Controls.Add(pictureBox3, 1, 0);
+            StatusToolStripTableLayout.Controls.Add(BackgroundTaskStatusPanel, 8, 0);
+            StatusToolStripTableLayout.Location = new System.Drawing.Point(2, 595);
+            StatusToolStripTableLayout.Margin = new System.Windows.Forms.Padding(2);
+            StatusToolStripTableLayout.Name = "StatusToolStripTableLayout";
+            StatusToolStripTableLayout.RowCount = 1;
+            StatusToolStripTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            StatusToolStripTableLayout.Size = new System.Drawing.Size(1294, 25);
+            StatusToolStripTableLayout.TabIndex = 5;
+            // 
+            // pictureBox6
+            // 
+            pictureBox6.Dock = System.Windows.Forms.DockStyle.Fill;
+            pictureBox6.ErrorImage = null;
+            pictureBox6.Image = Properties.Resources.divider;
+            pictureBox6.Location = new System.Drawing.Point(1034, 2);
+            pictureBox6.Margin = new System.Windows.Forms.Padding(2);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new System.Drawing.Size(4, 21);
+            pictureBox6.TabIndex = 7;
+            pictureBox6.TabStop = false;
+            // 
+            // pictureBox5
+            // 
+            pictureBox5.Dock = System.Windows.Forms.DockStyle.Fill;
+            pictureBox5.ErrorImage = null;
+            pictureBox5.Image = Properties.Resources.divider;
+            pictureBox5.Location = new System.Drawing.Point(904, 2);
+            pictureBox5.Margin = new System.Windows.Forms.Padding(2);
+            pictureBox5.Name = "pictureBox5";
+            pictureBox5.Size = new System.Drawing.Size(4, 21);
+            pictureBox5.TabIndex = 6;
+            pictureBox5.TabStop = false;
+            // 
+            // pictureBox4
+            // 
+            pictureBox4.Dock = System.Windows.Forms.DockStyle.Fill;
+            pictureBox4.ErrorImage = null;
+            pictureBox4.Image = Properties.Resources.divider;
+            pictureBox4.Location = new System.Drawing.Point(390, 2);
+            pictureBox4.Margin = new System.Windows.Forms.Padding(2);
+            pictureBox4.Name = "pictureBox4";
+            pictureBox4.Size = new System.Drawing.Size(4, 21);
+            pictureBox4.TabIndex = 5;
+            pictureBox4.TabStop = false;
+            // 
+            // ApplicationStatusLabel
+            // 
+            ApplicationStatusLabel.AutoEllipsis = true;
+            ApplicationStatusLabel.AutoSize = true;
+            ApplicationStatusLabel.Location = new System.Drawing.Point(2, 2);
+            ApplicationStatusLabel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
+            ApplicationStatusLabel.Name = "ApplicationStatusLabel";
+            ApplicationStatusLabel.Size = new System.Drawing.Size(53, 20);
+            ApplicationStatusLabel.TabIndex = 1;
+            ApplicationStatusLabel.Text = "Ready.";
+            // 
+            // FileNameLabel
+            // 
+            FileNameLabel.AutoSize = true;
+            FileNameLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            FileNameLabel.Location = new System.Drawing.Point(398, 2);
+            FileNameLabel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
+            FileNameLabel.Name = "FileNameLabel";
+            FileNameLabel.Size = new System.Drawing.Size(502, 23);
+            FileNameLabel.TabIndex = 2;
+            FileNameLabel.Click += FileNameLabel_Click;
+            // 
+            // MainToolStripProgressBar
+            // 
+            MainToolStripProgressBar.Dock = System.Windows.Forms.DockStyle.Fill;
+            MainToolStripProgressBar.Location = new System.Drawing.Point(248, 2);
+            MainToolStripProgressBar.Margin = new System.Windows.Forms.Padding(2);
+            MainToolStripProgressBar.Name = "MainToolStripProgressBar";
+            MainToolStripProgressBar.Size = new System.Drawing.Size(138, 21);
+            MainToolStripProgressBar.TabIndex = 0;
+            // 
+            // PageCountStatusLabel
+            // 
+            PageCountStatusLabel.AutoEllipsis = true;
+            PageCountStatusLabel.AutoSize = true;
+            PageCountStatusLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            PageCountStatusLabel.Location = new System.Drawing.Point(912, 2);
+            PageCountStatusLabel.Margin = new System.Windows.Forms.Padding(2, 2, 2, 0);
+            PageCountStatusLabel.Name = "PageCountStatusLabel";
+            PageCountStatusLabel.Size = new System.Drawing.Size(118, 23);
+            PageCountStatusLabel.TabIndex = 3;
+            PageCountStatusLabel.Text = "0 Pages";
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Dock = System.Windows.Forms.DockStyle.Fill;
+            pictureBox3.ErrorImage = null;
+            pictureBox3.Image = Properties.Resources.divider;
+            pictureBox3.Location = new System.Drawing.Point(240, 2);
+            pictureBox3.Margin = new System.Windows.Forms.Padding(2);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new System.Drawing.Size(4, 21);
+            pictureBox3.TabIndex = 4;
+            pictureBox3.TabStop = false;
+            // 
+            // BackgroundTaskStatusPanel
+            // 
+            BackgroundTaskStatusPanel.Controls.Add(BackgroundTaskStatusLabel);
+            BackgroundTaskStatusPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            BackgroundTaskStatusPanel.Location = new System.Drawing.Point(1042, 2);
+            BackgroundTaskStatusPanel.Margin = new System.Windows.Forms.Padding(2);
+            BackgroundTaskStatusPanel.Name = "BackgroundTaskStatusPanel";
+            BackgroundTaskStatusPanel.Size = new System.Drawing.Size(250, 21);
+            BackgroundTaskStatusPanel.TabIndex = 8;
+            BackgroundTaskStatusPanel.Visible = false;
+            BackgroundTaskStatusPanel.WrapContents = false;
+            // 
+            // BackgroundTaskStatusLabel
+            // 
+            BackgroundTaskStatusLabel.AutoEllipsis = true;
+            BackgroundTaskStatusLabel.AutoSize = true;
+            BackgroundTaskStatusLabel.Dock = System.Windows.Forms.DockStyle.Fill;
+            BackgroundTaskStatusLabel.Location = new System.Drawing.Point(3, 0);
+            BackgroundTaskStatusLabel.Name = "BackgroundTaskStatusLabel";
+            BackgroundTaskStatusLabel.Size = new System.Drawing.Size(0, 20);
+            BackgroundTaskStatusLabel.TabIndex = 2;
+            // 
+            // PrimaryTableLayout
+            // 
+            PrimaryTableLayout.ColumnCount = 1;
+            PrimaryTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            PrimaryTableLayout.Controls.Add(StatusToolStripTableLayout, 0, 1);
+            PrimaryTableLayout.Controls.Add(PrimarySplitBox, 0, 0);
+            PrimaryTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
+            PrimaryTableLayout.Location = new System.Drawing.Point(1, 60);
+            PrimaryTableLayout.Margin = new System.Windows.Forms.Padding(2);
+            PrimaryTableLayout.Name = "PrimaryTableLayout";
+            PrimaryTableLayout.RowCount = 2;
+            PrimaryTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            PrimaryTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            PrimaryTableLayout.Size = new System.Drawing.Size(1298, 622);
+            PrimaryTableLayout.TabIndex = 6;
+            // 
+            // ComboIcons
+            // 
+            ComboIcons.ColorDepth = System.Windows.Forms.ColorDepth.Depth32Bit;
+            ComboIcons.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("ComboIcons.ImageStream");
+            ComboIcons.TransparentColor = System.Drawing.Color.Transparent;
+            ComboIcons.Images.SetKeyName(0, "tag_icon");
+            ComboIcons.Images.SetKeyName(1, "star2_yellow_icon");
+            ComboIcons.Images.SetKeyName(2, "funnel_icon");
+            ComboIcons.Images.SetKeyName(3, "box_into_icon");
+            ComboIcons.Images.SetKeyName(4, "compress_icon");
+            // 
+            // DataGridErrorTooltip
+            // 
+            DataGridErrorTooltip.IsBalloon = true;
+            DataGridErrorTooltip.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Error;
+            DataGridErrorTooltip.ToolTipTitle = "Metadata Value Error";
+            // 
+            // UpdateCheckTimer
+            // 
+            UpdateCheckTimer.Interval = 5000;
+            UpdateCheckTimer.Tick += UpdateCheckTimer_Tick;
+            // 
+            // SavePagesDialog
+            // 
+            SavePagesDialog.AddExtension = false;
+            SavePagesDialog.Filter = "All Files (*.*)|*.*";
+            SavePagesDialog.RestoreDirectory = true;
+            SavePagesDialog.Title = "Save Page(s) as...";
             // 
             // MainForm
             // 
-            this.AllowDrop = true;
-            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1318, 782);
-            this.Controls.Add(this.PrimarySplitBox);
-            this.Controls.Add(this.MainStatusToolStrip);
-            this.Controls.Add(this.ToolBar);
-            this.Controls.Add(this.MenuBar);
-            this.DoubleBuffered = true;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MainMenuStrip = this.MenuBar;
-            this.Margin = new System.Windows.Forms.Padding(2);
-            this.MinimumSize = new System.Drawing.Size(426, 55);
-            this.Name = "MainForm";
-            this.Padding = new System.Windows.Forms.Padding(1);
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Win_CBZ (c) Trash_s0Ft";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
-            this.Shown += new System.EventHandler(this.MainForm_Shown);
-            this.ToolBar.ResumeLayout(false);
-            this.ToolBar.PerformLayout();
-            this.MenuBar.ResumeLayout(false);
-            this.MenuBar.PerformLayout();
-            this.MainStatusToolStrip.ResumeLayout(false);
-            this.MainStatusToolStrip.PerformLayout();
-            this.MetaDataEditorContextMenu.ResumeLayout(false);
-            this.PrimarySplitBox.Panel1.ResumeLayout(false);
-            this.PrimarySplitBox.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.PrimarySplitBox)).EndInit();
-            this.PrimarySplitBox.ResumeLayout(false);
-            this.MainPanel.ResumeLayout(false);
-            this.MainPanelTableLayout.ResumeLayout(false);
-            this.GlobalAlertTableLayout.ResumeLayout(false);
-            this.GlobalAlertTableLayout.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.GlobalAlertMessageIcon)).EndInit();
-            this.MainSplitBox.Panel1.ResumeLayout(false);
-            this.MainSplitBox.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.MainSplitBox)).EndInit();
-            this.MainSplitBox.ResumeLayout(false);
-            this.SplitBoxPageView.Panel1.ResumeLayout(false);
-            this.SplitBoxPageView.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.SplitBoxPageView)).EndInit();
-            this.SplitBoxPageView.ResumeLayout(false);
-            this.TabControlPageSettings.ResumeLayout(false);
-            this.TabPagePageSettings.ResumeLayout(false);
-            this.TabPagePageSettings.PerformLayout();
-            this.TablePanePageAdjustments.ResumeLayout(false);
-            this.TablePanePageAdjustments.PerformLayout();
-            this.GroupBoxDimensions.ResumeLayout(false);
-            this.GroupBoxDimensions.PerformLayout();
-            this.GroupBoxResize.ResumeLayout(false);
-            this.GroupBoxResize.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            this.GroupBoxDoublePages.ResumeLayout(false);
-            this.GroupBoxDoublePages.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.PictureBoxColorSelect)).EndInit();
-            this.TabPageGlobalSettings.ResumeLayout(false);
-            this.FileSettingsTablePanel.ResumeLayout(false);
-            this.FileSettingsTablePanel.PerformLayout();
-            this.TabPageArchiveSettings.ResumeLayout(false);
-            this.ArchiveBuildSettingsTableLayout.ResumeLayout(false);
-            this.ArchiveBuildSettingsTableLayout.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.InfoIconTooltip)).EndInit();
-            this.SplitBoxItemsList.Panel1.ResumeLayout(false);
-            this.SplitBoxItemsList.Panel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.SplitBoxItemsList)).EndInit();
-            this.SplitBoxItemsList.ResumeLayout(false);
-            this.MetadataPanel.ResumeLayout(false);
-            this.MetadataPanel.PerformLayout();
-            this.MetadataEditorHeaderFlowLayoutPanel.ResumeLayout(false);
-            this.MetadataEditorHeaderFlowLayoutPanel.PerformLayout();
-            this.MetaDataTableActionsPanel.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.MetaDataGrid)).EndInit();
-            this.DataGridContextMenu.ResumeLayout(false);
-            this.ResumeLayout(false);
-            this.PerformLayout();
-
+            AllowDrop = true;
+            AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+            ClientSize = new System.Drawing.Size(1300, 683);
+            Controls.Add(PrimaryTableLayout);
+            Controls.Add(MainStatusToolStrip);
+            Controls.Add(ToolBar);
+            Controls.Add(MenuBar);
+            DoubleBuffered = true;
+            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
+            MainMenuStrip = MenuBar;
+            Margin = new System.Windows.Forms.Padding(2);
+            MinimumSize = new System.Drawing.Size(426, 55);
+            Name = "MainForm";
+            Padding = new System.Windows.Forms.Padding(1);
+            SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
+            StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            Text = "Win_CBZ (c) Trash_s0Ft";
+            FormClosing += MainForm_FormClosing;
+            Shown += MainForm_Shown;
+            ToolBar.ResumeLayout(false);
+            ToolBar.PerformLayout();
+            MenuBar.ResumeLayout(false);
+            MenuBar.PerformLayout();
+            MainStatusToolStrip.ResumeLayout(false);
+            MainStatusToolStrip.PerformLayout();
+            MetaDataEditorContextMenu.ResumeLayout(false);
+            PrimarySplitBox.Panel1.ResumeLayout(false);
+            PrimarySplitBox.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)PrimarySplitBox).EndInit();
+            PrimarySplitBox.ResumeLayout(false);
+            MainPanel.ResumeLayout(false);
+            MainPanelTableLayout.ResumeLayout(false);
+            GlobalAlertTableLayout.ResumeLayout(false);
+            GlobalAlertTableLayout.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)GlobalAlertMessageIcon).EndInit();
+            MainSplitBox.Panel1.ResumeLayout(false);
+            MainSplitBox.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)MainSplitBox).EndInit();
+            MainSplitBox.ResumeLayout(false);
+            SplitBoxPageView.Panel1.ResumeLayout(false);
+            SplitBoxPageView.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)SplitBoxPageView).EndInit();
+            SplitBoxPageView.ResumeLayout(false);
+            TabControlPageSettings.ResumeLayout(false);
+            TabPagePageSettings.ResumeLayout(false);
+            TablePanePageAdjustments.ResumeLayout(false);
+            TablePanePageAdjustments.PerformLayout();
+            GroupBoxDimensions.ResumeLayout(false);
+            GroupBoxDimensions.PerformLayout();
+            GroupBoxResize.ResumeLayout(false);
+            GroupBoxResize.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
+            GroupBoxImageConversion.ResumeLayout(false);
+            GroupBoxDoublePages.ResumeLayout(false);
+            GroupBoxDoublePages.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)PictureBoxColorSelect).EndInit();
+            GroupBoxRotate.ResumeLayout(false);
+            GroupBoxRotate.PerformLayout();
+            GroupBoxTasksOrder.ResumeLayout(false);
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
+            TableLayoutTaskSelection.ResumeLayout(false);
+            TableLayoutTaskSelection.PerformLayout();
+            ToolbarImageTasks.ResumeLayout(false);
+            ToolbarImageTasks.PerformLayout();
+            TabPageGlobalSettings.ResumeLayout(false);
+            FileSettingsTablePanel.ResumeLayout(false);
+            FileSettingsTablePanel.PerformLayout();
+            TabPageArchiveSettings.ResumeLayout(false);
+            ArchiveBuildSettingsTableLayout.ResumeLayout(false);
+            ArchiveBuildSettingsTableLayout.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)InfoIconTooltip).EndInit();
+            SplitBoxItemsList.Panel1.ResumeLayout(false);
+            SplitBoxItemsList.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)SplitBoxItemsList).EndInit();
+            SplitBoxItemsList.ResumeLayout(false);
+            PageListContextMenu.ResumeLayout(false);
+            MetadataPanel.ResumeLayout(false);
+            MetadataPanel.PerformLayout();
+            TableLayoutPanelMetadataHeader.ResumeLayout(false);
+            TableLayoutPanelMetadataHeader.PerformLayout();
+            ContextMenuUserFilterList.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)MetaDataGrid).EndInit();
+            DataGridContextMenu.ResumeLayout(false);
+            MetaDataTableActionsPanel.ResumeLayout(false);
+            ContextMenuPropertyFilter.ResumeLayout(false);
+            ContextMenuPropertyFilter.PerformLayout();
+            StatusToolStripTableLayout.ResumeLayout(false);
+            StatusToolStripTableLayout.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            BackgroundTaskStatusPanel.ResumeLayout(false);
+            BackgroundTaskStatusPanel.PerformLayout();
+            PrimaryTableLayout.ResumeLayout(false);
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -2359,8 +3366,8 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem AboutToolStripMenuItem;
         private System.Windows.Forms.OpenFileDialog OpenCBFDialog;
         private System.Windows.Forms.StatusStrip MainStatusToolStrip;
-        private System.Windows.Forms.ToolStripStatusLabel ApplicationStatusLabel;
-        private System.Windows.Forms.ToolStripStatusLabel FileNameLabel;
+        private System.Windows.Forms.ToolStripStatusLabel ApplicationStatusLabel_;
+        private System.Windows.Forms.ToolStripStatusLabel FileNameLabel_;
         private System.Windows.Forms.ImageList PageImages;
         private System.Windows.Forms.ToolStripButton ToolButtonOpen;
         private System.Windows.Forms.ToolStripButton ToolButtonSave;
@@ -2416,12 +3423,12 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem ExtractSelectedPages;
         private System.Windows.Forms.ToolStripMenuItem ExtrasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ClearTemporaryFolderToolStripMenuItem;
-        private System.Windows.Forms.ListView MessageLogListView;
+        private ExtendetListView MessageLogListView;
         private System.Windows.Forms.ColumnHeader MessageLogColumnIcon;
         private System.Windows.Forms.ColumnHeader MessageLogColumnTime;
         private System.Windows.Forms.ColumnHeader MessageLogColumnMessage;
         private System.Windows.Forms.ToolStripSplitButton ToolButtonSetPageType;
-        private System.Windows.Forms.ToolStripStatusLabel PageCountStatusLabel;
+        private System.Windows.Forms.ToolStripStatusLabel PageCountStatusLabel_;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem10;
         private System.Windows.Forms.ToolStripMenuItem SettingsToolStripMenuItem;
         private System.Windows.Forms.ToolStripLabel ToolBarSearchLabel;
@@ -2470,7 +3477,6 @@ namespace Win_CBZ
         private System.Windows.Forms.TextBox TextBoxResizeH;
         private System.Windows.Forms.TextBox TextBoxResizeW;
         private System.Windows.Forms.CheckBox CheckBoxSplitDoublePages;
-        private System.Windows.Forms.Label LabelDetectSplitColor;
         private System.Windows.Forms.ComboBox ComboBoxSplitAtType;
         private System.Windows.Forms.TextBox TextBoxSplitPageAt;
         private System.Windows.Forms.Panel panel2;
@@ -2480,7 +3486,6 @@ namespace Win_CBZ
         private System.Windows.Forms.TextBox RenamerExcludePages;
         private System.Windows.Forms.Button btnGetExcludesFromSelectedPages;
         private System.Windows.Forms.TableLayoutPanel MainPanelTableLayout;
-        private System.Windows.Forms.FlowLayoutPanel MetadataEditorHeaderFlowLayoutPanel;
         private System.Windows.Forms.TableLayoutPanel GlobalAlertTableLayout;
         private System.Windows.Forms.Label LabelGlobalActionStatusMessage;
         private System.Windows.Forms.Button ExecuteCurrentGlobalAction;
@@ -2494,14 +3499,12 @@ namespace Win_CBZ
         private System.Windows.Forms.FolderBrowserDialog AddPagesDirDialog;
         private System.Windows.Forms.CheckBox CheckBoxCompatibilityMode;
         private System.Windows.Forms.Label CompatInfoText;
-        private System.Windows.Forms.RadioButton RadioApplyAdjustmentsGlobal;
-        private System.Windows.Forms.RadioButton RadioApplyAdjustmentsPage;
         private System.Windows.Forms.PictureBox InfoIconTooltip;
         private System.Windows.Forms.CheckBox CheckBoxIgnoreErrorsOnSave;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox TextBoxResizePageIndexReference;
         private System.Windows.Forms.ToolStripMenuItem DebugToolsToolStripMenuItem;
-        private System.Windows.Forms.TextBox TextBoxExcöudePagesImageProcessing;
+        private System.Windows.Forms.TextBox TextBoxExcludePagesImageProcessing;
         private System.Windows.Forms.Label ExcludeHeaderLabel;
         private System.Windows.Forms.Button GetImageProcessExcludesFromSelectedButton;
         private System.Windows.Forms.ListBox PageThumbsListBox;
@@ -2512,9 +3515,98 @@ namespace Win_CBZ
         private System.Windows.Forms.ContextMenuStrip DataGridContextMenu;
         private System.Windows.Forms.ToolStripMenuItem ToolStripMenuItemDataGridRemoveSort;
         private AutocompleteMenuNS.AutocompleteMenu AutoCompleteItems;
-        private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.TextBox TextBoxCountKeys;
-        private System.Windows.Forms.ToolStripProgressBar MainToolStripProgressBar;
+        private System.Windows.Forms.ToolStripProgressBar MainToolStripProgressBar_;
+        private System.Windows.Forms.ContextMenuStrip ContextMenuPropertyFilter;
+        private System.Windows.Forms.ToolStripTextBox ToolstripTextboxFilterProperties;
+        private System.Windows.Forms.GroupBox GroupBoxImageConversion;
+        private System.Windows.Forms.ComboBox ComboBoxConvertPages;
+        private System.Windows.Forms.TableLayoutPanel StatusToolStripTableLayout;
+        private System.Windows.Forms.ProgressBar MainToolStripProgressBar;
+        private System.Windows.Forms.Label ApplicationStatusLabel;
+        private System.Windows.Forms.LinkLabel FileNameLabel;
+        private System.Windows.Forms.Label PageCountStatusLabel;
+        private System.Windows.Forms.PictureBox pictureBox3;
+        private System.Windows.Forms.PictureBox pictureBox6;
+        private System.Windows.Forms.PictureBox pictureBox5;
+        private System.Windows.Forms.PictureBox pictureBox4;
+        private System.Windows.Forms.TableLayoutPanel PrimaryTableLayout;
+        private System.Windows.Forms.FlowLayoutPanel BackgroundTaskStatusPanel;
+        private System.Windows.Forms.Label BackgroundTaskStatusLabel;
+        private System.Windows.Forms.TextBox TextboxResizePercentage;
+        private System.Windows.Forms.RadioButton RadioButtonResizePercent;
+        private System.Windows.Forms.CheckBox CheckboxKeepAspectratio;
+        private System.Windows.Forms.CheckBox CheckBoxDontStretch;
+        private System.Windows.Forms.PictureBox pictureBox7;
+        private System.Windows.Forms.ImageList AutocompleteIcons;
+        private System.Windows.Forms.ImageList PageSmallIcons;
+        private System.Windows.Forms.GroupBox GroupBoxRotate;
+        private System.Windows.Forms.RadioButton RadioButtonRotate90;
+        private System.Windows.Forms.RadioButton RadioButtonRotateNone;
+        private System.Windows.Forms.RadioButton RadioButtonRotate270;
+        private System.Windows.Forms.RadioButton RadioButtonRotate180;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.GroupBox GroupBoxTasksOrder;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.ComboBox ComboBoxTaskOrderConversion;
+        private System.Windows.Forms.ComboBox ComboBoxTaskOrderResize;
+        private System.Windows.Forms.ComboBox ComboBoxTaskOrderRotation;
+        private System.Windows.Forms.ComboBox ComboBoxTaskOrderSplit;
+        private System.Windows.Forms.CheckBox CheckBoxSplitOnlyIfDoubleSize;
+        private System.Windows.Forms.ToolStripMenuItem deleteToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator12;
+        private System.Windows.Forms.ContextMenuStrip PageListContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem removeToolStripMenuItem;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator13;
+        private System.Windows.Forms.ToolStripMenuItem propertiesToolStripMenuItem;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.CheckBox CheckBoxSplitDoublepagesFirst;
+        private System.Windows.Forms.PictureBox pictureBox8;
+        private System.Windows.Forms.CheckBox CheckboxIgnoreDoublePages;
+        private System.Windows.Forms.Button ButtonFilter;
+        private System.Windows.Forms.Button ButtonSelectFilter;
+        private System.Windows.Forms.Button ButtonConfigureKeyFilter;
+        private System.Windows.Forms.ContextMenuStrip ContextMenuUserFilterList;
+        private System.Windows.Forms.ToolStripMenuItem requiredToolStripMenuItem;
+        private System.Windows.Forms.ImageList ComboIcons;
+        private System.Windows.Forms.ToolTip DataGridErrorTooltip;
+        private System.Windows.Forms.TableLayoutPanel TableLayoutPanelMetadataHeader;
+        private System.Windows.Forms.ToolStripButton ToolButtonSetBookmark;
+        private System.Windows.Forms.ToolStripMenuItem bookmarksToolStripMenuItem;
+        private System.Windows.Forms.ColumnHeader BookmarkPageCol;
+        private System.Windows.Forms.ToolStripMenuItem selectToolStripMenuItem;
+        private System.Windows.Forms.TableLayoutPanel TableLayoutTaskSelection;
+        private System.Windows.Forms.ToolStrip ToolbarImageTasks;
+        private System.Windows.Forms.ToolStripButton ToolButtonAddImageTask;
+        private System.Windows.Forms.ToolStripButton ToolButtonRemoveImageTask;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator14;
+        private System.Windows.Forms.ToolStripButton ToolButtonRemoveAllTasks;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator15;
+        private System.Windows.Forms.ToolStripDropDownButton ToolButtonAssignPagesToImageTask;
+        private System.Windows.Forms.ToolStripMenuItem AssignAllPagesToolStripMenuItem;
+        private ExtendetListView ImageTaskListView;
+        private System.Windows.Forms.ColumnHeader columnHeader2;
+        private System.Windows.Forms.ColumnHeader columnHeader3;
+        private System.Windows.Forms.ToolStripSeparator toolStripMenuItem12;
+        private System.Windows.Forms.ToolStripMenuItem AssignSelectedPagesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem UnAssignAllPagesToolStripMenuItem;
+        private System.Windows.Forms.ToolStripButton ToolButtonSelectAssignedPages;
+        private System.Windows.Forms.ToolStripButton ToolButtonCreateTasksForEach;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator16;
+        private System.Windows.Forms.ToolStripMenuItem UpdateToolStripMenuItem;
+        private System.Windows.Forms.Timer UpdateCheckTimer;
+        private System.Windows.Forms.ToolStripMenuItem selectAssignedTaskToolStripMenuItem;
+        private System.Windows.Forms.SaveFileDialog SavePagesDialog;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator17;
+        private System.Windows.Forms.ToolStripMenuItem SaveSelectedPageAsToolStripMenuItem;
+        private System.Windows.Forms.CheckBox CheckBoxSplitDetectColor;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox TextBoxColorTolerance;
+        private System.Windows.Forms.Label label10;
     }
 }
 

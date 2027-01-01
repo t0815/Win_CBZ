@@ -10,4 +10,109 @@
     <FallbackCulture>de-DE</FallbackCulture>
     <VerifyUploadedFiles>false</VerifyUploadedFiles>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="Components\CustomDataGridView\CustomDataGridView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\ExtendedListView\ExtendetListView.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\GradientSlider\GradientSlider.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Components\Rating\Rating.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="Forms\AboutDialogForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ApplicationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\AutoCreateBookmarksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ColorSelect.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\DebugForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\EditImageForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ExtractFilesDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ManageBookmarksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PageBookmarkForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PageFilterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PageRangeSelectionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PasteBookmarksOffsetForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\UpdateCheckForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\UserFilerKeysForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ImagePreviewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\KeyValueEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\LanguageEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\MetaDataForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\PageSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\SettingsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\TagEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\TextEditorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\VariableInsertionEditorConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Resources\defaults.xsl">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Forms\MainForm.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SettingsDialog.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\TagEditorForm.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Properties\Lang\Strings.en-US.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
 </Project>

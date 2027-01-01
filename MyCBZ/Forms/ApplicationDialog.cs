@@ -4,28 +4,23 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
 using static Win_CBZ.ApplicationMessage;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     public partial class ApplicationDialog : Form
     {
-        private DialogType _type;
-        private String _message;
-        private DialogButtons _buttons;
-        private String _title;
 
         private DialogButtons _existingButtons;
-        private DialogResult _cancelResult;
-        private DialogResult _okResult;
 
-        public DialogType DialogType 
-        { 
-            set 
+        public DialogType DialogType
+        {
+            set
             {
                 switch (value)
                 {
@@ -45,7 +40,7 @@ namespace Win_CBZ.Forms
                         break;
 
                     case DialogType.MT_CHECK:
-                        Text = "Operation Successfull!";
+                        Text = "Operation Successful!";
                         DialogIconPictureBox.Image = global::Win_CBZ.Properties.Resources.checks;
                         break;
 
@@ -54,8 +49,7 @@ namespace Win_CBZ.Forms
                         DialogIconPictureBox.Image = global::Win_CBZ.Properties.Resources.error_dialog;
                         break;
                 }
-                _type = value;
-            } 
+            }
         }
 
         public DialogButtons Buttons
@@ -65,53 +59,46 @@ namespace Win_CBZ.Forms
                 int index = 4;
                 if (value.HasFlag(DialogButtons.MB_ABORT))
                 {
-                    MakeBtn("Abort", DialogButtons.MB_ABORT, DialogResult.Abort, index);
-                    _cancelResult = DialogResult.Abort;
+                    MakeBtn("Abort", DialogButtons.MB_ABORT, DialogResult.Abort, index, AcceptButtonType.CANCEL_BUTTON);
                     index--;
                 }
 
                 if (value.HasFlag(DialogButtons.MB_IGNORE))
                 {
-                    MakeBtn("Ignore", DialogButtons.MB_IGNORE, DialogResult.Ignore, index);
+                    MakeBtn("Ignore", DialogButtons.MB_IGNORE, DialogResult.Ignore, index, AcceptButtonType.CANCEL_BUTTON);
                     index--;
                 }
 
                 if (value.HasFlag(DialogButtons.MB_CANCEL) && !_existingButtons.HasFlag(DialogButtons.MB_ABORT))
                 {
 
-                    MakeBtn("Cancel", DialogButtons.MB_CANCEL, DialogResult.Cancel, index);
-                    _cancelResult = DialogResult.Cancel;
+                    MakeBtn("Cancel", DialogButtons.MB_CANCEL, DialogResult.Cancel, index, AcceptButtonType.CANCEL_BUTTON);
                     index--;
                 }
 
                 if (value.HasFlag(DialogButtons.MB_NO) && !_existingButtons.HasFlag(DialogButtons.MB_CANCEL | DialogButtons.MB_ABORT))
                 {
-                    MakeBtn("No", DialogButtons.MB_NO, DialogResult.No, index);
-                    _cancelResult = DialogResult.No;
+                    MakeBtn("No", DialogButtons.MB_NO, DialogResult.No, index, AcceptButtonType.CANCEL_BUTTON);
                     index--;
                 }
 
                 if (value.HasFlag(DialogButtons.MB_OK))
                 {
-                    MakeBtn("Ok", DialogButtons.MB_OK, DialogResult.OK, index);
-                    _okResult = DialogResult.OK;
+                    MakeBtn("Ok", DialogButtons.MB_OK, DialogResult.OK, index, AcceptButtonType.ACCEPT_BUTTON);
                     index--;
                 }
 
                 if (value.HasFlag(DialogButtons.MB_YES) && !_existingButtons.HasFlag(DialogButtons.MB_OK))
                 {
-                    MakeBtn("Yes", DialogButtons.MB_YES, DialogResult.Yes, index);
-                    _okResult = DialogResult.Yes;
+                    MakeBtn("Yes", DialogButtons.MB_YES, DialogResult.Yes, index, AcceptButtonType.ACCEPT_BUTTON);
                     index--;
                 }
 
-                if(value.HasFlag(DialogButtons.MB_QUIT) && !_existingButtons.HasFlag(DialogButtons.MB_OK))
+                if (value.HasFlag(DialogButtons.MB_QUIT) && !_existingButtons.HasFlag(DialogButtons.MB_OK))
                 {
-                    MakeBtn("Quit", DialogButtons.MB_QUIT, DialogResult.Yes, index);
+                    MakeBtn("Quit", DialogButtons.MB_QUIT, DialogResult.Yes, index, AcceptButtonType.ACCEPT_BUTTON);
                     index--;
                 }
-
-                _buttons = value;
             }
         }
 
@@ -120,7 +107,6 @@ namespace Win_CBZ.Forms
             set
             {
                 ErrorMessageTitle.Text = value;
-                _title = value;
             }
         }
 
@@ -130,27 +116,41 @@ namespace Win_CBZ.Forms
             {
                 TextBoxMessage.Text = value;
                 TextBoxMessage.Select(0, 0);
-                _message = value;
             }
         }
 
-        protected Button MakeBtn(String caption, DialogButtons btn, DialogResult result, int index)
+        protected Button MakeBtn(String caption, DialogButtons btn, DialogResult result, int index, AcceptButtonType acceptBtnType)
         {
-            Button DialogButton = new Button();
-            DialogButton.Text = caption;
-            DialogButton.DialogResult = result;
-            DialogButton.TabIndex = index;
-            DialogButton.Height = 34;
-            // DialogButton.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
-            ErrorDialogTablePanel.Controls.Add(DialogButton, index, 2);
+            Button dialogButton = new Button();
+            dialogButton.Text = caption;
+            dialogButton.DialogResult = result;
+            dialogButton.TabIndex = index;
+            dialogButton.Height = 34;
+            dialogButton.Anchor = AnchorStyles.Right | AnchorStyles.Left;
+            dialogButton.FlatStyle = FlatStyle.Flat;
+            dialogButton.FlatAppearance.MouseOverBackColor = Theme.GetInstance().ButtonHoverColor;
+            dialogButton.FlatAppearance.BorderColor = Theme.GetInstance().ButtonBorderColor;
+            //dialogButton.ForeColor = Theme.GetInstance().ButtonTextColor;
+            //dialogButton.BackColor = Theme.GetInstance().ButtonColor;
+            ErrorDialogTablePanel.Controls.Add(dialogButton, index, 2);
             _existingButtons |= btn;
 
-            return DialogButton;
+            switch (acceptBtnType)
+            {
+                case AcceptButtonType.ACCEPT_BUTTON:
+                    AcceptButton = dialogButton;
+                    break;
+                case AcceptButtonType.CANCEL_BUTTON:
+                    CancelButton = dialogButton;
+                    break;
+            }
+
+            return dialogButton;
         }
 
         public void ShowMessageScrollbars(ScrollBars show)
         {
-           TextBoxMessage.ScrollBars = show;
+            TextBoxMessage.ScrollBars = show;
         }
 
         public ApplicationDialog()
@@ -160,17 +160,32 @@ namespace Win_CBZ.Forms
 
         private void ApplicationDialog_KeyUp(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.Escape)
+            if (sender == this)
             {
-                DialogResult = _cancelResult;
-                Close();
-            }
+                /*
+                if (e.KeyCode == Keys.Escape)
+                {
+                    DialogResult = _cancelResult;
+                    Close();
+                }
 
-            if (e.KeyCode == Keys.Return)
-            {
-                DialogResult = _okResult;
-                Close();
+                if (e.KeyCode == Keys.Return)
+                {
+                    DialogResult = _okResult;
+                    Close();
+                }
+                */
             }
+        }
+
+        private void ApplicationDialog_KeyPress(object sender, KeyPressEventArgs e)
+        {
+
+        }
+
+        private void ApplicationDialog_Shown(object sender, EventArgs e)
+        {
+            Theme.GetInstance().ApplyThemeGeneral(this);
         }
     }
 }

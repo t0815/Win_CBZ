@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.Versioning;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Win_CBZ
 {
+    [SupportedOSPlatform("windows")]
     internal static class Program
     {
 
@@ -23,7 +25,14 @@ namespace Win_CBZ
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            try
+            {
+                Application.Run(new MainForm());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(string.Format(Properties.Lang.Strings.ErrorUnhandledException, ex.Message, ex.Source, ex.StackTrace), Properties.Lang.Strings.TitleError, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

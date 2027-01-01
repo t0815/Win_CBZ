@@ -1,0 +1,1167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Abort" xml:space="preserve">
+    <value>Abort</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Ignore" xml:space="preserve">
+    <value>Ignore</value>
+  </data>
+  <data name="LogMessageWelcome" xml:space="preserve">
+    <value>%1 %2 - Welcome!</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Ok" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>page</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="TitleError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="TitleInvalidValue" xml:space="preserve">
+    <value>Invalid Value</value>
+  </data>
+  <data name="TitlePageError" xml:space="preserve">
+    <value>Page Error</value>
+  </data>
+  <data name="TitleSearch" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="TitleBookmarks" xml:space="preserve">
+    <value>Bookmarks</value>
+  </data>
+  <data name="TitleRomajiFetchError" xml:space="preserve">
+    <value>Romaji Fetch Error</value>
+  </data>
+  <data name="TitleUpdatedUserSettings" xml:space="preserve">
+    <value>Updated User Settings</value>
+  </data>
+  <data name="StatusReady" xml:space="preserve">
+    <value>Ready.</value>
+  </data>
+  <data name="ErrorUnhandledException" xml:space="preserve">
+    <value>An unhandled exception occured:
+{0}
+
+at: {1}
+Line: {2}
+
+Application will terminate.</value>
+  </data>
+  <data name="RomajiServiceDefaultDescription" xml:space="preserve">
+    <value>Default romaji conversion service.</value>
+  </data>
+  <data name="RomajiServiceCustomDescription" xml:space="preserve">
+    <value>Custom romaji conversion service.</value>
+  </data>
+  <data name="ErrorConfigDeserialize" xml:space="preserve">
+    <value>Error! ConfigObjectHelper.GetEditorConfig() - Failed to deserialize type '{0}': {1}</value>
+  </data>
+  <data name="ErrorConfigTypeNotSupported" xml:space="preserve">
+    <value>Error! ConfigObjectHelper.GetEditorConfig() - Type '{0}' not supported!</value>
+  </data>
+  <data name="ErrorWebpDecode" xml:space="preserve">
+    <value>Unable to decode WebP image.</value>
+  </data>
+  <data name="ErrorWebpToPng" xml:space="preserve">
+    <value>Unable to convert WebP image to PNG.</value>
+  </data>
+  <data name="ErrorImageToWebp" xml:space="preserve">
+    <value>Unable to convert image to WebP.</value>
+  </data>
+  <data name="ErrorWebpEncode" xml:space="preserve">
+    <value>Unable to encode WebP image.</value>
+  </data>
+  <data name="ErrorImageFormatNotSupported" xml:space="preserve">
+    <value>Image Format '{0}' is not supported.</value>
+  </data>
+  <data name="ErrorFormatNotSupported" xml:space="preserve">
+    <value>Format '{0}' is not supported.</value>
+  </data>
+  <data name="ValidationKeyNotAllowed" xml:space="preserve">
+    <value>Key with name ['{0}'] is not allowed!</value>
+  </data>
+  <data name="ValidationKeyAlphaOnly" xml:space="preserve">
+    <value>Key with name ['{0}'] must contain only values between ['a-zA-Z']!</value>
+  </data>
+  <data name="LogMetadataValidationFailed" xml:space="preserve">
+    <value>Metadata validation failed!</value>
+  </data>
+  <data name="LogMetadataValidationDuplicateKeys" xml:space="preserve">
+    <value>Metadata Validation failed! Duplicate Keys [{0}] found.</value>
+  </data>
+  <data name="LogTagValidationNoTags" xml:space="preserve">
+    <value>Tag Validation: No Tags to validate.</value>
+  </data>
+  <data name="LogTagValidationInvalidTags" xml:space="preserve">
+    <value>Tag Validation: Failed to validate Tags. Invalid Tags [{0}] found.</value>
+  </data>
+  <data name="ValidationOffsetNumeric" xml:space="preserve">
+    <value>Validation Error! Offset must be nummeric ['0-9']!</value>
+  </data>
+  <data name="ValidationSelectionFormat" xml:space="preserve">
+    <value>Validation Error! Each selection must be in the format 'start-end'!</value>
+  </data>
+  <data name="ValidationStartIndexNumeric" xml:space="preserve">
+    <value>Validation Error! Start Index must be nummeric ['0-9'] and greater than 0!</value>
+  </data>
+  <data name="ValidationEndIndexNumeric" xml:space="preserve">
+    <value>Validation Error! End Index must be nummeric ['0-9'], greater than 0 and greater than or equal to Start Index!</value>
+  </data>
+  <data name="ValidationIndexNumeric" xml:space="preserve">
+    <value>Validation Error! Index must be nummeric ['0-9'] and greater than 0!</value>
+  </data>
+  <data name="ErrorInvalidRomajiCustomData" xml:space="preserve">
+    <value>Invalid CustomData type for RomajiEditorForm. Expected RomajiEditorConfig.</value>
+  </data>
+  <data name="ColumnHeaderRomaji" xml:space="preserve">
+    <value>Romaji</value>
+  </data>
+  <data name="ErrorFetchingRomaji" xml:space="preserve">
+    <value>Error occurred while fetching romaji results: {0}</value>
+  </data>
+  <data name="ErrorResizePageDimensions" xml:space="preserve">
+    <value>Error resizing page! Width and/or Height must not be &lt;= 0!</value>
+  </data>
+  <data name="ErrorProcessImageEmpty" xml:space="preserve">
+    <value>Error processing image! Image is empty!</value>
+  </data>
+  <data name="ErrorProcessImageStreamNotReadable" xml:space="preserve">
+    <value>Error processing image! Image stream is not readable!</value>
+  </data>
+  <data name="ErrorEnterBookmarkName" xml:space="preserve">
+    <value>Please enter a bookmark name.</value>
+  </data>
+  <data name="ErrorBookmarkExists" xml:space="preserve">
+    <value>A bookmark with this name already exists.</value>
+  </data>
+  <data name="ErrorSelectPageForBookmark" xml:space="preserve">
+    <value>Please select a page to add the bookmark to.</value>
+  </data>
+  <data name="ErrorNoBookmarkSelected" xml:space="preserve">
+    <value>No Bookmark selected.</value>
+  </data>
+  <data name="StatusUpdatingPageMetadataBookmarks" xml:space="preserve">
+    <value>Updating page metadata for bookmark changes...</value>
+  </data>
+  <data name="LogFailedUpdatePageIndexMetadata" xml:space="preserve">
+    <value>Failed to update page index metadata: {0}</value>
+  </data>
+  <data name="WarningClipboardNoBookmarks" xml:space="preserve">
+    <value>Clipboard does not contain any XML-Bookmark information</value>
+  </data>
+  <data name="ErrorSelectPagesForBookmarks" xml:space="preserve">
+    <value>Please select pages to create bookmarks for.</value>
+  </data>
+  <data name="TitleUpdateAvailable" xml:space="preserve">
+    <value>Update Available</value>
+  </data>
+  <data name="TitleNoUpdateAvailable" xml:space="preserve">
+    <value>No Update Available</value>
+  </data>
+  <data name="LabelLatestVersion" xml:space="preserve">
+    <value>You are using the latest version.</value>
+  </data>
+  <data name="LogErrorCheckingUpdates" xml:space="preserve">
+    <value>An error occurred while checking for updates! [ {0}]</value>
+  </data>
+  <data name="LogUnableRebuildIndexNullPages" xml:space="preserve">
+    <value>Unable to rebuild Index! [MetaData::RebuildPageMetaData(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogErrorRebuildingPageMetadata" xml:space="preserve">
+    <value>Error rebuilding &lt;pages&gt; metadata for pagee-&gt;{0}! [{1}]</value>
+  </data>
+  <data name="ColumnHeaderKeyName" xml:space="preserve">
+    <value>Key Name</value>
+  </data>
+  <data name="ColumnHeaderKey" xml:space="preserve">
+    <value>Key</value>
+  </data>
+  <data name="ErrorOutputTypeStringsNotSupported" xml:space="preserve">
+    <value>Output type Strings[] not supported by this editor!</value>
+  </data>
+  <data name="RadioSelectedPages" xml:space="preserve">
+    <value>Selected Pages ({0})</value>
+  </data>
+  <data name="LabelVersionFormat" xml:space="preserve">
+    <value>v{0}</value>
+  </data>
+  <data name="ErrorMustBeCustomTextCell" xml:space="preserve">
+    <value>Must be a CustomTextCell</value>
+  </data>
+  <data name="ErrorReadingSourceStream" xml:space="preserve">
+    <value>Error reading source-stream!</value>
+  </data>
+  <data name="WarningFailedCreatePage" xml:space="preserve">
+    <value>Failed to create new Page.
+{0}</value>
+  </data>
+  <data name="ErrorDuplicateEntryDetected" xml:space="preserve">
+    <value>Invalid Value! Duplicate entry detected.
+
+{0}</value>
+  </data>
+  <data name="ErrorDisallowedCharacters" xml:space="preserve">
+    <value>Invalid Value! The following characters are not allowed:
+
+{0}</value>
+  </data>
+  <data name="InfoSearchReachedEnd" xml:space="preserve">
+    <value>Search reached the end of the document. Starting from the beginning.</value>
+  </data>
+  <data name="LogFieldTypeConfigError" xml:space="preserve">
+    <value>Field-Type configuration Error! Unable to load Fieldtype for Field [{0}] !  [{1}]</value>
+  </data>
+  <data name="ValidationMetaValueKeyNotAllowed" xml:space="preserve">
+    <value>Metadata Value Error! Value with key ['{0}'] is not allowed!</value>
+  </data>
+  <data name="ErrorSavingMetaData" xml:space="preserve">
+    <value>Error saving MataData [{0}] to disk! [{1}]</value>
+  </data>
+  <data name="LogNoPageIndexWrittenDisabled" xml:space="preserve">
+    <value>No Page-Index written, because it has been disabled in settings. [WriteXMLPageIndex = False]</value>
+  </data>
+  <data name="ErrorGettingPageMetaEntry" xml:space="preserve">
+    <value>Error getting page metadata entry for key [{0}]! [Attribute 'key' not found!]</value>
+  </data>
+  <data name="ErrorUpdatingPageMetaEntry" xml:space="preserve">
+    <value>Error updating &lt;pages&gt; metadata for page with key {0}! [{1}]</value>
+  </data>
+  <data name="LogFailedReadPagesIndexAttrib" xml:space="preserve">
+    <value>Failed to read value from index for Pages-&gt;{0} from ComicInfo.xml</value>
+  </data>
+  <data name="ValidationMetaKeyNotAllowed" xml:space="preserve">
+    <value>Metadata Value Error! Key with name ['{0}'] is not allowed!</value>
+  </data>
+  <data name="ValidationMetaKeyAlphaOnly" xml:space="preserve">
+    <value>Metadata Value Error! Key with name ['{0}'] must contain only values between ['a-zA-Z']!</value>
+  </data>
+  <data name="ValidationDuplicateKeysNotAllowed" xml:space="preserve">
+    <value>Duplicate keys ['{0}'] not allowed!</value>
+  </data>
+  <data name="ErrorCreatePageFromLocalFile" xml:space="preserve">
+    <value>Error creating new page from local file! ['{0}']</value>
+  </data>
+  <data name="ErrorCreateCopyFromPageMemoryStream" xml:space="preserve">
+    <value>Failed to create new copy from page!
+Unable to read Memorystream!</value>
+  </data>
+  <data name="ErrorCreatePageFromSource" xml:space="preserve">
+    <value>Failed to create page from source </value>
+  </data>
+  <data name="ErrorCreatePageFromSourceNull" xml:space="preserve">
+    <value>Failed to create page from source! [NULL]</value>
+  </data>
+  <data name="ErrorCreateMemoryCopyStreamNotReadable" xml:space="preserve">
+    <value>Failed to create MemoryCopy from Image.
+ImageStream not readable!</value>
+  </data>
+  <data name="ErrorUpdatePageTempFileNull" xml:space="preserve">
+    <value>Error updating Page Temporaryfile! Destination File was NULL!</value>
+  </data>
+  <data name="ErrorUpdatePageFromSource" xml:space="preserve">
+    <value>Failed to update page [{0}] from source.</value>
+  </data>
+  <data name="ErrorUpdatePageFromSourceStream" xml:space="preserve">
+    <value>Failed to update page [{0}] from source stream!</value>
+  </data>
+  <data name="LogCannotCreateTempFileNoFileId" xml:space="preserve">
+    <value>Cant create new temporary file for page [{0}]! No FileID available/set.</value>
+  </data>
+  <data name="LogNoEntryInArchive" xml:space="preserve">
+    <value>No Entry with name [{0}] exists in archive!</value>
+  </data>
+  <data name="ErrorDeleteTempFile" xml:space="preserve">
+    <value>Unable to delete temporary files [{0}] from disk!</value>
+  </data>
+  <data name="ErrorDeleteLocalFileReadOnly" xml:space="preserve">
+    <value>Unable to delete local file [{0}] from disk! File is read-only!</value>
+  </data>
+  <data name="ErrorImageStreamNotReadable" xml:space="preserve">
+    <value>Imagestream is not readable.</value>
+  </data>
+  <data name="ErrorImageMemoryStreamNotReadable" xml:space="preserve">
+    <value>Image- memorystream is not readable.</value>
+  </data>
+  <data name="LogUnableToReadImage" xml:space="preserve">
+    <value>Unable to read image [{0}]</value>
+  </data>
+  <data name="ErrorLoadingImageProperties" xml:space="preserve">
+    <value>Error loading image properties [{0}]! Invalid or corrupted image</value>
+  </data>
+  <data name="ErrorLoadingImage" xml:space="preserve">
+    <value>Error loading image [{0}]! Invalid or corrupted image</value>
+  </data>
+  <data name="ErrorLoadingImageFromMemory" xml:space="preserve">
+    <value>Error loading image [{0}] from System-Memory! Invalid or corrupted image</value>
+  </data>
+  <data name="ErrorLoadingImageFromLocalFile" xml:space="preserve">
+    <value>Failed to load image [{0}] from local File [{1}]!</value>
+  </data>
+  <data name="ErrorExtractingImageFromArchive" xml:space="preserve">
+    <value>Failed to extract image [{0}] from Archive!</value>
+  </data>
+  <data name="ErrorLoadingOrExtractingImage" xml:space="preserve">
+    <value>Failed to load/extract image!</value>
+  </data>
+  <data name="ValidationPageIndexNumeric" xml:space="preserve">
+    <value>Invalid page index! Index must be nummeric [0-9]!</value>
+  </data>
+  <data name="ValidationPageIndexRange" xml:space="preserve">
+    <value>Invalid page index! Value must not be &lt; 1 and not &gt; {0}.</value>
+  </data>
+  <data name="ValidationPageNameEmpty" xml:space="preserve">
+    <value>Page name must not be empty!</value>
+  </data>
+  <data name="ValidationPageNameExists" xml:space="preserve">
+    <value>Page with the name [{0}] already exists!
+A different page with the same name already exists at Index {1}.</value>
+  </data>
+  <data name="TitleValidationError" xml:space="preserve">
+    <value>Validation Error</value>
+  </data>
+  <data name="ConfirmRegenerateAllKeys" xml:space="preserve">
+    <value>Are you sure you want to regenerate Keys for all Pages?</value>
+  </data>
+  <data name="TitleRegenerateAllKeys" xml:space="preserve">
+    <value>Regenerate all Keys</value>
+  </data>
+  <data name="LabelDimensionsFormat" xml:space="preserve">
+    <value>{0} x {1} px</value>
+  </data>
+  <data name="ButtonPagesCountFormat" xml:space="preserve">
+    <value>[{0} Pages]</value>
+  </data>
+  <data name="LabelMultipleDimensions" xml:space="preserve">
+    <value>Multiple dimensions</value>
+  </data>
+  <data name="LabelMultiple" xml:space="preserve">
+    <value>Multiple</value>
+  </data>
+  <data name="LabelMultipleFormats" xml:space="preserve">
+    <value>Multiple formats</value>
+  </data>
+  <data name="InfoXmlPageIndexRequired" xml:space="preserve">
+    <value>Currently writing XML- pageindex is disabled!
+CBZ needs to contain XML pageindex in order to define individual pagetypes. Please enable it in Application settings under 'CBZ -&gt; Compatibility' first.</value>
+  </data>
+  <data name="TitleXmlPageIndexRequired" xml:space="preserve">
+    <value>XML pageindex required</value>
+  </data>
+  <data name="InfoMetadataRequired" xml:space="preserve">
+    <value>Currently no metadata available!
+CBZ needs to contain XML metadata ({0}) in order to define individual pagetypes. Add a new set of Metadata first.</value>
+  </data>
+  <data name="TitleMetadataRequired" xml:space="preserve">
+    <value>Metadata required</value>
+  </data>
+  <data name="ThemeLabelAccentColor" xml:space="preserve">
+    <value>Accent Color</value>
+  </data>
+  <data name="ThemeDescAccentColor" xml:space="preserve">
+    <value>Main accent color used for buttons, highlights and selection.</value>
+  </data>
+  <data name="ThemeLabelSelectionTextColor" xml:space="preserve">
+    <value>Selection Text Color</value>
+  </data>
+  <data name="ThemeDescSelectionTextColor" xml:space="preserve">
+    <value>Text color for selected items</value>
+  </data>
+  <data name="ThemeLabelWindowBackgroundColor" xml:space="preserve">
+    <value>Window Background Color</value>
+  </data>
+  <data name="ThemeDescWindowBackgroundColor" xml:space="preserve">
+    <value>Background color for the main window.</value>
+  </data>
+  <data name="ThemeLabelTextColor" xml:space="preserve">
+    <value>Text Color</value>
+  </data>
+  <data name="ThemeDescTextColor" xml:space="preserve">
+    <value>Standard text color on all surfaces</value>
+  </data>
+  <data name="ThemeLabelButtonColor" xml:space="preserve">
+    <value>Button Color</value>
+  </data>
+  <data name="ThemeDescButtonColor" xml:space="preserve">
+    <value>Main background color used for buttons.</value>
+  </data>
+  <data name="ThemeLabelButtonTextColor" xml:space="preserve">
+    <value>Button Text Color</value>
+  </data>
+  <data name="ThemeDescButtonTextColor" xml:space="preserve">
+    <value>Font color for button captions.</value>
+  </data>
+  <data name="ThemeLabelButtonHighlightColor" xml:space="preserve">
+    <value>Button Color Highlight</value>
+  </data>
+  <data name="ThemeDescButtonHighlightColor" xml:space="preserve">
+    <value>Hover color buttons.</value>
+  </data>
+  <data name="ThemeLabelButtonPressedColor" xml:space="preserve">
+    <value>Button Pressed Color</value>
+  </data>
+  <data name="ThemeDescButtonPressedColor" xml:space="preserve">
+    <value>Background color used for pressed state of buttons.</value>
+  </data>
+  <data name="ThemeLabelButtonBorderColor" xml:space="preserve">
+    <value>Button Border Color</value>
+  </data>
+  <data name="ThemeDescButtonBorderColor" xml:space="preserve">
+    <value>Border color for buttons.</value>
+  </data>
+  <data name="ThemeLabelListsBackgroundColor" xml:space="preserve">
+    <value>Lists Background Color</value>
+  </data>
+  <data name="ThemeDescListsBackgroundColor" xml:space="preserve">
+    <value>Background color used for Listviews, Listboxes and Comboboxes.</value>
+  </data>
+  <data name="ThemeLabelInputBackgroundColor" xml:space="preserve">
+    <value>Input Background Color</value>
+  </data>
+  <data name="ThemeDescInputBackgroundColor" xml:space="preserve">
+    <value>Background Color for all Inputfields.</value>
+  </data>
+  <data name="ThemeLabelTabPageBackgroundColor" xml:space="preserve">
+    <value>Tab Page Background Color</value>
+  </data>
+  <data name="ThemeDescTabPageBackgroundColor" xml:space="preserve">
+    <value>Background Color for all Inputfields.</value>
+  </data>
+  <data name="ColumnHeaderFieldType" xml:space="preserve">
+    <value>Field Type</value>
+  </data>
+  <data name="ColumnHeaderEditor" xml:space="preserve">
+    <value>Editor</value>
+  </data>
+  <data name="ColumnHeaderItemsAutocomplete" xml:space="preserve">
+    <value>Items/Autocomplete</value>
+  </data>
+  <data name="ColumnHeaderIcontype" xml:space="preserve">
+    <value>Icontype</value>
+  </data>
+  <data name="ColumnHeaderMultiValued" xml:space="preserve">
+    <value>Multi- valued</value>
+  </data>
+  <data name="ColumnHeaderValueSeparator" xml:space="preserve">
+    <value>Value Separator</value>
+  </data>
+  <data name="LogValidationDefaultMetaKeysAlpha" xml:space="preserve">
+    <value>Validateion Error! Default Metadata-Keys must contain only values between ['a-zA-Z']</value>
+  </data>
+  <data name="ValidationDefaultMetaKeysAlpha" xml:space="preserve">
+    <value>Validation Error! Default Metadata-Keys must contain only values between ['a-zA-Z']!</value>
+  </data>
+  <data name="LogValidationDuplicateTags" xml:space="preserve">
+    <value>Validateion Error! Duplicate Tags [{0}] not allowed!</value>
+  </data>
+  <data name="ValidationDuplicateTags" xml:space="preserve">
+    <value>Validation Error! Duplicate Tags [{0}] not allowed!</value>
+  </data>
+  <data name="ValidationEmptyMetadataFilename" xml:space="preserve">
+    <value>Validation Error! Empty Metadata- Filename not allowed!</value>
+  </data>
+  <data name="ValidationEmptyMetadataEditorKey" xml:space="preserve">
+    <value>Validation Error! Empty Metadata- Editor Key/Fieldname not allowed!</value>
+  </data>
+  <data name="ValidationMetadataEditorKeyAlpha" xml:space="preserve">
+    <value>Validation Error! Metadata- Editor Key/Fieldname must contain only values between ['a-zA-Z']!</value>
+  </data>
+  <data name="ValidationDuplicateMetadataEditorKey" xml:space="preserve">
+    <value>Validation Error! Duplicate Metadata- Editor Key/Fieldname not allowed!</value>
+  </data>
+  <data name="ValidationEmptyTempPath" xml:space="preserve">
+    <value>Validation Error! Empty Temporary-Path not allowed!</value>
+  </data>
+  <data name="ValidationTempPathNotExists" xml:space="preserve">
+    <value>Validation Error! Temporary-Path ['{0}'] does not exist!</value>
+  </data>
+  <data name="ValidationNoImageExtensions" xml:space="preserve">
+    <value>Validation Error! No Image-Extensions defined for filtering new pages!</value>
+  </data>
+  <data name="ValidationEmptyImageExtension" xml:space="preserve">
+    <value>Validation Error! Empty Image-Extension not allowed!</value>
+  </data>
+  <data name="ValidationImageExtensionAlphaNum" xml:space="preserve">
+    <value>Validation Error! Image-Extensions must contain only values between ['a-zA-Z0-9']!</value>
+  </data>
+  <data name="ValidationEmptyFilteredFilename" xml:space="preserve">
+    <value>Validation Error! Empty Filtered-Filename not allowed!</value>
+  </data>
+  <data name="ValidationFilteredFilenameChars" xml:space="preserve">
+    <value>Validation Error! Filtered-Filenames must not contain ['|\+;']!</value>
+  </data>
+  <data name="ErrorAssignErrorToControl" xml:space="preserve">
+    <value>Failed to assign error to control! Control '{0}' not found!</value>
+  </data>
+  <data name="TitlePleaseConfirm" xml:space="preserve">
+    <value>Please confirm</value>
+  </data>
+  <data name="ConfirmResetMetadataKeys" xml:space="preserve">
+    <value>Are you sure you want to reset all Metadata -Keys to default?</value>
+  </data>
+  <data name="ConfirmResetMetadataFieldTypes" xml:space="preserve">
+    <value>Are you sure you want to reset all MetaData -Editor FieldTypes to their default configuration?</value>
+  </data>
+  <data name="ErrorRestoringDefaultFieldTypes" xml:space="preserve">
+    <value>Error restoring defaul Fieldtypes.
+{0}</value>
+  </data>
+  <data name="TitleErrorRestoringDefaults" xml:space="preserve">
+    <value>Error resoring defaults</value>
+  </data>
+  <data name="WarningSystemErrorGuid" xml:space="preserve">
+    <value>System error! Failed to create new GUID</value>
+  </data>
+  <data name="TitleSystemError" xml:space="preserve">
+    <value>System error</value>
+  </data>
+  <data name="ErrorOpenThreadRunning" xml:space="preserve">
+    <value>failed to open. thread already running!</value>
+  </data>
+  <data name="LogErrorUpdatingResultImages" xml:space="preserve">
+    <value>Error updating result images! [{0}]</value>
+  </data>
+  <data name="StatusUpdatingProcessedPages" xml:space="preserve">
+    <value>Updating processed pages...</value>
+  </data>
+  <data name="LogErrorProcessingImages" xml:space="preserve">
+    <value>Error processing images! [{0}]</value>
+  </data>
+  <data name="LogErrorRenamerScript" xml:space="preserve">
+    <value>Error in Renamer-Script  [{0}]</value>
+  </data>
+  <data name="ErrorBackgroundOperationsRunning" xml:space="preserve">
+    <value>There are still operations running in the Background.
+Please wait until those have completed and try again!</value>
+  </data>
+  <data name="LogDirectoriesFoundInArchive" xml:space="preserve">
+    <value>Directories ['{0}'] found in Archive!</value>
+  </data>
+  <data name="LogErrorCheckingArchiveEntries" xml:space="preserve">
+    <value>Error checking Archive entries! [{0}]</value>
+  </data>
+  <data name="LogWarningMetadataEncrypted" xml:space="preserve">
+    <value>Warning! Metadata ['{0}'] is encrypted! Encryption is not supported.</value>
+  </data>
+  <data name="LogWarningNoMetadataInArchive" xml:space="preserve">
+    <value>No Metadata ['{0}'] found in Archive!</value>
+  </data>
+  <data name="LogErrorLoadingMetadataFromArchive" xml:space="preserve">
+    <value>Error loading Metadata ['{0}'] from Archive! [{1}]</value>
+  </data>
+  <data name="LogWarningSkippingFolderEntry" xml:space="preserve">
+    <value>Skipping Folder entry ['{0}'] !</value>
+  </data>
+  <data name="LogWarningSkippingFileSubdir" xml:space="preserve">
+    <value>Skipping File ['{0}'] in subdirectory! Use 'SkipFilesInSubDirectories' to change this behavior.</value>
+  </data>
+  <data name="LogInfoArchivePageIndexDisabled" xml:space="preserve">
+    <value>Archive page-index is disabled by user! No index is checked and no image-metadata is being read from index.</value>
+  </data>
+  <data name="LogWarningArchivePageIndexInvalid" xml:space="preserve">
+    <value>Warning! Archive page-index metadata has outdated/invalid format!</value>
+  </data>
+  <data name="LogWarningArchivePageMissingDimensions" xml:space="preserve">
+    <value>Warning! Archive page metadata does not have image dimensions for page [{0}]!</value>
+  </data>
+  <data name="LogWarningArchivePageMetadataMissing" xml:space="preserve">
+    <value>Warning! Archive page metadata missing for page [{0}]!</value>
+  </data>
+  <data name="LogWarningFailedSetInterpolation" xml:space="preserve">
+    <value>Failed to set interpolation mode ['{0}'] for page ['{1}']! [{2}]</value>
+  </data>
+  <data name="LogErrorOpeningArchive" xml:space="preserve">
+    <value>Error opening Archive
+{0}</value>
+  </data>
+  <data name="LogWarningPagesMissingFromArchive" xml:space="preserve">
+    <value>Page(s) missing from archive but are present in page-index!</value>
+  </data>
+  <data name="LogValidationMetadataKeysAlpha" xml:space="preserve">
+    <value>Validateion Error! Metadata-Keys must contain only values between ['a-zA-Z']</value>
+  </data>
+  <data name="WarningValidationMetadataKeysAlpha" xml:space="preserve">
+    <value>Validateion Error! Metadata-Keys must contain only values between ['a-zA-Z']!</value>
+  </data>
+  <data name="TitleInvalidMetadata" xml:space="preserve">
+    <value>Invalid Metadata</value>
+  </data>
+  <data name="LogWarningFailedExtractTempFile" xml:space="preserve">
+    <value>Failed to extract or create temporary file for entry [{0}]</value>
+  </data>
+  <data name="LogWarningErrorReloadingImage" xml:space="preserve">
+    <value>Error reloading image [{0}] for page [{1}]</value>
+  </data>
+  <data name="LogErrorCompressingFile" xml:space="preserve">
+    <value>Error compressing File [{0}] to Archive [{1}]</value>
+  </data>
+  <data name="LogWarningErrorCreatingMetadataEntry" xml:space="preserve">
+    <value>Error creating metadata entry in archive! No meta-information will be available. [{0}]</value>
+  </data>
+  <data name="LogErrorOpeningArchiveForWriting" xml:space="preserve">
+    <value>Error opening Archive for writing! [{0}]</value>
+  </data>
+  <data name="LogErrorFinalizingCbz" xml:space="preserve">
+    <value>Error finalizing CBZ [{0}]</value>
+  </data>
+  <data name="LogErrorUpdatingCompressedEntryNotFound" xml:space="preserve">
+    <value>Error updating compressed entry! Entry [{0}] not found!</value>
+  </data>
+  <data name="LogWarningErrorUpdatingPageIndex" xml:space="preserve">
+    <value>Error updating PageIndex for page [{0}]. {1}</value>
+  </data>
+  <data name="ErrorExtractThreadsRunning" xml:space="preserve">
+    <value>Extract::Other threads are currently running</value>
+  </data>
+  <data name="ErrorValidationAlreadyRunning" xml:space="preserve">
+    <value>Validation alrady running!</value>
+  </data>
+  <data name="ErrorPageAlreadyExists" xml:space="preserve">
+    <value>Page already exists!</value>
+  </data>
+  <data name="LogWarningFailedLoadImageMetadata" xml:space="preserve">
+    <value>Failed to load image metadata for page ['{0}']! [{1}]</value>
+  </data>
+  <data name="LogWarningSkippingDisallowedFilename" xml:space="preserve">
+    <value>Skipping file ['{0}'] because of non-allowed filename!</value>
+  </data>
+  <data name="LogWarningSkippingFilteredExt" xml:space="preserve">
+    <value>Skipping file ['{0}'] because of filtered file-extension ['{1}']!</value>
+  </data>
+  <data name="LogWarningSkippingFilteredFilename" xml:space="preserve">
+    <value>Skipping file ['{0}'] because of filtered filenames ['{1}']!</value>
+  </data>
+  <data name="LogWarningFailedCalculateCrc32" xml:space="preserve">
+    <value>Failed calculate crc32 for page ['{0}']! [{1}]</value>
+  </data>
+  <data name="ErrorFileAnalyzerRunning" xml:space="preserve">
+    <value>File Analyzer- Thread already running!</value>
+  </data>
+  <data name="LogInfoSkippingExtFilter" xml:space="preserve">
+    <value>Skipping file [{0}] because of extension-filter! </value>
+  </data>
+  <data name="LogInfoSkippingFilenameFilter" xml:space="preserve">
+    <value>Skipping file [{0}] because of filename-filter! </value>
+  </data>
+  <data name="StatusRebuildingIndex" xml:space="preserve">
+    <value>Rebuilding index...</value>
+  </data>
+  <data name="StatusReadyShort" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="ErrorOtherOperationsRunning" xml:space="preserve">
+    <value>Other operations still running!</value>
+  </data>
+  <data name="ErrorWaitOtherOperations" xml:space="preserve">
+    <value>Please wait until other operations are finished!</value>
+  </data>
+  <data name="ErrorInvalidOperation" xml:space="preserve">
+    <value>Invalid operation</value>
+  </data>
+  <data name="ErrorRenamePageNull" xml:space="preserve">
+    <value>Failed to rename page ['{0}'] with ID [{1}]! The new name must not be NULL.</value>
+  </data>
+  <data name="ErrorRenamePageNotPermitted" xml:space="preserve">
+    <value>Failed to rename page ['{0}'] with ID [{1}]! The new name [{2}] is not permitted.</value>
+  </data>
+  <data name="ErrorRenamePageDuplicate" xml:space="preserve">
+    <value>Failed to rename page ['{0}'] with ID [{1}]! A different page with the same name already exists at Index {2}.</value>
+  </data>
+  <data name="LogErrorExtractingFileFromArchive" xml:space="preserve">
+    <value>Error extracting File [{0}] from Archive [{1}]</value>
+  </data>
+  <data name="LogErrorExtractingFileNotPresent" xml:space="preserve">
+    <value>Error extracting File from Archive [{0}]. File no longer present in Archive!</value>
+  </data>
+  <data name="LogErrorOpeningArchiveWithMessage" xml:space="preserve">
+    <value>Error opening Archive [{0}]</value>
+  </data>
+  <data name="LogErrorFreeingPage" xml:space="preserve">
+    <value>Error freeing page [{0}] with message [{1}]</value>
+  </data>
+  <data name="LogErrorClosingArchive" xml:space="preserve">
+    <value>Error closing Archive [{0}]</value>
+  </data>
+  <data name="LogErrorEnumeratingCacheDir" xml:space="preserve">
+    <value>Error enumerating cache directory [{0}]</value>
+  </data>
+  <data name="InfoErrorClearingAppCache" xml:space="preserve">
+    <value>Error clearing Applicaiton cache.
+
+Files deleted: 0,
+Files failed/skipped: ?
+Disk space reclaimed: 0 Bytes</value>
+  </data>
+  <data name="TitleAppCacheCleared" xml:space="preserve">
+    <value>Application Cache cleared</value>
+  </data>
+  <data name="StatusClearingCache" xml:space="preserve">
+    <value>Clearing Cache...</value>
+  </data>
+  <data name="LogWarningOperationCanceled" xml:space="preserve">
+    <value>Operation canceled [{0}]</value>
+  </data>
+  <data name="LogErrorDeletingCacheFile" xml:space="preserve">
+    <value>Error deleting cache file [{0}]</value>
+  </data>
+  <data name="InfoAppCacheCleared" xml:space="preserve">
+    <value>Applicaiton cache cleared.
+
+Files deleted: {0},
+Files failed/skipped: {1}
+Disk space reclaimed: {2}</value>
+  </data>
+  <data name="LogErrorExtractingFileGeneral" xml:space="preserve">
+    <value>Error extracting File from Archive [{0}]</value>
+  </data>
+  <data name="StatusWorking" xml:space="preserve">
+    <value>Working...</value>
+  </data>
+  <data name="LogWarningInitProjectParseDefaultMeta" xml:space="preserve">
+    <value>Failed to initialize ProjectModel.
+Failed to parse default metadata entry ['{0}']!  [{1}]</value>
+  </data>
+  <data name="WarningInitProjectFailed" xml:space="preserve">
+    <value>Failed to initialize ProjectModel.
+{0}</value>
+  </data>
+  <data name="TitleInitError" xml:space="preserve">
+    <value>Initialization Error</value>
+  </data>
+  <data name="LogWarningParseDefaultMetaEntry" xml:space="preserve">
+    <value>Failed to parse default metadata entry! [{0}]</value>
+  </data>
+  <data name="WarningLoadSplitterSetting" xml:space="preserve">
+    <value>Failed to load setting for '{0}'.
+{1}</value>
+  </data>
+  <data name="InfoConfigUpdated" xml:space="preserve">
+    <value>Your configuration has been updated to version: {0}
+Please revise your applicaiton configuration.</value>
+  </data>
+  <data name="TitleUserSettingsUpdated" xml:space="preserve">
+    <value>User settings updated</value>
+  </data>
+  <data name="WarningFailedPatchUserSettings" xml:space="preserve">
+    <value>Failed to patch User-Settings to Version: {0}
+{1}</value>
+  </data>
+  <data name="TitleCouldNotPatchUserSettings" xml:space="preserve">
+    <value>Could not patch UserSettings</value>
+  </data>
+  <data name="LogInfoWelcomeVersion" xml:space="preserve">
+    <value>{0} v{1}  - Welcome!</value>
+  </data>
+  <data name="TitleConcurrencyException" xml:space="preserve">
+    <value>Concurrency Exception</value>
+  </data>
+  <data name="TitleConcurrentOperationException" xml:space="preserve">
+    <value>ConcurrentOperationException</value>
+  </data>
+  <data name="ConfirmDiscardChangesOpenNew" xml:space="preserve">
+    <value>There are unsaved changes to the current CBZ-Archive.
+Are you sure you want to discard them and open a new file?</value>
+  </data>
+  <data name="TitleUnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes...</value>
+  </data>
+  <data name="LabelPagesCountFormat" xml:space="preserve">
+    <value>{0} Pages</value>
+  </data>
+  <data name="LogWarningWrongAppStateFileNotExist" xml:space="preserve">
+    <value>Warning! Wrong application state. Current File does not exists! [{0}]</value>
+  </data>
+  <data name="InfoValidationFinishedWithErrors" xml:space="preserve">
+    <value>Validation finished with Errors:
+
+{0}</value>
+  </data>
+  <data name="TitleCbzValidationFailed" xml:space="preserve">
+    <value>CBZ Archive validation failed!</value>
+  </data>
+  <data name="InfoValidationSuccessful" xml:space="preserve">
+    <value>Validation Successful! CBZ Archive is valid, no problems detected.</value>
+  </data>
+  <data name="TitleCbzValidationSuccessful" xml:space="preserve">
+    <value>CBZ Archive validation successful!</value>
+  </data>
+  <data name="StatusCopyingFile" xml:space="preserve">
+    <value>Copying file...</value>
+  </data>
+  <data name="LogWarningErrorGeneratingThumbnail" xml:space="preserve">
+    <value>Error generating Thumbnail for Page '{0}' ({1}) [{2}]</value>
+  </data>
+  <data name="LogWarningErrorThumbThread" xml:space="preserve">
+    <value>Error in thumb-generation thread! [{0}]</value>
+  </data>
+  <data name="LogWarningErrorLoadingImageInfo" xml:space="preserve">
+    <value>Error loading Image-Info for Page '{0}' ({1}) [{2}]</value>
+  </data>
+  <data name="ConfirmDiscardChangesCreateNew" xml:space="preserve">
+    <value>There are unsaved changes to the current CBZ-Archive.
+Are you sure you want to discard them and create a new file?</value>
+  </data>
+  <data name="WarningWaitCurrentOperation" xml:space="preserve">
+    <value>Please wait until current operation has finished.</value>
+  </data>
+  <data name="TitleStillOperationsInProgress" xml:space="preserve">
+    <value>Still operations in progress</value>
+  </data>
+  <data name="WarningTasksStillRunningQuit" xml:space="preserve">
+    <value>Warning, there are currently still Tasks running in the Background.
+It is advised to wait until current operation has finished.</value>
+  </data>
+  <data name="ConfirmDiscardChangesQuit" xml:space="preserve">
+    <value>There are unsaved changes to the current CBZ-Archive.
+Are you sure you want to quit anyway?</value>
+  </data>
+  <data name="WarningErrorRenamingPage" xml:space="preserve">
+    <value>Error renaming page
+{0}</value>
+  </data>
+  <data name="TitleErrorRenamingPage" xml:space="preserve">
+    <value>Error renaming page</value>
+  </data>
+  <data name="LogWarningFailedMovePage" xml:space="preserve">
+    <value>Failed to move page to index= {0}!  [{1}]</value>
+  </data>
+  <data name="ConfirmRemoveExistingMetadata" xml:space="preserve">
+    <value>Are you sure you want to remove existing Metadata from Archive?</value>
+  </data>
+  <data name="TitleRemoveExistingMetadata" xml:space="preserve">
+    <value>Remove existing Meta-Data</value>
+  </data>
+  <data name="WarningErrorRemovingMetadataEntry" xml:space="preserve">
+    <value>Error removing Metadata entry. Given entry does not exist in Collection.</value>
+  </data>
+  <data name="TitleErrorRemovingMetadataEntry" xml:space="preserve">
+    <value>Error removing Metadata entry</value>
+  </data>
+  <data name="TitleMetadataValidation" xml:space="preserve">
+    <value>Metadata validation</value>
+  </data>
+  <data name="LogWarningFailedParseDefaultMeta" xml:space="preserve">
+    <value>Failed to parse default metadata entry ['{0}']!  [{1}]</value>
+  </data>
+  <data name="WarningFailedCreateMetadata" xml:space="preserve">
+    <value>Failed to create Metadata.
+{0}</value>
+  </data>
+  <data name="TitleMetadataError" xml:space="preserve">
+    <value>Metadata Error</value>
+  </data>
+  <data name="ColumnHeaderValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="ConfirmMetadataRequiredNow" xml:space="preserve">
+    <value>Currently no metadata available!
+CBZ needs to contain XML metadata ({0}) in order to define individual pagetypes. Add a new set of Metadata now?</value>
+  </data>
+  <data name="WarningPageDuplicateKey" xml:space="preserve">
+    <value>Warning! Page ['{0}'] already uses key ['{1}'].It is recommended for every page to use a unique key.
+</value>
+  </data>
+  <data name="TitlePageDuplicateKey" xml:space="preserve">
+    <value>Page duplicate key</value>
+  </data>
+  <data name="WarningInvalidPageIndexBounds" xml:space="preserve">
+    <value>Invalid Pageindex! The target index is out of bounds!</value>
+  </data>
+  <data name="TitleFailedToMovePage" xml:space="preserve">
+    <value>Failed to move page</value>
+  </data>
+  <data name="InfoRenamingNotSupportedCompat" xml:space="preserve">
+    <value>Remaming is not supported in compatibility mode!
+Pages are renamed automatically according to their respective indices.</value>
+  </data>
+  <data name="TitleNotSupported" xml:space="preserve">
+    <value>Not supported</value>
+  </data>
+  <data name="ConfirmClearAppCache" xml:space="preserve">
+    <value>This will clear the application cache folder. Continue?</value>
+  </data>
+  <data name="TitleConfirmDelete" xml:space="preserve">
+    <value>Confirm Delete</value>
+  </data>
+  <data name="ConfirmReplaceMetadata" xml:space="preserve">
+    <value>Do you want to replace all ComicInfo attributes with pasted ComicInfo.xml attributes?</value>
+  </data>
+  <data name="TitleReplaceMetadata" xml:space="preserve">
+    <value>Replace Metadata</value>
+  </data>
+  <data name="WarningNotYetImplemented" xml:space="preserve">
+    <value>Not yet implemented</value>
+  </data>
+  <data name="TitleNotImplemented" xml:space="preserve">
+    <value>Not implemented</value>
+  </data>
+  <data name="ConfirmMetadataRequiredBookmarks" xml:space="preserve">
+    <value>Currently no metadata available!
+CBZ needs to contain XML metadata ({0}) in order to set Bookmarks. Add a new set of Metadata now?</value>
+  </data>
+  <data name="InfoXmlPageIndexRequiredBookmarks" xml:space="preserve">
+    <value>Currently writing XML- pageindex is disabled!
+CBZ needs to contain XML pageindex in order to set Bookmarks. Please enable it in Application settings under 'CBZ -&gt; Compatibility' first.</value>
+  </data>
+  <data name="InfoAllPagesAssignedTask" xml:space="preserve">
+    <value>All pages already assigned to a task. No new tasks have been created!</value>
+  </data>
+  <data name="TitleNoTasksCreated" xml:space="preserve">
+    <value>No Tasks Created</value>
+  </data>
+  <data name="ErrorSavingPageToDisk" xml:space="preserve">
+    <value>Error saving Page to disk.</value>
+  </data>
+  <data name="TitleErrorSavingPage" xml:space="preserve">
+    <value>Error saving Page</value>
+  </data>
+  <data name="UpdateIndexMetadataStatus" xml:space="preserve">
+    <value>Updating index metadata...</value>
+  </data>
+  <data name="ValidationTagUnknown" xml:space="preserve">
+    <value>Tag Validation failed! The folliwing tags where not found in known list of tags:
+
+
+{0}</value>
+  </data>
+  <data name="ValidationDuplicateKeyMessage" xml:space="preserve">
+    <value>Metadata Validation failed! The folliwing keys are duplicated:
+
+{0}</value>
+  </data>
+  <data name="MetadataValidationErrorHeadline" xml:space="preserve">
+    <value>Metadata Validation Error</value>
+  </data>
+  <data name="TagValidationErrorHeadline" xml:space="preserve">
+    <value>Tag Validation Error</value>
+  </data>
+  <data name="ValidationMetadataKeysInvalidSummary" xml:space="preserve">
+    <value>Metadata validation failed!
+The following keys are not valid:
+
+{0}</value>
+  </data>
+  <data name="ExtractFilesPathNotFound" xml:space="preserve">
+    <value>Selected Path does not exist! Please choose an other one!</value>
+  </data>
+  <data name="ExtractFiles" xml:space="preserve">
+    <value>Extract Files</value>
+  </data>
+  <data name="ErrorInvalidHexColorFormat" xml:space="preserve">
+    <value>Invalid hex color format. Expected format: RRGGBB</value>
+  </data>
+  <data name="ErrorTokenStoreNotInitialized" xml:space="preserve">
+    <value>Error! TokenStore- Provider not initialized. Call 'GetInstance()' first!</value>
+  </data>
+  <data name="ErrorRandomIdNotInitialized" xml:space="preserve">
+    <value>Error! RandomID- Provider not initialized. Call 'GetInstance()' first!</value>
+  </data>
+  <data name="LogWarningMetaDataEntryRemoveRowError" xml:space="preserve">
+    <value>MainForm::MetaDataEntryChanged(), Error removing row! [{0}]</value>
+  </data>
+  <data name="LogWarningMetaDataEntryInvalidIndex" xml:space="preserve">
+    <value>MainForm::MetaDataEntryChanged(), index &lt; 0!</value>
+  </data>
+  <data name="LogErrorSavingPageToDisk" xml:space="preserve">
+    <value>Error saving page to disk [{0}]</value>
+  </data>
+  <data name="ErrorNullValueNotAllowed" xml:space="preserve">
+    <value>Invalid Value! NULL is not allowed. Select at least 1 value.</value>
+  </data>
+  <data name="ErrorEnterSearchTerm" xml:space="preserve">
+    <value>Please enter a search term.</value>
+  </data>
+  <data name="TitleInvalidSearchTerm" xml:space="preserve">
+    <value>Invalid Search Term</value>
+  </data>
+  <data name="ToolTipAutocompleteIcon" xml:space="preserve">
+    <value>Set an icon to be displayed in autocomplete menus</value>
+  </data>
+  <data name="ToolTipMultiValuedField" xml:space="preserve">
+    <value>Indicates, this field can have multiple values</value>
+  </data>
+  <data name="ToolTipMultiValuedSeparator" xml:space="preserve">
+    <value>Set separator for multivalued field</value>
+  </data>
+  <data name="ToolTipAutoUpdateItemList" xml:space="preserve">
+    <value>Update this Itemlist with new user-input values automatically</value>
+  </data>
+  <data name="ErrorFileNotFound" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="ErrorCheckingUpdatesDialog" xml:space="preserve">
+    <value>An error occurred while checking for updates!
+{0}</value>
+  </data>
+  <data name="ErrorInvalidWebpStream" xml:space="preserve">
+    <value>The provided stream is not a valid WebP image.</value>
+  </data>
+  <data name="ErrorLocalFileInvalidDirectory" xml:space="preserve">
+    <value>LocalFile: Invalid Directory ('{0}')</value>
+  </data>
+  <data name="LogUnableParseFilesNullList" xml:space="preserve">
+    <value>Unable to parse files! [ProjectModel::ParseFilesProc(), parameter FileNamesToAdd was NULL] </value>
+  </data>
+  <data name="LogUnableUpdatePageIndicesNullPages" xml:space="preserve">
+    <value>Unable to update page indices! [ProjectModel::UpdatePageIndicesProc(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogUnableApplyRenamingNullPages" xml:space="preserve">
+    <value>Unable to apply renaming! [ProjectModel::AutoRenameAllPagesProc(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogFailedRenamePage" xml:space="preserve">
+    <value>Failed to rename page [{0}].</value>
+  </data>
+  <data name="LogUnableRestoreRenamingNullPages" xml:space="preserve">
+    <value>Unable to restore renaming! [ProjectModel::RestoreOriginalNamesProc(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="LogUnableRunRenamingScriptNullPages" xml:space="preserve">
+    <value>Unable to run renaming-script! [ProjectModel::RunRenameScriptsForPages(), parameter PAGES was NULL] </value>
+  </data>
+  <data name="ThemeLabelAlternatingCellColor" xml:space="preserve">
+    <value>Alternating Cell Background</value>
+  </data>
+  <data name="ThemeDescAlternatingCellColor" xml:space="preserve">
+    <value>Background color for alternating cells in tables.</value>
+  </data>
+  <data name="ValidationUrlEmpty" xml:space="preserve">
+    <value>URL must not be empty!</value>
+  </data>
+  <data name="ValidationUrlInvalid" xml:space="preserve">
+    <value>The URL [{0}] is not a valid url.</value>
+  </data>
+  <data name="ValidationParameterPlaceholderMissing" xml:space="preserve">
+    <value>The parameter must contain the placeholder '{0}', to replace the search with.</value>
+  </data>
+  <data name="ValidationColorValueInvalid" xml:space="preserve">
+    <value>The value for element '{0}' is not a valid html-color value!
+(values should be in the format #[0-9ABCDEF])
+
+{1}</value>
+  </data>
+</root>

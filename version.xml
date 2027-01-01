@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<version>
+  <latest>1.0.2</latest>
+  <notes>
+    <title>Version 1.0.2 now available!</title>
+    <changes>
+      <change>Change: move hardcoded strings to resource file</change>
+      <change>Add: Make alternating cell background color configurable</change>
+      <change>Fix: fixed some more color application inconsistencies</change>
+    </changes>
+  </notes>
+  <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.2</url>
+</version>

@@ -5,14 +5,16 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Controls;
 using System.Windows.Forms;
 using Win_CBZ.Data;
+using Win_CBZ.Models;
 
 namespace Win_CBZ.Forms
 {
+    [SupportedOSPlatform("windows")]
     public partial class LanguageEditorForm : Form
     {
         public EditorTypeConfig config;
@@ -26,6 +28,14 @@ namespace Win_CBZ.Forms
         public LanguageEditorForm(EditorTypeConfig editorTypeConfig)
         {
             InitializeComponent();
+
+            Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
+
+            LanguageListDatagrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
+
+            LanguageListDatagrid.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
+                ? Theme.GetInstance().DataGridCellAlternateColor
+                : LanguageListDatagrid.DefaultCellStyle.BackColor;
 
             config = editorTypeConfig;
 
@@ -49,7 +59,8 @@ namespace Win_CBZ.Forms
         {
             String find = ToolStripTextBoxSearchLang.Text;
 
-            FilteredList = new BindingList<LanguageListItem>(LanguageList.Languages.Where<LanguageListItem>((item, x) => {
+            FilteredList = new BindingList<LanguageListItem>(LanguageList.Languages.Where<LanguageListItem>((item, x) =>
+            {
                 return item.Name.ToLower().Contains(find.ToLower());
             }).ToArray());
 
@@ -61,7 +72,7 @@ namespace Win_CBZ.Forms
         private void LanguageEditorForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             object result = null;
-            
+
 
             if (DialogResult == DialogResult.OK)
             {
@@ -93,7 +104,8 @@ namespace Win_CBZ.Forms
         {
             String find = ToolStripTextBoxSearchLang.Text;
 
-            FilteredList = new BindingList<LanguageListItem>(LanguageList.Languages.Where<LanguageListItem>((item, x) => {
+            FilteredList = new BindingList<LanguageListItem>(LanguageList.Languages.Where<LanguageListItem>((item, x) =>
+            {
                 return item.Name.ToLower().Contains(find.ToLower());
             }).ToArray());
 
@@ -106,7 +118,30 @@ namespace Win_CBZ.Forms
         {
             for (int i = 0; i < LanguageListDatagrid.RowCount; i++)
             {
-                var key = LanguageListDatagrid.Rows[i].Cells[1].Value;
+                var key = LanguageListDatagrid.Rows[i].Cells[0].Value;
+
+                DataGridViewTextBoxCell tb = new DataGridViewTextBoxCell();
+                tb.Value = key;
+                tb.Style = new DataGridViewCellStyle()
+                {
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                    SelectionBackColor = Theme.GetInstance().AccentColor,
+                };
+
+                LanguageListDatagrid.Rows[i].Cells[0] = tb;
+
+                key = LanguageListDatagrid.Rows[i].Cells[0].Value;
+
+                tb = new DataGridViewTextBoxCell();
+                tb.Value = key;
+                tb.Style = new DataGridViewCellStyle()
+                {
+                    SelectionForeColor = Theme.GetInstance().SelectionTextColor,
+                    SelectionBackColor = Theme.GetInstance().AccentColor,
+                };
+
+                LanguageListDatagrid.Rows[i].Cells[1] = tb;
+
                 if (selectedRow != null)
                 {
                     if (selectedRow.Cells[1].Value == key)
@@ -139,6 +174,15 @@ namespace Win_CBZ.Forms
                 {
                     selectedRow = LanguageListDatagrid.SelectedRows[0];
                 }
+            }
+        }
+
+        private void LanguageEditorForm_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                DialogResult = DialogResult.Cancel;
+                Close();
             }
         }
     }

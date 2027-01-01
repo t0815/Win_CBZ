@@ -11,19 +11,27 @@ namespace Win_CBZ.Helper
 
         private static RandomId Instance;
 
-        private static Random RandomProvider;
+        private Random RandomProvider;
 
-        public String make()
+
+        /// <summary>
+        /// Generate a random id
+        /// </summary>
+        /// <returns>Hexadecimal random string</returns>
+        public String Make()
         {
+            if (RandomProvider == null)
+            {
+                throw new ApplicationException(Properties.Lang.Strings.ErrorRandomIdNotInitialized, false);
+            }
+
             return RandomProvider.Next().ToString("X");
         }
 
-        public static RandomId getInstance()
+        public static RandomId GetInstance()
         {
-            if (RandomId.Instance == null)
-            {
-                RandomId.Instance = new RandomId();
-            }
+            
+            RandomId.Instance ??= new RandomId();
 
             return RandomId.Instance;
         }

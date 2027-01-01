@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Win_CBZ
+namespace Win_CBZ.Events
 {
     internal class ArchiveOperationEvent
     {
@@ -19,20 +19,20 @@ namespace Win_CBZ
 
         public int Status { get; set; }
 
-        public Page Image { get; set; }
+        public Page Page { get; set; }
 
         public int Completed { get; set; }
 
         public int Total { get; set; }
 
 
-        public ArchiveOperationEvent(int operation, int status, int completed, int total, Page image)
+        public ArchiveOperationEvent(int operation, int status, int completed, int total, Page page)
         {
-            this.Operation = operation;
-            this.Status = status;   
-            this.Image = image;
-            this.Completed = completed;
-            this.Total = total;
+            Operation = operation;
+            Status = status;   
+            Page = page;
+            Completed = completed;
+            Total = total;
         }   
     }
 }

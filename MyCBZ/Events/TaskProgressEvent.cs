@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Win_CBZ
+namespace Win_CBZ.Events
 {
     internal class TaskProgressEvent
     {
@@ -15,12 +15,15 @@ namespace Win_CBZ
 
         public Page Page { get; set; }
 
+        public string Message { get; set; }
 
-        public TaskProgressEvent(Page page, int current, int total)
+
+        public TaskProgressEvent(Page page, int current, int total, string message = null)
         {
             Page = page;
-            Current = current; 
+            Current = current;
             Total = total;
-        }   
+            Message = message;
+        }
     }
 }

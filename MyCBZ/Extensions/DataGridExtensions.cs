@@ -1,22 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Input;
+using Win_CBZ.Components.Rating;
 
 namespace Win_CBZ.Extensions
 {
-
+    [SupportedOSPlatform("windows")]
     class Native
     {
         public const uint WM_KEYDOWN = 0x100;
         [DllImport("user32.dll")]
         public static extern bool PostMessage(IntPtr hWnd, UInt32 Msg, Int32 wParam, Int32 lParam);
     }
-    //the column that will be added to dgv
+
+    [SupportedOSPlatform("windows")]
     public class CustomTextBoxColumn : DataGridViewColumn
     {
         public CustomTextBoxColumn() : base(new CustomTextCell()) { }
@@ -27,13 +31,14 @@ namespace Win_CBZ.Extensions
             {
                 if (value != null && !value.GetType().IsAssignableFrom(typeof(CustomTextCell)))
                 {
-                    throw new InvalidCastException("Must be a CustomTextCell");
+                    throw new InvalidCastException(Properties.Lang.Strings.ErrorMustBeCustomTextCell);
                 }
                 base.CellTemplate = value;
             }
         }
     }
-    //the cell used in the previous column
+
+    [SupportedOSPlatform("windows")]
     public class CustomTextCell : DataGridViewTextBoxCell
     {
         public override Type EditType
@@ -41,8 +46,44 @@ namespace Win_CBZ.Extensions
             get { return typeof(CustomTextBoxEditingControl); }
         }
     }
-    //the edit control that will take data from user
-    public class CustomTextBoxEditingControl : DataGridViewTextBoxEditingControl
+
+    [SupportedOSPlatform("windows")]
+    public class RatingCell : Rating, IDataGridViewEditingControl
+    {
+        
+
+        public DataGridView EditingControlDataGridView { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public object EditingControlFormattedValue { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public int EditingControlRowIndex { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+        public bool EditingControlValueChanged { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public System.Windows.Forms.Cursor EditingPanelCursor => throw new NotImplementedException();
+
+        public bool RepositionEditingControlOnValueChange => throw new NotImplementedException();
+
+        public void ApplyCellStyleToEditingControl(DataGridViewCellStyle dataGridViewCellStyle)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool EditingControlWantsInputKey(Keys keyData, bool dataGridViewWantsInputKey)
+        {
+            throw new NotImplementedException();
+        }
+
+        public object GetEditingControlFormattedValue(DataGridViewDataErrorContexts context)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void PrepareEditingControlForEdit(bool selectAll)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    [SupportedOSPlatform("windows")]
+    public class CustomTextBoxEditingControl :  DataGridViewTextBoxEditingControl
     {
         protected override void WndProc(ref Message m)
         {

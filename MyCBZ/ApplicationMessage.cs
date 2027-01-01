@@ -1,14 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Windows.Forms.DataVisualization.Charting;
 using Win_CBZ.Forms;
 
 namespace Win_CBZ
 {
+    [SupportedOSPlatform("windows")]
     public class ApplicationMessage
     {
 
@@ -34,6 +35,13 @@ namespace Win_CBZ
             MB_QUIT = 128
         };
 
+        public enum AcceptButtonType : ushort
+        {
+            NONE = 0,
+            ACCEPT_BUTTON = 2,
+            CANCEL_BUTTON = 3,
+        }
+
         public static DialogResult Show(String message, String title, DialogType type = DialogType.MT_INFORMATION, DialogButtons buttons = DialogButtons.MB_OK, ScrollBars ShowScrollBars = ScrollBars.None)
         {
             ApplicationDialog errorDialog = new ApplicationDialog();
@@ -45,6 +53,19 @@ namespace Win_CBZ
             
 
             return errorDialog.ShowDialog();
+        }
+
+        public static ApplicationDialog Create(String message, String title, DialogType type = DialogType.MT_INFORMATION, DialogButtons buttons = DialogButtons.MB_OK, ScrollBars ShowScrollBars = ScrollBars.None)
+        {
+            ApplicationDialog errorDialog = new ApplicationDialog();
+            errorDialog.Buttons = buttons;
+            errorDialog.DialogType = type;
+            errorDialog.DialogTitle = title;
+            errorDialog.Message = message;
+            errorDialog.ShowMessageScrollbars(ShowScrollBars);
+
+
+            return errorDialog;
         }
 
         public static DialogResult ShowCustom(String message, String title, DialogType type = DialogType.MT_INFORMATION, DialogButtons buttons = DialogButtons.MB_OK, ScrollBars ShowScrollBars = ScrollBars.None, int width = 441, int height = 350)

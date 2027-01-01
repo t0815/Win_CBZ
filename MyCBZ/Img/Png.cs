@@ -5,10 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Drawing.Drawing2D;
 using System.Drawing;
+using System.Windows.Media;
 
 namespace Win_CBZ.Img
 {
@@ -44,8 +44,7 @@ namespace Win_CBZ.Img
                 stride);
          
             PngBitmapEncoder encoder = new PngBitmapEncoder();
-            //TextBlock myTextBlock = new TextBlock();
-            //myTextBlock.Text = "Codec Author is: " + encoder.CodecInfo.Author.ToString();
+           
             encoder.Interlace = PngInterlaceOption.On;
             encoder.Frames.Add(BitmapFrame.Create(image));
             encoder.Save(destination);

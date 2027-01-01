@@ -13,6 +13,7 @@ namespace Win_CBZ
         public const String COMIC_PAGE_ATTRIBUTE_DOUBLE_PAGE = "DoublePage";
         public const String COMIC_PAGE_ATTRIBUTE_IMAGE_SIZE = "ImageSize";
         public const String COMIC_PAGE_ATTRIBUTE_KEY = "Key";
+        public const String COMIC_PAGE_ATTRIBUTE_BOOKMARK = "Bookmark";
         public const String COMIC_PAGE_ATTRIBUTE_IMAGE_WIDTH = "ImageWidth";
         public const String COMIC_PAGE_ATTRIBUTE_IMAGE_HEIGHT = "ImageHeight";
 
@@ -28,10 +29,13 @@ namespace Win_CBZ
         public const String COMIC_PAGE_TYPE_OTHER = "Other";
         public const String COMIC_PAGE_TYPE_DELETED = "Deleted";
 
-        public static String [] PageTypes = {COMIC_PAGE_TYPE_STORY, COMIC_PAGE_TYPE_FRONT_COVER,
-         COMIC_PAGE_TYPE_INNER_COVER, COMIC_PAGE_TYPE_BACK_COVER, COMIC_PAGE_TYPE_ROUNDUP, COMIC_PAGE_TYPE_ADVERTICEMENT, 
-            COMIC_PAGE_TYPE_EDITORIAL,COMIC_PAGE_TYPE_LETTERS, COMIC_PAGE_TYPE_PREVIEW, COMIC_PAGE_TYPE_OTHER, 
-            COMIC_PAGE_TYPE_DELETED};
+        public static String [] PageTypes = {
+            COMIC_PAGE_TYPE_STORY, COMIC_PAGE_TYPE_FRONT_COVER,
+            COMIC_PAGE_TYPE_INNER_COVER, COMIC_PAGE_TYPE_BACK_COVER, COMIC_PAGE_TYPE_ROUNDUP, 
+            COMIC_PAGE_TYPE_ADVERTICEMENT, 
+            COMIC_PAGE_TYPE_EDITORIAL,COMIC_PAGE_TYPE_LETTERS, COMIC_PAGE_TYPE_PREVIEW, 
+            COMIC_PAGE_TYPE_OTHER, COMIC_PAGE_TYPE_DELETED
+        };
 
         /*
          <xs:enumeration value = "FrontCover" />
@@ -73,7 +77,7 @@ namespace Win_CBZ
             try
             {
                 Attributes.Add(name, value);
-            } catch (Exception e)
+            } catch (Exception)
             {
                 Attributes[name] = value;
             }
