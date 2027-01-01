@@ -256,7 +256,7 @@ namespace Win_CBZ
             ContextMenuUserFilterList = new System.Windows.Forms.ContextMenuStrip(components);
             requiredToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             TextBoxMetadataKeys = new System.Windows.Forms.Label();
-            MetaDataGrid = new System.Windows.Forms.DataGridView();
+            MetaDataGrid = new Win_CBZ.Components.CustomDataGridView.CustomDataGridView();
             DataGridContextMenu = new System.Windows.Forms.ContextMenuStrip(components);
             ToolStripMenuItemDataGridRemoveSort = new System.Windows.Forms.ToolStripMenuItem();
             MetaDataTableActionsPanel = new System.Windows.Forms.FlowLayoutPanel();
@@ -2850,6 +2850,7 @@ namespace Win_CBZ
             dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             MetaDataGrid.DefaultCellStyle = dataGridViewCellStyle3;
+            MetaDataGrid.DisableArrowNavigationMode = false;
             MetaDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             MetaDataGrid.Location = new System.Drawing.Point(2, 43);
             MetaDataGrid.Margin = new System.Windows.Forms.Padding(2);
@@ -3030,6 +3031,7 @@ namespace Win_CBZ
             AutoCompleteItems.MinFragmentLength = 1;
             AutoCompleteItems.SearchPattern = "[\\w+( +\\w+)*$]";
             AutoCompleteItems.TargetControlWrapper = null;
+            AutoCompleteItems.Opening += AutoCompleteItems_Opening;
             AutoCompleteItems.Selected += AutoCompleteItems_Selected;
             // 
             // AutocompleteIcons
@@ -3437,7 +3439,7 @@ namespace Win_CBZ
         private System.Windows.Forms.FlowLayoutPanel MetaDataTableActionsPanel;
         private System.Windows.Forms.Button AddMetaDataRowBtn;
         private System.Windows.Forms.Button RemoveMetadataRowBtn;
-        private System.Windows.Forms.DataGridView MetaDataGrid;
+        private Win_CBZ.Components.CustomDataGridView.CustomDataGridView MetaDataGrid;
         private System.Windows.Forms.Label LabelMetadataPanel;
         private System.Windows.Forms.Button BtnRemoveMetaData;
         private System.Windows.Forms.Button BtnAddMetaData;

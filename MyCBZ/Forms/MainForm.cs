@@ -4689,6 +4689,7 @@ namespace Win_CBZ
 
         private void MetaDataGrid_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
+            MetaDataGrid.DisableArrowNavigationMode = false;
             try
             {
                 string Key = "";
@@ -8375,8 +8376,14 @@ namespace Win_CBZ
 
         }
 
+        private void AutoCompleteItems_Opening(object sender, CancelEventArgs e)
+        {
+            MetaDataGrid.DisableArrowNavigationMode = true;
+        }
+
         private void AutoCompleteItems_Selected(object sender, AutocompleteMenuNS.SelectedEventArgs e)
         {
+            MetaDataGrid.DisableArrowNavigationMode = false;
             e.Control.Text = e.Item.Text;
         }
 

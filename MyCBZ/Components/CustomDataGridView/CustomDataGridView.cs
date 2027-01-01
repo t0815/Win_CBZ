@@ -25,19 +25,47 @@ namespace Win_CBZ.Components.CustomDataGridView
         protected override bool ProcessDialogKey(Keys keyData)
         {
             if (DisableArrowNavigationMode)
-            if (EditingControl != null)
-                if (keyData == Keys.Enter)
-                    return false;
+            {
+                Keys keyCode = keyData & Keys.KeyCode;
+                if (keyCode == Keys.Down || keyCode == Keys.Up || keyCode == Keys.Left || keyCode == Keys.Right || keyCode == Keys.Enter)
+                {
+                    if (EditingControl != null)
+                    {
+                        return false;
+                    }
+
+                    if (keyCode != Keys.Enter)
+                    {
+                        return true;
+                    }
+                }
+            }
+
             return base.ProcessDialogKey(keyData);
         }
 
         protected override bool ProcessDataGridViewKey(KeyEventArgs e)
         {
-                if (DisableArrowNavigationMode)
+            if (DisableArrowNavigationMode)
+            {
+                if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Left || e.KeyCode == Keys.Right)
+                {
                     if (EditingControl != null)
-                    if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
+                    {
                         return false;
-                return base.ProcessDataGridViewKey(e);
+                    }
+
+                    e.Handled = true;
+                    return true;
+                }
+
+                if (e.KeyCode == Keys.Enter && EditingControl != null)
+                {
+                    return false;
+                }
+            }
+
+            return base.ProcessDataGridViewKey(e);
         }
     }
 }
