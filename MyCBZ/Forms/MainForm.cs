@@ -754,6 +754,7 @@ namespace Win_CBZ
             }
 
             RecentFilesToolStripMenuItem.Enabled = true;
+            RecentFilesToolStripMenuItem.DropDown.ShowItemToolTips = true;
 
             int count = Math.Min(mruFiles.Count, MaxMruItems);
             for (int i = 0; i < count; i++)
@@ -764,9 +765,16 @@ namespace Win_CBZ
                     continue;
                 }
 
-                ToolStripMenuItem item = new ToolStripMenuItem(path)
+                string displayName = Path.GetFileName(path);
+                if (string.IsNullOrEmpty(displayName))
                 {
-                    Tag = path
+                    displayName = path;
+                }
+
+                ToolStripMenuItem item = new ToolStripMenuItem(displayName)
+                {
+                    Tag = path,
+                    ToolTipText = path
                 };
                 item.Click += MruMenuItem_Click;
                 RecentFilesToolStripMenuItem.DropDownItems.Add(item);
