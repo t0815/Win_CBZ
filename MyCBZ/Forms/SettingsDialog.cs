@@ -138,6 +138,8 @@ namespace Win_CBZ.Forms
 
         public string AlternatingCellColor = HTMLColor.ToHexColor(SystemColors.Control);
 
+        public string CaretColor = HTMLColor.ToHexColor(Color.Black);
+
         public RomajiEditorConfig RomajiEditorConfig;
 
         // --------------------
@@ -195,6 +197,16 @@ namespace Win_CBZ.Forms
                 DefaultValue = HTMLColor.ToHexColor(SystemColors.Control),
                 Category = "Main",
                 ExampleValues = new List<string>() { HTMLColor.ToHexColor(SystemColors.Control), Colors.COLOR_BABY_BLUE, Colors.COLOR_BABY_PINK }
+            },
+            new ThemeColorMapping()
+            {
+                ColorName = Theme.COLOR_NAME_CARET,
+                Label = Properties.Lang.Strings.ThemeLabelCaretColor,
+                ColorValue = HTMLColor.ToHexColor(Color.Black),
+                Description = Properties.Lang.Strings.ThemeDescCaretColor,
+                DefaultValue = HTMLColor.ToHexColor(Color.Black),
+                Category = "Main",
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(Color.Black), Colors.COLOR_WHITE, Colors.COLOR_GOLD, Colors.COLOR_CRYOLA, Colors.COLOR_SKY_BLUE }
             },
             /*
             new ThemeColorMapping()
@@ -433,6 +445,7 @@ namespace Win_CBZ.Forms
             ButtonTextColor = Win_CBZSettings.Default.ButtonTextColor;
             ButtonPressedColor = Win_CBZSettings.Default.ButtonPressedColor;
             AlternatingCellColor = Win_CBZSettings.Default.AlternatingCellColor;
+            CaretColor = Win_CBZSettings.Default.CaretColor;
 
             string[] romajiConfigXml = Win_CBZSettings.Default.RomajiEditorConfig != null
                 ? Win_CBZSettings.Default.RomajiEditorConfig.OfType<string>().ToArray()
@@ -500,6 +513,10 @@ namespace Win_CBZ.Forms
 
                     case Theme.COLOR_NAME_ALTERNATING_CELL_COLOR:
                         mapping.ColorValue = Win_CBZSettings.Default.AlternatingCellColor;
+                        break;
+
+                    case Theme.COLOR_NAME_CARET:
+                        mapping.ColorValue = Win_CBZSettings.Default.CaretColor;
                         break;
 
                     case Theme.COLOR_NAME_BUTTON:
@@ -1262,6 +1279,10 @@ namespace Win_CBZ.Forms
 
                             case Theme.COLOR_NAME_ALTERNATING_CELL_COLOR:
                                 AlternatingCellColor = mapping.ColorValue;
+                                break;
+
+                            case Theme.COLOR_NAME_CARET:
+                                CaretColor = mapping.ColorValue;
                                 break;
                         }
 

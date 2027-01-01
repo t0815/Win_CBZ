@@ -62,6 +62,8 @@ namespace Win_CBZ
 
         private Control _metaDataEditingControl;
 
+        private Win_CBZ.Components.ColorCaretTextBox.CustomCaretAdapter _metaDataCaretAdapter;
+
         private String LastOutputDirectory = "";
 
         private Thread ThumbnailThread;
@@ -305,6 +307,7 @@ namespace Win_CBZ
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, Win_CBZSettings.Default.AccentColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, Win_CBZSettings.Default.SelectionTextColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ALTERNATING_CELL_COLOR, Win_CBZSettings.Default.AlternatingCellColor);
+            Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_CARET, Win_CBZSettings.Default.CaretColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TEXT, Win_CBZSettings.Default.TextColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_LIST_BACKGROUND, Win_CBZSettings.Default.ListBackgroundColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, Win_CBZSettings.Default.ButtonColor);
@@ -344,6 +347,7 @@ namespace Win_CBZ
             //ImageTaskListView.BackColor = Theme.GetInstance().ListBackgroundColor;
             MessageLogListView.SelectionColor = Theme.GetInstance().AccentColor;
             MessageLogListView.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
+            Theme.GetInstance().ApplyCaretColor(Controls);
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
             MetaDataGrid.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
                 ? Theme.GetInstance().DataGridCellAlternateColor
@@ -3888,6 +3892,11 @@ namespace Win_CBZ
                 AutoCompleteItems.TargetControlWrapper = null;
                 AutoCompleteItems.SetAutocompleteMenu(editingTextBox, null);
                 _metaDataEditingControl = null;
+
+                _metaDataCaretAdapter?.Dispose();
+                _metaDataCaretAdapter = new Win_CBZ.Components.ColorCaretTextBox.CustomCaretAdapter(
+                    editingTextBox,
+                    Theme.GetInstance().CaretColor);
             }
 
             if (MetaDataGrid.SelectedCells.Count == 1)
@@ -4843,6 +4852,8 @@ namespace Win_CBZ
                 AutoCompleteItems.SetAutocompleteMenu(_metaDataEditingControl, null);
                 _metaDataEditingControl = null;
             }
+            _metaDataCaretAdapter?.Dispose();
+            _metaDataCaretAdapter = null;
             try
             {
                 string Key = "";
@@ -6050,6 +6061,7 @@ namespace Win_CBZ
 
                 Win_CBZSettings.Default.AccentColor = settingsDialog.AccentColor;
                 Win_CBZSettings.Default.AlternatingCellColor = settingsDialog.AlternatingCellColor;
+                Win_CBZSettings.Default.CaretColor = settingsDialog.CaretColor;
                 Win_CBZSettings.Default.SelectionTextColor = settingsDialog.SelectionTextColor;
                 Win_CBZSettings.Default.ButtonColor = settingsDialog.ButtonColor;
                 Win_CBZSettings.Default.ButtonHighlightColor = settingsDialog.ButtonHighlightColor;
@@ -6074,6 +6086,7 @@ namespace Win_CBZ
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, settingsDialog.AccentColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, settingsDialog.SelectionTextColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ALTERNATING_CELL_COLOR, settingsDialog.AlternatingCellColor);
+                Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_CARET, settingsDialog.CaretColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, settingsDialog.ButtonColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_HIGHLIGHT, settingsDialog.ButtonHighlightColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_BORDER, settingsDialog.ButtonBorderColor);

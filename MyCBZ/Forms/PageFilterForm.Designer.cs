@@ -33,10 +33,10 @@
             HeaderPanel = new System.Windows.Forms.Panel();
             HeaderLabel = new System.Windows.Forms.Label();
             HeaderPicture = new System.Windows.Forms.PictureBox();
-            TextBoxSelections = new System.Windows.Forms.TextBox();
+            TextBoxSelections = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             label1 = new System.Windows.Forms.Label();
             CheckBoxUseOffset = new System.Windows.Forms.CheckBox();
-            TextBoxOffset = new System.Windows.Forms.TextBox();
+            TextBoxOffset = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             checkBox1 = new System.Windows.Forms.CheckBox();
             comboBox1 = new System.Windows.Forms.ComboBox();
             OkButton = new System.Windows.Forms.Button();
@@ -278,11 +278,11 @@
         private System.Windows.Forms.Panel HeaderPanel;
         private System.Windows.Forms.Label HeaderLabel;
         private System.Windows.Forms.PictureBox HeaderPicture;
-        private System.Windows.Forms.TextBox TextBoxSelections;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxSelections;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.CheckBox CheckBoxUseOffset;
-        private System.Windows.Forms.TextBox TextBoxOffset;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxOffset;
         private System.Windows.Forms.Button CancelBtn;
         private System.Windows.Forms.Button OkButton;
         private System.Windows.Forms.CheckBox checkBox1;

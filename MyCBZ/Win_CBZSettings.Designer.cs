@@ -1010,5 +1010,17 @@ namespace Win_CBZ {
                 this["DisableMru"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#000000")]
+        public string CaretColor {
+            get {
+                return ((string)(this["CaretColor"]));
+            }
+            set {
+                this["CaretColor"] = value;
+            }
+        }
     }
 }

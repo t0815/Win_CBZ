@@ -11,6 +11,9 @@
     <VerifyUploadedFiles>false</VerifyUploadedFiles>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Update="Components\ColorCaretTextBox\ColorCaretTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Update="Components\CustomDataGridView\CustomDataGridView.cs">
       <SubType>Component</SubType>
     </Compile>

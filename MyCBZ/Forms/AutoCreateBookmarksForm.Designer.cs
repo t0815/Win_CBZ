@@ -37,7 +37,7 @@
             OkButton = new System.Windows.Forms.Button();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             label1 = new System.Windows.Forms.Label();
-            TextboxPrefix = new System.Windows.Forms.TextBox();
+            TextboxPrefix = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             pictureBox2 = new System.Windows.Forms.PictureBox();
             toolTip1 = new System.Windows.Forms.ToolTip(components);
             BookmarkEditorTableLayout.SuspendLayout();
@@ -224,7 +224,7 @@
         private System.Windows.Forms.Button OkButton;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox TextboxPrefix;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextboxPrefix;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.ToolTip toolTip1;
     }
