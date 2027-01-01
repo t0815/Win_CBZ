@@ -73,6 +73,7 @@ namespace Win_CBZ
             NewToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ToolStripMenuItem1 = new System.Windows.Forms.ToolStripSeparator();
             OpenToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            RecentFilesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem2 = new System.Windows.Forms.ToolStripSeparator();
             SaveToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             SaveAsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -666,7 +667,7 @@ namespace Win_CBZ
             // 
             // FileToolStripMenuItem
             // 
-            FileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { NewToolStripMenuItem, ToolStripMenuItem1, OpenToolStripMenuItem, toolStripMenuItem2, SaveToolStripMenuItem, SaveAsToolStripMenuItem, toolStripMenuItem3, QuitToolStripMenuItem });
+            FileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { NewToolStripMenuItem, ToolStripMenuItem1, OpenToolStripMenuItem, RecentFilesToolStripMenuItem, toolStripMenuItem2, SaveToolStripMenuItem, SaveAsToolStripMenuItem, toolStripMenuItem3, QuitToolStripMenuItem });
             FileToolStripMenuItem.Name = "FileToolStripMenuItem";
             FileToolStripMenuItem.Size = new System.Drawing.Size(46, 24);
             FileToolStripMenuItem.Text = "File";
@@ -692,6 +693,12 @@ namespace Win_CBZ
             OpenToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
             OpenToolStripMenuItem.Text = "Open";
             OpenToolStripMenuItem.Click += OpenToolStripMenuItem_Click;
+            // 
+            // RecentFilesToolStripMenuItem
+            // 
+            RecentFilesToolStripMenuItem.Name = "RecentFilesToolStripMenuItem";
+            RecentFilesToolStripMenuItem.Size = new System.Drawing.Size(179, 26);
+            RecentFilesToolStripMenuItem.Text = "Recent Files";
             // 
             // toolStripMenuItem2
             // 
@@ -3358,6 +3365,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem NewToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator ToolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem OpenToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem RecentFilesToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem2;
         private System.Windows.Forms.ToolStripMenuItem SaveToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem SaveAsToolStripMenuItem;

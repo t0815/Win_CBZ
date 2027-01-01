@@ -287,6 +287,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string TitleConcurrentOperationException => ResourceManager.GetString("TitleConcurrentOperationException", resourceCulture);
         internal static string TitleConfirmDelete => ResourceManager.GetString("TitleConfirmDelete", resourceCulture);
         internal static string TitleCouldNotPatchUserSettings => ResourceManager.GetString("TitleCouldNotPatchUserSettings", resourceCulture);
+        internal static string TitleDisableMruWarning => ResourceManager.GetString("TitleDisableMruWarning", resourceCulture);
         internal static string TitleError => ResourceManager.GetString("TitleError", resourceCulture);
         internal static string TitleErrorRemovingMetadataEntry => ResourceManager.GetString("TitleErrorRemovingMetadataEntry", resourceCulture);
         internal static string TitleErrorRenamingPage => ResourceManager.GetString("TitleErrorRenamingPage", resourceCulture);
@@ -357,6 +358,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ValidationTagUnknown => ResourceManager.GetString("ValidationTagUnknown", resourceCulture);
         internal static string ValidationTempPathNotExists => ResourceManager.GetString("ValidationTempPathNotExists", resourceCulture);
         internal static string WarningClipboardNoBookmarks => ResourceManager.GetString("WarningClipboardNoBookmarks", resourceCulture);
+        internal static string WarningDisableMruConfirm => ResourceManager.GetString("WarningDisableMruConfirm", resourceCulture);
         internal static string WarningErrorRemovingMetadataEntry => ResourceManager.GetString("WarningErrorRemovingMetadataEntry", resourceCulture);
         internal static string WarningErrorRenamingPage => ResourceManager.GetString("WarningErrorRenamingPage", resourceCulture);
         internal static string WarningFailedCreateMetadata => ResourceManager.GetString("WarningFailedCreateMetadata", resourceCulture);

@@ -37,7 +37,7 @@ namespace Win_CBZ {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1.0.3")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1.0.4")]
         public string InstalledVersion {
             get {
                 return ((string)(this["InstalledVersion"]));
@@ -985,6 +985,29 @@ namespace Win_CBZ {
             }
             set {
                 this["UseAlternatingRowColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        public global::System.Collections.Specialized.StringCollection MruFiles {
+            get {
+                return ((global::System.Collections.Specialized.StringCollection)(this["MruFiles"]));
+            }
+            set {
+                this["MruFiles"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool DisableMru {
+            get {
+                return ((bool)(this["DisableMru"]));
+            }
+            set {
+                this["DisableMru"] = value;
             }
         }
     }
