@@ -53,7 +53,9 @@ namespace Win_CBZ.Forms
         {
             InitializeComponent();
 
-            Theme.GetInstance().ApplyTheme(SettingsTablePanel.Controls);
+            Theme.GetInstance()
+                .ApplyTheme(SettingsTablePanel.Controls)
+                .ApplyThemeTab(TabControlPageProperties);
 
             SelectedPages = new List<Page>(pages);
 
