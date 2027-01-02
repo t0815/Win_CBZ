@@ -264,9 +264,9 @@ namespace Win_CBZ.Forms
             {
                 comboBox.BackColor = e.CellStyle.BackColor;
                 comboBox.FlatStyle = FlatStyle.Popup;
-                comboBox.Height = 20;
+                comboBox.Height = DuplicatesDataGrid.RowTemplate.Height;
                 comboBox.DrawMode = DrawMode.OwnerDrawFixed;
-                comboBox.ItemHeight = 18;
+                comboBox.ItemHeight = DuplicatesDataGrid.RowTemplate.Height - 6;
                 comboBox.DrawItem -= DuplicatesDataGrid_ComboBoxDrawItem;
                 comboBox.DrawItem += DuplicatesDataGrid_ComboBoxDrawItem;
             }

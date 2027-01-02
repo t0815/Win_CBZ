@@ -94,6 +94,7 @@ namespace Win_CBZ.Forms
             // 
             DuplicatesDataGrid.AllowUserToAddRows = false;
             DuplicatesDataGrid.AllowUserToDeleteRows = false;
+            DuplicatesDataGrid.AllowUserToResizeRows = false;
             DuplicatesDataGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             DuplicatesDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnIndices, ColumnCrc32, ColumnAction, ColumnPreview });
@@ -108,8 +109,8 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             DuplicatesDataGrid.Size = new System.Drawing.Size(740, 314);
             DuplicatesDataGrid.TabIndex = 1;
-            DuplicatesDataGrid.EditingControlShowing += DuplicatesDataGrid_EditingControlShowing;
             DuplicatesDataGrid.CellContentClick += DuplicatesDataGrid_CellContentClick;
+            DuplicatesDataGrid.EditingControlShowing += DuplicatesDataGrid_EditingControlShowing;
             // 
             // ColumnPage
             // 
