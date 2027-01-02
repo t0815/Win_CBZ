@@ -206,7 +206,7 @@ namespace Win_CBZ.Forms
                 Description = Properties.Lang.Strings.ThemeDescCaretColor,
                 DefaultValue = HTMLColor.ToHexColor(Color.Black),
                 Category = "Main",
-                ExampleValues = new List<string>() { HTMLColor.ToHexColor(Color.Black), Colors.COLOR_WHITE, Colors.COLOR_GOLD, Colors.COLOR_CRYOLA, Colors.COLOR_SKY_BLUE }
+                ExampleValues = new List<string>() { HTMLColor.ToHexColor(Color.Black), HTMLColor.ToHexColor(SystemColors.Highlight), Colors.COLOR_GOLD, Colors.COLOR_CRYOLA, Colors.COLOR_SKY_BLUE }
             },
             /*
             new ThemeColorMapping()
