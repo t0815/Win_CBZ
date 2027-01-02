@@ -41,6 +41,9 @@
     <Compile Update="Forms\DebugForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\DuplicatePagesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\EditImageForm.cs">
       <SubType>Form</SubType>
     </Compile>

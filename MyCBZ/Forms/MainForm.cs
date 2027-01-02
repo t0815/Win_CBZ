@@ -5883,6 +5883,19 @@ namespace Win_CBZ
             }
         }
 
+        private void FindDuplicatePagesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (Program.ProjectModel?.Pages == null || Program.ProjectModel.Pages.Count == 0)
+            {
+                return;
+            }
+
+            using (DuplicatePagesForm duplicatePagesForm = new DuplicatePagesForm(Program.ProjectModel.Pages.ToList()))
+            {
+                duplicatePagesForm.ShowDialog(this);
+            }
+        }
+
         private void TogglePagePreviewToolbutton_Click(object sender, EventArgs e)
         {
             TogglePagePreviewToolbutton.Checked = !TogglePagePreviewToolbutton.Checked;
