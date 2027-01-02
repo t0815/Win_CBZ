@@ -6,6 +6,7 @@
     <changes>
       <change>Add: Duplicate file detection feature</change>
       <change>Fix: Issue with page thumbnail rendering when pages are deleted</change>
+      <change>Add: make caret color configurable</change>
     </changes>
   </notes>
   <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.7</url>

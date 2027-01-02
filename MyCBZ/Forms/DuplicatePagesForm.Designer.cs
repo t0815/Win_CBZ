@@ -22,8 +22,10 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid = new System.Windows.Forms.DataGridView();
             ColumnPage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ColumnDuplicateOf = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ColumnIndices = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ColumnCrc32 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ColumnAction = new System.Windows.Forms.DataGridViewComboBoxColumn();
+            ColumnPreview = new System.Windows.Forms.DataGridViewButtonColumn();
             BottomPanel = new System.Windows.Forms.Panel();
             ButtonApply = new System.Windows.Forms.Button();
             ButtonCancelClose = new System.Windows.Forms.Button();
@@ -94,7 +96,7 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid.AllowUserToDeleteRows = false;
             DuplicatesDataGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             DuplicatesDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnCrc32, ColumnAction });
+            DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnIndices, ColumnCrc32, ColumnAction, ColumnPreview });
             DuplicatesDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             DuplicatesDataGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             DuplicatesDataGrid.Location = new System.Drawing.Point(10, 86);
@@ -107,10 +109,11 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid.Size = new System.Drawing.Size(740, 314);
             DuplicatesDataGrid.TabIndex = 1;
             DuplicatesDataGrid.EditingControlShowing += DuplicatesDataGrid_EditingControlShowing;
+            DuplicatesDataGrid.CellContentClick += DuplicatesDataGrid_CellContentClick;
             // 
             // ColumnPage
             // 
-            ColumnPage.FillWeight = 30F;
+            ColumnPage.FillWeight = 24F;
             ColumnPage.HeaderText = "Page";
             ColumnPage.MinimumWidth = 6;
             ColumnPage.Name = "ColumnPage";
@@ -118,15 +121,23 @@ namespace Win_CBZ.Forms
             // 
             // ColumnDuplicateOf
             // 
-            ColumnDuplicateOf.FillWeight = 30F;
+            ColumnDuplicateOf.FillWeight = 24F;
             ColumnDuplicateOf.HeaderText = "Duplicate Of";
             ColumnDuplicateOf.MinimumWidth = 6;
             ColumnDuplicateOf.Name = "ColumnDuplicateOf";
             ColumnDuplicateOf.ReadOnly = true;
             // 
+            // ColumnIndices
+            // 
+            ColumnIndices.FillWeight = 12F;
+            ColumnIndices.HeaderText = "Indices";
+            ColumnIndices.MinimumWidth = 6;
+            ColumnIndices.Name = "ColumnIndices";
+            ColumnIndices.ReadOnly = true;
+            // 
             // ColumnCrc32
             // 
-            ColumnCrc32.FillWeight = 18F;
+            ColumnCrc32.FillWeight = 14F;
             ColumnCrc32.HeaderText = "CRC32";
             ColumnCrc32.MinimumWidth = 6;
             ColumnCrc32.Name = "ColumnCrc32";
@@ -135,10 +146,19 @@ namespace Win_CBZ.Forms
             // ColumnAction
             // 
             ColumnAction.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            ColumnAction.FillWeight = 22F;
+            ColumnAction.FillWeight = 16F;
             ColumnAction.HeaderText = "Delete";
             ColumnAction.MinimumWidth = 6;
             ColumnAction.Name = "ColumnAction";
+            // 
+            // ColumnPreview
+            // 
+            ColumnPreview.FillWeight = 10F;
+            ColumnPreview.HeaderText = "Preview";
+            ColumnPreview.MinimumWidth = 6;
+            ColumnPreview.Name = "ColumnPreview";
+            ColumnPreview.Text = "Preview";
+            ColumnPreview.UseColumnTextForButtonValue = true;
             // 
             // BottomPanel
             // 
@@ -224,8 +244,10 @@ namespace Win_CBZ.Forms
         private System.Windows.Forms.DataGridView DuplicatesDataGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn ColumnPage;
         private System.Windows.Forms.DataGridViewTextBoxColumn ColumnDuplicateOf;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnIndices;
         private System.Windows.Forms.DataGridViewTextBoxColumn ColumnCrc32;
         private System.Windows.Forms.DataGridViewComboBoxColumn ColumnAction;
+        private System.Windows.Forms.DataGridViewButtonColumn ColumnPreview;
         private System.Windows.Forms.Panel BottomPanel;
         private System.Windows.Forms.ProgressBar ProgressBarCheck;
         private System.Windows.Forms.Label LabelStatus;

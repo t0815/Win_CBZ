@@ -119,6 +119,7 @@ namespace Win_CBZ.Forms
                             Page firstPage = originalPage;
                             string duplicateName = duplicatePage.Name;
                             string originalName = firstPage.Name;
+                            string indicesText = $"{duplicatePage.Number} / {firstPage.Number}";
                             string crcValue = normalizedHash;
 
                             if (IsHandleCreated && !IsDisposed)
@@ -129,10 +130,11 @@ namespace Win_CBZ.Forms
                                     DataGridViewRow row = DuplicatesDataGrid.Rows[rowIndex];
                                     row.Cells[0].Value = duplicateName;
                                     row.Cells[1].Value = originalName;
-                                    row.Cells[2].Value = crcValue;
+                                    row.Cells[2].Value = indicesText;
+                                    row.Cells[3].Value = crcValue;
                                     row.Tag = (duplicatePage, firstPage);
 
-                                    if (row.Cells[3] is DataGridViewComboBoxCell comboCell)
+                                    if (row.Cells[4] is DataGridViewComboBoxCell comboCell)
                                     {
                                         comboCell.Items.Add(ActionKeep);
                                         comboCell.Items.Add(duplicatePage.Name);
@@ -196,7 +198,7 @@ namespace Win_CBZ.Forms
                     continue;
                 }
 
-                string action = row.Cells[3].Value as string;
+                string action = row.Cells[4].Value as string;
                 if (string.IsNullOrEmpty(action) || action == ActionKeep)
                 {
                     continue;
@@ -238,6 +240,22 @@ namespace Win_CBZ.Forms
             _cts?.Cancel();
             _cts?.Dispose();
             _cts = null;
+        }
+
+        private void DuplicatesDataGrid_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex != ColumnPreview.Index)
+            {
+                return;
+            }
+
+            if (DuplicatesDataGrid.Rows[e.RowIndex].Tag is ValueTuple<Page, Page> pair)
+            {
+                using (ImagePreviewForm previewForm = new ImagePreviewForm(pair.Item1))
+                {
+                    previewForm.ShowDialog(this);
+                }
+            }
         }
 
         private void DuplicatesDataGrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
