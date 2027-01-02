@@ -1816,10 +1816,13 @@ namespace Win_CBZ
 
                     //tParams.ThumbnailPagesSlice.Clear();
 
-                    PageThumbsListBox.Invoke(new Action(() =>
+                    if (!WindowClosed)
                     {
-                        PageThumbsListBox.Invalidate();
-                    }));
+                        PageThumbsListBox.Invoke(new Action(() =>
+                        {
+                            PageThumbsListBox.Invalidate();
+                        }));
+                    }
                 }
             }
         }
@@ -5892,7 +5895,34 @@ namespace Win_CBZ
 
             using (DuplicatePagesForm duplicatePagesForm = new DuplicatePagesForm(Program.ProjectModel.Pages.ToList()))
             {
-                duplicatePagesForm.ShowDialog(this);
+                if (duplicatePagesForm.ShowDialog(this) == DialogResult.OK && duplicatePagesForm.PagesToDelete.Count > 0)
+                {
+                    foreach (Page page in duplicatePagesForm.PagesToDelete)
+                    {
+                        page.Deleted = true;
+                        if (!page.Compressed)
+                        {
+                            try
+                            {
+                                page.DeleteTemporaryFile();
+                            }
+                            catch (Exception ex)
+                            {
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, ex.Message);
+                            }
+                        }
+
+                        ListViewItem listItem = FindListViewItemForPage(PagesList, page);
+                        if (listItem != null)
+                        {
+                            listItem.ForeColor = Color.Silver;
+                            listItem.BackColor = Color.Transparent;
+                        }
+
+                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_DELETED));
+                        AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_DELETED));
+                    }
+                }
             }
         }
 
@@ -6343,7 +6373,7 @@ namespace Win_CBZ
                     {
                         e.Graphics.DrawImage(global::Win_CBZ.Properties.Resources.placeholder_image, new Point(center + 2, e.Bounds.Y + 4));
 
-                        if (!page.Closed)
+                        if (!page.Closed && !page.Deleted)
                         {
                             ThumbnailPagesSlice.Add(page);
 
@@ -8040,7 +8070,7 @@ namespace Win_CBZ
                     {
                         e.Graphics.DrawImage(global::Win_CBZ.Properties.Resources.placeholder_image, new Point(center + 2, e.Bounds.Y + 4));
 
-                        if (!page.Closed && !page.ThumbnailError)
+                        if (!page.Closed && !page.ThumbnailError && !page.Deleted)
                         {
                             if (ThumbnailPagesSlice.IndexOf(page) == -1)
                             {

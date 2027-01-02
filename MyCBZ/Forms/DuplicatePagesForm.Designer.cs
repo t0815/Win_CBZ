@@ -19,16 +19,19 @@ namespace Win_CBZ.Forms
             HeaderPanel = new System.Windows.Forms.Panel();
             HeaderLabel = new System.Windows.Forms.Label();
             HeaderPicture = new System.Windows.Forms.PictureBox();
-            DuplicatesListView = new ExtendetListView();
-            ColumnPage = new System.Windows.Forms.ColumnHeader();
-            ColumnDuplicateOf = new System.Windows.Forms.ColumnHeader();
+            DuplicatesDataGrid = new System.Windows.Forms.DataGridView();
+            ColumnPage = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ColumnDuplicateOf = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ColumnAction = new System.Windows.Forms.DataGridViewComboBoxColumn();
             BottomPanel = new System.Windows.Forms.Panel();
             ProgressBarCheck = new System.Windows.Forms.ProgressBar();
             LabelStatus = new System.Windows.Forms.Label();
+            ButtonApply = new System.Windows.Forms.Button();
             ButtonCancelClose = new System.Windows.Forms.Button();
             MainTableLayout.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)HeaderPicture).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DuplicatesDataGrid).BeginInit();
             BottomPanel.SuspendLayout();
             SuspendLayout();
             // 
@@ -37,7 +40,7 @@ namespace Win_CBZ.Forms
             MainTableLayout.ColumnCount = 1;
             MainTableLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             MainTableLayout.Controls.Add(HeaderPanel, 0, 0);
-            MainTableLayout.Controls.Add(DuplicatesListView, 0, 1);
+            MainTableLayout.Controls.Add(DuplicatesDataGrid, 0, 1);
             MainTableLayout.Controls.Add(BottomPanel, 0, 2);
             MainTableLayout.Dock = System.Windows.Forms.DockStyle.Fill;
             MainTableLayout.Location = new System.Drawing.Point(0, 0);
@@ -47,7 +50,7 @@ namespace Win_CBZ.Forms
             MainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 78F));
             MainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             MainTableLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 76F));
-            MainTableLayout.Size = new System.Drawing.Size(700, 480);
+            MainTableLayout.Size = new System.Drawing.Size(760, 480);
             MainTableLayout.TabIndex = 0;
             // 
             // HeaderPanel
@@ -59,7 +62,7 @@ namespace Win_CBZ.Forms
             HeaderPanel.Location = new System.Drawing.Point(0, 0);
             HeaderPanel.Margin = new System.Windows.Forms.Padding(0);
             HeaderPanel.Name = "HeaderPanel";
-            HeaderPanel.Size = new System.Drawing.Size(700, 78);
+            HeaderPanel.Size = new System.Drawing.Size(760, 78);
             HeaderPanel.TabIndex = 0;
             // 
             // HeaderLabel
@@ -84,37 +87,47 @@ namespace Win_CBZ.Forms
             HeaderPicture.TabIndex = 0;
             HeaderPicture.TabStop = false;
             // 
-            // DuplicatesListView
+            // DuplicatesDataGrid
             // 
-            DuplicatesListView.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { ColumnPage, ColumnDuplicateOf });
-            DuplicatesListView.Dock = System.Windows.Forms.DockStyle.Fill;
-            DuplicatesListView.FullRowSelect = true;
-            DuplicatesListView.GridLines = true;
-            DuplicatesListView.Location = new System.Drawing.Point(10, 86);
-            DuplicatesListView.Margin = new System.Windows.Forms.Padding(10, 8, 10, 4);
-            DuplicatesListView.Name = "DuplicatesListView";
-            DuplicatesListView.OwnerDraw = true;
-            DuplicatesListView.SelectionColor = System.Drawing.Color.Gold;
-            DuplicatesListView.SelectionInactiveColor = System.Drawing.SystemColors.Control;
-            DuplicatesListView.SelectionTextColor = System.Drawing.Color.White;
-            DuplicatesListView.Size = new System.Drawing.Size(680, 314);
-            DuplicatesListView.TabIndex = 1;
-            DuplicatesListView.UseCompatibleStateImageBehavior = false;
-            DuplicatesListView.View = System.Windows.Forms.View.Details;
-            DuplicatesListView.DrawColumnHeader += DuplicatesListView_DrawColumnHeader;
+            DuplicatesDataGrid.AllowUserToAddRows = false;
+            DuplicatesDataGrid.AllowUserToDeleteRows = false;
+            DuplicatesDataGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            DuplicatesDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnAction });
+            DuplicatesDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            DuplicatesDataGrid.Location = new System.Drawing.Point(10, 86);
+            DuplicatesDataGrid.Margin = new System.Windows.Forms.Padding(10, 8, 10, 4);
+            DuplicatesDataGrid.Name = "DuplicatesDataGrid";
+            DuplicatesDataGrid.RowHeadersVisible = false;
+            DuplicatesDataGrid.RowTemplate.Height = 28;
+            DuplicatesDataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            DuplicatesDataGrid.Size = new System.Drawing.Size(740, 314);
+            DuplicatesDataGrid.TabIndex = 1;
             // 
             // ColumnPage
             // 
-            ColumnPage.Text = "Page";
-            ColumnPage.Width = 280;
+            ColumnPage.FillWeight = 35F;
+            ColumnPage.HeaderText = "Page";
+            ColumnPage.Name = "ColumnPage";
+            ColumnPage.ReadOnly = true;
             // 
             // ColumnDuplicateOf
             // 
-            ColumnDuplicateOf.Text = "Duplicate Of";
-            ColumnDuplicateOf.Width = 370;
+            ColumnDuplicateOf.FillWeight = 40F;
+            ColumnDuplicateOf.HeaderText = "Duplicate Of";
+            ColumnDuplicateOf.Name = "ColumnDuplicateOf";
+            ColumnDuplicateOf.ReadOnly = true;
+            // 
+            // ColumnAction
+            // 
+            ColumnAction.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
+            ColumnAction.FillWeight = 25F;
+            ColumnAction.HeaderText = "Delete";
+            ColumnAction.Name = "ColumnAction";
             // 
             // BottomPanel
             // 
+            BottomPanel.Controls.Add(ButtonApply);
             BottomPanel.Controls.Add(ButtonCancelClose);
             BottomPanel.Controls.Add(LabelStatus);
             BottomPanel.Controls.Add(ProgressBarCheck);
@@ -122,7 +135,7 @@ namespace Win_CBZ.Forms
             BottomPanel.Location = new System.Drawing.Point(0, 404);
             BottomPanel.Margin = new System.Windows.Forms.Padding(0);
             BottomPanel.Name = "BottomPanel";
-            BottomPanel.Size = new System.Drawing.Size(700, 76);
+            BottomPanel.Size = new System.Drawing.Size(760, 76);
             BottomPanel.TabIndex = 2;
             // 
             // ProgressBarCheck
@@ -130,7 +143,7 @@ namespace Win_CBZ.Forms
             ProgressBarCheck.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             ProgressBarCheck.Location = new System.Drawing.Point(10, 8);
             ProgressBarCheck.Name = "ProgressBarCheck";
-            ProgressBarCheck.Size = new System.Drawing.Size(680, 18);
+            ProgressBarCheck.Size = new System.Drawing.Size(740, 18);
             ProgressBarCheck.TabIndex = 0;
             // 
             // LabelStatus
@@ -139,18 +152,31 @@ namespace Win_CBZ.Forms
             LabelStatus.AutoEllipsis = true;
             LabelStatus.Location = new System.Drawing.Point(10, 40);
             LabelStatus.Name = "LabelStatus";
-            LabelStatus.Size = new System.Drawing.Size(564, 22);
+            LabelStatus.Size = new System.Drawing.Size(514, 22);
             LabelStatus.TabIndex = 1;
             LabelStatus.Text = "Preparing duplicate check...";
+            // 
+            // ButtonApply
+            // 
+            ButtonApply.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            ButtonApply.Enabled = false;
+            ButtonApply.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            ButtonApply.Location = new System.Drawing.Point(536, 33);
+            ButtonApply.Name = "ButtonApply";
+            ButtonApply.Size = new System.Drawing.Size(104, 35);
+            ButtonApply.TabIndex = 2;
+            ButtonApply.Text = "Apply";
+            ButtonApply.UseVisualStyleBackColor = true;
+            ButtonApply.Click += ButtonApply_Click;
             // 
             // ButtonCancelClose
             // 
             ButtonCancelClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             ButtonCancelClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            ButtonCancelClose.Location = new System.Drawing.Point(586, 33);
+            ButtonCancelClose.Location = new System.Drawing.Point(646, 33);
             ButtonCancelClose.Name = "ButtonCancelClose";
             ButtonCancelClose.Size = new System.Drawing.Size(104, 35);
-            ButtonCancelClose.TabIndex = 2;
+            ButtonCancelClose.TabIndex = 3;
             ButtonCancelClose.Text = "Cancel";
             ButtonCancelClose.UseVisualStyleBackColor = true;
             ButtonCancelClose.Click += ButtonCancelClose_Click;
@@ -159,9 +185,9 @@ namespace Win_CBZ.Forms
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(700, 480);
+            ClientSize = new System.Drawing.Size(760, 480);
             Controls.Add(MainTableLayout);
-            MinimumSize = new System.Drawing.Size(480, 340);
+            MinimumSize = new System.Drawing.Size(520, 340);
             Name = "DuplicatePagesForm";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             Text = "Duplicate Page Check";
@@ -171,6 +197,7 @@ namespace Win_CBZ.Forms
             HeaderPanel.ResumeLayout(false);
             HeaderPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)HeaderPicture).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DuplicatesDataGrid).EndInit();
             BottomPanel.ResumeLayout(false);
             ResumeLayout(false);
         }
@@ -179,12 +206,14 @@ namespace Win_CBZ.Forms
         private System.Windows.Forms.Panel HeaderPanel;
         private System.Windows.Forms.Label HeaderLabel;
         private System.Windows.Forms.PictureBox HeaderPicture;
-        private ExtendetListView DuplicatesListView;
-        private System.Windows.Forms.ColumnHeader ColumnPage;
-        private System.Windows.Forms.ColumnHeader ColumnDuplicateOf;
+        private System.Windows.Forms.DataGridView DuplicatesDataGrid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnPage;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnDuplicateOf;
+        private System.Windows.Forms.DataGridViewComboBoxColumn ColumnAction;
         private System.Windows.Forms.Panel BottomPanel;
         private System.Windows.Forms.ProgressBar ProgressBarCheck;
         private System.Windows.Forms.Label LabelStatus;
+        private System.Windows.Forms.Button ButtonApply;
         private System.Windows.Forms.Button ButtonCancelClose;
     }
 }

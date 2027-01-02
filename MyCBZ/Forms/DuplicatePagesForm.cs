@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,9 +12,13 @@ namespace Win_CBZ.Forms
     [SupportedOSPlatform("windows")]
     internal partial class DuplicatePagesForm : Form
     {
+        private const string ActionKeep = "Keep";
+
         private readonly List<Page> _pages;
         private CancellationTokenSource _cts;
         private bool _isRunning;
+
+        public List<Page> PagesToDelete { get; } = new List<Page>();
 
         public DuplicatePagesForm(List<Page> pages)
         {
@@ -24,10 +27,12 @@ namespace Win_CBZ.Forms
 
             Theme.GetInstance().Copy()
                 .ApplyThemeGeneral(this)
+                .ApplyThemeDataGrid(DuplicatesDataGrid)
                 .ApplyTheme(Controls);
 
-            DuplicatesListView.SelectionColor = Theme.GetInstance().AccentColor;
-            DuplicatesListView.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
+            DuplicatesDataGrid.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
+                ? Theme.GetInstance().DataGridCellAlternateColor
+                : DuplicatesDataGrid.DefaultCellStyle.BackColor;
         }
 
         private void DuplicatePagesForm_Shown(object sender, EventArgs e)
@@ -42,8 +47,9 @@ namespace Win_CBZ.Forms
             CancellationToken token = _cts.Token;
 
             _isRunning = true;
+            ButtonApply.Enabled = false;
             ButtonCancelClose.Text = "Cancel";
-            DuplicatesListView.Items.Clear();
+            DuplicatesDataGrid.Rows.Clear();
 
             int total = _pages.Count;
             ProgressBarCheck.Minimum = 0;
@@ -74,6 +80,11 @@ namespace Win_CBZ.Forms
                         Page page = sourcePage;
                         processed++;
 
+                        if (page == null || page.Deleted)
+                        {
+                            continue;
+                        }
+
                         if (IsHandleCreated && !IsDisposed)
                         {
                             BeginInvoke(new Action(() =>
@@ -103,16 +114,31 @@ namespace Win_CBZ.Forms
                         if (seenHashes.TryGetValue(normalizedHash, out Page originalPage))
                         {
                             duplicateCount++;
-                            string duplicateName = page.Name;
-                            string originalInfo = $"{originalPage.Name} [{normalizedHash}]";
+                            Page duplicatePage = page;
+                            Page firstPage = originalPage;
+                            string duplicateName = duplicatePage.Name;
+                            string originalInfo = $"{firstPage.Name} [{normalizedHash}]";
 
                             if (IsHandleCreated && !IsDisposed)
                             {
                                 BeginInvoke(new Action(() =>
                                 {
-                                    ListViewItem item = new ListViewItem(duplicateName);
-                                    item.SubItems.Add(originalInfo);
-                                    DuplicatesListView.Items.Add(item);
+                                    int rowIndex = DuplicatesDataGrid.Rows.Add();
+                                    DataGridViewRow row = DuplicatesDataGrid.Rows[rowIndex];
+                                    row.Cells[0].Value = duplicateName;
+                                    row.Cells[1].Value = originalInfo;
+                                    row.Tag = (duplicatePage, firstPage);
+
+                                    if (row.Cells[2] is DataGridViewComboBoxCell comboCell)
+                                    {
+                                        comboCell.Items.Add(ActionKeep);
+                                        comboCell.Items.Add(duplicatePage.Name);
+                                        if (!string.Equals(firstPage.Name, duplicatePage.Name, StringComparison.Ordinal))
+                                        {
+                                            comboCell.Items.Add(firstPage.Name);
+                                        }
+                                        comboCell.Value = ActionKeep;
+                                    }
                                 }));
                             }
                         }
@@ -134,6 +160,7 @@ namespace Win_CBZ.Forms
                         {
                             _isRunning = false;
                             ButtonCancelClose.Text = "Close";
+                            ButtonApply.Enabled = duplicateCount > 0;
 
                             if (canceled)
                             {
@@ -153,6 +180,40 @@ namespace Win_CBZ.Forms
             }, token);
         }
 
+        private void ButtonApply_Click(object sender, EventArgs e)
+        {
+            DuplicatesDataGrid.EndEdit();
+            PagesToDelete.Clear();
+
+            HashSet<Page> selected = new HashSet<Page>();
+            foreach (DataGridViewRow row in DuplicatesDataGrid.Rows)
+            {
+                if (row.Tag is not ValueTuple<Page, Page> pair)
+                {
+                    continue;
+                }
+
+                string action = row.Cells[2].Value as string;
+                if (string.IsNullOrEmpty(action) || action == ActionKeep)
+                {
+                    continue;
+                }
+
+                if (action == pair.Item1.Name)
+                {
+                    selected.Add(pair.Item1);
+                }
+                else if (action == pair.Item2.Name)
+                {
+                    selected.Add(pair.Item2);
+                }
+            }
+
+            PagesToDelete.AddRange(selected);
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+
         private void ButtonCancelClose_Click(object sender, EventArgs e)
         {
             if (_isRunning)
@@ -164,6 +225,7 @@ namespace Win_CBZ.Forms
             }
             else
             {
+                DialogResult = DialogResult.Cancel;
                 Close();
             }
         }
@@ -173,11 +235,6 @@ namespace Win_CBZ.Forms
             _cts?.Cancel();
             _cts?.Dispose();
             _cts = null;
-        }
-
-        private void DuplicatesListView_DrawColumnHeader(object sender, DrawListViewColumnHeaderEventArgs e)
-        {
-            e.DrawDefault = true;
         }
     }
 }
