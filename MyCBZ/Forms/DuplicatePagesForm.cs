@@ -118,7 +118,8 @@ namespace Win_CBZ.Forms
                             Page duplicatePage = page;
                             Page firstPage = originalPage;
                             string duplicateName = duplicatePage.Name;
-                            string originalInfo = $"{firstPage.Name} [{normalizedHash}]";
+                            string originalName = firstPage.Name;
+                            string crcValue = normalizedHash;
 
                             if (IsHandleCreated && !IsDisposed)
                             {
@@ -127,10 +128,11 @@ namespace Win_CBZ.Forms
                                     int rowIndex = DuplicatesDataGrid.Rows.Add();
                                     DataGridViewRow row = DuplicatesDataGrid.Rows[rowIndex];
                                     row.Cells[0].Value = duplicateName;
-                                    row.Cells[1].Value = originalInfo;
+                                    row.Cells[1].Value = originalName;
+                                    row.Cells[2].Value = crcValue;
                                     row.Tag = (duplicatePage, firstPage);
 
-                                    if (row.Cells[2] is DataGridViewComboBoxCell comboCell)
+                                    if (row.Cells[3] is DataGridViewComboBoxCell comboCell)
                                     {
                                         comboCell.Items.Add(ActionKeep);
                                         comboCell.Items.Add(duplicatePage.Name);
@@ -194,7 +196,7 @@ namespace Win_CBZ.Forms
                     continue;
                 }
 
-                string action = row.Cells[2].Value as string;
+                string action = row.Cells[3].Value as string;
                 if (string.IsNullOrEmpty(action) || action == ActionKeep)
                 {
                     continue;

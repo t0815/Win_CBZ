@@ -22,6 +22,7 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid = new System.Windows.Forms.DataGridView();
             ColumnPage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ColumnDuplicateOf = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ColumnCrc32 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ColumnAction = new System.Windows.Forms.DataGridViewComboBoxColumn();
             BottomPanel = new System.Windows.Forms.Panel();
             ButtonApply = new System.Windows.Forms.Button();
@@ -93,7 +94,7 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid.AllowUserToDeleteRows = false;
             DuplicatesDataGrid.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             DuplicatesDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnAction });
+            DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnCrc32, ColumnAction });
             DuplicatesDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
             DuplicatesDataGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             DuplicatesDataGrid.Location = new System.Drawing.Point(10, 86);
@@ -109,7 +110,7 @@ namespace Win_CBZ.Forms
             // 
             // ColumnPage
             // 
-            ColumnPage.FillWeight = 35F;
+            ColumnPage.FillWeight = 30F;
             ColumnPage.HeaderText = "Page";
             ColumnPage.MinimumWidth = 6;
             ColumnPage.Name = "ColumnPage";
@@ -117,16 +118,24 @@ namespace Win_CBZ.Forms
             // 
             // ColumnDuplicateOf
             // 
-            ColumnDuplicateOf.FillWeight = 40F;
+            ColumnDuplicateOf.FillWeight = 30F;
             ColumnDuplicateOf.HeaderText = "Duplicate Of";
             ColumnDuplicateOf.MinimumWidth = 6;
             ColumnDuplicateOf.Name = "ColumnDuplicateOf";
             ColumnDuplicateOf.ReadOnly = true;
             // 
+            // ColumnCrc32
+            // 
+            ColumnCrc32.FillWeight = 18F;
+            ColumnCrc32.HeaderText = "CRC32";
+            ColumnCrc32.MinimumWidth = 6;
+            ColumnCrc32.Name = "ColumnCrc32";
+            ColumnCrc32.ReadOnly = true;
+            // 
             // ColumnAction
             // 
             ColumnAction.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
-            ColumnAction.FillWeight = 25F;
+            ColumnAction.FillWeight = 22F;
             ColumnAction.HeaderText = "Delete";
             ColumnAction.MinimumWidth = 6;
             ColumnAction.Name = "ColumnAction";
@@ -215,6 +224,7 @@ namespace Win_CBZ.Forms
         private System.Windows.Forms.DataGridView DuplicatesDataGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn ColumnPage;
         private System.Windows.Forms.DataGridViewTextBoxColumn ColumnDuplicateOf;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ColumnCrc32;
         private System.Windows.Forms.DataGridViewComboBoxColumn ColumnAction;
         private System.Windows.Forms.Panel BottomPanel;
         private System.Windows.Forms.ProgressBar ProgressBarCheck;
