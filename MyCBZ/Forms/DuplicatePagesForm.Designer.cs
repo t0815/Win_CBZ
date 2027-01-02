@@ -24,10 +24,10 @@ namespace Win_CBZ.Forms
             ColumnDuplicateOf = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ColumnAction = new System.Windows.Forms.DataGridViewComboBoxColumn();
             BottomPanel = new System.Windows.Forms.Panel();
-            ProgressBarCheck = new System.Windows.Forms.ProgressBar();
-            LabelStatus = new System.Windows.Forms.Label();
             ButtonApply = new System.Windows.Forms.Button();
             ButtonCancelClose = new System.Windows.Forms.Button();
+            LabelStatus = new System.Windows.Forms.Label();
+            ProgressBarCheck = new System.Windows.Forms.ProgressBar();
             MainTableLayout.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)HeaderPicture).BeginInit();
@@ -71,7 +71,7 @@ namespace Win_CBZ.Forms
             HeaderLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
             HeaderLabel.Location = new System.Drawing.Point(101, 25);
             HeaderLabel.Name = "HeaderLabel";
-            HeaderLabel.Size = new System.Drawing.Size(205, 28);
+            HeaderLabel.Size = new System.Drawing.Size(199, 28);
             HeaderLabel.TabIndex = 1;
             HeaderLabel.Text = "Duplicate Page Check";
             // 
@@ -95,19 +95,23 @@ namespace Win_CBZ.Forms
             DuplicatesDataGrid.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             DuplicatesDataGrid.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { ColumnPage, ColumnDuplicateOf, ColumnAction });
             DuplicatesDataGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            DuplicatesDataGrid.EditMode = System.Windows.Forms.DataGridViewEditMode.EditOnEnter;
             DuplicatesDataGrid.Location = new System.Drawing.Point(10, 86);
             DuplicatesDataGrid.Margin = new System.Windows.Forms.Padding(10, 8, 10, 4);
             DuplicatesDataGrid.Name = "DuplicatesDataGrid";
             DuplicatesDataGrid.RowHeadersVisible = false;
+            DuplicatesDataGrid.RowHeadersWidth = 51;
             DuplicatesDataGrid.RowTemplate.Height = 28;
             DuplicatesDataGrid.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             DuplicatesDataGrid.Size = new System.Drawing.Size(740, 314);
             DuplicatesDataGrid.TabIndex = 1;
+            DuplicatesDataGrid.EditingControlShowing += DuplicatesDataGrid_EditingControlShowing;
             // 
             // ColumnPage
             // 
             ColumnPage.FillWeight = 35F;
             ColumnPage.HeaderText = "Page";
+            ColumnPage.MinimumWidth = 6;
             ColumnPage.Name = "ColumnPage";
             ColumnPage.ReadOnly = true;
             // 
@@ -115,6 +119,7 @@ namespace Win_CBZ.Forms
             // 
             ColumnDuplicateOf.FillWeight = 40F;
             ColumnDuplicateOf.HeaderText = "Duplicate Of";
+            ColumnDuplicateOf.MinimumWidth = 6;
             ColumnDuplicateOf.Name = "ColumnDuplicateOf";
             ColumnDuplicateOf.ReadOnly = true;
             // 
@@ -123,6 +128,7 @@ namespace Win_CBZ.Forms
             ColumnAction.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox;
             ColumnAction.FillWeight = 25F;
             ColumnAction.HeaderText = "Delete";
+            ColumnAction.MinimumWidth = 6;
             ColumnAction.Name = "ColumnAction";
             // 
             // BottomPanel
@@ -137,24 +143,6 @@ namespace Win_CBZ.Forms
             BottomPanel.Name = "BottomPanel";
             BottomPanel.Size = new System.Drawing.Size(760, 76);
             BottomPanel.TabIndex = 2;
-            // 
-            // ProgressBarCheck
-            // 
-            ProgressBarCheck.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            ProgressBarCheck.Location = new System.Drawing.Point(10, 8);
-            ProgressBarCheck.Name = "ProgressBarCheck";
-            ProgressBarCheck.Size = new System.Drawing.Size(740, 18);
-            ProgressBarCheck.TabIndex = 0;
-            // 
-            // LabelStatus
-            // 
-            LabelStatus.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            LabelStatus.AutoEllipsis = true;
-            LabelStatus.Location = new System.Drawing.Point(10, 40);
-            LabelStatus.Name = "LabelStatus";
-            LabelStatus.Size = new System.Drawing.Size(514, 22);
-            LabelStatus.TabIndex = 1;
-            LabelStatus.Text = "Preparing duplicate check...";
             // 
             // ButtonApply
             // 
@@ -180,6 +168,24 @@ namespace Win_CBZ.Forms
             ButtonCancelClose.Text = "Cancel";
             ButtonCancelClose.UseVisualStyleBackColor = true;
             ButtonCancelClose.Click += ButtonCancelClose_Click;
+            // 
+            // LabelStatus
+            // 
+            LabelStatus.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            LabelStatus.AutoEllipsis = true;
+            LabelStatus.Location = new System.Drawing.Point(10, 40);
+            LabelStatus.Name = "LabelStatus";
+            LabelStatus.Size = new System.Drawing.Size(514, 22);
+            LabelStatus.TabIndex = 1;
+            LabelStatus.Text = "Preparing duplicate check...";
+            // 
+            // ProgressBarCheck
+            // 
+            ProgressBarCheck.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            ProgressBarCheck.Location = new System.Drawing.Point(10, 8);
+            ProgressBarCheck.Name = "ProgressBarCheck";
+            ProgressBarCheck.Size = new System.Drawing.Size(740, 18);
+            ProgressBarCheck.TabIndex = 0;
             // 
             // DuplicatePagesForm
             // 

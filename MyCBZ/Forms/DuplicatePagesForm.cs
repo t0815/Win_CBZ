@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Runtime.Versioning;
 using System.Threading;
 using System.Threading.Tasks;
@@ -235,6 +236,44 @@ namespace Win_CBZ.Forms
             _cts?.Cancel();
             _cts?.Dispose();
             _cts = null;
+        }
+
+        private void DuplicatesDataGrid_EditingControlShowing(object sender, DataGridViewEditingControlShowingEventArgs e)
+        {
+            if (e.Control is ComboBox comboBox)
+            {
+                comboBox.BackColor = e.CellStyle.BackColor;
+                comboBox.FlatStyle = FlatStyle.Popup;
+                comboBox.Height = 20;
+                comboBox.DrawMode = DrawMode.OwnerDrawFixed;
+                comboBox.ItemHeight = 18;
+                comboBox.DrawItem -= DuplicatesDataGrid_ComboBoxDrawItem;
+                comboBox.DrawItem += DuplicatesDataGrid_ComboBoxDrawItem;
+            }
+        }
+
+        private void DuplicatesDataGrid_ComboBoxDrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || sender is not ComboBox comboBox)
+            {
+                return;
+            }
+
+            bool isSelected = e.State.HasFlag(DrawItemState.Selected);
+            Color backColor = isSelected ? Theme.GetInstance().AccentColor : Color.White;
+            Color foreColor = isSelected ? Theme.GetInstance().SelectionTextColor : Theme.GetInstance().TextColor;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(backBrush, e.Bounds);
+            }
+
+            string text = comboBox.Items[e.Index].ToString();
+
+            using (SolidBrush textBrush = new SolidBrush(foreColor))
+            {
+                e.Graphics.DrawString(text, comboBox.Font, textBrush, new PointF(e.Bounds.X, e.Bounds.Y + 2));
+            }
         }
     }
 }
