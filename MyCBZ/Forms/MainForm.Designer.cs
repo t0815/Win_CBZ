@@ -60,6 +60,7 @@ namespace Win_CBZ
             ToolButtonExtractArchive = new System.Windows.Forms.ToolStripButton();
             toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
             ToolStripButtonShowRawMetadata = new System.Windows.Forms.ToolStripButton();
+            ToolButtonFindDuplicates = new System.Windows.Forms.ToolStripButton();
             ToolButtonStatistics = new System.Windows.Forms.ToolStripButton();
             toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             TogglePagePreviewToolbutton = new System.Windows.Forms.ToolStripButton();
@@ -97,8 +98,9 @@ namespace Win_CBZ
             ExtractSelectedPages = new System.Windows.Forms.ToolStripMenuItem();
             bookmarksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ExtrasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            ClearTemporaryFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            FindDuplicatePagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem9 = new System.Windows.Forms.ToolStripSeparator();
+            ClearTemporaryFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             UpdateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator16 = new System.Windows.Forms.ToolStripSeparator();
@@ -360,7 +362,7 @@ namespace Win_CBZ
             // ToolBar
             // 
             ToolBar.ImageScalingSize = new System.Drawing.Size(24, 24);
-            ToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolButtonNew, toolStripSeparator4, ToolButtonOpen, ToolButtonSave, toolStripSeparator8, ToolButtonAddFolder, toolStripSeparator1, ToolButtonAddFiles, ToolButtonRemoveFiles, toolStripSeparator10, ToolButtonMovePageUp, ToolButtonMovePageDown, toolStripSeparator2, ToolButtonBuild, toolStripSeparator3, ToolButtonEditImage, ToolButtonEditImageProps, ToolButtonImagePreview, ToolButtonSetBookmark, ToolButtonSetPageType, toolStripSeparator5, ToolButtonExtractArchive, toolStripSeparator6, ToolStripButtonShowRawMetadata, ToolButtonStatistics, toolStripSeparator7, TogglePagePreviewToolbutton, ToolButtonValidateCBZ, toolStripSeparator11, ToolBarSearchLabel, ToolBarSearchInput, ToolStripButtonSearch });
+            ToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolButtonNew, toolStripSeparator4, ToolButtonOpen, ToolButtonSave, toolStripSeparator8, ToolButtonAddFolder, toolStripSeparator1, ToolButtonAddFiles, ToolButtonRemoveFiles, toolStripSeparator10, ToolButtonMovePageUp, ToolButtonMovePageDown, toolStripSeparator2, ToolButtonBuild, toolStripSeparator3, ToolButtonEditImage, ToolButtonEditImageProps, ToolButtonImagePreview, ToolButtonSetBookmark, ToolButtonSetPageType, toolStripSeparator5, ToolButtonExtractArchive, toolStripSeparator6, ToolStripButtonShowRawMetadata, ToolButtonFindDuplicates, ToolButtonStatistics, toolStripSeparator7, TogglePagePreviewToolbutton, ToolButtonValidateCBZ, toolStripSeparator11, ToolBarSearchLabel, ToolBarSearchInput, ToolStripButtonSearch });
             ToolBar.Location = new System.Drawing.Point(1, 29);
             ToolBar.Name = "ToolBar";
             ToolBar.Size = new System.Drawing.Size(1298, 31);
@@ -590,6 +592,17 @@ namespace Win_CBZ
             ToolStripButtonShowRawMetadata.Size = new System.Drawing.Size(29, 28);
             ToolStripButtonShowRawMetadata.Text = "Show Raw-MetaData";
             ToolStripButtonShowRawMetadata.Click += ToolStripButtonShowRawMetadata_Click;
+            // 
+            // ToolButtonFindDuplicates
+            // 
+            ToolButtonFindDuplicates.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonFindDuplicates.Image = Properties.Resources.clipboard_check_edit;
+            ToolButtonFindDuplicates.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonFindDuplicates.Name = "ToolButtonFindDuplicates";
+            ToolButtonFindDuplicates.Size = new System.Drawing.Size(29, 28);
+            ToolButtonFindDuplicates.Text = "Find Duplicate Pages";
+            ToolButtonFindDuplicates.ToolTipText = "Find Duplicate Pages";
+            ToolButtonFindDuplicates.Click += FindDuplicatePagesToolStripMenuItem_Click;
             // 
             // ToolButtonStatistics
             // 
@@ -866,10 +879,23 @@ namespace Win_CBZ
             // 
             // ExtrasToolStripMenuItem
             // 
-            ExtrasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { ClearTemporaryFolderToolStripMenuItem, toolStripMenuItem9 });
+            ExtrasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { FindDuplicatePagesToolStripMenuItem, toolStripMenuItem9, ClearTemporaryFolderToolStripMenuItem });
             ExtrasToolStripMenuItem.Name = "ExtrasToolStripMenuItem";
             ExtrasToolStripMenuItem.Size = new System.Drawing.Size(62, 24);
             ExtrasToolStripMenuItem.Text = "Extras";
+            // 
+            // FindDuplicatePagesToolStripMenuItem
+            // 
+            FindDuplicatePagesToolStripMenuItem.Image = Properties.Resources.clipboard_check_edit;
+            FindDuplicatePagesToolStripMenuItem.Name = "FindDuplicatePagesToolStripMenuItem";
+            FindDuplicatePagesToolStripMenuItem.Size = new System.Drawing.Size(247, 26);
+            FindDuplicatePagesToolStripMenuItem.Text = "Find Duplicate Pages";
+            FindDuplicatePagesToolStripMenuItem.Click += FindDuplicatePagesToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem9
+            // 
+            toolStripMenuItem9.Name = "toolStripMenuItem9";
+            toolStripMenuItem9.Size = new System.Drawing.Size(244, 6);
             // 
             // ClearTemporaryFolderToolStripMenuItem
             // 
@@ -877,11 +903,6 @@ namespace Win_CBZ
             ClearTemporaryFolderToolStripMenuItem.Size = new System.Drawing.Size(247, 26);
             ClearTemporaryFolderToolStripMenuItem.Text = "Clear Temporary Folder";
             ClearTemporaryFolderToolStripMenuItem.Click += ClearTemporaryFolderToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem9
-            // 
-            toolStripMenuItem9.Name = "toolStripMenuItem9";
-            toolStripMenuItem9.Size = new System.Drawing.Size(244, 6);
             // 
             // toolStripMenuItem4
             // 
@@ -3402,6 +3423,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripButton ToolButtonAddFolder;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
         private System.Windows.Forms.ToolStripButton ToolButtonValidateCBZ;
+        private System.Windows.Forms.ToolStripButton ToolButtonFindDuplicates;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
         private System.Windows.Forms.ToolStripButton ToolButtonStatistics;
         private System.Windows.Forms.ToolStripMenuItem AddFolderToolStripMenuItem;
@@ -3433,6 +3455,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem ExtractSelectedPages;
         private System.Windows.Forms.ToolStripMenuItem ExtrasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ClearTemporaryFolderToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem FindDuplicatePagesToolStripMenuItem;
         private ExtendetListView MessageLogListView;
         private System.Windows.Forms.ColumnHeader MessageLogColumnIcon;
         private System.Windows.Forms.ColumnHeader MessageLogColumnTime;

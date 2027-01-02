@@ -566,7 +566,7 @@ namespace Win_CBZ.Forms
 
             Theme.GetInstance().Copy()
                 .ApplyThemeGeneral(this)
-                .ApplyThemeDataGid(CustomFieldsDataGrid)
+                .ApplyThemeDataGrid(CustomFieldsDataGrid)
                 .ApplyThemeTab(MetaDataConfigTabControl)
                 .ApplyThemeTab(ImageProcessingTabControl)
                 .ApplyThemeTab(AppSettingsTabControl)

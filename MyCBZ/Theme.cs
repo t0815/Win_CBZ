@@ -585,10 +585,12 @@ namespace Win_CBZ
             return this;
         }
 
-        public Theme ApplyThemeDataGid(DataGridView dg)
+        public Theme ApplyThemeDataGrid(DataGridView dg)
         {
             dg.DefaultCellStyle.SelectionBackColor = AccentColor;
             dg.RowsDefaultCellStyle.SelectionBackColor = AccentColor;
+
+            dg.DefaultCellStyle.SelectionForeColor = SelectionTextColor;
 
             return this;
         }
