@@ -573,6 +573,7 @@ namespace Win_CBZ.Forms
                 .ApplyThemeTab(CBZSettingsTabControl)
                 .ApplyThemeTab(UpdatesTabControl)
                 .ApplyThemeTab(AppearanceTabControl)
+                .ApplyThemeTab(EditorSettingsTabControl)
                 .ApplyThemeTab(PrivacyTabControl)
                 .ApplyTheme(SettingsTablePanel.Controls)
                 .ApplyTheme(MetadataDefaultsTable.Controls)
