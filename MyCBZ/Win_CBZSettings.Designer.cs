@@ -37,7 +37,7 @@ namespace Win_CBZ {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1.0.6")]
+        [global::System.Configuration.DefaultSettingValueAttribute("1.0.7")]
         public string InstalledVersion {
             get {
                 return ((string)(this["InstalledVersion"]));
@@ -1008,6 +1008,18 @@ namespace Win_CBZ {
             }
             set {
                 this["DisableMru"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("#000000")]
+        public string CaretColor {
+            get {
+                return ((string)(this["CaretColor"]));
+            }
+            set {
+                this["CaretColor"] = value;
             }
         }
     }

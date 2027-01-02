@@ -60,6 +60,7 @@ namespace Win_CBZ
             ToolButtonExtractArchive = new System.Windows.Forms.ToolStripButton();
             toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
             ToolStripButtonShowRawMetadata = new System.Windows.Forms.ToolStripButton();
+            ToolButtonFindDuplicates = new System.Windows.Forms.ToolStripButton();
             ToolButtonStatistics = new System.Windows.Forms.ToolStripButton();
             toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
             TogglePagePreviewToolbutton = new System.Windows.Forms.ToolStripButton();
@@ -97,8 +98,9 @@ namespace Win_CBZ
             ExtractSelectedPages = new System.Windows.Forms.ToolStripMenuItem();
             bookmarksToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             ExtrasToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            ClearTemporaryFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            FindDuplicatePagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem9 = new System.Windows.Forms.ToolStripSeparator();
+            ClearTemporaryFolderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             UpdateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             toolStripSeparator16 = new System.Windows.Forms.ToolStripSeparator();
@@ -145,33 +147,33 @@ namespace Win_CBZ
             pictureBox7 = new System.Windows.Forms.PictureBox();
             CheckBoxDontStretch = new System.Windows.Forms.CheckBox();
             CheckboxKeepAspectratio = new System.Windows.Forms.CheckBox();
-            TextboxResizePercentage = new System.Windows.Forms.TextBox();
+            TextboxResizePercentage = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             RadioButtonResizePercent = new System.Windows.Forms.RadioButton();
-            TextBoxResizePageIndexReference = new System.Windows.Forms.TextBox();
+            TextBoxResizePageIndexReference = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             LabelResizeH = new System.Windows.Forms.Label();
             LabelResizeW = new System.Windows.Forms.Label();
             label3 = new System.Windows.Forms.Label();
             RadioButtonResizeIfLarger = new System.Windows.Forms.RadioButton();
             RadioButtonResizeNever = new System.Windows.Forms.RadioButton();
             RadioButtonResizeTo = new System.Windows.Forms.RadioButton();
-            TextBoxResizeH = new System.Windows.Forms.TextBox();
-            TextBoxResizeW = new System.Windows.Forms.TextBox();
+            TextBoxResizeH = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
+            TextBoxResizeW = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             GroupBoxImageConversion = new System.Windows.Forms.GroupBox();
             ComboBoxConvertPages = new System.Windows.Forms.ComboBox();
             GroupBoxDoublePages = new System.Windows.Forms.GroupBox();
             label10 = new System.Windows.Forms.Label();
             CheckBoxSplitDetectColor = new System.Windows.Forms.CheckBox();
             label9 = new System.Windows.Forms.Label();
-            TextBoxColorTolerance = new System.Windows.Forms.TextBox();
+            TextBoxColorTolerance = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             CheckBoxSplitOnlyIfDoubleSize = new System.Windows.Forms.CheckBox();
             pictureBox2 = new System.Windows.Forms.PictureBox();
             panel2 = new System.Windows.Forms.Panel();
             PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
             ComboBoxSplitAtType = new System.Windows.Forms.ComboBox();
-            TextBoxSplitPageAt = new System.Windows.Forms.TextBox();
+            TextBoxSplitPageAt = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             CheckBoxSplitDoublePages = new System.Windows.Forms.CheckBox();
             ExcludeHeaderLabel = new System.Windows.Forms.Label();
-            TextBoxExcludePagesImageProcessing = new System.Windows.Forms.TextBox();
+            TextBoxExcludePagesImageProcessing = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             GroupBoxRotate = new System.Windows.Forms.GroupBox();
             RadioButtonRotate270 = new System.Windows.Forms.RadioButton();
             RadioButtonRotate180 = new System.Windows.Forms.RadioButton();
@@ -210,13 +212,13 @@ namespace Win_CBZ
             PlaceholdersInfoLabel = new System.Windows.Forms.Label();
             CheckBoxDoRenamePages = new System.Windows.Forms.CheckBox();
             LabelRenameStoryPage = new System.Windows.Forms.Label();
-            TextboxStoryPageRenamingPattern = new System.Windows.Forms.TextBox();
+            TextboxStoryPageRenamingPattern = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             LabelRenameSpecialPage = new System.Windows.Forms.Label();
-            TextboxSpecialPageRenamingPattern = new System.Windows.Forms.TextBox();
+            TextboxSpecialPageRenamingPattern = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             PlaceholdersFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             label2 = new System.Windows.Forms.Label();
             CheckBoxPreview = new System.Windows.Forms.CheckBox();
-            RenamerExcludePages = new System.Windows.Forms.TextBox();
+            RenamerExcludePages = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             btnGetExcludesFromSelectedPages = new System.Windows.Forms.Button();
             TabPageArchiveSettings = new System.Windows.Forms.TabPage();
             ArchiveBuildSettingsTableLayout = new System.Windows.Forms.TableLayoutPanel();
@@ -248,8 +250,8 @@ namespace Win_CBZ
             BtnRemoveMetaData = new System.Windows.Forms.Button();
             SmallIconsImages = new System.Windows.Forms.ImageList(components);
             BtnAddMetaData = new System.Windows.Forms.Button();
-            TextBoxCountKeys = new System.Windows.Forms.TextBox();
-            TextBoxMetaDataFilename = new System.Windows.Forms.TextBox();
+            TextBoxCountKeys = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
+            TextBoxMetaDataFilename = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ButtonFilter = new System.Windows.Forms.Button();
             ButtonConfigureKeyFilter = new System.Windows.Forms.Button();
             LabelMetadataPanel = new System.Windows.Forms.Label();
@@ -360,7 +362,7 @@ namespace Win_CBZ
             // ToolBar
             // 
             ToolBar.ImageScalingSize = new System.Drawing.Size(24, 24);
-            ToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolButtonNew, toolStripSeparator4, ToolButtonOpen, ToolButtonSave, toolStripSeparator8, ToolButtonAddFolder, toolStripSeparator1, ToolButtonAddFiles, ToolButtonRemoveFiles, toolStripSeparator10, ToolButtonMovePageUp, ToolButtonMovePageDown, toolStripSeparator2, ToolButtonBuild, toolStripSeparator3, ToolButtonEditImage, ToolButtonEditImageProps, ToolButtonImagePreview, ToolButtonSetBookmark, ToolButtonSetPageType, toolStripSeparator5, ToolButtonExtractArchive, toolStripSeparator6, ToolStripButtonShowRawMetadata, ToolButtonStatistics, toolStripSeparator7, TogglePagePreviewToolbutton, ToolButtonValidateCBZ, toolStripSeparator11, ToolBarSearchLabel, ToolBarSearchInput, ToolStripButtonSearch });
+            ToolBar.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { ToolButtonNew, toolStripSeparator4, ToolButtonOpen, ToolButtonSave, toolStripSeparator8, ToolButtonAddFolder, toolStripSeparator1, ToolButtonAddFiles, ToolButtonRemoveFiles, toolStripSeparator10, ToolButtonMovePageUp, ToolButtonMovePageDown, toolStripSeparator2, ToolButtonBuild, toolStripSeparator3, ToolButtonEditImage, ToolButtonEditImageProps, ToolButtonImagePreview, ToolButtonSetBookmark, ToolButtonSetPageType, toolStripSeparator5, ToolButtonExtractArchive, toolStripSeparator6, ToolStripButtonShowRawMetadata, ToolButtonFindDuplicates, ToolButtonStatistics, toolStripSeparator7, TogglePagePreviewToolbutton, ToolButtonValidateCBZ, toolStripSeparator11, ToolBarSearchLabel, ToolBarSearchInput, ToolStripButtonSearch });
             ToolBar.Location = new System.Drawing.Point(1, 29);
             ToolBar.Name = "ToolBar";
             ToolBar.Size = new System.Drawing.Size(1298, 31);
@@ -590,6 +592,17 @@ namespace Win_CBZ
             ToolStripButtonShowRawMetadata.Size = new System.Drawing.Size(29, 28);
             ToolStripButtonShowRawMetadata.Text = "Show Raw-MetaData";
             ToolStripButtonShowRawMetadata.Click += ToolStripButtonShowRawMetadata_Click;
+            // 
+            // ToolButtonFindDuplicates
+            // 
+            ToolButtonFindDuplicates.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            ToolButtonFindDuplicates.Image = Properties.Resources.clipboard_check_edit;
+            ToolButtonFindDuplicates.ImageTransparentColor = System.Drawing.Color.Magenta;
+            ToolButtonFindDuplicates.Name = "ToolButtonFindDuplicates";
+            ToolButtonFindDuplicates.Size = new System.Drawing.Size(29, 28);
+            ToolButtonFindDuplicates.Text = "Find Duplicate Pages";
+            ToolButtonFindDuplicates.ToolTipText = "Find Duplicate Pages";
+            ToolButtonFindDuplicates.Click += FindDuplicatePagesToolStripMenuItem_Click;
             // 
             // ToolButtonStatistics
             // 
@@ -866,10 +879,23 @@ namespace Win_CBZ
             // 
             // ExtrasToolStripMenuItem
             // 
-            ExtrasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { ClearTemporaryFolderToolStripMenuItem, toolStripMenuItem9 });
+            ExtrasToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] { FindDuplicatePagesToolStripMenuItem, toolStripMenuItem9, ClearTemporaryFolderToolStripMenuItem });
             ExtrasToolStripMenuItem.Name = "ExtrasToolStripMenuItem";
             ExtrasToolStripMenuItem.Size = new System.Drawing.Size(62, 24);
             ExtrasToolStripMenuItem.Text = "Extras";
+            // 
+            // FindDuplicatePagesToolStripMenuItem
+            // 
+            FindDuplicatePagesToolStripMenuItem.Image = Properties.Resources.clipboard_check_edit;
+            FindDuplicatePagesToolStripMenuItem.Name = "FindDuplicatePagesToolStripMenuItem";
+            FindDuplicatePagesToolStripMenuItem.Size = new System.Drawing.Size(247, 26);
+            FindDuplicatePagesToolStripMenuItem.Text = "Find Duplicate Pages";
+            FindDuplicatePagesToolStripMenuItem.Click += FindDuplicatePagesToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem9
+            // 
+            toolStripMenuItem9.Name = "toolStripMenuItem9";
+            toolStripMenuItem9.Size = new System.Drawing.Size(244, 6);
             // 
             // ClearTemporaryFolderToolStripMenuItem
             // 
@@ -877,11 +903,6 @@ namespace Win_CBZ
             ClearTemporaryFolderToolStripMenuItem.Size = new System.Drawing.Size(247, 26);
             ClearTemporaryFolderToolStripMenuItem.Text = "Clear Temporary Folder";
             ClearTemporaryFolderToolStripMenuItem.Click += ClearTemporaryFolderToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem9
-            // 
-            toolStripMenuItem9.Name = "toolStripMenuItem9";
-            toolStripMenuItem9.Size = new System.Drawing.Size(244, 6);
             // 
             // toolStripMenuItem4
             // 
@@ -3402,6 +3423,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripButton ToolButtonAddFolder;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
         private System.Windows.Forms.ToolStripButton ToolButtonValidateCBZ;
+        private System.Windows.Forms.ToolStripButton ToolButtonFindDuplicates;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
         private System.Windows.Forms.ToolStripButton ToolButtonStatistics;
         private System.Windows.Forms.ToolStripMenuItem AddFolderToolStripMenuItem;
@@ -3433,6 +3455,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem ExtractSelectedPages;
         private System.Windows.Forms.ToolStripMenuItem ExtrasToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem ClearTemporaryFolderToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem FindDuplicatePagesToolStripMenuItem;
         private ExtendetListView MessageLogListView;
         private System.Windows.Forms.ColumnHeader MessageLogColumnIcon;
         private System.Windows.Forms.ColumnHeader MessageLogColumnTime;
@@ -3464,9 +3487,9 @@ namespace Win_CBZ
         private System.Windows.Forms.Label PlaceholdersInfoLabel;
         private System.Windows.Forms.CheckBox CheckBoxDoRenamePages;
         private System.Windows.Forms.Label LabelRenameStoryPage;
-        private System.Windows.Forms.TextBox TextboxStoryPageRenamingPattern;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextboxStoryPageRenamingPattern;
         private System.Windows.Forms.Label LabelRenameSpecialPage;
-        private System.Windows.Forms.TextBox TextboxSpecialPageRenamingPattern;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextboxSpecialPageRenamingPattern;
         private System.Windows.Forms.FlowLayoutPanel PlaceholdersFlowPanel;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.ToolStripSeparator toolStripMenuItem9;
@@ -3484,16 +3507,16 @@ namespace Win_CBZ
         private System.Windows.Forms.RadioButton RadioButtonResizeIfLarger;
         private System.Windows.Forms.RadioButton RadioButtonResizeNever;
         private System.Windows.Forms.RadioButton RadioButtonResizeTo;
-        private System.Windows.Forms.TextBox TextBoxResizeH;
-        private System.Windows.Forms.TextBox TextBoxResizeW;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxResizeH;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxResizeW;
         private System.Windows.Forms.CheckBox CheckBoxSplitDoublePages;
         private System.Windows.Forms.ComboBox ComboBoxSplitAtType;
-        private System.Windows.Forms.TextBox TextBoxSplitPageAt;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxSplitPageAt;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.PictureBox PictureBoxColorSelect;
         private System.Windows.Forms.ColorDialog SelectColorDialog;
         private System.Windows.Forms.ToolStripButton ToolStripButtonShowRawMetadata;
-        private System.Windows.Forms.TextBox RenamerExcludePages;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox RenamerExcludePages;
         private System.Windows.Forms.Button btnGetExcludesFromSelectedPages;
         private System.Windows.Forms.TableLayoutPanel MainPanelTableLayout;
         private System.Windows.Forms.TableLayoutPanel GlobalAlertTableLayout;
@@ -3512,20 +3535,20 @@ namespace Win_CBZ
         private System.Windows.Forms.PictureBox InfoIconTooltip;
         private System.Windows.Forms.CheckBox CheckBoxIgnoreErrorsOnSave;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.TextBox TextBoxResizePageIndexReference;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxResizePageIndexReference;
         private System.Windows.Forms.ToolStripMenuItem DebugToolsToolStripMenuItem;
-        private System.Windows.Forms.TextBox TextBoxExcludePagesImageProcessing;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxExcludePagesImageProcessing;
         private System.Windows.Forms.Label ExcludeHeaderLabel;
         private System.Windows.Forms.Button GetImageProcessExcludesFromSelectedButton;
         private System.Windows.Forms.ListBox PageThumbsListBox;
-        private System.Windows.Forms.TextBox TextBoxMetaDataFilename;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxMetaDataFilename;
         private System.Windows.Forms.Label TextBoxMetadataKeys;
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private System.Windows.Forms.ToolStripButton ToolButtonEditImage;
         private System.Windows.Forms.ContextMenuStrip DataGridContextMenu;
         private System.Windows.Forms.ToolStripMenuItem ToolStripMenuItemDataGridRemoveSort;
         private AutocompleteMenuNS.AutocompleteMenu AutoCompleteItems;
-        private System.Windows.Forms.TextBox TextBoxCountKeys;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxCountKeys;
         private System.Windows.Forms.ToolStripProgressBar MainToolStripProgressBar_;
         private System.Windows.Forms.ContextMenuStrip ContextMenuPropertyFilter;
         private System.Windows.Forms.ToolStripTextBox ToolstripTextboxFilterProperties;
@@ -3543,7 +3566,7 @@ namespace Win_CBZ
         private System.Windows.Forms.TableLayoutPanel PrimaryTableLayout;
         private System.Windows.Forms.FlowLayoutPanel BackgroundTaskStatusPanel;
         private System.Windows.Forms.Label BackgroundTaskStatusLabel;
-        private System.Windows.Forms.TextBox TextboxResizePercentage;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextboxResizePercentage;
         private System.Windows.Forms.RadioButton RadioButtonResizePercent;
         private System.Windows.Forms.CheckBox CheckboxKeepAspectratio;
         private System.Windows.Forms.CheckBox CheckBoxDontStretch;
@@ -3615,7 +3638,7 @@ namespace Win_CBZ
         private System.Windows.Forms.ToolStripMenuItem SaveSelectedPageAsToolStripMenuItem;
         private System.Windows.Forms.CheckBox CheckBoxSplitDetectColor;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.TextBox TextBoxColorTolerance;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxColorTolerance;
         private System.Windows.Forms.Label label10;
     }
 }

@@ -40,7 +40,7 @@
             OkButton = new System.Windows.Forms.Button();
             LabelUrl = new System.Windows.Forms.LinkLabel();
             label4 = new System.Windows.Forms.Label();
-            TextBoxChanges = new System.Windows.Forms.TextBox();
+            TextBoxChanges = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             BookmarkEditorTableLayout.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)HeaderPicture).BeginInit();
@@ -250,6 +250,6 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label LabelAppVersion;
         private System.Windows.Forms.Label LabelNewVersion;
-        private System.Windows.Forms.TextBox TextBoxChanges;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxChanges;
     }
 }

@@ -37,7 +37,7 @@ namespace Win_CBZ.Forms
         {
             InitializeComponent();
 
-            Theme.GetInstance().ApplyThemeDataGid(DatagridUserKeyFilter);
+            Theme.GetInstance().ApplyThemeDataGrid(DatagridUserKeyFilter);
             Theme.GetInstance().ApplyTheme(ItemEditorTableLayout.Controls);
 
             AutoCompleteDefaultKeys.Colors.HighlightingColor = Theme.GetInstance().AccentColor;

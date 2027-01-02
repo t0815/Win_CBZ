@@ -35,7 +35,7 @@
             HeaderLabel = new System.Windows.Forms.Label();
             HeaderPicture = new System.Windows.Forms.PictureBox();
             InfoLabel = new System.Windows.Forms.Label();
-            ItemsText = new System.Windows.Forms.TextBox();
+            ItemsText = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ItemEditorToolBar = new System.Windows.Forms.ToolStrip();
             ToolStripTextBoxSearch = new System.Windows.Forms.ToolStripTextBox();
             ToolButtonSortAscending = new System.Windows.Forms.ToolStripButton();
@@ -293,7 +293,7 @@
         private System.Windows.Forms.PictureBox HeaderPicture;
         private System.Windows.Forms.Button OkButton;
         private System.Windows.Forms.Button CancelBtn;
-        private System.Windows.Forms.TextBox ItemsText;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox ItemsText;
         private System.Windows.Forms.Label InfoLabel;
         private System.Windows.Forms.ToolStrip ItemEditorToolBar;
         private System.Windows.Forms.ToolStripButton ToolButtonSortAscending;

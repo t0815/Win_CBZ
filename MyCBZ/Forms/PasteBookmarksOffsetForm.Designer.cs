@@ -36,7 +36,7 @@
             OkButton = new System.Windows.Forms.Button();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             label1 = new System.Windows.Forms.Label();
-            TextboxOffset = new System.Windows.Forms.TextBox();
+            TextboxOffset = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             BookmarkEditorTableLayout.SuspendLayout();
             HeaderPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)HeaderPicture).BeginInit();
@@ -196,6 +196,6 @@
         private System.Windows.Forms.Button OkButton;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox TextboxOffset;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextboxOffset;
     }
 }

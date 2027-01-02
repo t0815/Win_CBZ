@@ -62,6 +62,8 @@ namespace Win_CBZ
 
         private Control _metaDataEditingControl;
 
+        private Win_CBZ.Components.ColorCaretTextBox.CustomCaretAdapter _metaDataCaretAdapter;
+
         private String LastOutputDirectory = "";
 
         private Thread ThumbnailThread;
@@ -305,6 +307,7 @@ namespace Win_CBZ
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, Win_CBZSettings.Default.AccentColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, Win_CBZSettings.Default.SelectionTextColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ALTERNATING_CELL_COLOR, Win_CBZSettings.Default.AlternatingCellColor);
+            Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_CARET, Win_CBZSettings.Default.CaretColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_TEXT, Win_CBZSettings.Default.TextColor);
             //Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_LIST_BACKGROUND, Win_CBZSettings.Default.ListBackgroundColor);
             Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, Win_CBZSettings.Default.ButtonColor);
@@ -344,6 +347,7 @@ namespace Win_CBZ
             //ImageTaskListView.BackColor = Theme.GetInstance().ListBackgroundColor;
             MessageLogListView.SelectionColor = Theme.GetInstance().AccentColor;
             MessageLogListView.SelectionTextColor = Theme.GetInstance().SelectionTextColor;
+            Theme.GetInstance().ApplyCaretColor(Controls);
             MetaDataGrid.DefaultCellStyle.SelectionBackColor = Theme.GetInstance().AccentColor;
             MetaDataGrid.AlternatingRowsDefaultCellStyle.BackColor = Win_CBZSettings.Default.UseAlternatingRowColor
                 ? Theme.GetInstance().DataGridCellAlternateColor
@@ -1812,10 +1816,13 @@ namespace Win_CBZ
 
                     //tParams.ThumbnailPagesSlice.Clear();
 
-                    PageThumbsListBox.Invoke(new Action(() =>
+                    if (!WindowClosed)
                     {
-                        PageThumbsListBox.Invalidate();
-                    }));
+                        PageThumbsListBox.Invoke(new Action(() =>
+                        {
+                            PageThumbsListBox.Invalidate();
+                        }));
+                    }
                 }
             }
         }
@@ -3888,6 +3895,11 @@ namespace Win_CBZ
                 AutoCompleteItems.TargetControlWrapper = null;
                 AutoCompleteItems.SetAutocompleteMenu(editingTextBox, null);
                 _metaDataEditingControl = null;
+
+                _metaDataCaretAdapter?.Dispose();
+                _metaDataCaretAdapter = new Win_CBZ.Components.ColorCaretTextBox.CustomCaretAdapter(
+                    editingTextBox,
+                    Theme.GetInstance().CaretColor);
             }
 
             if (MetaDataGrid.SelectedCells.Count == 1)
@@ -4843,6 +4855,8 @@ namespace Win_CBZ
                 AutoCompleteItems.SetAutocompleteMenu(_metaDataEditingControl, null);
                 _metaDataEditingControl = null;
             }
+            _metaDataCaretAdapter?.Dispose();
+            _metaDataCaretAdapter = null;
             try
             {
                 string Key = "";
@@ -5872,6 +5886,46 @@ namespace Win_CBZ
             }
         }
 
+        private void FindDuplicatePagesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (Program.ProjectModel?.Pages == null || Program.ProjectModel.Pages.Count == 0)
+            {
+                return;
+            }
+
+            using (DuplicatePagesForm duplicatePagesForm = new DuplicatePagesForm(Program.ProjectModel.Pages.ToList()))
+            {
+                if (duplicatePagesForm.ShowDialog(this) == DialogResult.OK && duplicatePagesForm.PagesToDelete.Count > 0)
+                {
+                    foreach (Page page in duplicatePagesForm.PagesToDelete)
+                    {
+                        page.Deleted = true;
+                        if (!page.Compressed)
+                        {
+                            try
+                            {
+                                page.DeleteTemporaryFile();
+                            }
+                            catch (Exception ex)
+                            {
+                                MessageLogger.Instance.Log(LogMessageEvent.LOGMESSAGE_TYPE_ERROR, ex.Message);
+                            }
+                        }
+
+                        ListViewItem listItem = FindListViewItemForPage(PagesList, page);
+                        if (listItem != null)
+                        {
+                            listItem.ForeColor = Color.Silver;
+                            listItem.BackColor = Color.Transparent;
+                        }
+
+                        AppEventHandler.OnPageChanged(this, new PageChangedEvent(page, null, PageChangedEvent.IMAGE_STATUS_DELETED));
+                        AppEventHandler.OnArchiveStatusChanged(this, new ArchiveStatusEvent(Program.ProjectModel, ArchiveStatusEvent.ARCHIVE_FILE_DELETED));
+                    }
+                }
+            }
+        }
+
         private void TogglePagePreviewToolbutton_Click(object sender, EventArgs e)
         {
             TogglePagePreviewToolbutton.Checked = !TogglePagePreviewToolbutton.Checked;
@@ -6050,6 +6104,7 @@ namespace Win_CBZ
 
                 Win_CBZSettings.Default.AccentColor = settingsDialog.AccentColor;
                 Win_CBZSettings.Default.AlternatingCellColor = settingsDialog.AlternatingCellColor;
+                Win_CBZSettings.Default.CaretColor = settingsDialog.CaretColor;
                 Win_CBZSettings.Default.SelectionTextColor = settingsDialog.SelectionTextColor;
                 Win_CBZSettings.Default.ButtonColor = settingsDialog.ButtonColor;
                 Win_CBZSettings.Default.ButtonHighlightColor = settingsDialog.ButtonHighlightColor;
@@ -6074,6 +6129,7 @@ namespace Win_CBZ
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ACCENT, settingsDialog.AccentColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_SELECTION_TEXT, settingsDialog.SelectionTextColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_ALTERNATING_CELL_COLOR, settingsDialog.AlternatingCellColor);
+                Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_CARET, settingsDialog.CaretColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON, settingsDialog.ButtonColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_HIGHLIGHT, settingsDialog.ButtonHighlightColor);
                 Theme.GetInstance().SetColorHex(Theme.COLOR_NAME_BUTTON_BORDER, settingsDialog.ButtonBorderColor);
@@ -6317,7 +6373,7 @@ namespace Win_CBZ
                     {
                         e.Graphics.DrawImage(global::Win_CBZ.Properties.Resources.placeholder_image, new Point(center + 2, e.Bounds.Y + 4));
 
-                        if (!page.Closed)
+                        if (!page.Closed && !page.Deleted)
                         {
                             ThumbnailPagesSlice.Add(page);
 
@@ -8014,7 +8070,7 @@ namespace Win_CBZ
                     {
                         e.Graphics.DrawImage(global::Win_CBZ.Properties.Resources.placeholder_image, new Point(center + 2, e.Bounds.Y + 4));
 
-                        if (!page.Closed && !page.ThumbnailError)
+                        if (!page.Closed && !page.ThumbnailError && !page.Deleted)
                         {
                             if (ThumbnailPagesSlice.IndexOf(page) == -1)
                             {

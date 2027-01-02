@@ -37,7 +37,7 @@
             HeaderPanel = new System.Windows.Forms.Panel();
             HeaderLabel = new System.Windows.Forms.Label();
             HeaderPicture = new System.Windows.Forms.PictureBox();
-            TextBoxOutput = new System.Windows.Forms.TextBox();
+            TextBoxOutput = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             label1 = new System.Windows.Forms.Label();
             AutoCompleteVariables = new AutocompleteMenuNS.AutocompleteMenu();
             AutocompleteIcons = new System.Windows.Forms.ImageList(components);
@@ -224,7 +224,7 @@
         private System.Windows.Forms.Button OkButton;
         private System.Windows.Forms.ComboBox comboBox1;
         private AutocompleteMenuNS.AutocompleteMenu AutoCompleteVariables;
-        private System.Windows.Forms.TextBox TextBoxOutput;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxOutput;
         private System.Windows.Forms.ImageList AutocompleteIcons;
         private System.Windows.Forms.Label label1;
     }

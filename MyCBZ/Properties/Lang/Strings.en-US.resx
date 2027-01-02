@@ -1172,4 +1172,10 @@ Do you want to continue?</value>
   <data name="TitleDisableMruWarning" xml:space="preserve">
     <value>Disable MRU History</value>
   </data>
+  <data name="ThemeLabelCaretColor" xml:space="preserve">
+    <value>Caret</value>
+  </data>
+  <data name="ThemeDescCaretColor" xml:space="preserve">
+    <value>Color of the typing caret in input fields.</value>
+  </data>
 </root>

@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
+using Win_CBZ.Components.ColorCaretTextBox;
 using Win_CBZ.Extensions;
 using Win_CBZ.Helper;
 using static System.Windows.Forms.Control;
@@ -37,6 +38,7 @@ namespace Win_CBZ
         public const String COLOR_NAME_BUTTON_PRESSED = "ButtonPressedColor";
         public const String COLOR_NAME_BUTTON_BORDER = "ButtonBorderColor";
         public const String COLOR_NAME_ALTERNATING_CELL_COLOR = "AlternatingCellColor";
+        public const String COLOR_NAME_CARET = "CaretColor";
 
 
         public Dictionary<string, string> ThemeLightColors = new Dictionary<string, string>()
@@ -54,6 +56,7 @@ namespace Win_CBZ
             { COLOR_NAME_BUTTON_BORDER, "#808080" },
             { COLOR_NAME_BUTTON_TEXT, "#000000" },
             { COLOR_NAME_BUTTON_PRESSED, "#FAFAFA" },
+            { COLOR_NAME_CARET, "#000000" },
         };
 
         public Dictionary<string, string> ThemeDarkColors = new Dictionary<string, string>()
@@ -71,6 +74,7 @@ namespace Win_CBZ
             { "ButtonBorderColor", "#808080" },
             { "ButtonTextColor", "#ffffff" },
             { "ButtonPressedColor", "#404040" },
+            { "CaretColor", "#ffffff" },
 
         };
 
@@ -98,6 +102,10 @@ namespace Win_CBZ
 
                 case COLOR_NAME_ALTERNATING_CELL_COLOR:
                     DataGridCellAlternateColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
+                    break;
+
+                case COLOR_NAME_CARET:
+                    CaretColor = System.Drawing.ColorTranslator.FromHtml(colorValue);
                     break;
 
                 case COLOR_NAME_BUTTON:
@@ -163,6 +171,9 @@ namespace Win_CBZ
                 case COLOR_NAME_ALTERNATING_CELL_COLOR:
                     return HTMLColor.ToHexColor(DataGridCellAlternateColor);
 
+                case COLOR_NAME_CARET:
+                    return HTMLColor.ToHexColor(CaretColor);
+
                 case COLOR_NAME_BUTTON:
                     return HTMLColor.ToHexColor(ButtonColor);
 
@@ -214,6 +225,9 @@ namespace Win_CBZ
                     break;
                 case COLOR_NAME_ALTERNATING_CELL_COLOR:
                     DataGridCellAlternateColor = colorValue;
+                    break;
+                case COLOR_NAME_CARET:
+                    CaretColor = colorValue;
                     break;
                 case COLOR_NAME_BUTTON:
                     ButtonColor = colorValue;
@@ -363,6 +377,10 @@ namespace Win_CBZ
                         DataGridCellAlternateColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
                         break;
 
+                    case COLOR_NAME_CARET:
+                        CaretColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
+                        break;
+
                     case COLOR_NAME_LIST_BACKGROUND:
                         ListBackgroundColor = System.Drawing.ColorTranslator.FromHtml(color.Value);
                         break;
@@ -456,6 +474,7 @@ namespace Win_CBZ
             theme.TabActiveColor = this.TabActiveColor;
             theme.TabTextActiveColor = this.TabTextActiveColor;
             theme.TabTextActiveColor = this.TabTextActiveColor;
+            theme.CaretColor = this.CaretColor;
             return theme;
         }
 
@@ -547,6 +566,7 @@ namespace Win_CBZ
         public Color DataGridCellColor { get; set; } = System.Drawing.Color.White;
 
         public Color DataGridCellAlternateColor { get; set; } = SystemColors.Control;
+        public Color CaretColor { get; set; } = Color.Black;
 
         public Color DataGridCellTextColor { get; set; } = System.Drawing.Color.Black;
 
@@ -565,10 +585,12 @@ namespace Win_CBZ
             return this;
         }
 
-        public Theme ApplyThemeDataGid(DataGridView dg)
+        public Theme ApplyThemeDataGrid(DataGridView dg)
         {
             dg.DefaultCellStyle.SelectionBackColor = AccentColor;
             dg.RowsDefaultCellStyle.SelectionBackColor = AccentColor;
+
+            dg.DefaultCellStyle.SelectionForeColor = SelectionTextColor;
 
             return this;
         }
@@ -653,6 +675,10 @@ namespace Win_CBZ
             {
                 //tb.BackColor = InputFieldColor;
                 //tb.ForeColor = TextColor;
+                if (tb is ColorCaretTextBox cctb)
+                {
+                    cctb.CaretColor = CaretColor;
+                }
             });
 
             container.OfType<ListBox>().Each<ListBox>(lb =>
@@ -671,6 +697,29 @@ namespace Win_CBZ
             });
 
             //Control.ControlCollection controls = container.OfType<Control>().SelectMany(c => c.Controls.OfType<Control>());
+
+            return this;
+        }
+
+        public Theme ApplyCaretColor(ControlCollection container)
+        {
+            if (container == null)
+            {
+                return this;
+            }
+
+            foreach (Control control in container)
+            {
+                if (control is ColorCaretTextBox cctb)
+                {
+                    cctb.CaretColor = CaretColor;
+                }
+
+                if (control.HasChildren)
+                {
+                    ApplyCaretColor(control.Controls);
+                }
+            }
 
             return this;
         }
@@ -717,6 +766,10 @@ namespace Win_CBZ
             {
                 //tb.BackColor = InputFieldColor;
                 //tb.ForeColor = TextColor;
+                if (tb is ColorCaretTextBox cctb)
+                {
+                    cctb.CaretColor = CaretColor;
+                }
             });
 
             container?.Components.OfType<ListBox>().Each<ListBox>(lb =>

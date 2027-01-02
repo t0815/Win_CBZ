@@ -31,7 +31,7 @@
             ErrorDialogTablePanel = new System.Windows.Forms.TableLayoutPanel();
             DialogIconPictureBox = new System.Windows.Forms.PictureBox();
             MessageContainer = new System.Windows.Forms.Panel();
-            TextBoxMessage = new System.Windows.Forms.TextBox();
+            TextBoxMessage = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ErrorMessageTitle = new System.Windows.Forms.Label();
             ErrorDialogTablePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)DialogIconPictureBox).BeginInit();
@@ -146,7 +146,7 @@
         private System.Windows.Forms.TableLayoutPanel ErrorDialogTablePanel;
         private System.Windows.Forms.PictureBox DialogIconPictureBox;
         private System.Windows.Forms.Panel MessageContainer;
-        private System.Windows.Forms.TextBox TextBoxMessage;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxMessage;
         private System.Windows.Forms.Label ErrorMessageTitle;
     }
 }

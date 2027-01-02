@@ -1,11 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <version>
-  <latest>1.0.6</latest>
+  <latest>1.0.7</latest>
   <notes>
-    <title>Version 1.0.6 now available!</title>
+    <title>Version 1.0.7 now available!</title>
     <changes>
-      <change>Hotfix: Fix unhandled exception</change>
+      <change>Add: Duplicate file detection feature</change>
+      <change>Fix: Issue with page thumbnail rendering when pages are deleted</change>
+      <change>Add: make caret color configurable</change>
     </changes>
   </notes>
-  <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.6</url>
+  <url>https://github.com/t0815/Win_CBZ/releases/tag/1.0.7</url>
 </version>

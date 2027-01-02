@@ -39,7 +39,7 @@
             label3 = new System.Windows.Forms.Label();
             tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             DirectoryPathTextBox = new System.Windows.Forms.Panel();
-            TextBoxOutputFolder = new System.Windows.Forms.TextBox();
+            TextBoxOutputFolder = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ButtonBrowse = new System.Windows.Forms.Button();
             RadioButtonExtractAll = new System.Windows.Forms.RadioButton();
             RadioButtonExtractSelected = new System.Windows.Forms.RadioButton();
@@ -308,7 +308,7 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.Panel DirectoryPathTextBox;
-        private System.Windows.Forms.TextBox TextBoxOutputFolder;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxOutputFolder;
         private System.Windows.Forms.Button ButtonBrowse;
         private System.Windows.Forms.RadioButton RadioButtonExtractAll;
         private System.Windows.Forms.RadioButton RadioButtonExtractSelected;

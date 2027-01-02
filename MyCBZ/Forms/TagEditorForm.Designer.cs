@@ -33,7 +33,7 @@
             ItemEditorTableLayout = new System.Windows.Forms.TableLayoutPanel();
             panel1 = new System.Windows.Forms.Panel();
             TagWrapperTextBox = new System.Windows.Forms.Panel();
-            TagTextBox = new System.Windows.Forms.TextBox();
+            TagTextBox = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ButtonAddTag = new System.Windows.Forms.Button();
             pictureBox3 = new System.Windows.Forms.PictureBox();
             pictureBox2 = new System.Windows.Forms.PictureBox();
@@ -398,7 +398,7 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel TagWrapperTextBox;
-        private System.Windows.Forms.TextBox TagTextBox;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TagTextBox;
         private System.Windows.Forms.Button ButtonAddTag;
         private System.Windows.Forms.PictureBox pictureBox3;
     }

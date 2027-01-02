@@ -108,7 +108,7 @@ namespace Win_CBZ
             { COLOR_JONQUIL, "Jonquil" },
             { COLOR_PERIWINKLE, "Periwinkle" },
             { COLOR_PEACH, "Peach" },
-            { HTMLColor.ToHexColor(SystemColors.HotTrack), "HotTrack" },
+            { HTMLColor.ToHexColor(SystemColors.Highlight), "Highlight" },
             { COLOR_DARK_ORCHID, "Dark Orchid" }
         };
 

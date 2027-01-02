@@ -261,6 +261,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ThemeDescButtonHighlightColor => ResourceManager.GetString("ThemeDescButtonHighlightColor", resourceCulture);
         internal static string ThemeDescButtonPressedColor => ResourceManager.GetString("ThemeDescButtonPressedColor", resourceCulture);
         internal static string ThemeDescButtonTextColor => ResourceManager.GetString("ThemeDescButtonTextColor", resourceCulture);
+        internal static string ThemeDescCaretColor => ResourceManager.GetString("ThemeDescCaretColor", resourceCulture);
         internal static string ThemeDescInputBackgroundColor => ResourceManager.GetString("ThemeDescInputBackgroundColor", resourceCulture);
         internal static string ThemeDescListsBackgroundColor => ResourceManager.GetString("ThemeDescListsBackgroundColor", resourceCulture);
         internal static string ThemeDescSelectionTextColor => ResourceManager.GetString("ThemeDescSelectionTextColor", resourceCulture);
@@ -273,6 +274,7 @@ namespace Win_CBZ.Properties.Lang
         internal static string ThemeLabelButtonHighlightColor => ResourceManager.GetString("ThemeLabelButtonHighlightColor", resourceCulture);
         internal static string ThemeLabelButtonPressedColor => ResourceManager.GetString("ThemeLabelButtonPressedColor", resourceCulture);
         internal static string ThemeLabelButtonTextColor => ResourceManager.GetString("ThemeLabelButtonTextColor", resourceCulture);
+        internal static string ThemeLabelCaretColor => ResourceManager.GetString("ThemeLabelCaretColor", resourceCulture);
         internal static string ThemeLabelInputBackgroundColor => ResourceManager.GetString("ThemeLabelInputBackgroundColor", resourceCulture);
         internal static string ThemeLabelListsBackgroundColor => ResourceManager.GetString("ThemeLabelListsBackgroundColor", resourceCulture);
         internal static string ThemeLabelSelectionTextColor => ResourceManager.GetString("ThemeLabelSelectionTextColor", resourceCulture);

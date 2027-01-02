@@ -49,7 +49,7 @@
             label24 = new System.Windows.Forms.Label();
             PictureBoxColorSelect = new System.Windows.Forms.PictureBox();
             panel3 = new System.Windows.Forms.Panel();
-            TextboxSelectedThemeColorValue = new System.Windows.Forms.TextBox();
+            TextboxSelectedThemeColorValue = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             button4 = new System.Windows.Forms.Button();
             ExampleColorsFlowLayout = new System.Windows.Forms.FlowLayoutPanel();
             LabelColorDescription = new System.Windows.Forms.Label();
@@ -68,30 +68,30 @@
             pictureBox19 = new System.Windows.Forms.PictureBox();
             label26 = new System.Windows.Forms.Label();
             ComboBoxRomajiServices = new System.Windows.Forms.ComboBox();
-            TextBoxRomajiServiceUrl = new System.Windows.Forms.TextBox();
+            TextBoxRomajiServiceUrl = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             label27 = new System.Windows.Forms.Label();
             label28 = new System.Windows.Forms.Label();
             flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             RadioRomajiMethodGet = new System.Windows.Forms.RadioButton();
             RadioRomajiMethodPost = new System.Windows.Forms.RadioButton();
             label29 = new System.Windows.Forms.Label();
-            TextBoxRomajiServiceParameter = new System.Windows.Forms.TextBox();
+            TextBoxRomajiServiceParameter = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             label30 = new System.Windows.Forms.Label();
             ComboBoxRomajiServiceContentType = new System.Windows.Forms.ComboBox();
             label31 = new System.Windows.Forms.Label();
-            TextBoxRomajiServiceHtmlSelector = new System.Windows.Forms.TextBox();
+            TextBoxRomajiServiceHtmlSelector = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             labelAuthRoma = new System.Windows.Forms.Label();
             CheckBoxHtmlContent = new System.Windows.Forms.CheckBox();
             labelAuthType = new System.Windows.Forms.Label();
             ComboBoxRomajiAuthType = new System.Windows.Forms.ComboBox();
             labelAuthHeaderKey = new System.Windows.Forms.Label();
-            TextBoxRomajiAuthHeaderKey = new System.Windows.Forms.TextBox();
+            TextBoxRomajiAuthHeaderKey = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             labelAccessToken = new System.Windows.Forms.Label();
-            TextBoxRomajiAccessToken = new System.Windows.Forms.TextBox();
+            TextBoxRomajiAccessToken = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             labelRomajiUsername = new System.Windows.Forms.Label();
-            TextBoxRomajiUsername = new System.Windows.Forms.TextBox();
+            TextBoxRomajiUsername = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             labelRomajiPassword = new System.Windows.Forms.Label();
-            TextBoxRomajiPassword = new System.Windows.Forms.TextBox();
+            TextBoxRomajiPassword = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             pictureBox20 = new System.Windows.Forms.PictureBox();
             pictureBox21 = new System.Windows.Forms.PictureBox();
             pictureBox22 = new System.Windows.Forms.PictureBox();
@@ -109,11 +109,11 @@
             tableLayoutPanel9 = new System.Windows.Forms.TableLayoutPanel();
             FilenameList = new System.Windows.Forms.FlowLayoutPanel();
             panel2 = new System.Windows.Forms.Panel();
-            FilenamesTextbox = new System.Windows.Forms.TextBox();
+            FilenamesTextbox = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             button3 = new System.Windows.Forms.Button();
             pictureBox7 = new System.Windows.Forms.PictureBox();
             DirectoryPathTextBox = new System.Windows.Forms.Panel();
-            TextBoxTempPath = new System.Windows.Forms.TextBox();
+            TextBoxTempPath = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ButtonSelectFolder = new System.Windows.Forms.Button();
             label12 = new System.Windows.Forms.Label();
             pictureBox6 = new System.Windows.Forms.PictureBox();
@@ -121,7 +121,7 @@
             tableLayoutPanel7 = new System.Windows.Forms.TableLayoutPanel();
             ExtensionList = new System.Windows.Forms.FlowLayoutPanel();
             panel1 = new System.Windows.Forms.Panel();
-            ExtensionTextBox = new System.Windows.Forms.TextBox();
+            ExtensionTextBox = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             button2 = new System.Windows.Forms.Button();
             label14 = new System.Windows.Forms.Label();
             FilterNewPagesByExtCheckBox = new System.Windows.Forms.CheckBox();
@@ -168,7 +168,7 @@
             SettingsGroup1Panel = new System.Windows.Forms.Panel();
             MetadataDefaultsTable = new System.Windows.Forms.TableLayoutPanel();
             label4 = new System.Windows.Forms.Label();
-            CustomDefaultKeys = new System.Windows.Forms.TextBox();
+            CustomDefaultKeys = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             label1 = new System.Windows.Forms.Label();
             PictureBoxToolTipMetaFileName = new System.Windows.Forms.PictureBox();
             ComboBoxFileName = new System.Windows.Forms.ComboBox();
@@ -180,7 +180,7 @@
             InfoIconTooltip = new System.Windows.Forms.PictureBox();
             CheckBoxTagValidationIgnoreCase = new System.Windows.Forms.CheckBox();
             label3 = new System.Windows.Forms.Label();
-            ValidTags = new System.Windows.Forms.TextBox();
+            ValidTags = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             ItemEditorToolBar = new System.Windows.Forms.ToolStrip();
             ToolStripTextBoxSearchTag = new System.Windows.Forms.ToolStripTextBox();
             ToolButtonSortAscending = new System.Windows.Forms.ToolStripButton();
@@ -211,7 +211,7 @@
             label10 = new System.Windows.Forms.Label();
             pictureBox5 = new System.Windows.Forms.PictureBox();
             ComboBoxInterpolationModes = new System.Windows.Forms.ComboBox();
-            TextBoxSplitMinPercentage = new System.Windows.Forms.TextBox();
+            TextBoxSplitMinPercentage = new Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox();
             checkBox1 = new System.Windows.Forms.CheckBox();
             label11 = new System.Windows.Forms.Label();
             UpdatesTabControl = new System.Windows.Forms.TabControl();
@@ -706,11 +706,11 @@
             // EditorSettingsTabControl
             // 
             EditorSettingsTabControl.Controls.Add(tabPage7);
-            EditorSettingsTabControl.Location = new System.Drawing.Point(277, 286);
+            EditorSettingsTabControl.Location = new System.Drawing.Point(351, 286);
             EditorSettingsTabControl.Margin = new System.Windows.Forms.Padding(2);
             EditorSettingsTabControl.Name = "EditorSettingsTabControl";
             EditorSettingsTabControl.SelectedIndex = 0;
-            EditorSettingsTabControl.Size = new System.Drawing.Size(308, 209);
+            EditorSettingsTabControl.Size = new System.Drawing.Size(234, 209);
             EditorSettingsTabControl.TabIndex = 7;
             // 
             // tabPage7
@@ -720,7 +720,7 @@
             tabPage7.Margin = new System.Windows.Forms.Padding(2);
             tabPage7.Name = "tabPage7";
             tabPage7.Padding = new System.Windows.Forms.Padding(2);
-            tabPage7.Size = new System.Drawing.Size(300, 176);
+            tabPage7.Size = new System.Drawing.Size(226, 176);
             tabPage7.TabIndex = 0;
             tabPage7.Text = "Romaji Editor";
             tabPage7.UseVisualStyleBackColor = true;
@@ -780,7 +780,7 @@
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 16F));
-            tableLayoutPanel5.Size = new System.Drawing.Size(293, 171);
+            tableLayoutPanel5.Size = new System.Drawing.Size(219, 171);
             tableLayoutPanel5.TabIndex = 25;
             // 
             // pictureBox19
@@ -788,7 +788,7 @@
             pictureBox19.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox19.Image = Properties.Resources.information;
             pictureBox19.InitialImage = Properties.Resources.information;
-            pictureBox19.Location = new System.Drawing.Point(248, 0);
+            pictureBox19.Location = new System.Drawing.Point(174, 0);
             pictureBox19.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox19.Name = "pictureBox19";
             pictureBox19.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -815,10 +815,10 @@
             ComboBoxRomajiServices.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             ComboBoxRomajiServices.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiServices.FormattingEnabled = true;
-            ComboBoxRomajiServices.Location = new System.Drawing.Point(114, 20);
+            ComboBoxRomajiServices.Location = new System.Drawing.Point(81, 20);
             ComboBoxRomajiServices.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxRomajiServices.Name = "ComboBoxRomajiServices";
-            ComboBoxRomajiServices.Size = new System.Drawing.Size(108, 28);
+            ComboBoxRomajiServices.Size = new System.Drawing.Size(67, 28);
             ComboBoxRomajiServices.TabIndex = 23;
             ComboBoxRomajiServices.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiServices.SelectedIndexChanged += ComboBoxRomajiServices_SelectedIndexChanged;
@@ -827,10 +827,10 @@
             // TextBoxRomajiServiceUrl
             // 
             TextBoxRomajiServiceUrl.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(114, 79);
+            TextBoxRomajiServiceUrl.Location = new System.Drawing.Point(81, 79);
             TextBoxRomajiServiceUrl.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiServiceUrl.Name = "TextBoxRomajiServiceUrl";
-            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiServiceUrl.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiServiceUrl.TabIndex = 24;
             TextBoxRomajiServiceUrl.Text = "https://www.romajidesu.com/translator/";
             TextBoxRomajiServiceUrl.TextChanged += TextBoxRomajiServiceUrl_TextChanged;
@@ -850,10 +850,10 @@
             // 
             label28.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label28.AutoSize = true;
-            label28.Location = new System.Drawing.Point(9, 137);
+            label28.Location = new System.Drawing.Point(9, 127);
             label28.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label28.Name = "label28";
-            label28.Size = new System.Drawing.Size(61, 20);
+            label28.Size = new System.Drawing.Size(52, 40);
             label28.TabIndex = 26;
             label28.Text = "Method";
             // 
@@ -862,9 +862,9 @@
             flowLayoutPanel1.AutoSize = true;
             flowLayoutPanel1.Controls.Add(RadioRomajiMethodGet);
             flowLayoutPanel1.Controls.Add(RadioRomajiMethodPost);
-            flowLayoutPanel1.Location = new System.Drawing.Point(108, 121);
+            flowLayoutPanel1.Location = new System.Drawing.Point(75, 121);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new System.Drawing.Size(92, 53);
+            flowLayoutPanel1.Size = new System.Drawing.Size(88, 53);
             flowLayoutPanel1.TabIndex = 27;
             // 
             // RadioRomajiMethodGet
@@ -899,20 +899,20 @@
             // 
             label29.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label29.AutoSize = true;
-            label29.Location = new System.Drawing.Point(9, 186);
+            label29.Location = new System.Drawing.Point(9, 177);
             label29.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label29.Name = "label29";
-            label29.Size = new System.Drawing.Size(76, 40);
+            label29.Size = new System.Drawing.Size(58, 59);
             label29.TabIndex = 28;
             label29.Text = "Query Parameter";
             // 
             // TextBoxRomajiServiceParameter
             // 
             TextBoxRomajiServiceParameter.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(114, 197);
+            TextBoxRomajiServiceParameter.Location = new System.Drawing.Point(81, 197);
             TextBoxRomajiServiceParameter.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiServiceParameter.Name = "TextBoxRomajiServiceParameter";
-            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiServiceParameter.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiServiceParameter.TabIndex = 29;
             TextBoxRomajiServiceParameter.Text = "text";
             TextBoxRomajiServiceParameter.TextChanged += TextBoxRomajiServiceParameter_TextChanged;
@@ -924,7 +924,7 @@
             label30.Location = new System.Drawing.Point(9, 245);
             label30.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label30.Name = "label30";
-            label30.Size = new System.Drawing.Size(90, 40);
+            label30.Size = new System.Drawing.Size(56, 40);
             label30.TabIndex = 30;
             label30.Text = "Content-Type";
             // 
@@ -935,10 +935,10 @@
             ComboBoxRomajiServiceContentType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiServiceContentType.FormattingEnabled = true;
             ComboBoxRomajiServiceContentType.Items.AddRange(new object[] { "text/html", "application/json", "application/xml" });
-            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(114, 256);
+            ComboBoxRomajiServiceContentType.Location = new System.Drawing.Point(81, 256);
             ComboBoxRomajiServiceContentType.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxRomajiServiceContentType.Name = "ComboBoxRomajiServiceContentType";
-            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(108, 28);
+            ComboBoxRomajiServiceContentType.Size = new System.Drawing.Size(67, 28);
             ComboBoxRomajiServiceContentType.TabIndex = 31;
             ComboBoxRomajiServiceContentType.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiServiceContentType.SelectedIndexChanged += ComboBoxRomajiServiceContentType_SelectedIndexChanged;
@@ -947,20 +947,20 @@
             // 
             label31.Anchor = System.Windows.Forms.AnchorStyles.Left;
             label31.AutoSize = true;
-            label31.Location = new System.Drawing.Point(9, 304);
+            label31.Location = new System.Drawing.Point(9, 295);
             label31.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             label31.Name = "label31";
-            label31.Size = new System.Drawing.Size(67, 40);
+            label31.Size = new System.Drawing.Size(58, 59);
             label31.TabIndex = 32;
             label31.Text = "Element Selector";
             // 
             // TextBoxRomajiServiceHtmlSelector
             // 
             TextBoxRomajiServiceHtmlSelector.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(114, 315);
+            TextBoxRomajiServiceHtmlSelector.Location = new System.Drawing.Point(81, 315);
             TextBoxRomajiServiceHtmlSelector.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiServiceHtmlSelector.Name = "TextBoxRomajiServiceHtmlSelector";
-            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiServiceHtmlSelector.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiServiceHtmlSelector.TabIndex = 33;
             TextBoxRomajiServiceHtmlSelector.Text = "romaji";
             TextBoxRomajiServiceHtmlSelector.TextChanged += TextBoxRomajiServiceHtmlSelector_TextChanged;
@@ -972,14 +972,14 @@
             labelAuthRoma.Location = new System.Drawing.Point(9, 363);
             labelAuthRoma.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelAuthRoma.Name = "labelAuthRoma";
-            labelAuthRoma.Size = new System.Drawing.Size(89, 40);
+            labelAuthRoma.Size = new System.Drawing.Size(59, 40);
             labelAuthRoma.TabIndex = 34;
             labelAuthRoma.Text = "Authentication";
             // 
             // CheckBoxHtmlContent
             // 
             CheckBoxHtmlContent.AutoSize = true;
-            CheckBoxHtmlContent.Location = new System.Drawing.Point(114, 370);
+            CheckBoxHtmlContent.Location = new System.Drawing.Point(81, 370);
             CheckBoxHtmlContent.Margin = new System.Windows.Forms.Padding(9, 16, 4, 2);
             CheckBoxHtmlContent.Name = "CheckBoxHtmlContent";
             CheckBoxHtmlContent.Size = new System.Drawing.Size(18, 17);
@@ -991,10 +991,10 @@
             // 
             labelAuthType.Anchor = System.Windows.Forms.AnchorStyles.Left;
             labelAuthType.AutoSize = true;
-            labelAuthType.Location = new System.Drawing.Point(9, 432);
+            labelAuthType.Location = new System.Drawing.Point(9, 422);
             labelAuthType.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelAuthType.Name = "labelAuthType";
-            labelAuthType.Size = new System.Drawing.Size(75, 20);
+            labelAuthType.Size = new System.Drawing.Size(44, 40);
             labelAuthType.TabIndex = 36;
             labelAuthType.Text = "Auth Type";
             // 
@@ -1005,10 +1005,10 @@
             ComboBoxRomajiAuthType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             ComboBoxRomajiAuthType.FormattingEnabled = true;
             ComboBoxRomajiAuthType.Items.AddRange(new object[] { "Bearer", "Basic", "Custom" });
-            ComboBoxRomajiAuthType.Location = new System.Drawing.Point(114, 433);
+            ComboBoxRomajiAuthType.Location = new System.Drawing.Point(81, 433);
             ComboBoxRomajiAuthType.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             ComboBoxRomajiAuthType.Name = "ComboBoxRomajiAuthType";
-            ComboBoxRomajiAuthType.Size = new System.Drawing.Size(108, 28);
+            ComboBoxRomajiAuthType.Size = new System.Drawing.Size(67, 28);
             ComboBoxRomajiAuthType.TabIndex = 37;
             ComboBoxRomajiAuthType.DrawItem += ComboBox_DrawItem;
             ComboBoxRomajiAuthType.SelectedIndexChanged += ComboBoxRomajiAuthType_SelectedIndexChanged;
@@ -1017,20 +1017,20 @@
             // 
             labelAuthHeaderKey.Anchor = System.Windows.Forms.AnchorStyles.Left;
             labelAuthHeaderKey.AutoSize = true;
-            labelAuthHeaderKey.Location = new System.Drawing.Point(9, 491);
+            labelAuthHeaderKey.Location = new System.Drawing.Point(9, 481);
             labelAuthHeaderKey.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelAuthHeaderKey.Name = "labelAuthHeaderKey";
-            labelAuthHeaderKey.Size = new System.Drawing.Size(86, 20);
+            labelAuthHeaderKey.Size = new System.Drawing.Size(58, 40);
             labelAuthHeaderKey.TabIndex = 38;
             labelAuthHeaderKey.Text = "Header Key";
             // 
             // TextBoxRomajiAuthHeaderKey
             // 
             TextBoxRomajiAuthHeaderKey.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiAuthHeaderKey.Location = new System.Drawing.Point(114, 492);
+            TextBoxRomajiAuthHeaderKey.Location = new System.Drawing.Point(81, 492);
             TextBoxRomajiAuthHeaderKey.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiAuthHeaderKey.Name = "TextBoxRomajiAuthHeaderKey";
-            TextBoxRomajiAuthHeaderKey.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiAuthHeaderKey.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiAuthHeaderKey.TabIndex = 39;
             TextBoxRomajiAuthHeaderKey.Text = "Authorization";
             TextBoxRomajiAuthHeaderKey.TextChanged += TextBoxRomajiAuthHeaderKey_TextChanged;
@@ -1049,10 +1049,10 @@
             // TextBoxRomajiAccessToken
             // 
             TextBoxRomajiAccessToken.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiAccessToken.Location = new System.Drawing.Point(114, 551);
+            TextBoxRomajiAccessToken.Location = new System.Drawing.Point(81, 551);
             TextBoxRomajiAccessToken.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiAccessToken.Name = "TextBoxRomajiAccessToken";
-            TextBoxRomajiAccessToken.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiAccessToken.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiAccessToken.TabIndex = 39;
             TextBoxRomajiAccessToken.TextChanged += TextBoxRomajiAccessToken_TextChanged;
             // 
@@ -1060,20 +1060,20 @@
             // 
             labelRomajiUsername.Anchor = System.Windows.Forms.AnchorStyles.Left;
             labelRomajiUsername.AutoSize = true;
-            labelRomajiUsername.Location = new System.Drawing.Point(9, 609);
+            labelRomajiUsername.Location = new System.Drawing.Point(9, 599);
             labelRomajiUsername.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelRomajiUsername.Name = "labelRomajiUsername";
-            labelRomajiUsername.Size = new System.Drawing.Size(75, 20);
+            labelRomajiUsername.Size = new System.Drawing.Size(54, 40);
             labelRomajiUsername.TabIndex = 40;
             labelRomajiUsername.Text = "Username";
             // 
             // TextBoxRomajiUsername
             // 
             TextBoxRomajiUsername.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiUsername.Location = new System.Drawing.Point(114, 610);
+            TextBoxRomajiUsername.Location = new System.Drawing.Point(81, 610);
             TextBoxRomajiUsername.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiUsername.Name = "TextBoxRomajiUsername";
-            TextBoxRomajiUsername.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiUsername.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiUsername.TabIndex = 41;
             TextBoxRomajiUsername.TextChanged += TextBoxRomajiUsername_TextChanged;
             // 
@@ -1081,20 +1081,20 @@
             // 
             labelRomajiPassword.Anchor = System.Windows.Forms.AnchorStyles.Left;
             labelRomajiPassword.AutoSize = true;
-            labelRomajiPassword.Location = new System.Drawing.Point(9, 668);
+            labelRomajiPassword.Location = new System.Drawing.Point(9, 658);
             labelRomajiPassword.Margin = new System.Windows.Forms.Padding(9, 0, 4, 0);
             labelRomajiPassword.Name = "labelRomajiPassword";
-            labelRomajiPassword.Size = new System.Drawing.Size(70, 20);
+            labelRomajiPassword.Size = new System.Drawing.Size(56, 40);
             labelRomajiPassword.TabIndex = 42;
             labelRomajiPassword.Text = "Password";
             // 
             // TextBoxRomajiPassword
             // 
             TextBoxRomajiPassword.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            TextBoxRomajiPassword.Location = new System.Drawing.Point(114, 669);
+            TextBoxRomajiPassword.Location = new System.Drawing.Point(81, 669);
             TextBoxRomajiPassword.Margin = new System.Windows.Forms.Padding(9, 20, 18, 20);
             TextBoxRomajiPassword.Name = "TextBoxRomajiPassword";
-            TextBoxRomajiPassword.Size = new System.Drawing.Size(108, 27);
+            TextBoxRomajiPassword.Size = new System.Drawing.Size(67, 27);
             TextBoxRomajiPassword.TabIndex = 43;
             TextBoxRomajiPassword.UseSystemPasswordChar = true;
             TextBoxRomajiPassword.TextChanged += TextBoxRomajiPassword_TextChanged;
@@ -1104,7 +1104,7 @@
             pictureBox20.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox20.Image = Properties.Resources.information;
             pictureBox20.InitialImage = Properties.Resources.information;
-            pictureBox20.Location = new System.Drawing.Point(248, 118);
+            pictureBox20.Location = new System.Drawing.Point(174, 118);
             pictureBox20.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox20.Name = "pictureBox20";
             pictureBox20.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1119,7 +1119,7 @@
             pictureBox21.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox21.Image = Properties.Resources.information;
             pictureBox21.InitialImage = Properties.Resources.information;
-            pictureBox21.Location = new System.Drawing.Point(248, 236);
+            pictureBox21.Location = new System.Drawing.Point(174, 236);
             pictureBox21.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox21.Name = "pictureBox21";
             pictureBox21.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1134,7 +1134,7 @@
             pictureBox22.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox22.Image = Properties.Resources.information;
             pictureBox22.InitialImage = Properties.Resources.information;
-            pictureBox22.Location = new System.Drawing.Point(248, 295);
+            pictureBox22.Location = new System.Drawing.Point(174, 295);
             pictureBox22.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox22.Name = "pictureBox22";
             pictureBox22.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1149,7 +1149,7 @@
             pictureBox23.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox23.Image = Properties.Resources.information;
             pictureBox23.InitialImage = Properties.Resources.information;
-            pictureBox23.Location = new System.Drawing.Point(248, 413);
+            pictureBox23.Location = new System.Drawing.Point(174, 413);
             pictureBox23.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox23.Name = "pictureBox23";
             pictureBox23.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1164,7 +1164,7 @@
             pictureBox24.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox24.Image = Properties.Resources.information;
             pictureBox24.InitialImage = Properties.Resources.information;
-            pictureBox24.Location = new System.Drawing.Point(248, 472);
+            pictureBox24.Location = new System.Drawing.Point(174, 472);
             pictureBox24.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox24.Name = "pictureBox24";
             pictureBox24.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1179,7 +1179,7 @@
             pictureBox25.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             pictureBox25.Image = Properties.Resources.information;
             pictureBox25.InitialImage = Properties.Resources.information;
-            pictureBox25.Location = new System.Drawing.Point(248, 177);
+            pictureBox25.Location = new System.Drawing.Point(174, 177);
             pictureBox25.Margin = new System.Windows.Forms.Padding(8, 0, 8, 0);
             pictureBox25.Name = "pictureBox25";
             pictureBox25.Padding = new System.Windows.Forms.Padding(7, 20, 7, 8);
@@ -1192,11 +1192,11 @@
             // PrivacyTabControl
             // 
             PrivacyTabControl.Controls.Add(TabPagePrivacy);
-            PrivacyTabControl.Location = new System.Drawing.Point(171, 6);
+            PrivacyTabControl.Location = new System.Drawing.Point(177, 270);
             PrivacyTabControl.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             PrivacyTabControl.Name = "PrivacyTabControl";
             PrivacyTabControl.SelectedIndex = 0;
-            PrivacyTabControl.Size = new System.Drawing.Size(409, 197);
+            PrivacyTabControl.Size = new System.Drawing.Size(179, 136);
             PrivacyTabControl.TabIndex = 8;
             // 
             // TabPagePrivacy
@@ -1204,7 +1204,7 @@
             TabPagePrivacy.Controls.Add(tableLayoutPanelPrivacy);
             TabPagePrivacy.Location = new System.Drawing.Point(4, 29);
             TabPagePrivacy.Name = "TabPagePrivacy";
-            TabPagePrivacy.Size = new System.Drawing.Size(401, 164);
+            TabPagePrivacy.Size = new System.Drawing.Size(171, 103);
             TabPagePrivacy.TabIndex = 0;
             TabPagePrivacy.Text = "Privacy";
             TabPagePrivacy.UseVisualStyleBackColor = true;
@@ -1225,7 +1225,7 @@
             tableLayoutPanelPrivacy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanelPrivacy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 59F));
             tableLayoutPanelPrivacy.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            tableLayoutPanelPrivacy.Size = new System.Drawing.Size(401, 164);
+            tableLayoutPanelPrivacy.Size = new System.Drawing.Size(171, 103);
             tableLayoutPanelPrivacy.TabIndex = 0;
             // 
             // labelPrivacyMru
@@ -1234,17 +1234,17 @@
             labelPrivacyMru.Location = new System.Drawing.Point(18, 20);
             labelPrivacyMru.Margin = new System.Windows.Forms.Padding(18, 20, 3, 0);
             labelPrivacyMru.Name = "labelPrivacyMru";
-            labelPrivacyMru.Size = new System.Drawing.Size(87, 20);
+            labelPrivacyMru.Size = new System.Drawing.Size(21, 39);
             labelPrivacyMru.TabIndex = 0;
             labelPrivacyMru.Text = "Recent Files";
             // 
             // CheckBoxDisableMru
             // 
             CheckBoxDisableMru.AutoSize = true;
-            CheckBoxDisableMru.Location = new System.Drawing.Point(147, 20);
+            CheckBoxDisableMru.Location = new System.Drawing.Point(50, 20);
             CheckBoxDisableMru.Margin = new System.Windows.Forms.Padding(8, 20, 3, 3);
             CheckBoxDisableMru.Name = "CheckBoxDisableMru";
-            CheckBoxDisableMru.Size = new System.Drawing.Size(180, 24);
+            CheckBoxDisableMru.Size = new System.Drawing.Size(47, 24);
             CheckBoxDisableMru.TabIndex = 1;
             CheckBoxDisableMru.Text = "Disable recent files (MRU) history";
             CheckBoxDisableMru.UseVisualStyleBackColor = true;
@@ -3247,14 +3247,14 @@
         private System.Windows.Forms.Panel SettingsGroup1Panel;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox CustomDefaultKeys;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox CustomDefaultKeys;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.TabControl MetaDataConfigTabControl;
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.TabPage MetaDataTabPageTags;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.CheckBox CheckBoxValidateTags;
-        private System.Windows.Forms.TextBox ValidTags;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox ValidTags;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox InfoIconTooltip;
         private System.Windows.Forms.ToolTip SettingsTooltip;
@@ -3310,7 +3310,7 @@
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.PictureBox pictureBox6;
         private System.Windows.Forms.Panel DirectoryPathTextBox;
-        private System.Windows.Forms.TextBox TextBoxTempPath;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxTempPath;
         private System.Windows.Forms.Button ButtonSelectFolder;
         private System.Windows.Forms.FolderBrowserDialog OpenTargetDirectory;
         private System.Windows.Forms.ImageList CategoryImages;
@@ -3319,7 +3319,7 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
         private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.TextBox ExtensionTextBox;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox ExtensionTextBox;
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.FlowLayoutPanel ExtensionList;
         private System.Windows.Forms.Label label14;
@@ -3366,7 +3366,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel9;
         private System.Windows.Forms.FlowLayoutPanel FilenameList;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.TextBox FilenamesTextbox;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox FilenamesTextbox;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.CheckBox CheckBoxLogValidationErrors;
@@ -3395,7 +3395,7 @@
         private System.Windows.Forms.Label label24;
         private System.Windows.Forms.PictureBox PictureBoxColorSelect;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.TextBox TextboxSelectedThemeColorValue;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextboxSelectedThemeColorValue;
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.Label LabelColorDescription;
         private System.Windows.Forms.FlowLayoutPanel ExampleColorsFlowLayout;
@@ -3403,7 +3403,7 @@
         private System.Windows.Forms.PictureBox pictureBox17;
         private System.Windows.Forms.Label label25;
         private System.Windows.Forms.PictureBox pictureBox18;
-        private System.Windows.Forms.TextBox TextBoxSplitMinPercentage;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxSplitMinPercentage;
         private System.Windows.Forms.TabControl EditorSettingsTabControl;
         private System.Windows.Forms.TabControl PrivacyTabControl;
         private System.Windows.Forms.TabPage TabPagePrivacy;
@@ -3414,30 +3414,30 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
         private System.Windows.Forms.Label label26;
         private System.Windows.Forms.ComboBox ComboBoxRomajiServices;
-        private System.Windows.Forms.TextBox TextBoxRomajiServiceUrl;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiServiceUrl;
         private System.Windows.Forms.Label label27;
         private System.Windows.Forms.Label label28;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.RadioButton RadioRomajiMethodGet;
         private System.Windows.Forms.RadioButton RadioRomajiMethodPost;
         private System.Windows.Forms.Label label29;
-        private System.Windows.Forms.TextBox TextBoxRomajiServiceParameter;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiServiceParameter;
         private System.Windows.Forms.Label label30;
         private System.Windows.Forms.ComboBox ComboBoxRomajiServiceContentType;
         private System.Windows.Forms.Label label31;
-        private System.Windows.Forms.TextBox TextBoxRomajiServiceHtmlSelector;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiServiceHtmlSelector;
         private System.Windows.Forms.Label labelAuthRoma;
         private System.Windows.Forms.CheckBox CheckBoxHtmlContent;
         private System.Windows.Forms.Label labelAuthType;
         private System.Windows.Forms.ComboBox ComboBoxRomajiAuthType;
         private System.Windows.Forms.Label labelAuthHeaderKey;
-        private System.Windows.Forms.TextBox TextBoxRomajiAuthHeaderKey;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiAuthHeaderKey;
         private System.Windows.Forms.Label labelAccessToken;
-        private System.Windows.Forms.TextBox TextBoxRomajiAccessToken;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiAccessToken;
         private System.Windows.Forms.Label labelRomajiUsername;
-        private System.Windows.Forms.TextBox TextBoxRomajiUsername;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiUsername;
         private System.Windows.Forms.Label labelRomajiPassword;
-        private System.Windows.Forms.TextBox TextBoxRomajiPassword;
+        private Win_CBZ.Components.ColorCaretTextBox.ColorCaretTextBox TextBoxRomajiPassword;
         private System.Windows.Forms.PictureBox pictureBox19;
         private System.Windows.Forms.PictureBox pictureBox20;
         private System.Windows.Forms.PictureBox pictureBox21;
